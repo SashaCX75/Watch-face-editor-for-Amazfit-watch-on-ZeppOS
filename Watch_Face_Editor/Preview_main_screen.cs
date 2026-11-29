@@ -12564,7 +12564,7 @@ namespace Watch_Face_Editor
                 }
 
                 if (windSpeed != null && windSpeed.img_First != null && windSpeed.img_First.Length > 0 &&
-                    index == windSpeed.position && windSpeed.visible && SelectedModel.versionOS > 4)
+                    index == windSpeed.position && windSpeed.visible && SelectedModel.versionOS >= 4)
                 {
                     int imageIndex = ListImages.IndexOf(windSpeed.img_First);
                     int x = windSpeed.imageX;
@@ -12612,7 +12612,7 @@ namespace Watch_Face_Editor
                     }
                 }
 
-                if (windSpeed_font != null && index == windSpeed_font.position && windSpeed_font.visible && SelectedModel.versionOS > 4)
+                if (windSpeed_font != null && index == windSpeed_font.position && windSpeed_font.visible && SelectedModel.versionOS >= 4)
                 {
                     int x = windSpeed_font.x;
                     int y = windSpeed_font.y;

@@ -13164,7 +13164,7 @@ namespace Watch_Face_Editor
                         hmUI_widget_TEXT text = Wind.Number_Font;
                         numberFontOptions = TEXT_FONT_Options(text, "WIND", show_level);
                     }
-                    if (Wind.Wind_Speed != null && Wind.Wind_Speed.visible && SelectedModel.versionOS > 4)
+                    if (Wind.Wind_Speed != null && Wind.Wind_Speed.visible && SelectedModel.versionOS >= 4)
                     {
                         windSpeedPosition = Wind.Wind_Speed.position;
                         hmUI_widget_IMG_NUMBER img_number = Wind.Wind_Speed;
@@ -13172,7 +13172,7 @@ namespace Watch_Face_Editor
 
                         windSpeedOptions_separator = IMG_Separator_Options(img_number, show_level);
                     }
-                    if (Wind.Wind_Speed_Font != null && Wind.Wind_Speed_Font.visible && SelectedModel.versionOS > 4)
+                    if (Wind.Wind_Speed_Font != null && Wind.Wind_Speed_Font.visible && SelectedModel.versionOS >= 4)
                     {
                         windSpeedFontPosition = Wind.Wind_Speed_Font.position;
                         hmUI_widget_TEXT text = Wind.Wind_Speed_Font;

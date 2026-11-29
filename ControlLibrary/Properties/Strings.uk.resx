@@ -180,4 +180,13 @@
   <data name="UCtrl_Text_Opt_Year_true" xml:space="preserve">
     <value>Повне написання року</value>
   </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* Бажано, щоб розмір шкали (довжина й товщина) збігався з розміром зображення фону.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* У разі дзеркального відображення ширина зображення фону має бути вдвічі більшою за довжину шкали, а висота бажано має дорівнювати товщині шкали.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* У разі дзеркального відображення висота зображення фону має бути вдвічі більшою за довжину шкали, а ширина бажано має дорівнювати товщині шкали.</value>
+  </data>
 </root>

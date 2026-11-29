@@ -27,6 +27,8 @@ namespace ControlLibrary
             InitializeComponent();
             setValue = false;
             comboBox_scaleLinear_lineCap.SelectedIndex = 1;
+            checkBox_mirror.CheckedChanged += (s, e) => UpdateBgSizeHint();
+            radioButton_horizontal.CheckedChanged += (s, e) => UpdateBgSizeHint();
         }
 
         private void groupBox_Paint(object sender, PaintEventArgs e)
@@ -216,6 +218,23 @@ namespace ControlLibrary
 
             label_cornerRadius.Visible = !noBackground;
             numericUpDown_cornerRadius.Visible = !noBackground;
+            UpdateBgSizeHint();
+        }
+
+        /// <summary>Подсказка о размере картинки фона: видна только с фоном. При зеркальном отображении картинка
+        /// должна быть вдвое длиннее шкалы (ширина для горизонтальной, высота для вертикальной)</summary>
+        private void UpdateBgSizeHint()
+        {
+            bool show = BackgroundSelected;
+            if (show)
+            {
+                string text = Properties.Strings.LinearScale_BgSize_Hint;
+                if (checkBox_mirror.Checked)
+                    text = radioButton_vertical.Checked ? Properties.Strings.LinearScale_BgSize_Hint_Mirror_V :
+                        Properties.Strings.LinearScale_BgSize_Hint_Mirror_H;
+                if (label_bgSize.Text != text) label_bgSize.Text = text;
+            }
+            if (label_bgSize.Visible != show) label_bgSize.Visible = show;
         }
 
         public void SetBackground(string value)

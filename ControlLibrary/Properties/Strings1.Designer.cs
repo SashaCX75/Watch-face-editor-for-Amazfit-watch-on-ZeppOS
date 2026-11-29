@@ -248,5 +248,31 @@ namespace ControlLibrary.Properties {
                 return ResourceManager.GetString("UCtrl_Text_Opt_Year_true", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на * Желательно, чтобы размер шкалы (длина и толщина) совпадал с размером изображения фона..
+        /// </summary>
+        internal static string LinearScale_BgSize_Hint {
+            get {
+                return ResourceManager.GetString("LinearScale_BgSize_Hint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на * При зеркальном отображении ширина изображения фона должна быть в 2 раза больше длины шкалы, а высота желательно равна толщине шкалы..
+        /// </summary>
+        internal static string LinearScale_BgSize_Hint_Mirror_H {
+            get {
+                return ResourceManager.GetString("LinearScale_BgSize_Hint_Mirror_H", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на * При зеркальном отображении высота изображения фона должна быть в 2 раза больше длины шкалы, а ширина желательно равна толщине шкалы..
+        /// </summary>
+        internal static string LinearScale_BgSize_Hint_Mirror_V {
+            get {
+                return ResourceManager.GetString("LinearScale_BgSize_Hint_Mirror_V", resourceCulture);
+            }
+        }
     }
 }

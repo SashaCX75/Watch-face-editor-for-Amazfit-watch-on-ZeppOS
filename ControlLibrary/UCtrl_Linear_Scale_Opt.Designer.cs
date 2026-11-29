@@ -58,6 +58,7 @@ namespace ControlLibrary
             this.checkBox_mirror = new System.Windows.Forms.CheckBox();
             this.checkBox_inversion = new System.Windows.Forms.CheckBox();
             this.label08 = new System.Windows.Forms.Label();
+            this.label_bgSize = new System.Windows.Forms.Label();
             this.comboBox_scaleLinear_lineCap = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.context_WidgetProperty = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -321,6 +322,11 @@ namespace ControlLibrary
             // 
             resources.ApplyResources(this.label08, "label08");
             this.label08.Name = "label08";
+            //
+            // label_bgSize
+            //
+            resources.ApplyResources(this.label_bgSize, "label_bgSize");
+            this.label_bgSize.Name = "label_bgSize";
             // 
             // comboBox_scaleLinear_lineCap
             // 
@@ -447,6 +453,7 @@ namespace ControlLibrary
             this.Controls.Add(this.label05);
             this.Controls.Add(this.comboBox_scaleLinear_image_pointer);
             this.Controls.Add(this.label02);
+            this.Controls.Add(this.label_bgSize);
             this.Name = "UCtrl_Linear_Scale_Opt";
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_scaleLinearX)).EndInit();
             this.contextMenuStrip_X.ResumeLayout(false);
@@ -477,6 +484,7 @@ namespace ControlLibrary
         private System.Windows.Forms.Label label07;
         private System.Windows.Forms.GroupBox groupBox_Orientation;
         private System.Windows.Forms.Label label08;
+        private System.Windows.Forms.Label label_bgSize;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip_Y;
         private System.Windows.Forms.ToolStripMenuItem вставитьКоординатуYToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem копироватьToolStripMenuItemY;

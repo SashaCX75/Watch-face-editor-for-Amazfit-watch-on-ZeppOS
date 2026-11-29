@@ -1107,4 +1107,40 @@
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.UserControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="label_bgSize.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label_bgSize.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 366</value>
+  </data>
+  <data name="label_bgSize.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="label_bgSize.MaximumSize" type="System.Drawing.Size, System.Drawing">
+    <value>235, 0</value>
+  </data>
+  <data name="label_bgSize.Size" type="System.Drawing.Size, System.Drawing">
+    <value>230, 26</value>
+  </data>
+  <data name="label_bgSize.TabIndex" type="System.Int32, mscorlib">
+    <value>200</value>
+  </data>
+  <data name="label_bgSize.Text" xml:space="preserve">
+    <value>* Желательно, чтобы размер шкалы совпадал с размером изображения фона.</value>
+  </data>
+  <data name="label_bgSize.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;label_bgSize.Name" xml:space="preserve">
+    <value>label_bgSize</value>
+  </data>
+  <data name="&gt;&gt;label_bgSize.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_bgSize.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;label_bgSize.ZOrder" xml:space="preserve">
+    <value>28</value>
+  </data>
 </root>

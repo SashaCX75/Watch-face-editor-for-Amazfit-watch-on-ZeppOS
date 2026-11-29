@@ -180,4 +180,13 @@
   <data name="UCtrl_Text_Opt_Year_true" xml:space="preserve">
     <value>Full spelling of the year</value>
   </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* The scale size (length and thickness) should preferably match the size of the background image.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* With mirroring enabled, the background image width must be twice the scale length, and its height should preferably match the scale thickness.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* With mirroring enabled, the background image height must be twice the scale length, and its width should preferably match the scale thickness.</value>
+  </data>
 </root>

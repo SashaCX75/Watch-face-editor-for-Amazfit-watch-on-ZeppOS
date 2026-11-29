@@ -189,24 +189,55 @@ namespace Watch_Face_Editor
             return false;
         }
 
+        /// <summary>Диалог выбора файла для загрузки, когда проект не открыт. По умолчанию показываются *.zpk,
+        /// вторым фильтром — *.zip. Выбранный zip упаковывается в zpk во временной папке Temp
+        /// (ее очищают после загрузки)</summary>
+        /// <returns>Путь к zpk файлу или пустая строка, если файл не выбран или не удалось его подготовить</returns>
+        private string SelectZpkForUpload()
+        {
+            string fileName;
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Filter = Properties.FormStrings.FilterZpk + "|" + Properties.FormStrings.FilterZip;
+                openFileDialog.FilterIndex = 1;
+                openFileDialog.RestoreDirectory = true;
+                openFileDialog.Multiselect = false;
+                //openFileDialog.Title = Properties.FormStrings.Dialog_Title_Unpack;
+
+                if (openFileDialog.ShowDialog() != DialogResult.OK) return "";
+                fileName = openFileDialog.FileName;
+            }
+
+            string zpkName = fileName;
+            if (string.Equals(Path.GetExtension(fileName), ".zip", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    string tempDir = Path.Combine(Application.StartupPath, "Temp");
+                    Directory.CreateDirectory(tempDir);
+                    string tempZpk = Path.Combine(tempDir, Path.GetFileNameWithoutExtension(fileName) + ".zpk");
+                    zpkName = CreateZPK(fileName, tempZpk);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return "";
+                }
+                if (string.IsNullOrEmpty(zpkName) || !File.Exists(zpkName)) return "";
+            }
+
+            NameForQR = Path.GetFileNameWithoutExtension(zpkName);
+            return zpkName;
+        }
+
         private async void btnUploadToLitterbox_Click(object sender, EventArgs e)
         {
             string zpkName = "";
             bool fromProject = true;
             if (ProjectDir == null || Watch_Face == null)
             {
-                OpenFileDialog openFileDialog = new OpenFileDialog();
-                openFileDialog.Filter = Properties.FormStrings.FilterZpk;
-                openFileDialog.RestoreDirectory = true;
-                openFileDialog.Multiselect = false;
-                //openFileDialog.Title = Properties.FormStrings.Dialog_Title_Unpack;
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    zpkName = openFileDialog.FileName;
-                    NameForQR = Path.GetFileNameWithoutExtension(zpkName);
-                    fromProject = false;
-                }
+                zpkName = SelectZpkForUpload();
+                if (zpkName.Length > 0) fromProject = false;
             }
             else
             {
@@ -300,18 +331,8 @@ namespace Watch_Face_Editor
             bool fromProject = true;
             if (ProjectDir == null || Watch_Face == null)
             {
-                OpenFileDialog openFileDialog = new OpenFileDialog();
-                openFileDialog.Filter = Properties.FormStrings.FilterZpk;
-                openFileDialog.RestoreDirectory = true;
-                openFileDialog.Multiselect = false;
-                //openFileDialog.Title = Properties.FormStrings.Dialog_Title_Unpack;
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    zpkName = openFileDialog.FileName;
-                    NameForQR = Path.GetFileNameWithoutExtension(zpkName);
-                    fromProject = false;
-                }
+                zpkName = SelectZpkForUpload();
+                if (zpkName.Length > 0) fromProject = false;
             }
             else
             {
@@ -416,18 +437,8 @@ namespace Watch_Face_Editor
             bool fromProject = true;
             if (ProjectDir == null || Watch_Face == null)
             {
-                OpenFileDialog openFileDialog = new OpenFileDialog();
-                openFileDialog.Filter = Properties.FormStrings.FilterZpk;
-                openFileDialog.RestoreDirectory = true;
-                openFileDialog.Multiselect = false;
-                //openFileDialog.Title = Properties.FormStrings.Dialog_Title_Unpack;
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    zpkName = openFileDialog.FileName;
-                    NameForQR = Path.GetFileNameWithoutExtension(zpkName);
-                    fromProject = false;
-                }
+                zpkName = SelectZpkForUpload();
+                if (zpkName.Length > 0) fromProject = false;
             }
             else
             {

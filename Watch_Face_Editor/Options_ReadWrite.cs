@@ -3059,7 +3059,7 @@ namespace Watch_Face_Editor
                     background.BackgroundColor = null;
                     uCtrl_Switch_Background_Elm.EnableElement = false;
                     uCtrl_Switch_BG_Color_Elm.EnableElement = false;
-                    uCtrl_Switch_Background_Elm.Visible = false;
+                    //uCtrl_Switch_Background_Elm.Visible = false;
                 }
                 else
                 {

@@ -86,5 +86,28 @@ namespace ControlLibrary
 
             return result;
         }
+
+        /// <summary>PictureBox не меняет вид при Enabled = false. Подключает притушивание: в неактивном состоянии
+        /// (своем или родителя) поверх картинки рисуется полупрозрачный цвет фона, иконка становится блеклой.
+        /// Картинку не подменяет, поэтому не мешает темной теме менять иконки</summary>
+        public static void DimWhenDisabled(System.Windows.Forms.PictureBox pictureBox)
+        {
+            pictureBox.Paint += DisabledPictureBox_Paint;
+            pictureBox.EnabledChanged += (s, e) => ((System.Windows.Forms.Control)s).Invalidate();
+        }
+
+        private static void DisabledPictureBox_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
+        {
+            System.Windows.Forms.Control c = (System.Windows.Forms.Control)sender;
+            if (c.Enabled) return;
+            // фон под прозрачной картинкой — первый непрозрачный цвет вверх по родителям
+            Color back = SystemColors.Control;
+            for (System.Windows.Forms.Control p = c; p != null; p = p.Parent)
+            {
+                if (p.BackColor.A == 255) { back = p.BackColor; break; }
+            }
+            using (SolidBrush brush = new SolidBrush(Color.FromArgb(170, back)))
+                e.Graphics.FillRectangle(brush, c.ClientRectangle);
+        }
     }
 }

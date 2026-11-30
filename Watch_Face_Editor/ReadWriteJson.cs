@@ -16675,6 +16675,10 @@ namespace Watch_Face_Editor
                 }
 
                 // Graph
+                // параметры графика в комментарии: сам график создается и рисуется в вырезаемых при разборе блоках
+                if (weatherFewDays.Diagram != null && weatherFewDays.Diagram.visible && index == weatherFewDays.Diagram.position)
+                    items += Weather_Diagram_Options(weatherFewDays.Diagram, optionNameStart);
+
                 if (weatherFewDays.Diagram != null && weatherFewDays.Diagram.visible && index == weatherFewDays.Diagram.position && 
                     (weatherFewDays.Diagram.Use_average_diagram || weatherFewDays.Diagram.Use_max_diagram || weatherFewDays.Diagram.Use_min_diagram) &&
                     /*optionNameStart == "normal_" &&*/ SelectedModel.versionOS >= 3)
@@ -18006,6 +18010,38 @@ namespace Watch_Face_Editor
                 }
                 weather_few_days = weather_few_days_start + weather_few_days; 
             }
+        }
+
+        /// <summary>Закомментированный блок с параметрами графика погоды. Нужен только для обратного чтения JS
+        /// (Object_Weather_Diagram): сам график создается и рисуется в блоках, которые при разборе вырезаются</summary>
+        private string Weather_Diagram_Options(Weather_Diagram diagram, string optionNameStart)
+        {
+            string options = Environment.NewLine + TabInString(6) + "// " + optionNameStart +
+                "forecast_graph = hmUI.createWidget(hmUI.widget.Weather_Diagram, {" + Environment.NewLine;
+            options += TabInString(7) + "// y: " + diagram.Y.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// height: " + diagram.Height.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// full_screen: " + diagram.GraphFullScreen.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// position_on_graph: " + diagram.PositionOnGraph.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// use_max: " + diagram.Use_max_diagram.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_offsetX: " + diagram.Max_offsetX.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_color: " + diagram.Max_color + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_point_type: " + diagram.Max_pointType.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_point_size: " + diagram.Max_pointSize.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_line_width: " + diagram.Max_lineWidth.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// use_average: " + diagram.Use_average_diagram.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_offsetX: " + diagram.Average_offsetX.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_color: " + diagram.Average_color + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_point_type: " + diagram.Average_pointType.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_point_size: " + diagram.Average_pointSize.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_line_width: " + diagram.Average_lineWidth.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// use_min: " + diagram.Use_min_diagram.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_offsetX: " + diagram.Min_offsetX.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_color: " + diagram.Min_color + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_point_type: " + diagram.Min_pointType.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_point_size: " + diagram.Min_pointSize.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_line_width: " + diagram.Min_lineWidth.ToString() + "," + Environment.NewLine;
+            options += TabInString(6) + "// });" + Environment.NewLine;
+            return options;
         }
 
         private void AddWeatherFewDays_Options(FewDays fewDays, /*hmUI_widget_IMG icon,*/ ref string variables, ref string items, string optionNameStart, string show_level)
@@ -30174,7 +30210,7 @@ namespace Watch_Face_Editor
 
                         #region FewDays
                         case "FewDays":
-                            FewDays fewDays = Object_FewDays(parametrs);
+                        case "Weather_Diagram":
                             elementsList = null;
                             if (objectName.StartsWith("normal_") || objectName.StartsWith("// normal"))
                             {
@@ -45190,6 +45226,40 @@ namespace Watch_Face_Editor
                         break;
                     #endregion
 
+                    #region Weather_Diagram
+                    case "Weather_Diagram":
+                        Weather_Diagram diagram = Object_Weather_Diagram(parametrs);
+
+                        Element_Weather_FewDays weatherFewDaysDiagram = (Element_Weather_FewDays)elementsList.Find(e => e.GetType().Name == "Element_Weather_FewDays");
+                        if (weatherFewDaysDiagram == null)
+                        {
+                            elementsList.Add(new Element_Weather_FewDays());
+                            weatherFewDaysDiagram = (Element_Weather_FewDays)elementsList.Find(e => e.GetType().Name == "Element_Weather_FewDays");
+                        }
+                        if (weatherFewDaysDiagram != null)
+                        {
+                            int offset = 1;
+                            if (weatherFewDaysDiagram.Images != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Max != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Font_Max != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Min != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Font_Min != null) offset++;
+                            if (weatherFewDaysDiagram.Number_MaxMin != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Font_MaxMin != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Average != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Font_Average != null) offset++;
+                            if (weatherFewDaysDiagram.DayOfWeek_Images != null) offset++;
+                            if (weatherFewDaysDiagram.DayOfWeek_Font != null) offset++;
+                            if (weatherFewDaysDiagram.Icon != null) offset++;
+
+                            diagram.visible = true;
+                            diagram.position = offset;
+                            weatherFewDaysDiagram.Diagram = diagram;
+                        }
+
+                        break;
+                    #endregion
+
                     #region BUTTON
                     case "BUTTON":
                         if (objectName == "GMT_Button_NextSity")
@@ -48412,6 +48482,37 @@ namespace Watch_Face_Editor
             switchBG_Color.enable = true;
 
             return switchBG_Color;
+        }
+
+        /// <summary>Параметры графика погоды из закомментированного блока (Weather_Diagram_Options)</summary>
+        private Weather_Diagram Object_Weather_Diagram(Dictionary<string, string> parametrs)
+        {
+            Weather_Diagram diagram = new Weather_Diagram();
+            int value;
+            if (parametrs.ContainsKey("// y") && Int32.TryParse(parametrs["// y"], out value)) diagram.Y = value;
+            if (parametrs.ContainsKey("// height") && Int32.TryParse(parametrs["// height"], out value)) diagram.Height = value;
+            if (parametrs.ContainsKey("// full_screen")) diagram.GraphFullScreen = StringToBool(parametrs["// full_screen"]);
+            if (parametrs.ContainsKey("// position_on_graph")) diagram.PositionOnGraph = StringToBool(parametrs["// position_on_graph"]);
+            if (parametrs.ContainsKey("// use_max")) diagram.Use_max_diagram = StringToBool(parametrs["// use_max"]);
+            if (parametrs.ContainsKey("// max_offsetX") && Int32.TryParse(parametrs["// max_offsetX"], out value)) diagram.Max_offsetX = value;
+            if (parametrs.ContainsKey("// max_color") && parametrs["// max_color"].Length > 3) diagram.Max_color = parametrs["// max_color"];
+            if (parametrs.ContainsKey("// max_point_type") && Int32.TryParse(parametrs["// max_point_type"], out value)) diagram.Max_pointType = value;
+            if (parametrs.ContainsKey("// max_point_size") && Int32.TryParse(parametrs["// max_point_size"], out value)) diagram.Max_pointSize = value;
+            if (parametrs.ContainsKey("// max_line_width") && Int32.TryParse(parametrs["// max_line_width"], out value)) diagram.Max_lineWidth = value;
+            if (parametrs.ContainsKey("// use_average")) diagram.Use_average_diagram = StringToBool(parametrs["// use_average"]);
+            if (parametrs.ContainsKey("// average_offsetX") && Int32.TryParse(parametrs["// average_offsetX"], out value)) diagram.Average_offsetX = value;
+            if (parametrs.ContainsKey("// average_color") && parametrs["// average_color"].Length > 3) diagram.Average_color = parametrs["// average_color"];
+            if (parametrs.ContainsKey("// average_point_type") && Int32.TryParse(parametrs["// average_point_type"], out value)) diagram.Average_pointType = value;
+            if (parametrs.ContainsKey("// average_point_size") && Int32.TryParse(parametrs["// average_point_size"], out value)) diagram.Average_pointSize = value;
+            if (parametrs.ContainsKey("// average_line_width") && Int32.TryParse(parametrs["// average_line_width"], out value)) diagram.Average_lineWidth = value;
+            if (parametrs.ContainsKey("// use_min")) diagram.Use_min_diagram = StringToBool(parametrs["// use_min"]);
+            if (parametrs.ContainsKey("// min_offsetX") && Int32.TryParse(parametrs["// min_offsetX"], out value)) diagram.Min_offsetX = value;
+            if (parametrs.ContainsKey("// min_color") && parametrs["// min_color"].Length > 3) diagram.Min_color = parametrs["// min_color"];
+            if (parametrs.ContainsKey("// min_point_type") && Int32.TryParse(parametrs["// min_point_type"], out value)) diagram.Min_pointType = value;
+            if (parametrs.ContainsKey("// min_point_size") && Int32.TryParse(parametrs["// min_point_size"], out value)) diagram.Min_pointSize = value;
+            if (parametrs.ContainsKey("// min_line_width") && Int32.TryParse(parametrs["// min_line_width"], out value)) diagram.Min_lineWidth = value;
+
+            return diagram;
         }
 
         private FewDays Object_FewDays(Dictionary<string, string> parametrs)

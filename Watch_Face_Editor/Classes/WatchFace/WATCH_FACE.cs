@@ -7780,7 +7780,7 @@ namespace Watch_Face_Editor
                 };
             }
 
-            /*Weather_Diagram Diagram = null;
+            Weather_Diagram Diagram = null;
             if (this.Diagram != null)
             {
                 Diagram = new Weather_Diagram
@@ -7813,11 +7813,12 @@ namespace Watch_Face_Editor
                     Use_average_diagram = this.Diagram.Use_average_diagram,
 
                     PositionOnGraph = this.Diagram.PositionOnGraph,
+                    GraphFullScreen = this.Diagram.GraphFullScreen,
 
                     position = this.Diagram.position,
                     visible = this.Diagram.visible,
                 };
-            }*/
+            }
 
             hmUI_widget_IMG_NUMBER Number_Max = null;
             if (this.Number_Max != null)

@@ -1455,20 +1455,30 @@ namespace Watch_Face_Editor
             Panel panel = (Panel)UControl.Parent;
             if (panel != null && panel.Tag != null)
             {
+                // кнопка уже отпущена, а метка нажатия осталась
+                if ((Control.MouseButtons & MouseButtons.Left) == 0)
+                {
+                    panel.Tag = null;
+                    return;
+                }
+
                 int cursorX = Cursor.Position.X;
                 int cursorY = Cursor.Position.Y;
                 int dX = Math.Abs(cursorX - cursorPos.X);
                 int dY = Math.Abs(cursorY - cursorPos.Y);
-                if (panel.Name == "panel_UC_Background" || panel.Name == "panel_UC_Shortcuts" || panel.Name == "panel_UC_DisconnectAlert" || 
-                    panel.Name == "panel_UC_EditableTimePointer" || panel.Name == "panel_UC_EditableElements" || 
+                // перетаскивание только при сдвиге больше 5 px. DoDragDrop забирает отпускание кнопки, и клик пропадает,
+                // а WM_MOUSEMOVE приходит и без движения: дрожание мыши, прокрутка списка при получении кнопкой фокуса,
+                // сдвиг окон под курсором
+                if (dX <= 5 && dY <= 5) return;
+
+                bool fixedElement = panel.Name == "panel_UC_Background" || panel.Name == "panel_UC_Shortcuts" || panel.Name == "panel_UC_DisconnectAlert" ||
+                    panel.Name == "panel_UC_EditableTimePointer" || panel.Name == "panel_UC_EditableElements" ||
                     panel.Name == "panel_UC_RepeatingAlert" || panel.Name == "panel_UC_TopImage" ||
-                    panel.Name == "panel_UC_Buttons" || panel.Name == "panel_UC_Switch_Background")
-                {
-                    panel.DoDragDrop(sender, DragDropEffects.None);
-                    return;
-                }
-                if (dX > 5 || dY > 5)
-                    panel.DoDragDrop(sender, DragDropEffects.Move);
+                    panel.Name == "panel_UC_Buttons" || panel.Name == "panel_UC_Switch_Background";
+                // неперетаскиваемые элементы: только курсор «нельзя»
+                panel.DoDragDrop(sender, fixedElement ? DragDropEffects.None : DragDropEffects.Move);
+                // отпускание кнопки забрал DoDragDrop, Control_MouseUp не вызовется
+                panel.Tag = null;
             }
         }
 
@@ -2381,6 +2391,7 @@ namespace Watch_Face_Editor
 
         private void uCtrl_Background_Elm_SelectChanged(object sender, EventArgs eventArgs)
         {
+            Logger.WriteLine("* Background_Elm_SelectChanged Start");
             ResetHighlightState("Background");
 
             string preview = "";
@@ -2414,6 +2425,7 @@ namespace Watch_Face_Editor
             }
             ShowElemenOptions("Background");
             Read_Background_Options(background, editable_background, Editable_background_ShowOnAOD, preview, id);
+            Logger.WriteLine("* Background_Elm_SelectChanged End");
         }
 
         private void uCtrl_DigitalTime_Elm_SelectChanged(object sender, EventArgs eventArgs)

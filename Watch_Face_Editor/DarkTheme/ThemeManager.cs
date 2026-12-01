@@ -540,11 +540,18 @@ namespace Watch_Face_Editor.DarkTheme
             if (b.TextImageRelation == TextImageRelation.ImageBeforeText || b.TextImageRelation == TextImageRelation.TextBeforeImage)
             {
                 int gap = ts.Width > 0 ? 2 : 0;
-                int x = content.Left + Math.Max(0, (content.Width - (img.Width + gap + ts.Width)) / 2);
                 bool imageFirst = b.TextImageRelation == TextImageRelation.ImageBeforeText;
+                int block = img.Width + gap + ts.Width;
+                // Same idea as WinForms: the block goes to the side the leading item is aligned to
+                // (element rows: image MiddleLeft + text MiddleCenter = icon and name on the left).
+                int side = HSide(imageFirst ? b.ImageAlign : b.TextAlign);
+                if (side == 0) side = HSide(imageFirst ? b.TextAlign : b.ImageAlign);
+                int x = side < 0 ? content.Left
+                      : side > 0 ? Math.Max(content.Left, content.Right - block)
+                      : content.Left + Math.Max(0, (content.Width - block) / 2);
                 int ix = imageFirst ? x : x + ts.Width + gap;
                 int tx = imageFirst ? x + img.Width + gap : x;
-                ControlPaint.DrawImageDisabled(g, img, ix, content.Top + (content.Height - img.Height) / 2, back);
+                DrawImageDimmed(g, img, ix, content.Top + (content.Height - img.Height) / 2);
                 if (ts.Width > 0)
                     TextRenderer.DrawText(g, b.Text, b.Font, new Rectangle(tx, content.Top, ts.Width + 2, content.Height), TextDim,
                         TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPadding | (f & TextFormatFlags.NoPrefix));
@@ -552,8 +559,31 @@ namespace Watch_Face_Editor.DarkTheme
             else
             {
                 Point ip = AlignPoint(img.Size, content, b.ImageAlign);
-                ControlPaint.DrawImageDisabled(g, img, ip.X, ip.Y, back);
+                DrawImageDimmed(g, img, ip.X, ip.Y);
                 if (ts.Width > 0) TextRenderer.DrawText(g, b.Text, b.Font, content, TextDim, f);
+            }
+        }
+
+        // -1 left, 0 center, 1 right
+        private static int HSide(ContentAlignment a)
+        {
+            switch (a)
+            {
+                case ContentAlignment.TopLeft: case ContentAlignment.MiddleLeft: case ContentAlignment.BottomLeft: return -1;
+                case ContentAlignment.TopRight: case ContentAlignment.MiddleRight: case ContentAlignment.BottomRight: return 1;
+                default: return 0;
+            }
+        }
+
+        // Disabled icon: the same picture, translucent. ControlPaint.DrawImageDisabled turns dark icons grey,
+        // but the dark-theme icons are already light, so they looked enabled.
+        private static void DrawImageDimmed(Graphics g, Image img, int x, int y)
+        {
+            using (ImageAttributes ia = new ImageAttributes())
+            {
+                ColorMatrix cm = new ColorMatrix { Matrix33 = 0.35f };
+                ia.SetColorMatrix(cm);
+                g.DrawImage(img, new Rectangle(x, y, img.Width, img.Height), 0, 0, img.Width, img.Height, GraphicsUnit.Pixel, ia);
             }
         }
 
@@ -1060,8 +1090,13 @@ namespace Watch_Face_Editor.DarkTheme
                     HorizontalAlignment a = tb != null ? tb.TextAlign : HorizontalAlignment.Left;
                     if (a == HorizontalAlignment.Center) f |= TextFormatFlags.HorizontalCenter;
                     else if (a == HorizontalAlignment.Right) f |= TextFormatFlags.Right;
-                    Rectangle tr = new Rectangle(r.X + 1, r.Y, Math.Max(0, r.Width - 2), r.Height);
-                    TextRenderer.DrawText(g, t.Text, t.Font, tr, TextDim, back, f);
+                    // Draw where the edit itself puts the text (its formatting rectangle), without GDI's extra
+                    // padding: in narrow fields (40 px number boxes) that padding pushed the text right and cut it.
+                    RECT fr = new RECT();
+                    SendMessage(hwnd, EM_GETRECT, IntPtr.Zero, ref fr);
+                    Rectangle tr = fr.Right > fr.Left ? Rectangle.FromLTRB(fr.Left, fr.Top, fr.Right, fr.Bottom)
+                                                      : new Rectangle(r.X + 1, r.Y, Math.Max(0, r.Width - 2), r.Height);
+                    TextRenderer.DrawText(g, t.Text, t.Font, tr, TextDim, back, f | TextFormatFlags.NoPadding);
                 }
             }
             catch (Exception) { }
@@ -1264,6 +1299,8 @@ namespace Watch_Face_Editor.DarkTheme
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string title);
         [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr h, out RECT r);
+        [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, ref RECT lParam);
+        private const int EM_GETRECT = 0x00B2;
         [StructLayout(LayoutKind.Sequential)] private struct RECT { public int Left, Top, Right, Bottom; }
         private static readonly Dictionary<IntPtr, NativeWindow> spinPainters = new Dictionary<IntPtr, NativeWindow>();
 

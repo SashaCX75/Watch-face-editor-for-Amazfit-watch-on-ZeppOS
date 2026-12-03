@@ -13664,9 +13664,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_RepeatingAlert_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="checkBox_AllWidgetsInGif.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
   <data name="pictureBox_Capture.Location" type="System.Drawing.Point, System.Drawing">
     <value>429, 5</value>
   </data>

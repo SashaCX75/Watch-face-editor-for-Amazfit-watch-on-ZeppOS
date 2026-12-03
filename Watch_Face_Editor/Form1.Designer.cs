@@ -2286,9 +2286,9 @@ namespace Watch_Face_Editor
             resources.ApplyResources(this.uCtrl_Image_Widgets_Opt, "uCtrl_Image_Widgets_Opt");
             this.uCtrl_Image_Widgets_Opt.Alpha = false;
             this.uCtrl_Image_Widgets_Opt.Name = "uCtrl_Image_Widgets_Opt";
-            this.uCtrl_Image_Widgets_Opt.ValueChanged += new ControlLibrary.UCtrl_Image_Widgets_Opt.ValueChangedHandler(this.uCtrl_Image_Widgets_Opt_ValueChanged);
             this.uCtrl_Image_Widgets_Opt.WidgetProperty_Copy += new ControlLibrary.UCtrl_Image_Widgets_Opt.WidgetProperty_Copy_Handler(this.uCtrl_Image_Widgets_Opt_WidgetProperty_Copy);
             this.uCtrl_Image_Widgets_Opt.WidgetProperty_Paste += new ControlLibrary.UCtrl_Image_Widgets_Opt.WidgetProperty_Paste_Handler(this.uCtrl_Image_Widgets_Opt_WidgetProperty_Paste);
+            this.uCtrl_Image_Widgets_Opt.ValueChanged += new ControlLibrary.UCtrl_Image_Widgets_Opt.ValueChangedHandler(this.uCtrl_Image_Widgets_Opt_ValueChanged);
             this.uCtrl_Image_Widgets_Opt.AddImage += new ControlLibrary.UCtrl_Image_Widgets_Opt.AddImageHandler(this.uCtrl_Image_Widgets_Opt_AddImage);
             this.uCtrl_Image_Widgets_Opt.DelImage += new ControlLibrary.UCtrl_Image_Widgets_Opt.DelImageHandler(this.uCtrl_Image_Widgets_Opt_DelImage);
             this.uCtrl_Image_Widgets_Opt.SelectImageWidget += new ControlLibrary.UCtrl_Image_Widgets_Opt.SelectImageWidgetHandler(this.uCtrl_Image_Widgets_Opt_SelectImageWidget);
@@ -2493,6 +2493,7 @@ namespace Watch_Face_Editor
             this.uCtrl_Text_SystemFont_Opt.Use2color = false;
             this.uCtrl_Text_SystemFont_Opt.UserFont = false;
             this.uCtrl_Text_SystemFont_Opt.Year = false;
+            this.uCtrl_Text_SystemFont_Opt.ZeroBottomMode = false;
             this.uCtrl_Text_SystemFont_Opt.ZeroMode = true;
             this.uCtrl_Text_SystemFont_Opt.ValueChanged += new ControlLibrary.UCtrl_Text_SystemFont_Opt.ValueChangedHandler(this.uCtrl_Text_SystemFont_Opt_ValueChanged);
             this.uCtrl_Text_SystemFont_Opt.AddFont_Click += new ControlLibrary.UCtrl_Text_SystemFont_Opt.AddFont_ClickHandler(this.uCtrl_Text_SystemFont_Opt_AddFont_Click);
@@ -2535,6 +2536,7 @@ namespace Watch_Face_Editor
             resources.ApplyResources(this.uCtrl_Icon_Opt, "uCtrl_Icon_Opt");
             this.uCtrl_Icon_Opt.Alpha = false;
             this.uCtrl_Icon_Opt.Name = "uCtrl_Icon_Opt";
+            this.uCtrl_Icon_Opt.SizeMode = true;
             this.uCtrl_Icon_Opt.ValueChanged += new ControlLibrary.UCtrl_Icon_Opt.ValueChangedHandler(this.uCtrl_Icon_Opt_ValueChanged);
             this.uCtrl_Icon_Opt.WidgetProperty_Copy += new ControlLibrary.UCtrl_Icon_Opt.WidgetProperty_Copy_Handler(this.uCtrl_Icon_Opt_WidgetProperty_Copy);
             this.uCtrl_Icon_Opt.WidgetProperty_Paste += new ControlLibrary.UCtrl_Icon_Opt.WidgetProperty_Paste_Handler(this.uCtrl_Icon_Opt_WidgetProperty_Paste);
@@ -4140,6 +4142,7 @@ namespace Watch_Face_Editor
             resources.ApplyResources(this.checkBox_AllWidgetsInGif, "checkBox_AllWidgetsInGif");
             this.checkBox_AllWidgetsInGif.Name = "checkBox_AllWidgetsInGif";
             this.checkBox_AllWidgetsInGif.UseVisualStyleBackColor = true;
+            this.checkBox_AllWidgetsInGif.CheckedChanged += new System.EventHandler(this.checkBox_UnvisibleSettings_CheckedChanged);
             // 
             // groupBox2
             // 

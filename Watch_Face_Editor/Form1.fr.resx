@@ -892,10 +892,10 @@
     <value>560, 363</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>443, 17</value>
+    <value>351, 17</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Text" xml:space="preserve">
-    <value>Afficher tous les éAléments des zones modifiables lors de l'enregistrement d'un fichier GIF</value>
+    <value>Afficher tous les éléments des zones modifiables dans le fichier GIF</value>
   </data>
   <data name="groupBox2.Text" xml:space="preserve">
     <value>Image de l'horloge</value>

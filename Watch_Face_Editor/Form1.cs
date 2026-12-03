@@ -27650,9 +27650,57 @@ namespace Watch_Face_Editor
             saveFileDialog.Title = Properties.FormStrings.Dialog_Title_SaveGIF;
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                progressBar1.Maximum = 13;
+                // Переключаемый фон, редактируемые фон, стрелки и элементы: все варианты только если включено
+                // DrawAllWidgets, иначе один кадр с первым вариантом
+                int GifVariantsCount(int count) { return ProgramSettings.DrawAllWidgets ? count : Math.Min(count, 1); }
+
+                // Обработчик работает синхронно в потоке интерфейса, поэтому полоса перерисовывается принудительно
+                void GifProgressStep()
+                {
+                    if (progressBar1.Value < progressBar1.Maximum) progressBar1.Value++;
+                    progressBar1.Refresh();
+                }
+
+                // число кадров (те же условия, что и при их создании ниже) + шаг на запись файла
+                int gifFrames = 1; // первый набор сохраняется всегда
+                ControlLibrary.UCtrl_Set[] gifSets = { userCtrl_Set2, userCtrl_Set3, userCtrl_Set4, userCtrl_Set5, userCtrl_Set6,
+                    userCtrl_Set7, userCtrl_Set8, userCtrl_Set9, userCtrl_Set10, userCtrl_Set11, userCtrl_Set12 };
+                foreach (ControlLibrary.UCtrl_Set set in gifSets)
+                    if (set.numericUpDown_Calories_Set.Value != 1234) gifFrames++;
+                if (Watch_Face != null)
+                {
+                    if (checkBox_Shortcuts_In_Gif.Checked && Watch_Face.Shortcuts != null && Watch_Face.Shortcuts.visible) gifFrames++;
+                    if (checkBox_Buttons_In_Gif.Checked && Watch_Face.Buttons != null && Watch_Face.Buttons.enable &&
+                        Watch_Face.Buttons.Button != null && Watch_Face.Buttons.Button.Count > 0) gifFrames++;
+                    if (Watch_Face.ScreenAOD != null &&
+                        (Watch_Face.ScreenAOD.Background != null || (Watch_Face.ScreenAOD.Elements != null && Watch_Face.ScreenAOD.Elements.Count > 0)))
+                        gifFrames += 2;
+                    Background gifBackground = Watch_Face.ScreenNormal != null ? Watch_Face.ScreenNormal.Background : null;
+                    if (gifBackground != null && gifBackground.visible)
+                    {
+                        if (gifBackground.BackgroundImage != null && !string.IsNullOrEmpty(gifBackground.BackgroundImage.src) &&
+                            Watch_Face.SwitchBackground != null && Watch_Face.SwitchBackground.enable && Watch_Face.SwitchBackground.bg_list != null)
+                            gifFrames += GifVariantsCount(Watch_Face.SwitchBackground.bg_list.Count);
+                        if (gifBackground.BackgroundColor != null &&
+                            Watch_Face.SwitchBG_Color != null && Watch_Face.SwitchBG_Color.enable && Watch_Face.SwitchBG_Color.color_list != null)
+                            gifFrames += GifVariantsCount(Watch_Face.SwitchBG_Color.color_list.Count);
+                    }
+                    if (gifBackground != null && gifBackground.Editable_Background != null && gifBackground.Editable_Background.enable_edit_bg &&
+                        gifBackground.Editable_Background.BackgroundList != null)
+                        gifFrames += GifVariantsCount(gifBackground.Editable_Background.BackgroundList.Count);
+                    if (Watch_Face.ElementEditablePointers != null && Watch_Face.ElementEditablePointers.visible &&
+                        Watch_Face.ElementEditablePointers.config != null)
+                        gifFrames += GifVariantsCount(Watch_Face.ElementEditablePointers.config.Count);
+                    if (Watch_Face.Editable_Elements != null && Watch_Face.Editable_Elements.visible &&
+                        Watch_Face.Editable_Elements.Watchface_edit_group != null)
+                        gifFrames += GifVariantsCount(Watch_Face.Editable_Elements.Watchface_edit_group.Count);
+                }
+
+                progressBar1.Maximum = gifFrames + 1;
                 progressBar1.Value = 0;
                 progressBar1.Visible = true;
+                progressBar1.Refresh();
+                button_SaveGIF.Enabled = false;
                 Bitmap bitmap = new Bitmap(SelectedModel.background.w, SelectedModel.background.h, PixelFormat.Format32bppArgb);
                 Bitmap mask = new Bitmap(Application.StartupPath + @"\Mask\" + SelectedModel.maskImage);
 
@@ -27778,6 +27826,7 @@ namespace Watch_Face_Editor
                             collection.Add(item);
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            GifProgressStep();
                             //WidgetDrawIndex++;
                         }
                     }
@@ -27807,6 +27856,7 @@ namespace Watch_Face_Editor
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
                         collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        GifProgressStep();
                     }
 
                     // Buttons
@@ -27829,6 +27879,7 @@ namespace Watch_Face_Editor
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
                         collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        GifProgressStep();
                     }
 
                     //WidgetDrawIndex = -1;
@@ -27857,6 +27908,7 @@ namespace Watch_Face_Editor
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
                         collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        GifProgressStep();
 
 
                         SetPreferences(userCtrl_Set1);
@@ -27876,6 +27928,7 @@ namespace Watch_Face_Editor
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
                         collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        GifProgressStep();
                     }
 
                     // Переключаемый фон
@@ -27892,7 +27945,7 @@ namespace Watch_Face_Editor
                         {
                             ElementSwitchBackground switchBG = Watch_Face.SwitchBackground;
                             int switchBGIndex = switchBG.select_index;
-                            for (int i = 0; i < switchBG.bg_list.Count; i++)
+                            for (int i = 0; i < GifVariantsCount(switchBG.bg_list.Count); i++)
                             {
                                 bitmap = bitmapTemp;
                                 gPanel = Graphics.FromImage(bitmap);
@@ -27904,6 +27957,7 @@ namespace Watch_Face_Editor
                                 MagickImage item_bg_edit = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                                 collection.Add(item_bg_edit);
                                 collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                                GifProgressStep();
                             }
                             switchBG.select_index = switchBGIndex;
                         }
@@ -27915,7 +27969,7 @@ namespace Watch_Face_Editor
                         {
                             ElementSwitchBG_Color switchBG_Color = Watch_Face.SwitchBG_Color;
                             int switchBGIndex = switchBG_Color.select_index;
-                            for (int i = 0; i < switchBG_Color.color_list.Count; i++)
+                            for (int i = 0; i < GifVariantsCount(switchBG_Color.color_list.Count); i++)
                             {
                                 bitmap = bitmapTemp;
                                 gPanel = Graphics.FromImage(bitmap);
@@ -27927,13 +27981,14 @@ namespace Watch_Face_Editor
                                 MagickImage item_bg_edit = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                                 collection.Add(item_bg_edit);
                                 collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                                GifProgressStep();
                             }
                             switchBG_Color.select_index = switchBGIndex;
                         }
 
                     }
 
-
+                    // Редактируемый фон
                     Logger.WriteLine("SaveGIF_Editable_Background");
                     // Editable_Background
                     if (Watch_Face.ScreenNormal != null && Watch_Face.ScreenNormal.Background != null &&
@@ -27944,7 +27999,7 @@ namespace Watch_Face_Editor
                         int bg_index = Watch_Face.ScreenNormal.Background.Editable_Background.selected_background;
                         //int link = radioButton_ScreenNormal.Checked ? 0 : 1;
                         int link_AOD = 0;
-                        for (int index = 0; index < Watch_Face.ScreenNormal.Background.Editable_Background.BackgroundList.Count; index++)
+                        for (int index = 0; index < GifVariantsCount(Watch_Face.ScreenNormal.Background.Editable_Background.BackgroundList.Count); index++)
                         {
                             bitmap = bitmapTemp;
                             gPanel = Graphics.FromImage(bitmap);
@@ -27959,11 +28014,13 @@ namespace Watch_Face_Editor
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value); 
+                            GifProgressStep();
                         }
                         Watch_Face.ScreenNormal.Background.Editable_Background.selected_background = bg_index;
                     }
 
 
+                    // Редактируемые стрелки
                     Logger.WriteLine("SaveGIF_Editable_Pointers");
                     // Editable_Pointers
                     if (Watch_Face.ElementEditablePointers != null && 
@@ -27974,7 +28031,7 @@ namespace Watch_Face_Editor
                         int p_index = Watch_Face.ElementEditablePointers.selected_pointers;
                         //int link = radioButton_ScreenNormal.Checked ? 0 : 1;
                         int link_AOD = 0;
-                        for (int index = 0; index < Watch_Face.ElementEditablePointers.config.Count; index++)
+                        for (int index = 0; index < GifVariantsCount(Watch_Face.ElementEditablePointers.config.Count); index++)
                         {
                             bitmap = bitmapTemp;
                             gPanel = Graphics.FromImage(bitmap);
@@ -27989,10 +28046,12 @@ namespace Watch_Face_Editor
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            GifProgressStep();
                         }
                         Watch_Face.ElementEditablePointers.selected_pointers = p_index;
                     }
 
+                    // Редактируемые фон элементы
                     Logger.WriteLine("SaveGIF_Editable_Elements edit mode");
                     // Editable_Elements edit mode
                     if(Watch_Face.Editable_Elements != null &&
@@ -28008,7 +28067,7 @@ namespace Watch_Face_Editor
                         }
                         //int link = radioButton_ScreenNormal.Checked ? 0 : 1;
                         int link_AOD = 0;
-                        for (int index = 0; index < Watch_Face.Editable_Elements.Watchface_edit_group.Count; index++) // поочередно выбираем все зоны
+                        for (int index = 0; index < GifVariantsCount(Watch_Face.Editable_Elements.Watchface_edit_group.Count); index++) // поочередно выбираем все зоны
                         {
                             bitmap = bitmapTemp;
                             gPanel = Graphics.FromImage(bitmap);
@@ -28038,6 +28097,7 @@ namespace Watch_Face_Editor
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            GifProgressStep();
                         }
                         for (int index = 0; index < Watch_Face.Editable_Elements.Watchface_edit_group.Count; index++)
                         {
@@ -28058,6 +28118,8 @@ namespace Watch_Face_Editor
 
                     // Save gif
                     collection.Write(saveFileDialog.FileName);
+                    progressBar1.Value = progressBar1.Maximum;
+                    progressBar1.Refresh();
                 }
                 switch (SetNumber)
                 {
@@ -28107,6 +28169,7 @@ namespace Watch_Face_Editor
                 bitmap.Dispose();
 
                 progressBar1.Visible = false;
+                button_SaveGIF.Enabled = true;
             }
             Logger.WriteLine("* SaveGIF (end)");
         }

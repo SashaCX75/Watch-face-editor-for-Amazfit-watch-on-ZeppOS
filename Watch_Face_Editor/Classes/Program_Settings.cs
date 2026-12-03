@@ -59,7 +59,7 @@ namespace Watch_Face_Editor
         public float Gif_Speed = 1f;
         public int Animation_Preview_Speed = 4;
 
-        public bool DrawAllWidgets = false;
+        public bool DrawAllWidgets = true;
 
         public string City_Name = "City Name";
 

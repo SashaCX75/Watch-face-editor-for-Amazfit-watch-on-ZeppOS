@@ -533,10 +533,10 @@
     <value>569, 362</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>417, 17</value>
+    <value>343, 17</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Text" xml:space="preserve">
-    <value>Visualizza tutti gli elementi delle zone modificabili durante il salvataggio di un file GIF</value>
+    <value>Mostra tutti gli elementi delle zone modificabili nel salvataggio GIF</value>
   </data>
   <data name="button_WatchSkin_PathGet.Text" xml:space="preserve">
     <value>Sfogliare</value>

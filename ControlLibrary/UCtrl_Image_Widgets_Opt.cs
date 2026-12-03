@@ -38,7 +38,10 @@ namespace ControlLibrary
         public event WidgetProperty_Paste_Handler WidgetProperty_Paste;
         public delegate void WidgetProperty_Paste_Handler(object sender, EventArgs eventArgs);
 
-        /// <summary>Скопированные свойства виджетов (общий словарь редактора)</summary>
+        /// <summary>Скопированные свойства виджетов (общий словарь редактора). Задается во время работы,
+        /// дизайнер его не сохраняет</summary>
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Dictionary<string, Object> WidgetProperty
         {
             get { return uCtrl_Icon_Opt.WidgetProperty; }

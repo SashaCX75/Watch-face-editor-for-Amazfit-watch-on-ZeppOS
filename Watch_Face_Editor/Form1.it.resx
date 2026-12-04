@@ -481,27 +481,6 @@
   <data name="checkBox_CreateZPK.Text" xml:space="preserve">
     <value>Create file *.zpk</value>
   </data>
-  <data name="checkBox_Use_ARGB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>190, 17</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>Converti immagini in formato ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Size" type="System.Drawing.Size, System.Drawing">
-    <value>163, 17</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>Forza l'uso del formato ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_color.Size" type="System.Drawing.Size, System.Drawing">
-    <value>205, 17</value>
-  </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>Solo con il numero di colori specificato</value>
-  </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Converti immagini senza perdita di qualità</value>
-  </data>
   <data name="button_SavePNG_button.Text" xml:space="preserve">
     <value>Salva anteprima dei pulsanti</value>
   </data>
@@ -607,98 +586,8 @@
   <data name="label356.Text" xml:space="preserve">
     <value>Lingua:</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>Non toccare</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>118, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>Apri il file .zip creato</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>Fammi scegliere</value>
-  </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>Azione dopo la compattazione della watch face</value>
-  </data>
   <data name="button_PreviewStates_PathGet.Text" xml:space="preserve">
     <value>Sfogliare</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>192, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>Carica il Preview.States selezionato</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>Non toccare</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>329, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>Carica il Preview.States dalla directory di progetto (se disponibile)</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>Fammi scegliere</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Azione dopo l'apertura di un progetto</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>Non toccare</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>165, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>Carica il progetto scompattato</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>Fammi scegliere</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Azione dopo la scompattazione del watch face</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>68, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>Sostituire</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>95, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>Salva entrambi</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>Fammi scegliere</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Azione se il nome della watch face scompattata è già esistente</value>
   </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>253, 39</value>
@@ -2168,5 +2057,56 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="checkBox_SendSystemInfo.Text" xml:space="preserve">
     <value>Trasmettere informazioni sul sistema</value>
+  </data>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>Azione se il nome della watch face scompattata è già esistente</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>Fammi scegliere</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>Salva entrambi</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>Sostituire</value>
+  </data>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>Azione dopo la compattazione della watch face</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>Fammi scegliere</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>Apri il file .zip creato</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>Non toccare</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>Azione dopo la scompattazione del watch face</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>Fammi scegliere</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>Carica il progetto scompattato</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>Non toccare</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>Azione dopo l'apertura di un progetto</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>Fammi scegliere</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>Carica il Preview.States dalla directory di progetto (se disponibile)</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>Non toccare</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>Carica il Preview.States selezionato</value>
   </data>
 </root>

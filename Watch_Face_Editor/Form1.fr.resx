@@ -811,7 +811,7 @@
     <value>Créer des cadrans de montre en mode développeur (pour les utilisateurs avancés, permet d'afficher les journaux sur les cadrans de montre)</value>
   </data>
   <data name="label_AutoSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>238, 628</value>
+    <value>238, 332</value>
   </data>
   <data name="label_AutoSave.Size" type="System.Drawing.Size, System.Drawing">
     <value>43, 13</value>
@@ -820,7 +820,7 @@
     <value>minutes</value>
   </data>
   <data name="numericUpDown_AutoSave_Time.Location" type="System.Drawing.Point, System.Drawing">
-    <value>185, 624</value>
+    <value>185, 328</value>
   </data>
   <data name="checkBox_AutoSave.Size" type="System.Drawing.Size, System.Drawing">
     <value>184, 17</value>
@@ -839,27 +839,6 @@
   </data>
   <data name="checkBox_CreateZPK.Text" xml:space="preserve">
     <value>Créer un fichier *.zpk</value>
-  </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Convertir des images sans perte de qualité</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 17</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>Convertir les images au format ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Size" type="System.Drawing.Size, System.Drawing">
-    <value>131, 17</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>Forcer le format ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_color.Size" type="System.Drawing.Size, System.Drawing">
-    <value>255, 17</value>
-  </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>Uniquement avec le nombre de couleurs spécifié</value>
   </data>
   <data name="groupBox3.Text" xml:space="preserve">
     <value>Type de surbrillance du bouton</value>
@@ -966,98 +945,8 @@
   <data name="label356.Text" xml:space="preserve">
     <value>Langage:</value>
   </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>Action après avoir créé le cadran</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>82, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>Ne rien faire</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>Ouvrir le fichier .zip résultant</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>56, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>Choisir</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Action après l'ouverture d'un projet</value>
-  </data>
   <data name="button_PreviewStates_PathGet.Text" xml:space="preserve">
     <value>Parcourir</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>214, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>Charger les Preview.States sélectionnés</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>82, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>Ne rien faire</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>332, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>Charger Preview.States à partir du dossier du projet (si disponible)</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>56, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>Choisir</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Action après déballage du cadran de la montre</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>82, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>Ne rien faire</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>188, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>Télécharger le projet décompressé</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>56, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>Choisir</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Action si les noms des cadrans déballés correspondent</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>76, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>Remplacer</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>117, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>Enregistrer les deux</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>56, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>Choisir</value>
   </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>230, 39</value>
@@ -7007,5 +6896,56 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="radioButton_unlimited_fp.Text" xml:space="preserve">
     <value>Illimité</value>
+  </data>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>Action si les noms des cadrans déballés correspondent</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>Choisir</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>Enregistrer les deux</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>Remplacer</value>
+  </data>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>Action après avoir créé le cadran</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>Choisir</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>Ouvrir le fichier .zip résultant</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>Ne rien faire</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>Action après déballage du cadran de la montre</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>Choisir</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>Télécharger le projet décompressé</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>Ne rien faire</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>Action après l'ouverture d'un projet</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>Choisir</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>Charger Preview.States à partir du dossier du projet (si disponible)</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>Ne rien faire</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>Charger les Preview.States sélectionnés</value>
   </data>
 </root>

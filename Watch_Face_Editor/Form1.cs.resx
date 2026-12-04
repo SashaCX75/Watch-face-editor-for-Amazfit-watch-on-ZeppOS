@@ -830,27 +830,6 @@ VAROVÁNÍ: Soubory nahrané na GitHub nemusí být okamžitě přístupné. Ně
   <data name="checkBox_CreateZPK.Text" xml:space="preserve">
     <value>Vytvořit soubor *.zpk</value>
   </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Převádějte obrázky bez ztráty kvality</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>198, 17</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>Převeďte obrázky do formátu ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Size" type="System.Drawing.Size, System.Drawing">
-    <value>142, 17</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>Vynucení formátu ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_color.Size" type="System.Drawing.Size, System.Drawing">
-    <value>174, 17</value>
-  </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>Pouze s určeným počtem barev</value>
-  </data>
   <data name="groupBox3.Text" xml:space="preserve">
     <value>Typ zvýraznění tlačítka</value>
   </data>
@@ -956,98 +935,8 @@ VAROVÁNÍ: Soubory nahrané na GitHub nemusí být okamžitě přístupné. Ně
   <data name="label356.Text" xml:space="preserve">
     <value>Jazyk:</value>
   </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>Akce po vytvoření ciferníku</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>79, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>Nedělat nic</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>178, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>Přejděte na výsledný soubor .zip</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>105, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>Nabídnout výběr</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Po otevření projektu</value>
-  </data>
   <data name="button_PreviewStates_PathGet.Text" xml:space="preserve">
     <value>Procházet</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>Načíst vybrané Náhledy</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>79, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>Nedělat nic</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>325, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>Stáhnout náhled. Stavy ze složky projektu (pokud je k dispozici)</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>105, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>Nabídnout výběr</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Akce po rozbalení ciferníku</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>79, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>Nedělat nic</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>146, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>Načtěte rozbalený projekt</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>105, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>Nabídnout výběr</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Akce, pokud se názvy rozbalených ciferníků shodují</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>65, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>Nahradit</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>72, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>Uložit oba</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>105, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>Nabídnout výběr</value>
   </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>184, 39</value>
@@ -6979,5 +6868,56 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="radioButton_unlimited_fp.Text" xml:space="preserve">
     <value>Neomezený</value>
+  </data>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>Akce, pokud se názvy rozbalených ciferníků shodují</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>Nabídnout výběr</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>Uložit oba</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>Nahradit</value>
+  </data>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>Akce po vytvoření ciferníku</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>Nabídnout výběr</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>Přejděte na výsledný soubor .zip</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>Nedělat nic</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>Akce po rozbalení ciferníku</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>Nabídnout výběr</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>Načtěte rozbalený projekt</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>Nedělat nic</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>Po otevření projektu</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>Nabídnout výběr</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>Stáhnout náhled. Stavy ze složky projektu (pokud je k dispozici)</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>Nedělat nic</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>Načíst vybrané Náhledy</value>
   </data>
 </root>

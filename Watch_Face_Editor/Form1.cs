@@ -55,8 +55,6 @@ namespace Watch_Face_Editor
         string StartFileNameZip; // имя файла из параметров запуска
         float currentDPI; // масштаб экрана
         Point cursorPos = new Point(0, 0); // положение курсора при начале перетягивания элементов
-        List<Color> colorMapList = new List<Color>(); // карта цветов для конвертации изображений
-        int ImageWidth; // ширина изображения для конвертации изображений
         Dictionary<string, string> FontsList = new Dictionary<string, string>();  // список имен шрифтов во временной папке
         Dictionary<string, Object> WidgetProperty = new Dictionary<string, Object>();
 
@@ -404,22 +402,16 @@ namespace Watch_Face_Editor
 
             Logger.WriteLine("Set Settings");
 
-            radioButton_Settings_Unpack_Dialog.Checked = ProgramSettings.Settings_Unpack_Dialog;
-            radioButton_Settings_Unpack_Replace.Checked = ProgramSettings.Settings_Unpack_Replace;
-            radioButton_Settings_Unpack_Save.Checked = ProgramSettings.Settings_Unpack_Save;
-
-            radioButton_Settings_Pack_Dialog.Checked = ProgramSettings.Settings_Pack_Dialog;
-            radioButton_Settings_Pack_DoNotning.Checked = ProgramSettings.Settings_Pack_DoNotning;
-            radioButton_Settings_Pack_GoToFile.Checked = ProgramSettings.Settings_Pack_GoToFile;
-
-            radioButton_Settings_AfterUnpack_Dialog.Checked = ProgramSettings.Settings_AfterUnpack_Dialog;
-            radioButton_Settings_AfterUnpack_DoNothing.Checked = ProgramSettings.Settings_AfterUnpack_DoNothing;
-            radioButton_Settings_AfterUnpack_Download.Checked = ProgramSettings.Settings_AfterUnpack_Download;
-
-            radioButton_Settings_Open_Dialog.Checked = ProgramSettings.Settings_Open_Dialog;
-            radioButton_Settings_Open_DoNotning.Checked = ProgramSettings.Settings_Open_DoNotning;
-            radioButton_Settings_Open_Download.Checked = ProgramSettings.Settings_Open_Download;
-            radioButton_Settings_Open_Download_Your_File.Checked = ProgramSettings.Settings_Open_Download_Your_File;
+            // пункты списков идут в том же порядке, что и переключатели, которые они заменили
+            comboBox_Settings_Unpack.SelectedIndex = SettingsChoiceIndex(0, ProgramSettings.Settings_Unpack_Dialog,
+                ProgramSettings.Settings_Unpack_Save, ProgramSettings.Settings_Unpack_Replace);
+            comboBox_Settings_Pack.SelectedIndex = SettingsChoiceIndex(1, ProgramSettings.Settings_Pack_Dialog,
+                ProgramSettings.Settings_Pack_GoToFile, ProgramSettings.Settings_Pack_DoNotning);
+            comboBox_Settings_AfterUnpack.SelectedIndex = SettingsChoiceIndex(1, ProgramSettings.Settings_AfterUnpack_Dialog,
+                ProgramSettings.Settings_AfterUnpack_Download, ProgramSettings.Settings_AfterUnpack_DoNothing);
+            comboBox_Settings_Open.SelectedIndex = SettingsChoiceIndex(1, ProgramSettings.Settings_Open_Dialog,
+                ProgramSettings.Settings_Open_Download, ProgramSettings.Settings_Open_DoNotning, ProgramSettings.Settings_Open_Download_Your_File);
+            SetPaletteDitherCombo();
 
             textBox_PreviewStates_Path.Text = ProgramSettings.PreviewStates_Path;
             //ProgramSettings.Watch_Model меняем при чтении списка моделей
@@ -442,10 +434,11 @@ namespace Watch_Face_Editor
             //checkBox_Buttons_Image.Checked = ProgramSettings.Buttons_Image;
             checkBox_Buttons_In_Gif.Checked = ProgramSettings.Buttons_In_Gif;
 
-            checkBox_Use_ARGB.Checked = ProgramSettings.Use_ARGB_encoding;
-            radioButton_ARGB_color.Checked = ProgramSettings.ARGB_encoding_color;
-            numericUpDown_ARGB_color_count.Value = ProgramSettings.ARGB_encoding_color_count;
-            radioButton_ARGB_forced.Checked = ProgramSettings.ARGB_encoding_forced;
+            // groupBox4 убран из настроек: формат ARGB выбирается в comboBox_Palette_Dither (SetPaletteDitherCombo)
+            //checkBox_Use_ARGB.Checked = ProgramSettings.Use_ARGB_encoding;
+            //radioButton_ARGB_color.Checked = ProgramSettings.ARGB_encoding_color;
+            //numericUpDown_ARGB_color_count.Value = ProgramSettings.ARGB_encoding_color_count;
+            //radioButton_ARGB_forced.Checked = ProgramSettings.ARGB_encoding_forced;
 
             //ProgramSettings.Scale меняем при открытии предпросмотра
 
@@ -781,22 +774,26 @@ namespace Watch_Face_Editor
         private void Save_Settings()
         {
             if (Settings_Load) return;
-            ProgramSettings.Settings_Unpack_Dialog = radioButton_Settings_Unpack_Dialog.Checked;
-            ProgramSettings.Settings_Unpack_Replace = radioButton_Settings_Unpack_Replace.Checked;
-            ProgramSettings.Settings_Unpack_Save = radioButton_Settings_Unpack_Save.Checked;
+            int unpack = comboBox_Settings_Unpack.SelectedIndex;
+            ProgramSettings.Settings_Unpack_Dialog = unpack == 0;
+            ProgramSettings.Settings_Unpack_Save = unpack == 1;
+            ProgramSettings.Settings_Unpack_Replace = unpack == 2;
 
-            ProgramSettings.Settings_Pack_Dialog = radioButton_Settings_Pack_Dialog.Checked;
-            ProgramSettings.Settings_Pack_DoNotning = radioButton_Settings_Pack_DoNotning.Checked;
-            ProgramSettings.Settings_Pack_GoToFile = radioButton_Settings_Pack_GoToFile.Checked;
+            int pack = comboBox_Settings_Pack.SelectedIndex;
+            ProgramSettings.Settings_Pack_Dialog = pack == 0;
+            ProgramSettings.Settings_Pack_GoToFile = pack == 1;
+            ProgramSettings.Settings_Pack_DoNotning = pack == 2;
 
-            ProgramSettings.Settings_AfterUnpack_Dialog = radioButton_Settings_AfterUnpack_Dialog.Checked;
-            ProgramSettings.Settings_AfterUnpack_DoNothing = radioButton_Settings_AfterUnpack_DoNothing.Checked;
-            ProgramSettings.Settings_AfterUnpack_Download = radioButton_Settings_AfterUnpack_Download.Checked;
+            int afterUnpack = comboBox_Settings_AfterUnpack.SelectedIndex;
+            ProgramSettings.Settings_AfterUnpack_Dialog = afterUnpack == 0;
+            ProgramSettings.Settings_AfterUnpack_Download = afterUnpack == 1;
+            ProgramSettings.Settings_AfterUnpack_DoNothing = afterUnpack == 2;
 
-            ProgramSettings.Settings_Open_Dialog = radioButton_Settings_Open_Dialog.Checked;
-            ProgramSettings.Settings_Open_DoNotning = radioButton_Settings_Open_DoNotning.Checked;
-            ProgramSettings.Settings_Open_Download = radioButton_Settings_Open_Download.Checked;
-            ProgramSettings.Settings_Open_Download_Your_File = radioButton_Settings_Open_Download_Your_File.Checked;
+            int open = comboBox_Settings_Open.SelectedIndex;
+            ProgramSettings.Settings_Open_Dialog = open == 0;
+            ProgramSettings.Settings_Open_Download = open == 1;
+            ProgramSettings.Settings_Open_DoNotning = open == 2;
+            ProgramSettings.Settings_Open_Download_Your_File = open == 3;
             //ProgramSettings.PreviewStates_Path меняем при выборе файла в диалоге выбора файла
 
             //ProgramSettings.Watch_Model меняем при смене модели в comboBox_watch_model
@@ -819,10 +816,22 @@ namespace Watch_Face_Editor
             ProgramSettings.Buttons_Border = checkBox_Buttons_Border.Checked;
             ProgramSettings.Buttons_In_Gif = checkBox_Buttons_In_Gif.Checked;
 
-            ProgramSettings.Use_ARGB_encoding = checkBox_Use_ARGB.Checked;
-            ProgramSettings.ARGB_encoding_color = radioButton_ARGB_color.Checked;
-            ProgramSettings.ARGB_encoding_forced = radioButton_ARGB_forced.Checked;
-            ProgramSettings.ARGB_encoding_color_count = (int)numericUpDown_ARGB_color_count.Value;
+            // groupBox4 убран из настроек: формат ARGB выбирается последним пунктом comboBox_Palette_Dither
+            //ProgramSettings.Use_ARGB_encoding = checkBox_Use_ARGB.Checked;
+            //ProgramSettings.ARGB_encoding_color = radioButton_ARGB_color.Checked;
+            //ProgramSettings.ARGB_encoding_forced = radioButton_ARGB_forced.Checked;
+            //ProgramSettings.ARGB_encoding_color_count = (int)numericUpDown_ARGB_color_count.Value;
+            int imageFormat = comboBox_Palette_Dither.SelectedIndex;
+            if (imageFormat == PaletteDitherItemARGB)
+            {
+                ProgramSettings.Use_ARGB_encoding = true;
+                ProgramSettings.ARGB_encoding_forced = true;
+            }
+            else if (imageFormat >= 0)
+            {
+                ProgramSettings.Use_ARGB_encoding = false;
+                ProgramSettings.Palette_Dither = PaletteDitherItems[imageFormat];
+            }
 
             //ProgramSettings.Scale меняем при смене масштаба
             //ProgramSettings.Gif_Speed меняем при выборе скорости в numericUpDown_Gif_Speed
@@ -861,10 +870,46 @@ namespace Watch_Face_Editor
             File.WriteAllText(Application.StartupPath + @"\Settings.json", JSON_String, Encoding.UTF8);
         }
 
-        private void radioButton_Settings_CheckedChanged(object sender, EventArgs e)
+        private void comboBox_Settings_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (Settings_Load) return;
             Save_Settings();
+        }
+
+        private void comboBox_Settings_Open_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // путь к Preview.States нужен только для пункта "Загрузить выбранный Preview.States"
+            bool yourFile = comboBox_Settings_Open.SelectedIndex == 3;
+            textBox_PreviewStates_Path.Enabled = yourFile;
+            button_PreviewStates_PathGet.Enabled = yourFile;
+            if (Settings_Load) return;
+            Save_Settings();
+        }
+
+        private void comboBox_Palette_Dither_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (Settings_Load) return;
+            Save_Settings();
+        }
+
+        /// <summary>Режимы перевода в палитру в порядке пунктов comboBox_Palette_Dither (значения ProgramSettings.Palette_Dither)</summary>
+        private static readonly string[] PaletteDitherItems = { "Riemersma", "None", "FloydSteinberg" };
+        /// <summary>Последний пункт comboBox_Palette_Dither: формат ARGB без палитры</summary>
+        private const int PaletteDitherItemARGB = 3;
+
+        /// <summary>Выбирает в comboBox_Palette_Dither текущий формат картинок из настроек</summary>
+        private void SetPaletteDitherCombo()
+        {
+            comboBox_Palette_Dither.SelectedIndex = ProgramSettings.Use_ARGB_encoding ? PaletteDitherItemARGB :
+                Array.IndexOf(PaletteDitherItems, PaletteDither());
+        }
+
+        /// <summary>Номер первого включенного варианта (для выпадающих списков, которые заменили группы переключателей)</summary>
+        /// <param name="defaultIndex">Номер пункта, если не включен ни один вариант</param>
+        private static int SettingsChoiceIndex(int defaultIndex, params bool[] choices)
+        {
+            int index = Array.IndexOf(choices, true);
+            return index >= 0 ? index : defaultIndex;
         }
 
         private void comboBox_Language_SelectedIndexChanged(object sender, EventArgs e)
@@ -12527,13 +12572,21 @@ namespace Watch_Face_Editor
                 SaveFileName = Watch_Face.WatchFace_Info.WatchFaceName;
             string zipName = ProjectDir + @"\" + SaveFileName + ".zip";
 
+            // замер времени упаковки (лог: Program log.txt рядом с exe в Debug сборке)
+            Logger.WriteLine("* pack_zip (start): " + SelectedModel.name);
+            System.Diagnostics.Stopwatch swPack = System.Diagnostics.Stopwatch.StartNew();
+
             zipName = await CreateWatchFace(zipName);
+            long createMs = swPack.ElapsedMilliseconds;
 
             if (ProgramSettings.CreateZPK && File.Exists(zipName))
             {
+                System.Diagnostics.Stopwatch swZpk = System.Diagnostics.Stopwatch.StartNew();
                 string zpkPath = CreateZPK(zipName);
                 if (zpkPath.Length > 0 && File.Exists(zpkPath)) zipName = zpkPath;
+                Logger.WriteLine("* pack_zip: CreateZPK " + swZpk.ElapsedMilliseconds + " ms");
             }
+            Logger.WriteLine("* pack_zip (end): CreateWatchFace " + createMs + " ms, total " + swPack.ElapsedMilliseconds + " ms");
 
             //if (ProgramSettings.CreateZPK && File.Exists(zipName))
             //{
@@ -12798,6 +12851,8 @@ namespace Watch_Face_Editor
 
         private async Task<string> CreateWatchFace(string zipPath, bool isSimulator = false)
         {
+            System.Diagnostics.Stopwatch swCreate = System.Diagnostics.Stopwatch.StartNew();
+            System.Diagnostics.Stopwatch swPhase = System.Diagnostics.Stopwatch.StartNew();
             try
             {
                 if (File.Exists(zipPath)) File.Delete(zipPath);
@@ -12829,6 +12884,9 @@ namespace Watch_Face_Editor
                 if (!Directory.Exists(tempDir + @"\assets" + dirNames)) Directory.CreateDirectory(tempDir + @"\assets" + dirNames);
             }
             List<string> allImagesFiles = GetRecursFiles(ProjectDir + @"\assets", "*.png", 5, ProjectDir + @"\assets");
+            Logger.WriteLine("* CreateWatchFace: prepare Temp " + swPhase.ElapsedMilliseconds + " ms, images " + allImagesFiles.Count +
+                (isSimulator ? " (simulator: copy only)" : ""));
+            swPhase.Restart();
 
             progressBar1.Value = 0;
             progressBar1.Maximum = allImagesFiles.Count;
@@ -12877,28 +12935,13 @@ namespace Watch_Face_Editor
 
                                 Invoke(new Action(() =>
                                 {
-                                    checkBox_Use_ARGB.Checked = false;
+                                    //checkBox_Use_ARGB.Checked = false;
+                                    SetPaletteDitherCombo();
                                 }));
                             }
                         }
 
-                        foreach (string imgFileName in allImagesFiles)
-                        {
-                            string newDir = Path.GetDirectoryName(tempDir + @"\assets" + imgFileName);
-
-                            ImageAutoDetectWriteFormat(
-                                ProjectDir + @"\assets" + imgFileName,
-                                newDir,
-                                fix_size,
-                                fix_color);
-
-                            ValidateFileName(imgFileName);
-
-                            Invoke(new Action(() =>
-                            {
-                                progressBar1.Value++;
-                            }));
-                        }
+                        ConvertProjectImagesParallel(allImagesFiles, tempDir + @"\assets", fix_size, fix_color, "CreateWatchFace");
                     }
                     else
                     {
@@ -12919,6 +12962,8 @@ namespace Watch_Face_Editor
             }
             catch (Exception ex)
             {
+                // ошибка внутри параллельного цикла приходит обернутой в AggregateException
+                if (ex is AggregateException aggregate && aggregate.InnerExceptions.Count > 0) ex = aggregate.InnerExceptions[0];
                 MessageBox.Show(
                     "Error creating the watch face" + Environment.NewLine + Environment.NewLine + ex.Message,
                     Properties.FormStrings.Message_Error_Caption,
@@ -12926,6 +12971,9 @@ namespace Watch_Face_Editor
                     MessageBoxIcon.Error);
                 return "";
             }
+
+            Logger.WriteLine("* CreateWatchFace: images phase " + swPhase.ElapsedMilliseconds + " ms (incl. dialogs, if any)");
+            swPhase.Restart();
 
             App_WatchFace app = new App_WatchFace();
             app.app.appName = Path.GetFileNameWithoutExtension(FileName);
@@ -13029,11 +13077,16 @@ namespace Watch_Face_Editor
                 CopyDirectory(ProjectDir + @"\assets\fonts", tempDir + @"\assets\fonts", false);
             }
 
+            Logger.WriteLine("* CreateWatchFace: app.json and fonts " + swPhase.ElapsedMilliseconds + " ms");
+            swPhase.Restart();
+
             // преобразуем настройки в текстовый файл
             string variables = "";
             string items = "";
 
             JsonToJS(out variables, out items);
+            Logger.WriteLine("* CreateWatchFace: JsonToJS " + swPhase.ElapsedMilliseconds + " ms");
+            swPhase.Restart();
 
 
             string indexText = File.ReadAllText(templatesFileDir + @"\index.js");
@@ -13072,6 +13125,9 @@ namespace Watch_Face_Editor
 
             File.WriteAllText(tempDir + @"\watchface\index.js", indexText, Encoding.UTF8);
 
+            Logger.WriteLine("* CreateWatchFace: index.js " + swPhase.ElapsedMilliseconds + " ms");
+            swPhase.Restart();
+
             // объединяем все в архив
             string startPath = tempDir;
             using (Ionic.Zip.ZipFile zip = new Ionic.Zip.ZipFile())
@@ -13080,7 +13136,92 @@ namespace Watch_Face_Editor
                 zip.CompressionLevel = Ionic.Zlib.CompressionLevel.BestCompression;
                 zip.Save(zipPath);
             }
+            Logger.WriteLine("* CreateWatchFace: zip " + swPhase.ElapsedMilliseconds + " ms (" +
+                (new FileInfo(zipPath).Length / 1024.0).ToString("N0") + " KB), total " + swCreate.ElapsedMilliseconds + " ms");
             return zipPath;
+        }
+
+        /// <summary>Сводка времени конвертации картинок при упаковке: сумма, среднее и самые долгие файлы</summary>
+        /// <summary>Конвертация картинок проекта в формат часов параллельно, по числу ядер. Вызывается из рабочего потока.
+        /// Имена файлов проверяются заранее и по порядку, ошибки конвертации копятся и показываются одним окном после цикла</summary>
+        /// <param name="allImagesFiles">Пути картинок относительно папки assets проекта (начинаются с \)</param>
+        /// <param name="targetAssets">Папка assets, куда пишутся сконвертированные картинки</param>
+        /// <param name="logName">Имя вызывающей функции для лога</param>
+        private void ConvertProjectImagesParallel(List<string> allImagesFiles, string targetAssets, bool fix_size, int fix_color, string logName)
+        {
+            string sourceAssets = ProjectDir + @"\assets";
+            string packMode = !ProgramSettings.Use_ARGB_encoding ? "palette" :
+                (ProgramSettings.ARGB_encoding_forced ? "ARGB forced" :
+                "ARGB auto (from " + ProgramSettings.ARGB_encoding_color_count + " colors)");
+            Logger.WriteLine("* " + logName + ": images mode " + packMode + ", palette dither " + PaletteDither() +
+                ", fix_size " + fix_size + ", colorScheme " + fix_color);
+
+            // имена проверяются заранее и по порядку, чтобы предупреждения не шли из параллельных потоков
+            foreach (string imgFileName in allImagesFiles) ValidateFileName(imgFileName);
+
+            long[] imageMs = new long[allImagesFiles.Count];
+            int imagesDone = 0;
+            int threads = Math.Max(1, Environment.ProcessorCount);
+            System.Collections.Concurrent.ConcurrentQueue<string> convertErrors = new System.Collections.Concurrent.ConcurrentQueue<string>();
+            imageConvertErrors = convertErrors;
+            System.Diagnostics.Stopwatch swLoop = System.Diagnostics.Stopwatch.StartNew();
+            try
+            {
+                Parallel.For(0, allImagesFiles.Count, new ParallelOptions { MaxDegreeOfParallelism = threads }, index =>
+                {
+                    string imgFileName = allImagesFiles[index];
+                    System.Diagnostics.Stopwatch swImage = System.Diagnostics.Stopwatch.StartNew();
+                    ImageAutoDetectWriteFormat(
+                        sourceAssets + imgFileName,
+                        Path.GetDirectoryName(targetAssets + imgFileName),
+                        fix_size,
+                        fix_color);
+                    imageMs[index] = swImage.ElapsedMilliseconds;
+
+                    int done = System.Threading.Interlocked.Increment(ref imagesDone);
+                    BeginInvoke(new Action(() =>
+                    {
+                        if (done > progressBar1.Value && done <= progressBar1.Maximum) progressBar1.Value = done;
+                    }));
+                });
+            }
+            finally
+            {
+                swLoop.Stop();
+                imageConvertErrors = null;
+            }
+
+            List<KeyValuePair<string, long>> imageTimes = new List<KeyValuePair<string, long>>();
+            for (int index = 0; index < allImagesFiles.Count; index++)
+            {
+                imageTimes.Add(new KeyValuePair<string, long>(allImagesFiles[index], imageMs[index]));
+                Logger.WriteLine(string.Format("  image {0,6} ms {1,8:N1} KB  {2}", imageMs[index],
+                    new FileInfo(sourceAssets + allImagesFiles[index]).Length / 1024.0, allImagesFiles[index]));
+            }
+            LogPackImageTimes(imageTimes, swLoop.ElapsedMilliseconds, threads, logName);
+
+            if (!convertErrors.IsEmpty)
+            {
+                string[] errors = convertErrors.ToArray();
+                string errorText = string.Join(Environment.NewLine + Environment.NewLine, errors.Take(5));
+                if (errors.Length > 5) errorText += Environment.NewLine + Environment.NewLine + "... (+" + (errors.Length - 5) + ")";
+                Invoke(new Action(() =>
+                {
+                    MessageBox.Show(errorText, Properties.FormStrings.Message_Warning_Caption,
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }));
+            }
+        }
+
+        private void LogPackImageTimes(List<KeyValuePair<string, long>> imageTimes, long loopMs, int threads, string logName)
+        {
+            if (imageTimes.Count == 0) return;
+            long convertMs = imageTimes.Sum(t => t.Value);
+            Logger.WriteLine(string.Format("* {5}: images {0}, threads {1}, wall time {2} ms; sum of image times {3} ms (avg {4:N1} ms)",
+                imageTimes.Count, threads, loopMs, convertMs, (double)convertMs / imageTimes.Count, logName));
+            Logger.WriteLine("* " + logName + ": slowest images:");
+            foreach (KeyValuePair<string, long> t in imageTimes.OrderByDescending(t => t.Value).Take(10))
+                Logger.WriteLine(string.Format("  {0,6} ms  {1}", t.Value, t.Key));
         }
 
         private void ValidateFileName(string fileName)
@@ -28970,22 +29111,6 @@ namespace Watch_Face_Editor
             }
         }
 
-        private void radioButton_Settings_Open_Download_Your_File_CheckedChanged(object sender, EventArgs e)
-        {
-            textBox_PreviewStates_Path.Enabled = radioButton_Settings_Open_Download_Your_File.Checked;
-            button_PreviewStates_PathGet.Enabled = radioButton_Settings_Open_Download_Your_File.Checked;
-            if (Settings_Load) return;
-
-            ProgramSettings.Settings_Open_Download_Your_File = radioButton_Settings_Open_Download_Your_File.Checked;
-
-            string JSON_String = JsonConvert.SerializeObject(ProgramSettings, Formatting.Indented, new JsonSerializerSettings
-            {
-                //DefaultValueHandling = DefaultValueHandling.Ignore,
-                NullValueHandling = NullValueHandling.Ignore
-            });
-            File.WriteAllText(Application.StartupPath + @"\Settings.json", JSON_String, Encoding.UTF8);
-        }
-
         private void button_PreviewStates_PathGet_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
@@ -29323,20 +29448,21 @@ namespace Watch_Face_Editor
             pictureBoxpictureBox_buymeacoff.Visible = false;
         }
 
-        private void checkBox_Use_ARGB_CheckedChanged(object sender, EventArgs e)
-        {
-            bool check = checkBox_Use_ARGB.Checked;
-            radioButton_ARGB_color.Enabled = check;
-            radioButton_ARGB_forced.Enabled = check;
-            numericUpDown_ARGB_color_count.Enabled = check;
+        // groupBox4 убран из настроек, формат ARGB выбирается в comboBox_Palette_Dither
+        //private void checkBox_Use_ARGB_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    bool check = checkBox_Use_ARGB.Checked;
+        //    radioButton_ARGB_color.Enabled = check;
+        //    radioButton_ARGB_forced.Enabled = check;
+        //    numericUpDown_ARGB_color_count.Enabled = check;
 
-            checkBox_UnvisibleSettings_CheckedChanged(sender, e);
-        }
+        //    checkBox_UnvisibleSettings_CheckedChanged(sender, e);
+        //}
 
-        private void numericUpDown_ARGB_color_count_ValueChanged(object sender, EventArgs e)
-        {
-            radioButton_Settings_CheckedChanged(sender, e);
-        }
+        //private void numericUpDown_ARGB_color_count_ValueChanged(object sender, EventArgs e)
+        //{
+        //    radioButton_Settings_CheckedChanged(sender, e);
+        //}
 
         private void uCtrl_Text_SystemFont_Opt_AddFont_Click(object sender, EventArgs eventArgs)
         {

@@ -862,7 +862,7 @@
     <value>Create watch faces in developer mode (for expert users, allows logs to be displayed in watch faces)</value>
   </data>
   <data name="label_AutoSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>162, 628</value>
+    <value>162, 332</value>
   </data>
   <data name="label_AutoSave.Size" type="System.Drawing.Size, System.Drawing">
     <value>43, 13</value>
@@ -871,7 +871,7 @@
     <value>minutes</value>
   </data>
   <data name="numericUpDown_AutoSave_Time.Location" type="System.Drawing.Point, System.Drawing">
-    <value>109, 624</value>
+    <value>109, 328</value>
   </data>
   <data name="checkBox_AutoSave.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 17</value>
@@ -890,27 +890,6 @@
   </data>
   <data name="checkBox_CreateZPK.Text" xml:space="preserve">
     <value>Create *.zpk file</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>176, 17</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>Convert images to ARGB format</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Size" type="System.Drawing.Size, System.Drawing">
-    <value>167, 17</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>Force to use the ARGB format</value>
-  </data>
-  <data name="radioButton_ARGB_color.Size" type="System.Drawing.Size, System.Drawing">
-    <value>212, 17</value>
-  </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>Only with the specified number of colors</value>
-  </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Convert images without loss of quality</value>
   </data>
   <data name="button_SavePNG_button.Location" type="System.Drawing.Point, System.Drawing">
     <value>255, 14</value>
@@ -1032,98 +1011,8 @@
   <data name="label356.Text" xml:space="preserve">
     <value>Language:</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>77, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>Do nothing</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>Open created .zip</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>95, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>Let me choose</value>
-  </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>Action after packing the watch face</value>
-  </data>
   <data name="button_PreviewStates_PathGet.Text" xml:space="preserve">
     <value>Browse</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>166, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>Load selected Preview.States</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>77, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>Do nothing</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>253, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>Load Preview.States from project folder (if exists)</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>95, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>Let me choose</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>After openning the project</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>77, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>Do nothing</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>Load the unpacked project</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>95, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>Let me choose</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Action after unpacking the watch face</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>65, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>Replace</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>74, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>Save both</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>95, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>Let me choose</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Action if the names of the unpacked watch faces match</value>
   </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>185, 39</value>
@@ -7025,5 +6914,71 @@ PayPal: sashacx75@gmail.com</value>
         AAAAAAAAAAAAAO+BPCbvgT1I74I+SO+BPSYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8PwAA4AcAAMAD
         AACAAQAAgAEAAIABAAAAAAAAAAAAAAAAAAAAAAAAgAEAAIABAACAAQAAwAMAAOAHAAD8PwAA
 </value>
+  </data>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>Action if the names of the unpacked watch faces match</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>Let me choose</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>Save both</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>Action after packing the watch face</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>Let me choose</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>Open created .zip</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>Do nothing</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>Action after unpacking the watch face</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>Let me choose</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>Load the unpacked project</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>Do nothing</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>After openning the project</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>Let me choose</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>Load Preview.States from project folder (if exists)</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>Do nothing</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>Load selected Preview.States</value>
+  </data>
+  <data name="label_Palette_Dither.Text" xml:space="preserve">
+    <value>Image format when building the watch face</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items" xml:space="preserve">
+    <value>Palette, Riemersma dithering</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items1" xml:space="preserve">
+    <value>Palette without dithering (poor for gradients)</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items2" xml:space="preserve">
+    <value>Palette, Floyd-Steinberg dithering</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
+    <value>ARGB (lossless, larger files)</value>
   </data>
 </root>

@@ -805,7 +805,7 @@
     <value>Crear esferas de reloj en modo desarrollador (para usuarios expertos, permite mostrar registros en las esferas de reloj)</value>
   </data>
   <data name="label_AutoSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>201, 628</value>
+    <value>201, 332</value>
   </data>
   <data name="label_AutoSave.Size" type="System.Drawing.Size, System.Drawing">
     <value>43, 13</value>
@@ -814,7 +814,7 @@
     <value>minutos</value>
   </data>
   <data name="numericUpDown_AutoSave_Time.Location" type="System.Drawing.Point, System.Drawing">
-    <value>148, 624</value>
+    <value>148, 328</value>
   </data>
   <data name="checkBox_AutoSave.Size" type="System.Drawing.Size, System.Drawing">
     <value>148, 17</value>
@@ -833,27 +833,6 @@
   </data>
   <data name="checkBox_CreateZPK.Text" xml:space="preserve">
     <value>Crear archivo *.zpk</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>198, 17</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>Convertir imágenes al formato ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Size" type="System.Drawing.Size, System.Drawing">
-    <value>173, 17</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>Forzar el uso del formato ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_color.Size" type="System.Drawing.Size, System.Drawing">
-    <value>231, 17</value>
-  </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>Sólo con el número de colores especificado</value>
-  </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Convierte imágenes sin pérdida de calidad</value>
   </data>
   <data name="button_SavePNG_button.Text" xml:space="preserve">
     <value>Guardar vista previa de los botones</value>
@@ -960,98 +939,8 @@
   <data name="label356.Text" xml:space="preserve">
     <value>Lenguaje:</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>96, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>No hacer nada</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>101, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>Abrir .zip creado</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>78, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>Dejar elegir</value>
-  </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>Acción después de empaquetar la esfera del reloj</value>
-  </data>
   <data name="button_PreviewStates_PathGet.Text" xml:space="preserve">
     <value>Navegar</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>196, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>Cargar Preview.States seleccionado</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>96, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>No hacer nada</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>322, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>Cargue Preview.States desde la carpeta del proyecto (si existe)</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>78, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>Dejar elegir</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Después de abrir el proyecto</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>96, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>No hacer nada</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>199, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>Cargue el proyecto desempaquetado</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>78, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>Dejar elegir</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Acción después de desempaquetar la esfera del reloj</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>81, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>Reemplazar</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>97, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>Guardar ambos</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>78, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>Dejar elegir</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Acción si los nombres de las carátulas desempaquetadas coinciden</value>
   </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>269, 39</value>
@@ -6986,5 +6875,56 @@ Paypal: sashacx75@gmail.com</value>
   </data>
   <data name="radioButton_unlimited_fp.Text" xml:space="preserve">
     <value>Ilimitado</value>
+  </data>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>Acción si los nombres de las carátulas desempaquetadas coinciden</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>Dejar elegir</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>Guardar ambos</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>Reemplazar</value>
+  </data>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>Acción después de empaquetar la esfera del reloj</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>Dejar elegir</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>Abrir .zip creado</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>No hacer nada</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>Acción después de desempaquetar la esfera del reloj</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>Dejar elegir</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>Cargue el proyecto desempaquetado</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>No hacer nada</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>Después de abrir el proyecto</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>Dejar elegir</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>Cargue Preview.States desde la carpeta del proyecto (si existe)</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>No hacer nada</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>Cargar Preview.States seleccionado</value>
   </data>
 </root>

@@ -1779,28 +1779,13 @@ namespace Watch_Face_Editor
 
                                 Invoke(new Action(() =>
                                 {
-                                    checkBox_Use_ARGB.Checked = false;
+                                    //checkBox_Use_ARGB.Checked = false;
+                                    SetPaletteDitherCombo();
                                 }));
                             }
                         }
 
-                        foreach (string imgFileName in allImagesFiles)
-                        {
-                            string newDir = Path.GetDirectoryName(projectPath + @"\assets" + imgFileName);
-
-                            ImageAutoDetectWriteFormat(
-                                ProjectDir + @"\assets" + imgFileName,
-                                newDir,
-                                fix_size,
-                                fix_color);
-
-                            ValidateFileName(imgFileName);
-
-                            Invoke(new Action(() =>
-                            {
-                                progressBar1.Value++;
-                            }));
-                        }
+                        ConvertProjectImagesParallel(allImagesFiles, projectPath + @"\assets", fix_size, fix_color, "CreateWatchFace_ZeppPlayer");
                     }
                     else
                     {
@@ -1821,6 +1806,8 @@ namespace Watch_Face_Editor
             }
             catch (Exception ex)
             {
+                // ошибка внутри параллельного цикла приходит обернутой в AggregateException
+                if (ex is AggregateException aggregate && aggregate.InnerExceptions.Count > 0) ex = aggregate.InnerExceptions[0];
                 MessageBox.Show(
                     "Error creating the watch face" + Environment.NewLine + Environment.NewLine + ex.Message,
                     Properties.FormStrings.Message_Error_Caption,

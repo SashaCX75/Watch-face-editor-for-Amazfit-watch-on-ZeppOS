@@ -121,18 +121,12 @@
   <data name="uCtrl_DisconnectAlert_Opt.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="&gt;&gt;groupBox7.ZOrder" xml:space="preserve">
-    <value>21</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 519</value>
   </data>
   <data name="radioButton_3days.TabIndex" type="System.Int32, mscorlib">
     <value>22</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Dialog.Name" xml:space="preserve">
-    <value>radioButton_Settings_Open_Dialog</value>
   </data>
   <data name="radioButton_ScreenNormal.Size" type="System.Drawing.Size, System.Drawing">
     <value>108, 17</value>
@@ -198,9 +192,6 @@
   <data name="label408.Text" xml:space="preserve">
     <value>SashaCX75</value>
   </data>
-  <data name="radioButton_Settings_Pack_GoToFile.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
   <data name="&gt;&gt;comboBox_ConvertingInput_Model.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -230,9 +221,6 @@
   </data>
   <data name="&gt;&gt;uCtrl_BodyTemp_Elm.Name" xml:space="preserve">
     <value>uCtrl_BodyTemp_Elm</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_DoNotning.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="uCtrl_Switch_BG_Color_Elm.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -301,7 +289,7 @@
     <value>NoControl</value>
   </data>
   <data name="button_PreviewStates_PathGet.Location" type="System.Drawing.Point, System.Drawing">
-    <value>304, 112</value>
+    <value>328, 196</value>
   </data>
   <data name="&gt;&gt;uCtrl_Moon_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Moon_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
@@ -390,9 +378,6 @@
   <data name="uCtrl_DateYear_Elm.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Download.Parent" xml:space="preserve">
-    <value>groupBox6</value>
-  </data>
   <data name="button_CaptureSaveGif.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -453,9 +438,6 @@
   <data name="&gt;&gt;panel_UC_UVIndex.ZOrder" xml:space="preserve">
     <value>21</value>
   </data>
-  <data name="radioButton_Settings_Open_Dialog.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="uCtrl_RepeatingAlert_Elm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -480,9 +462,6 @@
   <data name="label18.Text" xml:space="preserve">
     <value>Количество кадров для сохранения</value>
   </data>
-  <data name="radioButton_Settings_Open_Download.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="&gt;&gt;linkLabel_buymeacoffee.Name" xml:space="preserve">
     <value>linkLabel_buymeacoffee</value>
   </data>
@@ -500,9 +479,6 @@
   </data>
   <data name="&gt;&gt;panel_UC_Compass.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="groupBox5.TabIndex" type="System.Int32, mscorlib">
-    <value>42</value>
   </data>
   <data name="button_CaptureResumeGif.TabIndex" type="System.Int32, mscorlib">
     <value>42</value>
@@ -540,14 +516,8 @@
   <data name="&gt;&gt;comboBox_AddActivity.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_GoToFile.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;button_CaptureBreakGif.Name" xml:space="preserve">
     <value>button_CaptureBreakGif</value>
-  </data>
-  <data name="groupBox6.TabIndex" type="System.Int32, mscorlib">
-    <value>43</value>
   </data>
   <data name="textBox_GitHub_token.TabIndex" type="System.Int32, mscorlib">
     <value>31</value>
@@ -657,9 +627,6 @@
   <data name="groupBox_UploadToLitterbox.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
-  <data name="radioButton_Settings_Open_Dialog.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="userCtrl_Set9.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 184</value>
   </data>
@@ -679,9 +646,6 @@
     <value>contextMenuStrip_RemoveImage</value>
   </data>
   <data name="radioButtonDxgi.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="uCtrl_DisconnectAlert_Elm.TabIndex" type="System.Int32, mscorlib">
@@ -744,9 +708,6 @@
   <data name="uCtrl_UVIndex_Elm.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_DoNotning.Name" xml:space="preserve">
-    <value>radioButton_Settings_Pack_DoNotning</value>
-  </data>
   <data name="label16.Text" xml:space="preserve">
     <value>X:</value>
   </data>
@@ -770,9 +731,6 @@
   </data>
   <data name="button_CaptureStart.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;groupBox7.Parent" xml:space="preserve">
-    <value>tabPage_Settings</value>
   </data>
   <data name="panel_UC_DateMonth.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
@@ -836,9 +794,6 @@
   <data name="&gt;&gt;panel_UC_RepeatingAlert.Parent" xml:space="preserve">
     <value>tableLayoutPanel_ElemetsWatchFace</value>
   </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>158, 17</value>
-  </data>
   <data name="label_filePath.Size" type="System.Drawing.Size, System.Drawing">
     <value>151, 13</value>
   </data>
@@ -873,7 +828,7 @@
     <value>Fill</value>
   </data>
   <data name="&gt;&gt;button_Reset.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>22</value>
   </data>
   <data name="panel_UC_DigitalTime.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
@@ -929,9 +884,6 @@
   <data name="uCtrl_Image_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>158, 17</value>
-  </data>
   <data name="&gt;&gt;label_URL.ZOrder" xml:space="preserve">
     <value>8</value>
   </data>
@@ -962,17 +914,11 @@
   <data name="uCtrl_DisconnectAlert_Elm.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Действие при совпадении имен распаковываемых циферблатов</value>
-  </data>
   <data name="&gt;&gt;checkBox_ShowIn12hourFormat.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="comboBox_AddSystem.Items13" xml:space="preserve">
     <value>Компас</value>
-  </data>
-  <data name="&gt;&gt;radioButton_ARGB_forced.Name" xml:space="preserve">
-    <value>radioButton_ARGB_forced</value>
   </data>
   <data name="userCtrl_Set1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -1047,7 +993,7 @@
     <value>numericUpDown_ConvertingOutput_Custom</value>
   </data>
   <data name="textBox_PreviewStates_Path.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 114</value>
+    <value>7, 198</value>
   </data>
   <data name="button_Converting.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -1057,12 +1003,6 @@
   </data>
   <data name="&gt;&gt;label7.Parent" xml:space="preserve">
     <value>panel_FilePost</value>
-  </data>
-  <data name="numericUpDown_ARGB_color_count.TabIndex" type="System.Int32, mscorlib">
-    <value>55</value>
-  </data>
-  <data name="&gt;&gt;groupBox5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="uCtrl_AlarmClock_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -1138,9 +1078,6 @@
   </data>
   <data name="&gt;&gt;panel_UC_JS.Name" xml:space="preserve">
     <value>panel_UC_JS</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Dialog.ZOrder" xml:space="preserve">
-    <value>5</value>
   </data>
   <data name="btnUploadToGitHub.Size" type="System.Drawing.Size, System.Drawing">
     <value>95, 23</value>
@@ -1269,7 +1206,7 @@
     <value>126</value>
   </data>
   <data name="&gt;&gt;comboBox_Animation_Preview_Speed.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>21</value>
   </data>
   <data name="label408.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -1310,9 +1247,6 @@
   <data name="button_SaveJson.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_DoNothing.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;panel_buymeacoffee.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -1330,9 +1264,6 @@
   </data>
   <data name="&gt;&gt;uCtrl_ButtonOne_Opt.Name" xml:space="preserve">
     <value>uCtrl_ButtonOne_Opt</value>
-  </data>
-  <data name="&gt;&gt;groupBox5.Name" xml:space="preserve">
-    <value>groupBox5</value>
   </data>
   <data name="&gt;&gt;uCtrl_Images_Opt.Name" xml:space="preserve">
     <value>uCtrl_Images_Opt</value>
@@ -1412,9 +1343,6 @@
   <data name="checkBox_border.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;checkBox_Use_ARGB.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
   <data name="&gt;&gt;uCtrl_EditableElements_Opt.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_EditableElemets_Opt, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
@@ -1453,9 +1381,6 @@
   </data>
   <data name="uCtrl_Text_Weather_Opt.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 120</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 20</value>
   </data>
   <data name="&gt;&gt;uCtrl_Switch_BG_Color_Opt.Name" xml:space="preserve">
     <value>uCtrl_Switch_BG_Color_Opt</value>
@@ -1554,7 +1479,7 @@
     <value>True</value>
   </data>
   <data name="textBox_PreviewStates_Path.Size" type="System.Drawing.Size, System.Drawing">
-    <value>291, 20</value>
+    <value>315, 20</value>
   </data>
   <data name="panel_UC_HRV.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1628,9 +1553,6 @@
   <data name="label_token.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="&gt;&gt;groupBox5.Parent" xml:space="preserve">
-    <value>tabPage_Settings</value>
-  </data>
   <data name="uCtrl_JSscript_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -1645,9 +1567,6 @@
   </data>
   <data name="radioButton_1day.Location" type="System.Drawing.Point, System.Drawing">
     <value>276, 6</value>
-  </data>
-  <data name="&gt;&gt;radioButton_ARGB_color.Parent" xml:space="preserve">
-    <value>groupBox4</value>
   </data>
   <data name="uCtrl_Image_Elm.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
@@ -1759,9 +1678,6 @@
   <data name="checkBox_Shortcuts_Border.Size" type="System.Drawing.Size, System.Drawing">
     <value>201, 17</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_Dialog.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;button_ZeppOsPlayerSend.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -1800,9 +1716,6 @@
   </data>
   <data name="&gt;&gt;pictureBox_IconDate.Type" xml:space="preserve">
     <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="uCtrl_Button_Opt.TabIndex" type="System.Int32, mscorlib">
     <value>41</value>
@@ -1864,9 +1777,6 @@
   <data name="&gt;&gt;checkBox_CreateZPK.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;numericUpDown_ARGB_color_count.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
   <data name="linkLabel_ZeusCLI.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -1921,9 +1831,6 @@
   <data name="panel_UC_EditableElements.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="uCtrl_AlarmClock_Elm.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
@@ -1977,9 +1884,6 @@
   </data>
   <data name="label19.Text" xml:space="preserve">
     <value>ZeppPlayer – Простой и быстрый симулятор. Большинство новых виджетов в нем не работают. Необходимо распаковать архив с ZeppPlayer и указать путь к файлу ZeppPlayer.exe. Если циферблата не видно в выпадающем списке, то нужно обновить страницу.</value>
-  </data>
-  <data name="&gt;&gt;checkBox_Use_ARGB.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label_GitHub_Instructions.ZOrder" xml:space="preserve">
     <value>0</value>
@@ -2148,9 +2052,6 @@
   </data>
   <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
     <value>9, 142</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="checkBox_AddPreviewQR.Location" type="System.Drawing.Point, System.Drawing">
     <value>151, 79</value>
@@ -2383,9 +2284,6 @@
   <data name="&gt;&gt;label1.Parent" xml:space="preserve">
     <value>tabPageConverting</value>
   </data>
-  <data name="radioButton_ARGB_forced.Size" type="System.Drawing.Size, System.Drawing">
-    <value>252, 17</value>
-  </data>
   <data name="&gt;&gt;uCtrl_TextWidgets_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -2412,9 +2310,6 @@
   </data>
   <data name="radioButton_1day_fp.Text" xml:space="preserve">
     <value>1 день</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Replace.Parent" xml:space="preserve">
-    <value>groupBox1</value>
   </data>
   <data name="checkBox_crop.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -2579,7 +2474,7 @@
     <value>200, 23</value>
   </data>
   <data name="checkBox_AutoSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 627</value>
+    <value>3, 331</value>
   </data>
   <data name="&gt;&gt;panel_UC_AlarmClock.Parent" xml:space="preserve">
     <value>tableLayoutPanel_ElemetsWatchFace</value>
@@ -2614,9 +2509,6 @@
   <data name="&gt;&gt;label21.Parent" xml:space="preserve">
     <value>panel_SimulatorCapture</value>
   </data>
-  <data name="&gt;&gt;groupBox4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="comboBox_Animation_Preview_Speed.Location" type="System.Drawing.Point, System.Drawing">
     <value>658, 428</value>
   </data>
@@ -2631,9 +2523,6 @@
   </data>
   <data name="comboBox_Animation_Preview_Speed.Items2" xml:space="preserve">
     <value>15</value>
-  </data>
-  <data name="radioButton_ARGB_forced.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="button_UpdateScreenPos.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -2753,7 +2642,7 @@
     <value>True</value>
   </data>
   <data name="&gt;&gt;textBox_PreviewStates_Path.Parent" xml:space="preserve">
-    <value>groupBox6</value>
+    <value>tabPage_Settings</value>
   </data>
   <data name="textBox_GitHub_token.Size" type="System.Drawing.Size, System.Drawing">
     <value>240, 20</value>
@@ -2839,9 +2728,6 @@
   <data name="&gt;&gt;panel_UC_PAI.ZOrder" xml:space="preserve">
     <value>15</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Replace.Name" xml:space="preserve">
-    <value>radioButton_Settings_Unpack_Replace</value>
-  </data>
   <data name="checkBox_SimulatorCapture.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -2849,7 +2735,7 @@
     <value>panel_UC_Sunrise</value>
   </data>
   <data name="checkBox_CreateZPK.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 581</value>
+    <value>3, 285</value>
   </data>
   <data name="panel_UC_TrainingLoad.TabIndex" type="System.Int32, mscorlib">
     <value>127</value>
@@ -3115,9 +3001,6 @@
   <data name="panel_UC_Activity.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="&gt;&gt;uCtrl_PAI_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -3183,9 +3066,6 @@
   </data>
   <data name="label13.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
   </data>
   <data name="tableLayoutPanel_ElemetsWatchFace.RowCount" type="System.Int32, mscorlib">
     <value>57</value>
@@ -3277,9 +3157,6 @@
   <data name="&gt;&gt;label5.Parent" xml:space="preserve">
     <value>panel_Litterbox</value>
   </data>
-  <data name="&gt;&gt;groupBox4.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
   <data name="&gt;&gt;radioButton_ScreenNormal.Type" xml:space="preserve">
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -3300,9 +3177,6 @@
   </data>
   <data name="label_ConvertingHelp.Size" type="System.Drawing.Size, System.Drawing">
     <value>280, 13</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="&gt;&gt;userCtrl_Background_Options.Name" xml:space="preserve">
     <value>userCtrl_Background_Options</value>
@@ -3333,7 +3207,7 @@
 </value>
   </data>
   <data name="&gt;&gt;button_PreviewStates_PathGet.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>2</value>
   </data>
   <data name="checkBox_WebB.Text" xml:space="preserve">
     <value>Черная сетка</value>
@@ -3386,9 +3260,6 @@
   <data name="comboBox_AddTime.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="comboBox_AddActivity.Items14" xml:space="preserve">
     <value>HRV*</value>
   </data>
@@ -3412,9 +3283,6 @@
   </data>
   <data name="uCtrl_Text_Opt.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 30</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>Загрузить Preview.States из папки проекта (при наличии)</value>
   </data>
   <data name="button_CapturePauseGif.Text" xml:space="preserve">
     <value>Пауза</value>
@@ -3548,9 +3416,6 @@
   <data name="linkLabel_Simulator.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>Конвертировать изображения в формат ARGB</value>
-  </data>
   <data name="&gt;&gt;uCtrl_BodyTemp_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_BodyTemp_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
@@ -3576,7 +3441,7 @@
     <value>False</value>
   </data>
   <data name="&gt;&gt;button_PreviewStates_PathGet.Parent" xml:space="preserve">
-    <value>groupBox6</value>
+    <value>tabPage_Settings</value>
   </data>
   <data name="uCtrl_RepeatingAlert_Elm.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
@@ -3625,9 +3490,6 @@
   </data>
   <data name="radioButton_1hour.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>212, 17</value>
   </data>
   <data name="&gt;&gt;uCtrl_Text_Rotate_Opt.Name" xml:space="preserve">
     <value>uCtrl_Text_Rotate_Opt</value>
@@ -3731,9 +3593,6 @@
   <data name="&gt;&gt;btnUploadToLitterbox.Parent" xml:space="preserve">
     <value>panel_Litterbox</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_DoNothing.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="uCtrl_Image_Widgets_Opt.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -3751,9 +3610,6 @@
   </data>
   <data name="&gt;&gt;checkBox_DevelopmentMode.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;numericUpDown_ARGB_color_count.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="uCtrl_Wind_Elm.TabIndex" type="System.Int32, mscorlib">
     <value>32</value>
@@ -3866,9 +3722,6 @@
   <data name="uCtrl_SleepChart_Opt.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_DoNotning.Name" xml:space="preserve">
-    <value>radioButton_Settings_Open_DoNotning</value>
-  </data>
   <data name="&gt;&gt;comboBox_AddTime.Parent" xml:space="preserve">
     <value>groupBox_AddElemets</value>
   </data>
@@ -3913,9 +3766,6 @@
   </data>
   <data name="&gt;&gt;panel_UC_TopImage.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="checkBox_Use_ARGB.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
   </data>
   <data name="&gt;&gt;numericUpDown_CaptureOffsetX.Parent" xml:space="preserve">
     <value>panel_SimulatorCapture</value>
@@ -7566,9 +7416,6 @@
   <data name="&gt;&gt;panel_UC_DisconnectAlert.Name" xml:space="preserve">
     <value>panel_UC_DisconnectAlert</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Download_Your_File.Parent" xml:space="preserve">
-    <value>groupBox6</value>
-  </data>
   <data name="label_repoName.TabIndex" type="System.Int32, mscorlib">
     <value>32</value>
   </data>
@@ -7586,9 +7433,6 @@
   </data>
   <data name="&gt;&gt;panel_UC_WorldClock.ZOrder" xml:space="preserve">
     <value>52</value>
-  </data>
-  <data name="radioButton_ARGB_color.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="panel_UC_AQI.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
@@ -7683,12 +7527,6 @@
   <data name="uCtrl_Animation_Frame_Opt.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 145</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Download_Your_File.Name" xml:space="preserve">
-    <value>radioButton_Settings_Open_Download_Your_File</value>
-  </data>
-  <data name="groupBox1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 10</value>
-  </data>
   <data name="&gt;&gt;numericUpDown_CaptureFps.Type" xml:space="preserve">
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -7722,9 +7560,6 @@
   <data name="button_CaptureStop.Location" type="System.Drawing.Point, System.Drawing">
     <value>9, 103</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Dialog.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="&gt;&gt;panel_UC_Weather_v2.Parent" xml:space="preserve">
     <value>tableLayoutPanel_ElemetsWatchFace</value>
   </data>
@@ -7746,9 +7581,6 @@
   <data name="pictureBox_GitHub_help.Location" type="System.Drawing.Point, System.Drawing">
     <value>483, 2</value>
   </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 44</value>
-  </data>
   <data name="label_token.TabIndex" type="System.Int32, mscorlib">
     <value>30</value>
   </data>
@@ -7757,9 +7589,6 @@
   </data>
   <data name="label8.Text" xml:space="preserve">
     <value>API Key</value>
-  </data>
-  <data name="&gt;&gt;groupBox7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="uCtrl_DigitalTime_Elm.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
@@ -7788,9 +7617,6 @@
   <data name="uCtrl_Stress_Elm.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_Dialog.Parent" xml:space="preserve">
-    <value>groupBox7</value>
-  </data>
   <data name="&gt;&gt;textBox_FileSharingURL.Name" xml:space="preserve">
     <value>textBox_FileSharingURL</value>
   </data>
@@ -7817,9 +7643,6 @@
   </data>
   <data name="&gt;&gt;pictureBox2.Name" xml:space="preserve">
     <value>pictureBox2</value>
-  </data>
-  <data name="groupBox6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>400, 145</value>
   </data>
   <data name="uCtrl_Battery_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -7977,9 +7800,6 @@
   <data name="&gt;&gt;panel_UC_AnalogTimeCircle.Name" xml:space="preserve">
     <value>panel_UC_AnalogTimeCircle</value>
   </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>120, 17</value>
-  </data>
   <data name="&gt;&gt;button_CreatePreview.ZOrder" xml:space="preserve">
     <value>12</value>
   </data>
@@ -7994,9 +7814,6 @@
   </data>
   <data name="&gt;&gt;label415.ZOrder" xml:space="preserve">
     <value>12</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 68</value>
   </data>
   <data name="button_JSON.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -8058,9 +7875,6 @@
   <data name="label21.Size" type="System.Drawing.Size, System.Drawing">
     <value>17, 13</value>
   </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>Действие после создания циферблата</value>
-  </data>
   <data name="checkBox_Del_Confirm.TabIndex" type="System.Int32, mscorlib">
     <value>59</value>
   </data>
@@ -8087,9 +7901,6 @@
   </data>
   <data name="&gt;&gt;userCtrl_Set5.ZOrder" xml:space="preserve">
     <value>7</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="&gt;&gt;uCtrl_Switch_BG_Color_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
@@ -8151,9 +7962,6 @@
   <data name="tabPage_Tips.Size" type="System.Drawing.Size, System.Drawing">
     <value>833, 644</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_GoToFile.Parent" xml:space="preserve">
-    <value>groupBox7</value>
-  </data>
   <data name="&gt;&gt;uCtrl_Animation_Frame_Opt.Parent" xml:space="preserve">
     <value>panel_ElementsOpt</value>
   </data>
@@ -8189,9 +7997,6 @@
   </data>
   <data name="dataGridView_AnimImagesList.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 3</value>
-  </data>
-  <data name="&gt;&gt;groupBox7.Name" xml:space="preserve">
-    <value>groupBox7</value>
   </data>
   <data name="&gt;&gt;groupBox_AddElemets.Parent" xml:space="preserve">
     <value>tabPage_Edit_Elements</value>
@@ -8289,9 +8094,6 @@
   <data name="button_OpenDir.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Left</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Save.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 44</value>
-  </data>
   <data name="comboBox_ConvertingOutput_Model.Size" type="System.Drawing.Size, System.Drawing">
     <value>150, 21</value>
   </data>
@@ -8312,9 +8114,6 @@
   </data>
   <data name="&gt;&gt;groupBox_ZeppOsPlayer.Type" xml:space="preserve">
     <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>Только при указанном количестве цветов</value>
   </data>
   <data name="uCtrl_EditableTimePointer_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -8338,16 +8137,13 @@
     <value>True</value>
   </data>
   <data name="&gt;&gt;groupBox8.ZOrder" xml:space="preserve">
-    <value>17</value>
+    <value>28</value>
   </data>
   <data name="numericUpDown_CapturePosX.Location" type="System.Drawing.Point, System.Drawing">
     <value>21, 22</value>
   </data>
   <data name="pictureBox_IconBackground.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Center</value>
-  </data>
-  <data name="groupBox1.TabIndex" type="System.Int32, mscorlib">
-    <value>41</value>
   </data>
   <data name="&gt;&gt;panel_WatchfaceElements.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -8414,9 +8210,6 @@
   </data>
   <data name="checkBox_ShowIn12hourFormat.Text" xml:space="preserve">
     <value>По возможности отображать время в 12-часовом формате</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_DoNotning.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <data name="progressBar1.Size" type="System.Drawing.Size, System.Drawing">
     <value>10, 23</value>
@@ -8589,9 +8382,6 @@
   <data name="userCtrl_Set4.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="groupBox7.TabIndex" type="System.Int32, mscorlib">
-    <value>45</value>
-  </data>
   <data name="button_CopyAOD.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -8603,9 +8393,6 @@
   </data>
   <data name="&gt;&gt;textBox_ZeppOsPlayerPath.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="numericUpDown_ARGB_color_count.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="radioButton_1day_fp.Location" type="System.Drawing.Point, System.Drawing">
     <value>266, 6</value>
@@ -8621,9 +8408,6 @@
   </data>
   <data name="&gt;&gt;uCtrl_Compass_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Compass_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;groupBox6.Name" xml:space="preserve">
-    <value>groupBox6</value>
   </data>
   <data name="tabPage_Show_Set.Size" type="System.Drawing.Size, System.Drawing">
     <value>525, 612</value>
@@ -8664,9 +8448,6 @@
   <data name="label_TranslateHelp.Size" type="System.Drawing.Size, System.Drawing">
     <value>207, 104</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_DoNotning.Parent" xml:space="preserve">
-    <value>groupBox6</value>
-  </data>
   <data name="&gt;&gt;checkBox_Shortcuts_Image.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -8675,9 +8456,6 @@
   </data>
   <data name="&gt;&gt;comboBox_Animation_Preview_Speed.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="radioButton_ARGB_color.Size" type="System.Drawing.Size, System.Drawing">
-    <value>240, 17</value>
   </data>
   <data name="&gt;&gt;panel_UC_Weather.Name" xml:space="preserve">
     <value>panel_UC_Weather</value>
@@ -8748,9 +8526,6 @@
   <data name="button_Reset.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>Сохранить оба</value>
-  </data>
   <data name="&gt;&gt;checkBox_AutoSave.Name" xml:space="preserve">
     <value>checkBox_AutoSave</value>
   </data>
@@ -8796,9 +8571,6 @@
   <data name="numericUpDown_AutoSave_Time.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 68</value>
-  </data>
   <data name="checkBox_WidgetsArea.Location" type="System.Drawing.Point, System.Drawing">
     <value>8, 479</value>
   </data>
@@ -8827,7 +8599,7 @@
     <value>827, 409</value>
   </data>
   <data name="numericUpDown_AutoSave_Time.Location" type="System.Drawing.Point, System.Drawing">
-    <value>161, 624</value>
+    <value>161, 328</value>
   </data>
   <data name="comboBox_AddBackground.Location" type="System.Drawing.Point, System.Drawing">
     <value>376, 24</value>
@@ -8919,9 +8691,6 @@
   <data name="&gt;&gt;panel_FilePost.Parent" xml:space="preserve">
     <value>panel_Choosing_FileSharing</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="&gt;&gt;panel_UC_Stress.Name" xml:space="preserve">
     <value>panel_UC_Stress</value>
   </data>
@@ -8976,9 +8745,6 @@
   <data name="&gt;&gt;button_saveQR.Name" xml:space="preserve">
     <value>button_saveQR</value>
   </data>
-  <data name="radioButton_ARGB_forced.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="&gt;&gt;uCtrl_Readiness_Elm.Name" xml:space="preserve">
     <value>uCtrl_Readiness_Elm</value>
   </data>
@@ -9011,9 +8777,6 @@
   </data>
   <data name="pictureBox_ES_site.TabIndex" type="System.Int32, mscorlib">
     <value>37</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>Перейти к получившемуся .zip  файлу</value>
   </data>
   <data name="uCtrl_TopImage_Elm.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
@@ -9093,9 +8856,6 @@
   <data name="progressBar1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>Ничего не предпринимать</value>
-  </data>
   <data name="comboBox_AddTime.Items" xml:space="preserve">
     <value>Время</value>
   </data>
@@ -9116,9 +8876,6 @@
   </data>
   <data name="panel_UC_AnalogTimeCircle.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
   </data>
   <data name="&gt;&gt;radioButton_1day.Name" xml:space="preserve">
     <value>radioButton_1day</value>
@@ -9234,9 +8991,6 @@
   <data name="button_pack_zip.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
-  <data name="&gt;&gt;groupBox6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="checkBox_AllWidgetsInGif.Size" type="System.Drawing.Size, System.Drawing">
     <value>398, 17</value>
   </data>
@@ -9255,9 +9009,6 @@
   <data name="&gt;&gt;uCtrl_Animation_Frame_Opt.ZOrder" xml:space="preserve">
     <value>18</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
   <data name="button_SimulatorSend.Text" xml:space="preserve">
     <value>Отправить</value>
   </data>
@@ -9275,9 +9026,6 @@
   </data>
   <data name="progressBar1.TabIndex" type="System.Int32, mscorlib">
     <value>32</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Download.Name" xml:space="preserve">
-    <value>radioButton_Settings_Open_Download</value>
   </data>
   <data name="&gt;&gt;pictureBox_YouTube_Avoska88.Type" xml:space="preserve">
     <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -9377,7 +9125,7 @@
     <value>Скачать ZeppPlayer</value>
   </data>
   <data name="&gt;&gt;numericUpDown_AutoSave_Time.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>16</value>
   </data>
   <data name="&gt;&gt;checkBox_center_marker.Name" xml:space="preserve">
     <value>checkBox_center_marker</value>
@@ -9469,9 +9217,6 @@
   <data name="checkBox_border.TabIndex" type="System.Int32, mscorlib">
     <value>94</value>
   </data>
-  <data name="&gt;&gt;radioButton_ARGB_forced.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="&gt;&gt;checkBox_Show_Buttons.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
@@ -9493,9 +9238,6 @@
   <data name="uCtrl_VO2Max_Elm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="&gt;&gt;radioButton_ARGB_color.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="radioButtonBitBlt.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -9504,9 +9246,6 @@
   </data>
   <data name="&gt;&gt;userCtrl_Set12.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Set, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>75, 17</value>
   </data>
   <data name="&gt;&gt;button_Add_Images.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -9555,9 +9294,6 @@
   </data>
   <data name="&gt;&gt;pictureBox_IconActivity.Parent" xml:space="preserve">
     <value>groupBox_AddElemets</value>
-  </data>
-  <data name="&gt;&gt;radioButton_ARGB_forced.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="comboBox_ConvertingInput_Model.TabIndex" type="System.Int32, mscorlib">
     <value>42</value>
@@ -9628,9 +9364,6 @@
   <data name="label_donate.TabIndex" type="System.Int32, mscorlib">
     <value>20</value>
   </data>
-  <data name="groupBox5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>400, 95</value>
-  </data>
   <data name="&gt;&gt;numericUpDown_CaptureOffsetX.Name" xml:space="preserve">
     <value>numericUpDown_CaptureOffsetX</value>
   </data>
@@ -9639,9 +9372,6 @@
   </data>
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
     <value>8</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="uCtrl_Pointer_Opt.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -9695,10 +9425,7 @@
     <value>48</value>
   </data>
   <data name="&gt;&gt;comboBox_Language.ZOrder" xml:space="preserve">
-    <value>19</value>
-  </data>
-  <data name="checkBox_Use_ARGB.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
+    <value>30</value>
   </data>
   <data name="&gt;&gt;numericUpDown_CaptureOffsetX.ZOrder" xml:space="preserve">
     <value>21</value>
@@ -9748,9 +9475,6 @@
   <data name="button_JSON.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="radioButton_Settings_Pack_Dialog.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 20</value>
-  </data>
   <data name="uCtrl_Sleep_Elm.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
   </data>
@@ -9795,9 +9519,6 @@
   </data>
   <data name="&gt;&gt;ColumnImage.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewImageColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="uCtrl_DateYear_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -9913,9 +9634,6 @@
   <data name="label_ConvertingHelp02.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
   </data>
-  <data name="&gt;&gt;groupBox4.Name" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
   <data name="label_preview_Y.Size" type="System.Drawing.Size, System.Drawing">
     <value>20, 13</value>
   </data>
@@ -9985,23 +9703,14 @@
   <data name="&gt;&gt;panel_UC_Stress.ZOrder" xml:space="preserve">
     <value>23</value>
   </data>
-  <data name="numericUpDown_ARGB_color_count.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 44</value>
-  </data>
   <data name="&gt;&gt;uCtrl_Steps_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Steps_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="label9.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_Dialog.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="&gt;&gt;textBox_ZeppPlayerPath.Name" xml:space="preserve">
     <value>textBox_ZeppPlayerPath</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_DoNothing.Name" xml:space="preserve">
-    <value>radioButton_Settings_AfterUnpack_DoNothing</value>
   </data>
   <data name="&gt;&gt;uCtrl_JSscript_Elm.Parent" xml:space="preserve">
     <value>panel_UC_JS</value>
@@ -10023,9 +9732,6 @@
   </data>
   <data name="&gt;&gt;uCtrl_Switch_BG_Color_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Switch_BG_Color_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Действие после открытия проекта</value>
   </data>
   <data name="&gt;&gt;uCtrl_Stress_Elm.Parent" xml:space="preserve">
     <value>panel_UC_Stress</value>
@@ -10098,9 +9804,6 @@
   </data>
   <data name="&gt;&gt;uCtrl_Images_Elm.Parent" xml:space="preserve">
     <value>panel_UC_Images</value>
-  </data>
-  <data name="groupBox7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 115</value>
   </data>
   <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
     <value>498, 41</value>
@@ -11527,9 +11230,6 @@
   <data name="&gt;&gt;pictureBox_IconTime.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Download_Your_File.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="button_JsonPreview_Random.TabIndex" type="System.Int32, mscorlib">
     <value>34</value>
   </data>
@@ -11559,12 +11259,6 @@
   </data>
   <data name="&gt;&gt;uCtrl_DigitalTime_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_DigitalTime_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;groupBox1.ZOrder" xml:space="preserve">
-    <value>24</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_Dialog.Parent" xml:space="preserve">
-    <value>groupBox5</value>
   </data>
   <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
     <value>panel_GitHub</value>
@@ -11706,9 +11400,6 @@ The file names for frame animation must be in the format Prefix_X. Prefix is any
   <data name="radioButton_GitHub.Size" type="System.Drawing.Size, System.Drawing">
     <value>58, 17</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_DoNotning.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="panel_UC_AlarmClock.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -11729,9 +11420,6 @@ The file names for frame animation must be in the format Prefix_X. Prefix is any
   </data>
   <data name="button_OpenDir.Size" type="System.Drawing.Size, System.Drawing">
     <value>135, 23</value>
-  </data>
-  <data name="radioButton_ARGB_forced.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
   </data>
   <data name="&gt;&gt;userCtrl_Set7.Parent" xml:space="preserve">
     <value>panel_set</value>
@@ -11921,7 +11609,7 @@ PayPal: sashacx75@gmail.com</value>
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;checkBox_CreateZPK.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>19</value>
   </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>264, 39</value>
@@ -12007,9 +11695,6 @@ PayPal: sashacx75@gmail.com</value>
   <data name="button_CaptureStart.Text" xml:space="preserve">
     <value>Запустить захват</value>
   </data>
-  <data name="radioButton_Settings_Pack_GoToFile.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="uCtrl_Button_Opt.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
@@ -12058,9 +11743,6 @@ PayPal: sashacx75@gmail.com</value>
   <data name="pictureBox_IconAir.Location" type="System.Drawing.Point, System.Drawing">
     <value>182, 56</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Replace.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 68</value>
-  </data>
   <data name="&gt;&gt;dataGridViewTextBoxColumn2.Name" xml:space="preserve">
     <value>dataGridViewTextBoxColumn2</value>
   </data>
@@ -12078,9 +11760,6 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="button_JsonPreview_Write.Size" type="System.Drawing.Size, System.Drawing">
     <value>140, 23</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_Download.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label414.Parent" xml:space="preserve">
     <value>tabPage_About</value>
@@ -12102,9 +11781,6 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="&gt;&gt;pictureBoxQRCode.Parent" xml:space="preserve">
     <value>groupBox_UploadToLitterbox</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="panel_Choosing_FileSharing.TabIndex" type="System.Int32, mscorlib">
     <value>34</value>
@@ -12275,9 +11951,6 @@ Ukrainian - kartoris82</value>
   <data name="panel_UC_EditableElements.TabIndex" type="System.Int32, mscorlib">
     <value>111</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>158, 17</value>
-  </data>
   <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -12350,9 +12023,6 @@ Ukrainian - kartoris82</value>
   <data name="panel_UC_Statuses.TabIndex" type="System.Int32, mscorlib">
     <value>24</value>
   </data>
-  <data name="groupBox4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 480</value>
-  </data>
   <data name="comboBox_ConvertingOutput_Model.Items9" xml:space="preserve">
     <value>390 (GTS 4)</value>
   </data>
@@ -12413,9 +12083,6 @@ Ukrainian - kartoris82</value>
   <data name="radioButton_Litterbox.TabIndex" type="System.Int32, mscorlib">
     <value>28</value>
   </data>
-  <data name="checkBox_Use_ARGB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>264, 17</value>
-  </data>
   <data name="uCtrl_Sleep_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -12455,14 +12122,8 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;tabPage_Edit.Type" xml:space="preserve">
     <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Replace.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="uCtrl_DigitalTime_Elm.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
-  </data>
-  <data name="groupBox7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>400, 95</value>
   </data>
   <data name="comboBox_AddDate.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -12614,9 +12275,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;radioButton_12hours_fp.Parent" xml:space="preserve">
     <value>panel_FilePost</value>
   </data>
-  <data name="&gt;&gt;groupBox5.ZOrder" xml:space="preserve">
-    <value>23</value>
-  </data>
   <data name="uCtrl_AQI_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -12661,9 +12319,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;label6.Parent" xml:space="preserve">
     <value>groupBox_simulator</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Действие после распаковки циферблата</value>
   </data>
   <data name="&gt;&gt;uCtrl_Altimeter_Elm.Parent" xml:space="preserve">
     <value>panel_UC_Altimeter</value>
@@ -12760,9 +12415,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="uCtrl_Text_Widgets_Opt.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 400</value>
-  </data>
-  <data name="&gt;&gt;groupBox1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="radioButton_12hours_fp.Location" type="System.Drawing.Point, System.Drawing">
     <value>186, 6</value>
@@ -12974,12 +12626,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;button_RandomPreview.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;groupBox1.Name" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
-  <data name="&gt;&gt;radioButton_ARGB_color.Name" xml:space="preserve">
-    <value>radioButton_ARGB_color</value>
-  </data>
   <data name="&gt;&gt;radioButton_1hour_fp.Name" xml:space="preserve">
     <value>radioButton_1hour_fp</value>
   </data>
@@ -12988,9 +12634,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Location" type="System.Drawing.Point, System.Drawing">
     <value>427, 388</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Download.ZOrder" xml:space="preserve">
-    <value>4</value>
   </data>
   <data name="uCtrl_TopImage_Elm.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
@@ -13146,7 +12789,7 @@ Ukrainian - kartoris82</value>
     <value>31</value>
   </data>
   <data name="&gt;&gt;textBox_PreviewStates_Path.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>3</value>
   </data>
   <data name="panel_UC_Switch_Background.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -13186,9 +12829,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="uCtrl_Circle_Scale_Opt.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 70</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Dialog.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="uCtrl_Segments_Opt.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -13296,7 +12936,7 @@ Ukrainian - kartoris82</value>
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label355.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>26</value>
   </data>
   <data name="button_JsonPreview_Random.Size" type="System.Drawing.Size, System.Drawing">
     <value>122, 23</value>
@@ -13348,9 +12988,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;pictureBox_Preview.Type" xml:space="preserve">
     <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="groupBox5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 220</value>
   </data>
   <data name="label_filePath.TabIndex" type="System.Int32, mscorlib">
     <value>34</value>
@@ -13460,9 +13097,6 @@ Ukrainian - kartoris82</value>
   <data name="panel_FilePost.TabIndex" type="System.Int32, mscorlib">
     <value>26</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Dialog.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="&gt;&gt;button_Reset.Parent" xml:space="preserve">
     <value>tabPage_Settings</value>
   </data>
@@ -13474,9 +13108,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="label_owner.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 68</value>
   </data>
   <data name="panel_buymeacoffee.TabIndex" type="System.Int32, mscorlib">
     <value>29</value>
@@ -13553,9 +13184,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_VO2Max_Elm.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="radioButton_ARGB_color.Location" type="System.Drawing.Point, System.Drawing">
-    <value>60, 44</value>
-  </data>
   <data name="uCtrl_DisconnectAlert_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -13567,9 +13195,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="tableLayoutPanel_ElemetsWatchFace.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 44</value>
   </data>
   <data name="&gt;&gt;button_ZeppOsPlayerSend.Parent" xml:space="preserve">
     <value>groupBox_ZeppOsPlayer</value>
@@ -13646,17 +13271,11 @@ Ukrainian - kartoris82</value>
   <data name="button_JsonPreview_Read.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="radioButton_Settings_Open_DoNotning.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="numericUpDown_ConvertingOutput_Custom.Size" type="System.Drawing.Size, System.Drawing">
     <value>43, 20</value>
   </data>
   <data name="panel_UC_RepeatingAlert.TabIndex" type="System.Int32, mscorlib">
     <value>114</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 20</value>
   </data>
   <data name="label409.Size" type="System.Drawing.Size, System.Drawing">
     <value>447, 78</value>
@@ -13666,9 +13285,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="pictureBox_Capture.Location" type="System.Drawing.Point, System.Drawing">
     <value>429, 5</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>Предлагать выбор</value>
   </data>
   <data name="&gt;&gt;panel_Litterbox.ZOrder" xml:space="preserve">
     <value>2</value>
@@ -13683,7 +13299,7 @@ Ukrainian - kartoris82</value>
     <value>False</value>
   </data>
   <data name="textBox_PreviewStates_Path.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
+    <value>38</value>
   </data>
   <data name="button_CaptureResumeGif.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -13713,7 +13329,7 @@ Ukrainian - kartoris82</value>
     <value>ControlLibrary.UCtrl_HRV_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;label356.ZOrder" xml:space="preserve">
-    <value>20</value>
+    <value>31</value>
   </data>
   <data name="&gt;&gt;numericUpDown_CaptureHeight.Parent" xml:space="preserve">
     <value>panel_SimulatorCapture</value>
@@ -13729,9 +13345,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;label412.ZOrder" xml:space="preserve">
     <value>14</value>
-  </data>
-  <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>400, 95</value>
   </data>
   <data name="&gt;&gt;panel_UC_TextWidgets.Name" xml:space="preserve">
     <value>panel_UC_TextWidgets</value>
@@ -13762,9 +13375,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;uCtrl_DigitalTime_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_Download.Parent" xml:space="preserve">
-    <value>groupBox5</value>
   </data>
   <data name="panel_UC_PAI.TabIndex" type="System.Int32, mscorlib">
     <value>29</value>
@@ -13982,9 +13592,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;userCtrl_Set5.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Set, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 91</value>
-  </data>
   <data name="linkLabel_ImageToZeppOS.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -14002,9 +13609,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;comboBox_ConvertingInput_Model.Parent" xml:space="preserve">
     <value>groupBox9</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
   </data>
   <data name="&gt;&gt;pictureBox_YouTube_Avoska88.Parent" xml:space="preserve">
     <value>tabPage_About</value>
@@ -14042,9 +13646,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="groupBox4.TabIndex" type="System.Int32, mscorlib">
-    <value>43</value>
-  </data>
   <data name="panel_imageButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>285, 49</value>
   </data>
@@ -14064,7 +13665,7 @@ Ukrainian - kartoris82</value>
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="checkBox_Del_Confirm.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 604</value>
+    <value>3, 308</value>
   </data>
   <data name="&gt;&gt;button_CaptureResumeGif.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -14084,17 +13685,11 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;numericUpDown_CapturePosY.Name" xml:space="preserve">
     <value>numericUpDown_CapturePosY</value>
   </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>120, 17</value>
-  </data>
   <data name="radioButton_1hour.Location" type="System.Drawing.Point, System.Drawing">
     <value>114, 6</value>
   </data>
   <data name="button_RefreshPreview.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>System</value>
-  </data>
-  <data name="radioButton_ARGB_color.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="lblStatus.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -14156,9 +13751,6 @@ Ukrainian - kartoris82</value>
   <data name="comboBox_ConvertingOutput_Model.Items15" xml:space="preserve">
     <value>454 (T-Rex 2)</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
   <data name="panel_Litterbox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -14207,14 +13799,8 @@ Ukrainian - kartoris82</value>
   <data name="button_saveQR.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="radioButton_Settings_Pack_GoToFile.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="panel_UC_Image.TabIndex" type="System.Int32, mscorlib">
     <value>116</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_Download.Name" xml:space="preserve">
-    <value>radioButton_Settings_AfterUnpack_Download</value>
   </data>
   <data name="label19.TabIndex" type="System.Int32, mscorlib">
     <value>34</value>
@@ -14291,9 +13877,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;uCtrl_DisconnectAlert_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Dialog.Name" xml:space="preserve">
-    <value>radioButton_Settings_Unpack_Dialog</value>
-  </data>
   <data name="comboBox_ConvertingOutput_Model.Items6" xml:space="preserve">
     <value>390 (Bip 6)</value>
   </data>
@@ -14347,9 +13930,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;удалитьИзображениеToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_Dialog.Name" xml:space="preserve">
-    <value>radioButton_Settings_Pack_Dialog</value>
   </data>
   <data name="&gt;&gt;uCtrl_Calories_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Calories_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
@@ -14582,9 +14162,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;textBox_GitHub_token.Name" xml:space="preserve">
     <value>textBox_GitHub_token</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_GoToFile.Name" xml:space="preserve">
-    <value>radioButton_Settings_Pack_GoToFile</value>
-  </data>
   <data name="&gt;&gt;radioButton_FilePost.Type" xml:space="preserve">
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -14608,9 +14185,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="radioButton_ScreenIdle.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Конвертировать изображения без потери качества</value>
   </data>
   <data name="&gt;&gt;button_OpenDir.ZOrder" xml:space="preserve">
     <value>0</value>
@@ -14666,9 +14240,6 @@ Ukrainian - kartoris82</value>
   <data name="panel_UC_Animation.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_DoNotning.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="&gt;&gt;uCtrl_Text_Circle_Opt.Name" xml:space="preserve">
     <value>uCtrl_Text_Circle_Opt</value>
   </data>
@@ -14677,9 +14248,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
     <value>3</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="panel_UC_DateWeek.TabIndex" type="System.Int32, mscorlib">
     <value>22</value>
@@ -14714,9 +14282,6 @@ Ukrainian - kartoris82</value>
   <data name="label_FilePost_info_email.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>198, 17</value>
-  </data>
   <data name="&gt;&gt;pictureBoxQRCode.Name" xml:space="preserve">
     <value>pictureBoxQRCode</value>
   </data>
@@ -14725,9 +14290,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="panel_Switch_BG_Color.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_Dialog.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="checkBox_ZeppPlayerCapture.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -14819,9 +14381,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;radioButton_ScreenNormal.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="radioButton_Settings_Open_DoNotning.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
   <data name="groupBox_UploadToLitterbox.Text" xml:space="preserve">
     <value>Выгрузить на сайт</value>
   </data>
@@ -14900,9 +14459,6 @@ Ukrainian - kartoris82</value>
   <data name="checkBox_ZeppOsPlayerCapture.Size" type="System.Drawing.Size, System.Drawing">
     <value>151, 17</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Replace.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="&gt;&gt;dataGridView_ImagesList.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -14968,9 +14524,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;panel_SimulatorCapture.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 20</value>
   </data>
   <data name="panel_projectButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>285, 77</value>
@@ -15054,7 +14607,7 @@ Ukrainian - kartoris82</value>
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;button_createZAB.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>13</value>
   </data>
   <data name="&gt;&gt;panel_UC_Sunrise.Parent" xml:space="preserve">
     <value>tableLayoutPanel_ElemetsWatchFace</value>
@@ -15106,9 +14659,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;uCtrl_RepeatingAlert_Elm.Parent" xml:space="preserve">
     <value>panel_UC_RepeatingAlert</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Replace.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="pictureBox_YouTube_Avoska88.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -15198,7 +14748,7 @@ Ukrainian - kartoris82</value>
     <value>515, 40</value>
   </data>
   <data name="button_PreviewStates_PathGet.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
+    <value>39</value>
   </data>
   <data name="comboBox_AddSystem.Size" type="System.Drawing.Size, System.Drawing">
     <value>130, 21</value>
@@ -15239,9 +14789,6 @@ Ukrainian - kartoris82</value>
   <data name="button_New_Project.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 5</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_DoNotning.Parent" xml:space="preserve">
-    <value>groupBox7</value>
-  </data>
   <data name="uCtrl_Sleep_Elm.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
@@ -15256,9 +14803,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="label_token.Size" type="System.Drawing.Size, System.Drawing">
     <value>38, 13</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Dialog.Parent" xml:space="preserve">
-    <value>groupBox6</value>
   </data>
   <data name="&gt;&gt;comboBox_AddSystem.Parent" xml:space="preserve">
     <value>groupBox_AddElemets</value>
@@ -15299,12 +14843,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;uCtrl_AQI_Elm.Parent" xml:space="preserve">
     <value>panel_UC_AQI</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_Download.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Save.Parent" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
     <value>Подсвечивать полную шкалу для кругового и линейного прогресса</value>
   </data>
@@ -15316,9 +14854,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="checkBox_center_marker.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Replace.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="userCtrl_Set5.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 92</value>
@@ -15389,9 +14924,6 @@ Ukrainian - kartoris82</value>
   <data name="linkLabel_TBUI.Location" type="System.Drawing.Point, System.Drawing">
     <value>235, 210</value>
   </data>
-  <data name="&gt;&gt;groupBox6.Parent" xml:space="preserve">
-    <value>tabPage_Settings</value>
-  </data>
   <data name="comboBox_ConvertingOutput_Model.Items4" xml:space="preserve">
     <value>360 (Active Edge)</value>
   </data>
@@ -15402,16 +14934,13 @@ Ukrainian - kartoris82</value>
     <value>radioButton_12hours_fp</value>
   </data>
   <data name="&gt;&gt;checkBox_DevelopmentMode.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>14</value>
   </data>
   <data name="&gt;&gt;checkBox_GitHub_AskConfirmation.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="uCtrl_EditableElements_Opt.Size" type="System.Drawing.Size, System.Drawing">
     <value>258, 10</value>
-  </data>
-  <data name="&gt;&gt;groupBox6.ZOrder" xml:space="preserve">
-    <value>22</value>
   </data>
   <data name="pictureBox_IconBackground.Size" type="System.Drawing.Size, System.Drawing">
     <value>16, 16</value>
@@ -15482,9 +15011,6 @@ Ukrainian - kartoris82</value>
   <data name="panel_UC_DisconnectAlert.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 102</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Save.Name" xml:space="preserve">
-    <value>radioButton_Settings_Unpack_Save</value>
-  </data>
   <data name="panel1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Left</value>
   </data>
@@ -15508,9 +15034,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;panel_UC_Wind.Parent" xml:space="preserve">
     <value>tableLayoutPanel_ElemetsWatchFace</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>Предлагать выбор</value>
   </data>
   <data name="uCtrl_Distance_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -15620,9 +15143,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;panel_UC_VO2Max.Name" xml:space="preserve">
     <value>panel_UC_VO2Max</value>
   </data>
-  <data name="numericUpDown_ARGB_color_count.Size" type="System.Drawing.Size, System.Drawing">
-    <value>47, 20</value>
-  </data>
   <data name="&gt;&gt;panel_UC_Background.Parent" xml:space="preserve">
     <value>tableLayoutPanel_ElemetsWatchFace</value>
   </data>
@@ -15653,29 +15173,17 @@ Ukrainian - kartoris82</value>
   <data name="label_TranslateHelp.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="radioButton_Settings_Open_Dialog.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="comboBox_Language.Items3" xml:space="preserve">
     <value>English</value>
   </data>
-  <data name="checkBox_Use_ARGB.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="&gt;&gt;label413.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>Ничего не предпринимать</value>
   </data>
   <data name="button_JsonPreview_Write.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
   </data>
   <data name="&gt;&gt;panel_UC_DigitalTime_v2.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>120, 17</value>
   </data>
   <data name="&gt;&gt;panel_UC_Image.Name" xml:space="preserve">
     <value>panel_UC_Image</value>
@@ -15709,12 +15217,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="uCtrl_SleepChart_Opt.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 385</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Pack_GoToFile.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="panel_UC_Distance.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
@@ -15754,9 +15256,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="uCtrl_Text_Weather_Opt.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
   </data>
   <data name="&gt;&gt;checkBox_Buttons_In_Gif.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -15818,9 +15317,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;label408.Name" xml:space="preserve">
     <value>label408</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Download_Your_File.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;richTextBox_Tips.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -15843,7 +15339,7 @@ Ukrainian - kartoris82</value>
     <value>4, 4, 4, 4</value>
   </data>
   <data name="&gt;&gt;groupBox2.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>25</value>
   </data>
   <data name="&gt;&gt;userCtrl_Set7.ZOrder" xml:space="preserve">
     <value>5</value>
@@ -16043,9 +15539,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;uCtrl_SpO2_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_SpO2_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_Dialog.Name" xml:space="preserve">
-    <value>radioButton_Settings_AfterUnpack_Dialog</value>
-  </data>
   <data name="label12.Text" xml:space="preserve">
     <value>Высота:</value>
   </data>
@@ -16061,9 +15554,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;groupBox_UploadToLitterbox.Type" xml:space="preserve">
     <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="button_New_Project.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Bottom</value>
   </data>
@@ -16078,9 +15568,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="groupBox3.Text" xml:space="preserve">
     <value>Тип выделения кнопок</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
   </data>
   <data name="panel_UC_Compass.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
@@ -16151,17 +15638,8 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;numericUpDown_CaptureOffsetY.Type" xml:space="preserve">
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Save.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>314, 17</value>
-  </data>
   <data name="panel_UC_Stand.TabIndex" type="System.Int32, mscorlib">
     <value>32</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="&gt;&gt;button_ZeppPlayerBrowse.Name" xml:space="preserve">
     <value>button_ZeppPlayerBrowse</value>
@@ -16256,9 +15734,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_Weather_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
-  <data name="&gt;&gt;radioButton_ARGB_forced.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
   <data name="panel_UC_DigitalTime_v2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
   </data>
@@ -16276,9 +15751,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="panel_UC_Wind.TabIndex" type="System.Int32, mscorlib">
     <value>41</value>
-  </data>
-  <data name="radioButton_ARGB_color.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="uCtrl_Switch_BG_Color_Opt.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -16306,9 +15778,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="panel_UC_Images.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 1802</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>99, 17</value>
   </data>
   <data name="&gt;&gt;uCtrl_SleepChart_Opt.Name" xml:space="preserve">
     <value>uCtrl_SleepChart_Opt</value>
@@ -16370,11 +15839,8 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;uCtrl_AnalogTimeCircle_Elm.Parent" xml:space="preserve">
     <value>panel_UC_AnalogTimeCircle</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Dialog.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;label_AutoSave.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>15</value>
   </data>
   <data name="panel_UC_HRV.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
@@ -16387,9 +15853,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="button_Converting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>System</value>
-  </data>
-  <data name="&gt;&gt;numericUpDown_ARGB_color_count.Name" xml:space="preserve">
-    <value>numericUpDown_ARGB_color_count</value>
   </data>
   <data name="comboBox_AddBackground.Items" xml:space="preserve">
     <value>Фон</value>
@@ -16594,7 +16057,7 @@ Ukrainian - kartoris82</value>
     <value>0, 442</value>
   </data>
   <data name="&gt;&gt;numericUpDown_Gif_Speed.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>23</value>
   </data>
   <data name="button_saveQR.Text" xml:space="preserve">
     <value>Сохранить QR-код</value>
@@ -16637,9 +16100,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;label406.Parent" xml:space="preserve">
     <value>tabPage_About</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Save.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="&gt;&gt;tabPage_Edit_Elements.Parent" xml:space="preserve">
     <value>tabControl_Edit_SetShow</value>
@@ -16702,9 +16162,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_JSscript_Elm.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_Dialog.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 5</value>
   </data>
@@ -16715,9 +16172,6 @@ Ukrainian - kartoris82</value>
     <value>Скорость анимации при предпросмотре анимации
 (большая скорость - плавней анимация, 
 больше нагрузка на систему)</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>Ничего не предпринимать</value>
   </data>
   <data name="panel_UC_HRV.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 1666</value>
@@ -16734,9 +16188,6 @@ Ukrainian - kartoris82</value>
   <data name="panel_UC_VO2Max.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 1496</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>Заменить</value>
-  </data>
   <data name="&gt;&gt;textBox_GitHub_owner.Name" xml:space="preserve">
     <value>textBox_GitHub_owner</value>
   </data>
@@ -16745,9 +16196,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="textBox_ZeppOsPlayerPath.TabIndex" type="System.Int32, mscorlib">
     <value>37</value>
-  </data>
-  <data name="radioButton_ARGB_color.MaximumSize" type="System.Drawing.Size, System.Drawing">
-    <value>315, 0</value>
   </data>
   <data name="uCtrl_DateYear_Elm.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
@@ -16824,9 +16272,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_Sunrise_Elm.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>Загрузить распакованный проект</value>
-  </data>
   <data name="uCtrl_Background_Elm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -16846,7 +16291,7 @@ Ukrainian - kartoris82</value>
     <value>0, 0, 0, 0</value>
   </data>
   <data name="label_AutoSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>214, 628</value>
+    <value>214, 332</value>
   </data>
   <data name="uCtrl_Altimeter_Elm.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -16908,9 +16353,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;button_WatchSkin_PathGet.Name" xml:space="preserve">
     <value>button_WatchSkin_PathGet</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_AfterUnpack_DoNothing.Parent" xml:space="preserve">
-    <value>groupBox5</value>
-  </data>
   <data name="panel_UC_Weather.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
   </data>
@@ -16935,9 +16377,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_RepeatingAlert_Opt.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
   <data name="&gt;&gt;panel_Litterbox.Name" xml:space="preserve">
     <value>panel_Litterbox</value>
   </data>
@@ -16954,7 +16393,7 @@ Ukrainian - kartoris82</value>
     <value>False</value>
   </data>
   <data name="&gt;&gt;checkBox_AllWidgetsInGif.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>24</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>*** Для моделей GTS серии из за разного соотношения сторон и разного скругления углов полноценное масштабирование не возможно, часть изображения снизу и по углам может быть обрезана.</value>
@@ -17061,9 +16500,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;label1.Name" xml:space="preserve">
     <value>label1</value>
   </data>
-  <data name="groupBox6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 325</value>
-  </data>
   <data name="uCtrl_AnalogTimeCircle_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -17081,9 +16517,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="uCtrl_ButtonOne_Opt.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.Parent" xml:space="preserve">
-    <value>tabPage_Settings</value>
   </data>
   <data name="pictureBox2.TabIndex" type="System.Int32, mscorlib">
     <value>21</value>
@@ -17113,7 +16546,7 @@ Ukrainian - kartoris82</value>
     <value>27</value>
   </data>
   <data name="&gt;&gt;checkBox_ShowIn12hourFormat.ZOrder" xml:space="preserve">
-    <value>16</value>
+    <value>27</value>
   </data>
   <data name="uCtrl_VO2Max_Elm.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
@@ -17190,9 +16623,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;checkBox_Shortcuts_Area.Name" xml:space="preserve">
     <value>checkBox_Shortcuts_Area</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 20</value>
-  </data>
   <data name="linkLabel_ZeppPlayer.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -17228,9 +16658,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;uCtrl_Button_Opt.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Button_Opt, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;checkBox_Use_ARGB.Name" xml:space="preserve">
-    <value>checkBox_Use_ARGB</value>
   </data>
   <data name="uCtrl_Pointer_Opt.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -17459,9 +16886,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_Statuses_Elm.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
-  <data name="&gt;&gt;radioButton_Settings_Open_Download.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="linkLabel_ImageToZeppOS.TabIndex" type="System.Int32, mscorlib">
     <value>23</value>
   </data>
@@ -17528,9 +16952,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_DateYear_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="radioButton_Settings_Pack_Dialog.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="uCtrl_JSscript_Elm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -17570,9 +16991,6 @@ Ukrainian - kartoris82</value>
   <data name="userCtrl_Set11.Size" type="System.Drawing.Size, System.Drawing">
     <value>519, 23</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 68</value>
-  </data>
   <data name="&gt;&gt;uCtrl_Steps_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -17596,9 +17014,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;userCtrl_Set4.Name" xml:space="preserve">
     <value>userCtrl_Set4</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>215, 17</value>
   </data>
   <data name="&gt;&gt;panel_UC_Compass.Name" xml:space="preserve">
     <value>panel_UC_Compass</value>
@@ -17640,7 +17055,7 @@ Ukrainian - kartoris82</value>
     <value>ControlLibrary.UCtrl_JS_script_Opt, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;groupBox3.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>20</value>
   </data>
   <data name="groupBox_AddElemets.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -17665,12 +17080,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;uCtrl_Compass_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>120, 17</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Settings_Unpack_Dialog.Parent" xml:space="preserve">
-    <value>groupBox1</value>
   </data>
   <data name="comboBox_AddAir.Items1" xml:space="preserve">
     <value>Погода</value>
@@ -17700,7 +17109,7 @@ Ukrainian - kartoris82</value>
     <value>panel_UC_EditableTimePointer</value>
   </data>
   <data name="&gt;&gt;checkBox_SendSystemInfo.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>12</value>
   </data>
   <data name="label483.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -18705,7 +18114,7 @@ Ukrainian - kartoris82</value>
     <value>panel_UC_TrainingLoad</value>
   </data>
   <data name="&gt;&gt;checkBox_Del_Confirm.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>18</value>
   </data>
   <data name="&gt;&gt;uCtrl_AnalogTimeCircle_Elm.Name" xml:space="preserve">
     <value>uCtrl_AnalogTimeCircle_Elm</value>
@@ -18974,9 +18383,6 @@ Ukrainian - kartoris82</value>
   <data name="panel_UC_Floor.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="radioButton_Settings_Pack_Dialog.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="&gt;&gt;uCtrl_Statuses_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -18994,9 +18400,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;panel_imageButton.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>Принудительно использовать формат ARGB</value>
   </data>
   <data name="&gt;&gt;uCtrl_EditableElements_Opt.Name" xml:space="preserve">
     <value>uCtrl_EditableElements_Opt</value>
@@ -19018,7 +18421,7 @@ Ukrainian - kartoris82</value>
     <value>tableLayoutPanel_ElemetsWatchFace</value>
   </data>
   <data name="button_createZAB.Location" type="System.Drawing.Point, System.Drawing">
-    <value>253, 577</value>
+    <value>253, 281</value>
   </data>
   <data name="&gt;&gt;button_SaveAs.Name" xml:space="preserve">
     <value>button_SaveAs</value>
@@ -19077,9 +18480,6 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_Background_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="&gt;&gt;radioButton_ARGB_color.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="&gt;&gt;comboBox_AddAir.ZOrder" xml:space="preserve">
     <value>8</value>
   </data>
@@ -19123,7 +18523,7 @@ Ukrainian - kartoris82</value>
     <value>tabPage_Settings</value>
   </data>
   <data name="&gt;&gt;label483.ZOrder" xml:space="preserve">
-    <value>25</value>
+    <value>32</value>
   </data>
   <data name="checkBox_Show_Shortcuts.Location" type="System.Drawing.Point, System.Drawing">
     <value>5, 461</value>
@@ -19142,9 +18542,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;uCtrl_Heart_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="groupBox1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>400, 95</value>
   </data>
   <data name="btnUploadToLitterbox.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -19183,7 +18580,7 @@ Ukrainian - kartoris82</value>
     <value>True</value>
   </data>
   <data name="&gt;&gt;checkBox_JsonWarnings.ZOrder" xml:space="preserve">
-    <value>18</value>
+    <value>29</value>
   </data>
   <data name="&gt;&gt;uCtrl_AQI_Elm.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_AQI_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
@@ -19203,17 +18600,11 @@ Ukrainian - kartoris82</value>
   <data name="label406.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
   </data>
-  <data name="radioButton_Settings_Open_Download.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 44</value>
-  </data>
   <data name="userCtrl_Set12.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
   <data name="&gt;&gt;button_ZeppPlayerSend.Name" xml:space="preserve">
     <value>button_ZeppPlayerSend</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>Загрузить выбранный Preview.States</value>
   </data>
   <data name="label21.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -19263,9 +18654,6 @@ Ukrainian - kartoris82</value>
   <data name="tabPage_Settings.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
   </data>
-  <data name="&gt;&gt;checkBox_Use_ARGB.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="uCtrl_DateMonth_Elm.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
@@ -19310,9 +18698,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;lblStatus.Name" xml:space="preserve">
     <value>lblStatus</value>
-  </data>
-  <data name="&gt;&gt;groupBox1.Parent" xml:space="preserve">
-    <value>tabPage_Settings</value>
   </data>
   <data name="radioButton_1hour_fp.Text" xml:space="preserve">
     <value>1 час</value>
@@ -19377,9 +18762,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;panel_SimulatorCapture.Name" xml:space="preserve">
     <value>panel_SimulatorCapture</value>
   </data>
-  <data name="radioButton_ARGB_color.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
   <data name="button_Reset.Size" type="System.Drawing.Size, System.Drawing">
     <value>113, 23</value>
   </data>
@@ -19397,9 +18779,6 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="&gt;&gt;pictureBox_IconSystem.Parent" xml:space="preserve">
     <value>groupBox_AddElemets</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
   </data>
   <data name="panel_UC_Humidity.TabIndex" type="System.Int32, mscorlib">
     <value>36</value>
@@ -19482,9 +18861,6 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;uCtrl_Humidity_Elm.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>Предлагать выбор</value>
-  </data>
   <data name="label355.Text" xml:space="preserve">
     <value>Скорость анимации gif файла, с:</value>
   </data>
@@ -19500,26 +18876,17 @@ Ukrainian - kartoris82</value>
   <data name="button_SaveGIF.TabIndex" type="System.Int32, mscorlib">
     <value>90</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="panel_UC_Calories.TabIndex" type="System.Int32, mscorlib">
     <value>28</value>
-  </data>
-  <data name="&gt;&gt;numericUpDown_ARGB_color_count.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="uCtrl_Switch_BG_Color_Opt.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
   <data name="&gt;&gt;checkBox_AutoSave.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>17</value>
   </data>
   <data name="&gt;&gt;uCtrl_Circle_Scale_Opt.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Circle_Scale_Opt, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>Предлагать выбор</value>
   </data>
   <data name="uCtrl_EditableTimePointer_Elm.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -19578,4 +18945,295 @@ Ukrainian - kartoris82</value>
   <metadata name="dataGridViewImageColumn2.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>Действие при совпадении имен распаковываемых циферблатов</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>Предлагать выбор</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>Сохранить оба</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>Действие после создания циферблата</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>Предлагать выбор</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>Перейти к получившемуся .zip  файлу</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>Ничего не предпринимать</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>Действие после распаковки циферблата</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>Предлагать выбор</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>Загрузить распакованный проект</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>Ничего не предпринимать</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>Действие после открытия проекта</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>Предлагать выбор</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>Загрузить Preview.States из папки проекта (при наличии)</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>Ничего не предпринимать</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>Загрузить выбранный Preview.States</value>
+  </data>
+  <data name="label_Palette_Dither.Text" xml:space="preserve">
+    <value>Формат изображений при создании циферблата</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items" xml:space="preserve">
+    <value>Палитра, дизеринг Riemersma</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items1" xml:space="preserve">
+    <value>Палитра без дизеринга (плохо подходит для градиентов)</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items2" xml:space="preserve">
+    <value>Палитра, дизеринг Флойда-Стейнберга</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
+    <value>ARGB (без потери качества, файлы больше)</value>
+  </data>
+  <data name="label_Settings_Unpack.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 10</value>
+  </data>
+  <data name="label_Settings_Unpack.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label_Settings_Unpack.Size" type="System.Drawing.Size, System.Drawing">
+    <value>336, 13</value>
+  </data>
+  <data name="label_Settings_Unpack.TabIndex" type="System.Int32, mscorlib">
+    <value>30</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Unpack.Name" xml:space="preserve">
+    <value>label_Settings_Unpack</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Unpack.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Unpack.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Unpack.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 27</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Size" type="System.Drawing.Size, System.Drawing">
+    <value>396, 21</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.TabIndex" type="System.Int32, mscorlib">
+    <value>31</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Unpack.Name" xml:space="preserve">
+    <value>comboBox_Settings_Unpack</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Unpack.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Unpack.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Unpack.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="label_Settings_Pack.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 58</value>
+  </data>
+  <data name="label_Settings_Pack.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label_Settings_Pack.Size" type="System.Drawing.Size, System.Drawing">
+    <value>202, 13</value>
+  </data>
+  <data name="label_Settings_Pack.TabIndex" type="System.Int32, mscorlib">
+    <value>32</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Pack.Name" xml:space="preserve">
+    <value>label_Settings_Pack</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Pack.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Pack.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Pack.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 75</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Size" type="System.Drawing.Size, System.Drawing">
+    <value>396, 21</value>
+  </data>
+  <data name="comboBox_Settings_Pack.TabIndex" type="System.Int32, mscorlib">
+    <value>33</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Pack.Name" xml:space="preserve">
+    <value>comboBox_Settings_Pack</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Pack.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Pack.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Pack.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 106</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Size" type="System.Drawing.Size, System.Drawing">
+    <value>214, 13</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.TabIndex" type="System.Int32, mscorlib">
+    <value>34</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_AfterUnpack.Name" xml:space="preserve">
+    <value>label_Settings_AfterUnpack</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_AfterUnpack.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_AfterUnpack.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_AfterUnpack.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 123</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Size" type="System.Drawing.Size, System.Drawing">
+    <value>396, 21</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.TabIndex" type="System.Int32, mscorlib">
+    <value>35</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_AfterUnpack.Name" xml:space="preserve">
+    <value>comboBox_Settings_AfterUnpack</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_AfterUnpack.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_AfterUnpack.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_AfterUnpack.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="label_Settings_Open.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 154</value>
+  </data>
+  <data name="label_Settings_Open.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label_Settings_Open.Size" type="System.Drawing.Size, System.Drawing">
+    <value>181, 13</value>
+  </data>
+  <data name="label_Settings_Open.TabIndex" type="System.Int32, mscorlib">
+    <value>36</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Open.Name" xml:space="preserve">
+    <value>label_Settings_Open</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Open.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Open.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;label_Settings_Open.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="comboBox_Settings_Open.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 171</value>
+  </data>
+  <data name="comboBox_Settings_Open.Size" type="System.Drawing.Size, System.Drawing">
+    <value>396, 21</value>
+  </data>
+  <data name="comboBox_Settings_Open.TabIndex" type="System.Int32, mscorlib">
+    <value>37</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Open.Name" xml:space="preserve">
+    <value>comboBox_Settings_Open</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Open.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Open.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Settings_Open.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="label_Palette_Dither.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 232</value>
+  </data>
+  <data name="label_Palette_Dither.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label_Palette_Dither.Size" type="System.Drawing.Size, System.Drawing">
+    <value>251, 13</value>
+  </data>
+  <data name="label_Palette_Dither.TabIndex" type="System.Int32, mscorlib">
+    <value>40</value>
+  </data>
+  <data name="&gt;&gt;label_Palette_Dither.Name" xml:space="preserve">
+    <value>label_Palette_Dither</value>
+  </data>
+  <data name="&gt;&gt;label_Palette_Dither.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_Palette_Dither.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;label_Palette_Dither.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 249</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Size" type="System.Drawing.Size, System.Drawing">
+    <value>396, 21</value>
+  </data>
+  <data name="comboBox_Palette_Dither.TabIndex" type="System.Int32, mscorlib">
+    <value>41</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Palette_Dither.Name" xml:space="preserve">
+    <value>comboBox_Palette_Dither</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Palette_Dither.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Palette_Dither.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;comboBox_Palette_Dither.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
 </root>

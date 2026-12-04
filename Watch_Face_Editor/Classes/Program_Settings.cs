@@ -54,6 +54,8 @@ namespace Watch_Face_Editor
         public bool ARGB_encoding_color = false;
         public bool ARGB_encoding_forced = true;
         public int ARGB_encoding_color_count = 255;
+        // dithering when converting images to a 256-color palette: "Riemersma" (default), "None" or "FloydSteinberg"
+        public string Palette_Dither = "Riemersma";
 
         public float Scale = 1f;
         public float Gif_Speed = 1f;

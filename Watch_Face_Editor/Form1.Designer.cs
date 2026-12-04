@@ -383,11 +383,6 @@ namespace Watch_Face_Editor
             this.checkBox_AutoSave = new System.Windows.Forms.CheckBox();
             this.checkBox_Del_Confirm = new System.Windows.Forms.CheckBox();
             this.checkBox_CreateZPK = new System.Windows.Forms.CheckBox();
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.numericUpDown_ARGB_color_count = new System.Windows.Forms.NumericUpDown();
-            this.checkBox_Use_ARGB = new System.Windows.Forms.CheckBox();
-            this.radioButton_ARGB_forced = new System.Windows.Forms.RadioButton();
-            this.radioButton_ARGB_color = new System.Windows.Forms.RadioButton();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.button_SavePNG_button = new System.Windows.Forms.Button();
             this.checkBox_Buttons_In_Gif = new System.Windows.Forms.CheckBox();
@@ -412,25 +407,18 @@ namespace Watch_Face_Editor
             this.checkBox_JsonWarnings = new System.Windows.Forms.CheckBox();
             this.comboBox_Language = new System.Windows.Forms.ComboBox();
             this.label356 = new System.Windows.Forms.Label();
-            this.groupBox7 = new System.Windows.Forms.GroupBox();
-            this.radioButton_Settings_Pack_DoNotning = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_Pack_GoToFile = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_Pack_Dialog = new System.Windows.Forms.RadioButton();
-            this.groupBox6 = new System.Windows.Forms.GroupBox();
-            this.button_PreviewStates_PathGet = new System.Windows.Forms.Button();
+            this.label_Settings_Unpack = new System.Windows.Forms.Label();
+            this.comboBox_Settings_Unpack = new System.Windows.Forms.ComboBox();
+            this.label_Settings_Pack = new System.Windows.Forms.Label();
+            this.comboBox_Settings_Pack = new System.Windows.Forms.ComboBox();
+            this.label_Settings_AfterUnpack = new System.Windows.Forms.Label();
+            this.comboBox_Settings_AfterUnpack = new System.Windows.Forms.ComboBox();
+            this.label_Settings_Open = new System.Windows.Forms.Label();
+            this.comboBox_Settings_Open = new System.Windows.Forms.ComboBox();
             this.textBox_PreviewStates_Path = new System.Windows.Forms.TextBox();
-            this.radioButton_Settings_Open_Download_Your_File = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_Open_DoNotning = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_Open_Download = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_Open_Dialog = new System.Windows.Forms.RadioButton();
-            this.groupBox5 = new System.Windows.Forms.GroupBox();
-            this.radioButton_Settings_AfterUnpack_DoNothing = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_AfterUnpack_Download = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_AfterUnpack_Dialog = new System.Windows.Forms.RadioButton();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.radioButton_Settings_Unpack_Replace = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_Unpack_Save = new System.Windows.Forms.RadioButton();
-            this.radioButton_Settings_Unpack_Dialog = new System.Windows.Forms.RadioButton();
+            this.button_PreviewStates_PathGet = new System.Windows.Forms.Button();
+            this.label_Palette_Dither = new System.Windows.Forms.Label();
+            this.comboBox_Palette_Dither = new System.Windows.Forms.ComboBox();
             this.label483 = new System.Windows.Forms.Label();
             this.tabPage_Tips = new System.Windows.Forms.TabPage();
             this.richTextBox_Tips = new System.Windows.Forms.RichTextBox();
@@ -597,16 +585,10 @@ namespace Watch_Face_Editor
             this.panel_Litterbox.SuspendLayout();
             this.tabPage_Settings.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_AutoSave_Time)).BeginInit();
-            this.groupBox4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_ARGB_color_count)).BeginInit();
             this.groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_Gif_Speed)).BeginInit();
             this.groupBox2.SuspendLayout();
             this.groupBox8.SuspendLayout();
-            this.groupBox7.SuspendLayout();
-            this.groupBox6.SuspendLayout();
-            this.groupBox5.SuspendLayout();
-            this.groupBox1.SuspendLayout();
             this.tabPage_Tips.SuspendLayout();
             this.tabPage_About.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_ES_site)).BeginInit();
@@ -3900,6 +3882,18 @@ namespace Watch_Face_Editor
             // tabPage_Settings
             // 
             resources.ApplyResources(this.tabPage_Settings, "tabPage_Settings");
+            this.tabPage_Settings.Controls.Add(this.comboBox_Palette_Dither);
+            this.tabPage_Settings.Controls.Add(this.label_Palette_Dither);
+            this.tabPage_Settings.Controls.Add(this.button_PreviewStates_PathGet);
+            this.tabPage_Settings.Controls.Add(this.textBox_PreviewStates_Path);
+            this.tabPage_Settings.Controls.Add(this.comboBox_Settings_Open);
+            this.tabPage_Settings.Controls.Add(this.label_Settings_Open);
+            this.tabPage_Settings.Controls.Add(this.comboBox_Settings_AfterUnpack);
+            this.tabPage_Settings.Controls.Add(this.label_Settings_AfterUnpack);
+            this.tabPage_Settings.Controls.Add(this.comboBox_Settings_Pack);
+            this.tabPage_Settings.Controls.Add(this.label_Settings_Pack);
+            this.tabPage_Settings.Controls.Add(this.comboBox_Settings_Unpack);
+            this.tabPage_Settings.Controls.Add(this.label_Settings_Unpack);
             this.tabPage_Settings.Controls.Add(this.checkBox_SendSystemInfo);
             this.tabPage_Settings.Controls.Add(this.button_createZAB);
             this.tabPage_Settings.Controls.Add(this.checkBox_DevelopmentMode);
@@ -3908,7 +3902,6 @@ namespace Watch_Face_Editor
             this.tabPage_Settings.Controls.Add(this.checkBox_AutoSave);
             this.tabPage_Settings.Controls.Add(this.checkBox_Del_Confirm);
             this.tabPage_Settings.Controls.Add(this.checkBox_CreateZPK);
-            this.tabPage_Settings.Controls.Add(this.groupBox4);
             this.tabPage_Settings.Controls.Add(this.groupBox3);
             this.tabPage_Settings.Controls.Add(this.comboBox_Animation_Preview_Speed);
             this.tabPage_Settings.Controls.Add(this.button_Reset);
@@ -3921,12 +3914,107 @@ namespace Watch_Face_Editor
             this.tabPage_Settings.Controls.Add(this.checkBox_JsonWarnings);
             this.tabPage_Settings.Controls.Add(this.comboBox_Language);
             this.tabPage_Settings.Controls.Add(this.label356);
-            this.tabPage_Settings.Controls.Add(this.groupBox7);
-            this.tabPage_Settings.Controls.Add(this.groupBox6);
-            this.tabPage_Settings.Controls.Add(this.groupBox5);
-            this.tabPage_Settings.Controls.Add(this.groupBox1);
             this.tabPage_Settings.Controls.Add(this.label483);
             this.tabPage_Settings.Name = "tabPage_Settings";
+            // 
+            // comboBox_Palette_Dither
+            // 
+            resources.ApplyResources(this.comboBox_Palette_Dither, "comboBox_Palette_Dither");
+            this.comboBox_Palette_Dither.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox_Palette_Dither.FormattingEnabled = true;
+            this.comboBox_Palette_Dither.Items.AddRange(new object[] {
+            resources.GetString("comboBox_Palette_Dither.Items"),
+            resources.GetString("comboBox_Palette_Dither.Items1"),
+            resources.GetString("comboBox_Palette_Dither.Items2"),
+            resources.GetString("comboBox_Palette_Dither.Items3")});
+            this.comboBox_Palette_Dither.Name = "comboBox_Palette_Dither";
+            this.comboBox_Palette_Dither.SelectedIndexChanged += new System.EventHandler(this.comboBox_Palette_Dither_SelectedIndexChanged);
+            // 
+            // label_Palette_Dither
+            // 
+            resources.ApplyResources(this.label_Palette_Dither, "label_Palette_Dither");
+            this.label_Palette_Dither.Name = "label_Palette_Dither";
+            // 
+            // button_PreviewStates_PathGet
+            // 
+            resources.ApplyResources(this.button_PreviewStates_PathGet, "button_PreviewStates_PathGet");
+            this.button_PreviewStates_PathGet.Name = "button_PreviewStates_PathGet";
+            this.button_PreviewStates_PathGet.UseVisualStyleBackColor = true;
+            this.button_PreviewStates_PathGet.Click += new System.EventHandler(this.button_PreviewStates_PathGet_Click);
+            // 
+            // textBox_PreviewStates_Path
+            // 
+            resources.ApplyResources(this.textBox_PreviewStates_Path, "textBox_PreviewStates_Path");
+            this.textBox_PreviewStates_Path.Name = "textBox_PreviewStates_Path";
+            // 
+            // comboBox_Settings_Open
+            // 
+            resources.ApplyResources(this.comboBox_Settings_Open, "comboBox_Settings_Open");
+            this.comboBox_Settings_Open.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox_Settings_Open.FormattingEnabled = true;
+            this.comboBox_Settings_Open.Items.AddRange(new object[] {
+            resources.GetString("comboBox_Settings_Open.Items"),
+            resources.GetString("comboBox_Settings_Open.Items1"),
+            resources.GetString("comboBox_Settings_Open.Items2"),
+            resources.GetString("comboBox_Settings_Open.Items3")});
+            this.comboBox_Settings_Open.Name = "comboBox_Settings_Open";
+            this.comboBox_Settings_Open.SelectedIndexChanged += new System.EventHandler(this.comboBox_Settings_Open_SelectedIndexChanged);
+            // 
+            // label_Settings_Open
+            // 
+            resources.ApplyResources(this.label_Settings_Open, "label_Settings_Open");
+            this.label_Settings_Open.Name = "label_Settings_Open";
+            // 
+            // comboBox_Settings_AfterUnpack
+            // 
+            resources.ApplyResources(this.comboBox_Settings_AfterUnpack, "comboBox_Settings_AfterUnpack");
+            this.comboBox_Settings_AfterUnpack.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox_Settings_AfterUnpack.FormattingEnabled = true;
+            this.comboBox_Settings_AfterUnpack.Items.AddRange(new object[] {
+            resources.GetString("comboBox_Settings_AfterUnpack.Items"),
+            resources.GetString("comboBox_Settings_AfterUnpack.Items1"),
+            resources.GetString("comboBox_Settings_AfterUnpack.Items2")});
+            this.comboBox_Settings_AfterUnpack.Name = "comboBox_Settings_AfterUnpack";
+            this.comboBox_Settings_AfterUnpack.SelectedIndexChanged += new System.EventHandler(this.comboBox_Settings_SelectedIndexChanged);
+            // 
+            // label_Settings_AfterUnpack
+            // 
+            resources.ApplyResources(this.label_Settings_AfterUnpack, "label_Settings_AfterUnpack");
+            this.label_Settings_AfterUnpack.Name = "label_Settings_AfterUnpack";
+            // 
+            // comboBox_Settings_Pack
+            // 
+            resources.ApplyResources(this.comboBox_Settings_Pack, "comboBox_Settings_Pack");
+            this.comboBox_Settings_Pack.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox_Settings_Pack.FormattingEnabled = true;
+            this.comboBox_Settings_Pack.Items.AddRange(new object[] {
+            resources.GetString("comboBox_Settings_Pack.Items"),
+            resources.GetString("comboBox_Settings_Pack.Items1"),
+            resources.GetString("comboBox_Settings_Pack.Items2")});
+            this.comboBox_Settings_Pack.Name = "comboBox_Settings_Pack";
+            this.comboBox_Settings_Pack.SelectedIndexChanged += new System.EventHandler(this.comboBox_Settings_SelectedIndexChanged);
+            // 
+            // label_Settings_Pack
+            // 
+            resources.ApplyResources(this.label_Settings_Pack, "label_Settings_Pack");
+            this.label_Settings_Pack.Name = "label_Settings_Pack";
+            // 
+            // comboBox_Settings_Unpack
+            // 
+            resources.ApplyResources(this.comboBox_Settings_Unpack, "comboBox_Settings_Unpack");
+            this.comboBox_Settings_Unpack.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox_Settings_Unpack.FormattingEnabled = true;
+            this.comboBox_Settings_Unpack.Items.AddRange(new object[] {
+            resources.GetString("comboBox_Settings_Unpack.Items"),
+            resources.GetString("comboBox_Settings_Unpack.Items1"),
+            resources.GetString("comboBox_Settings_Unpack.Items2")});
+            this.comboBox_Settings_Unpack.Name = "comboBox_Settings_Unpack";
+            this.comboBox_Settings_Unpack.SelectedIndexChanged += new System.EventHandler(this.comboBox_Settings_SelectedIndexChanged);
+            // 
+            // label_Settings_Unpack
+            // 
+            resources.ApplyResources(this.label_Settings_Unpack, "label_Settings_Unpack");
+            this.label_Settings_Unpack.Name = "label_Settings_Unpack";
             // 
             // checkBox_SendSystemInfo
             // 
@@ -3987,61 +4075,6 @@ namespace Watch_Face_Editor
             this.checkBox_CreateZPK.Name = "checkBox_CreateZPK";
             this.checkBox_CreateZPK.UseVisualStyleBackColor = true;
             this.checkBox_CreateZPK.CheckedChanged += new System.EventHandler(this.checkBox_UnvisibleSettings_CheckedChanged);
-            // 
-            // groupBox4
-            // 
-            resources.ApplyResources(this.groupBox4, "groupBox4");
-            this.groupBox4.Controls.Add(this.numericUpDown_ARGB_color_count);
-            this.groupBox4.Controls.Add(this.checkBox_Use_ARGB);
-            this.groupBox4.Controls.Add(this.radioButton_ARGB_forced);
-            this.groupBox4.Controls.Add(this.radioButton_ARGB_color);
-            this.groupBox4.Name = "groupBox4";
-            this.groupBox4.TabStop = false;
-            this.groupBox4.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
-            // 
-            // numericUpDown_ARGB_color_count
-            // 
-            resources.ApplyResources(this.numericUpDown_ARGB_color_count, "numericUpDown_ARGB_color_count");
-            this.numericUpDown_ARGB_color_count.Maximum = new decimal(new int[] {
-            512,
-            0,
-            0,
-            0});
-            this.numericUpDown_ARGB_color_count.Minimum = new decimal(new int[] {
-            8,
-            0,
-            0,
-            0});
-            this.numericUpDown_ARGB_color_count.Name = "numericUpDown_ARGB_color_count";
-            this.numericUpDown_ARGB_color_count.Value = new decimal(new int[] {
-            255,
-            0,
-            0,
-            0});
-            this.numericUpDown_ARGB_color_count.ValueChanged += new System.EventHandler(this.numericUpDown_ARGB_color_count_ValueChanged);
-            // 
-            // checkBox_Use_ARGB
-            // 
-            resources.ApplyResources(this.checkBox_Use_ARGB, "checkBox_Use_ARGB");
-            this.checkBox_Use_ARGB.Name = "checkBox_Use_ARGB";
-            this.checkBox_Use_ARGB.UseVisualStyleBackColor = true;
-            this.checkBox_Use_ARGB.CheckedChanged += new System.EventHandler(this.checkBox_Use_ARGB_CheckedChanged);
-            // 
-            // radioButton_ARGB_forced
-            // 
-            resources.ApplyResources(this.radioButton_ARGB_forced, "radioButton_ARGB_forced");
-            this.radioButton_ARGB_forced.Checked = true;
-            this.radioButton_ARGB_forced.Name = "radioButton_ARGB_forced";
-            this.radioButton_ARGB_forced.TabStop = true;
-            this.radioButton_ARGB_forced.UseVisualStyleBackColor = true;
-            this.radioButton_ARGB_forced.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_ARGB_color
-            // 
-            resources.ApplyResources(this.radioButton_ARGB_color, "radioButton_ARGB_color");
-            this.radioButton_ARGB_color.Name = "radioButton_ARGB_color";
-            this.radioButton_ARGB_color.UseVisualStyleBackColor = true;
-            this.radioButton_ARGB_color.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
             // 
             // groupBox3
             // 
@@ -4274,162 +4307,6 @@ namespace Watch_Face_Editor
             // 
             resources.ApplyResources(this.label356, "label356");
             this.label356.Name = "label356";
-            // 
-            // groupBox7
-            // 
-            resources.ApplyResources(this.groupBox7, "groupBox7");
-            this.groupBox7.Controls.Add(this.radioButton_Settings_Pack_DoNotning);
-            this.groupBox7.Controls.Add(this.radioButton_Settings_Pack_GoToFile);
-            this.groupBox7.Controls.Add(this.radioButton_Settings_Pack_Dialog);
-            this.groupBox7.Name = "groupBox7";
-            this.groupBox7.TabStop = false;
-            this.groupBox7.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
-            // 
-            // radioButton_Settings_Pack_DoNotning
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Pack_DoNotning, "radioButton_Settings_Pack_DoNotning");
-            this.radioButton_Settings_Pack_DoNotning.Name = "radioButton_Settings_Pack_DoNotning";
-            this.radioButton_Settings_Pack_DoNotning.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Pack_DoNotning.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_Settings_Pack_GoToFile
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Pack_GoToFile, "radioButton_Settings_Pack_GoToFile");
-            this.radioButton_Settings_Pack_GoToFile.Checked = true;
-            this.radioButton_Settings_Pack_GoToFile.Name = "radioButton_Settings_Pack_GoToFile";
-            this.radioButton_Settings_Pack_GoToFile.TabStop = true;
-            this.radioButton_Settings_Pack_GoToFile.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Pack_GoToFile.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_Settings_Pack_Dialog
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Pack_Dialog, "radioButton_Settings_Pack_Dialog");
-            this.radioButton_Settings_Pack_Dialog.Name = "radioButton_Settings_Pack_Dialog";
-            this.radioButton_Settings_Pack_Dialog.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Pack_Dialog.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // groupBox6
-            // 
-            resources.ApplyResources(this.groupBox6, "groupBox6");
-            this.groupBox6.Controls.Add(this.button_PreviewStates_PathGet);
-            this.groupBox6.Controls.Add(this.textBox_PreviewStates_Path);
-            this.groupBox6.Controls.Add(this.radioButton_Settings_Open_Download_Your_File);
-            this.groupBox6.Controls.Add(this.radioButton_Settings_Open_DoNotning);
-            this.groupBox6.Controls.Add(this.radioButton_Settings_Open_Download);
-            this.groupBox6.Controls.Add(this.radioButton_Settings_Open_Dialog);
-            this.groupBox6.Name = "groupBox6";
-            this.groupBox6.TabStop = false;
-            this.groupBox6.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
-            // 
-            // button_PreviewStates_PathGet
-            // 
-            resources.ApplyResources(this.button_PreviewStates_PathGet, "button_PreviewStates_PathGet");
-            this.button_PreviewStates_PathGet.Name = "button_PreviewStates_PathGet";
-            this.button_PreviewStates_PathGet.UseVisualStyleBackColor = true;
-            this.button_PreviewStates_PathGet.Click += new System.EventHandler(this.button_PreviewStates_PathGet_Click);
-            // 
-            // textBox_PreviewStates_Path
-            // 
-            resources.ApplyResources(this.textBox_PreviewStates_Path, "textBox_PreviewStates_Path");
-            this.textBox_PreviewStates_Path.Name = "textBox_PreviewStates_Path";
-            // 
-            // radioButton_Settings_Open_Download_Your_File
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Open_Download_Your_File, "radioButton_Settings_Open_Download_Your_File");
-            this.radioButton_Settings_Open_Download_Your_File.Name = "radioButton_Settings_Open_Download_Your_File";
-            this.radioButton_Settings_Open_Download_Your_File.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Open_Download_Your_File.CheckedChanged += new System.EventHandler(this.radioButton_Settings_Open_Download_Your_File_CheckedChanged);
-            // 
-            // radioButton_Settings_Open_DoNotning
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Open_DoNotning, "radioButton_Settings_Open_DoNotning");
-            this.radioButton_Settings_Open_DoNotning.Name = "radioButton_Settings_Open_DoNotning";
-            this.radioButton_Settings_Open_DoNotning.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Open_DoNotning.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_Settings_Open_Download
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Open_Download, "radioButton_Settings_Open_Download");
-            this.radioButton_Settings_Open_Download.Checked = true;
-            this.radioButton_Settings_Open_Download.Name = "radioButton_Settings_Open_Download";
-            this.radioButton_Settings_Open_Download.TabStop = true;
-            this.radioButton_Settings_Open_Download.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Open_Download.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_Settings_Open_Dialog
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Open_Dialog, "radioButton_Settings_Open_Dialog");
-            this.radioButton_Settings_Open_Dialog.Name = "radioButton_Settings_Open_Dialog";
-            this.radioButton_Settings_Open_Dialog.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Open_Dialog.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // groupBox5
-            // 
-            resources.ApplyResources(this.groupBox5, "groupBox5");
-            this.groupBox5.Controls.Add(this.radioButton_Settings_AfterUnpack_DoNothing);
-            this.groupBox5.Controls.Add(this.radioButton_Settings_AfterUnpack_Download);
-            this.groupBox5.Controls.Add(this.radioButton_Settings_AfterUnpack_Dialog);
-            this.groupBox5.Name = "groupBox5";
-            this.groupBox5.TabStop = false;
-            this.groupBox5.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
-            // 
-            // radioButton_Settings_AfterUnpack_DoNothing
-            // 
-            resources.ApplyResources(this.radioButton_Settings_AfterUnpack_DoNothing, "radioButton_Settings_AfterUnpack_DoNothing");
-            this.radioButton_Settings_AfterUnpack_DoNothing.Name = "radioButton_Settings_AfterUnpack_DoNothing";
-            this.radioButton_Settings_AfterUnpack_DoNothing.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_AfterUnpack_DoNothing.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_Settings_AfterUnpack_Download
-            // 
-            resources.ApplyResources(this.radioButton_Settings_AfterUnpack_Download, "radioButton_Settings_AfterUnpack_Download");
-            this.radioButton_Settings_AfterUnpack_Download.Checked = true;
-            this.radioButton_Settings_AfterUnpack_Download.Name = "radioButton_Settings_AfterUnpack_Download";
-            this.radioButton_Settings_AfterUnpack_Download.TabStop = true;
-            this.radioButton_Settings_AfterUnpack_Download.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_AfterUnpack_Download.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_Settings_AfterUnpack_Dialog
-            // 
-            resources.ApplyResources(this.radioButton_Settings_AfterUnpack_Dialog, "radioButton_Settings_AfterUnpack_Dialog");
-            this.radioButton_Settings_AfterUnpack_Dialog.Name = "radioButton_Settings_AfterUnpack_Dialog";
-            this.radioButton_Settings_AfterUnpack_Dialog.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_AfterUnpack_Dialog.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // groupBox1
-            // 
-            resources.ApplyResources(this.groupBox1, "groupBox1");
-            this.groupBox1.Controls.Add(this.radioButton_Settings_Unpack_Replace);
-            this.groupBox1.Controls.Add(this.radioButton_Settings_Unpack_Save);
-            this.groupBox1.Controls.Add(this.radioButton_Settings_Unpack_Dialog);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
-            // 
-            // radioButton_Settings_Unpack_Replace
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Unpack_Replace, "radioButton_Settings_Unpack_Replace");
-            this.radioButton_Settings_Unpack_Replace.Name = "radioButton_Settings_Unpack_Replace";
-            this.radioButton_Settings_Unpack_Replace.TabStop = true;
-            this.radioButton_Settings_Unpack_Replace.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Unpack_Replace.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_Settings_Unpack_Save
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Unpack_Save, "radioButton_Settings_Unpack_Save");
-            this.radioButton_Settings_Unpack_Save.Name = "radioButton_Settings_Unpack_Save";
-            this.radioButton_Settings_Unpack_Save.TabStop = true;
-            this.radioButton_Settings_Unpack_Save.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Unpack_Save.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
-            // 
-            // radioButton_Settings_Unpack_Dialog
-            // 
-            resources.ApplyResources(this.radioButton_Settings_Unpack_Dialog, "radioButton_Settings_Unpack_Dialog");
-            this.radioButton_Settings_Unpack_Dialog.Checked = true;
-            this.radioButton_Settings_Unpack_Dialog.Name = "radioButton_Settings_Unpack_Dialog";
-            this.radioButton_Settings_Unpack_Dialog.TabStop = true;
-            this.radioButton_Settings_Unpack_Dialog.UseVisualStyleBackColor = true;
-            this.radioButton_Settings_Unpack_Dialog.CheckedChanged += new System.EventHandler(this.radioButton_Settings_CheckedChanged);
             // 
             // label483
             // 
@@ -5054,9 +4931,6 @@ namespace Watch_Face_Editor
             this.tabPage_Settings.ResumeLayout(false);
             this.tabPage_Settings.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_AutoSave_Time)).EndInit();
-            this.groupBox4.ResumeLayout(false);
-            this.groupBox4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_ARGB_color_count)).EndInit();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_Gif_Speed)).EndInit();
@@ -5064,14 +4938,6 @@ namespace Watch_Face_Editor
             this.groupBox2.PerformLayout();
             this.groupBox8.ResumeLayout(false);
             this.groupBox8.PerformLayout();
-            this.groupBox7.ResumeLayout(false);
-            this.groupBox7.PerformLayout();
-            this.groupBox6.ResumeLayout(false);
-            this.groupBox6.PerformLayout();
-            this.groupBox5.ResumeLayout(false);
-            this.groupBox5.PerformLayout();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
             this.tabPage_Tips.ResumeLayout(false);
             this.tabPage_About.ResumeLayout(false);
             this.tabPage_About.PerformLayout();
@@ -5135,22 +5001,16 @@ namespace Watch_Face_Editor
         private System.Windows.Forms.CheckBox checkBox_JsonWarnings;
         private System.Windows.Forms.ComboBox comboBox_Language;
         private System.Windows.Forms.Label label356;
-        private System.Windows.Forms.GroupBox groupBox7;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Pack_DoNotning;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Pack_GoToFile;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Pack_Dialog;
-        private System.Windows.Forms.GroupBox groupBox6;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Open_DoNotning;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Open_Download;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Open_Dialog;
-        private System.Windows.Forms.GroupBox groupBox5;
-        private System.Windows.Forms.RadioButton radioButton_Settings_AfterUnpack_DoNothing;
-        private System.Windows.Forms.RadioButton radioButton_Settings_AfterUnpack_Download;
-        private System.Windows.Forms.RadioButton radioButton_Settings_AfterUnpack_Dialog;
-        private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Unpack_Replace;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Unpack_Save;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Unpack_Dialog;
+        private System.Windows.Forms.Label label_Settings_Unpack;
+        private System.Windows.Forms.ComboBox comboBox_Settings_Unpack;
+        private System.Windows.Forms.Label label_Settings_Pack;
+        private System.Windows.Forms.ComboBox comboBox_Settings_Pack;
+        private System.Windows.Forms.Label label_Settings_AfterUnpack;
+        private System.Windows.Forms.ComboBox comboBox_Settings_AfterUnpack;
+        private System.Windows.Forms.Label label_Settings_Open;
+        private System.Windows.Forms.ComboBox comboBox_Settings_Open;
+        private System.Windows.Forms.Label label_Palette_Dither;
+        private System.Windows.Forms.ComboBox comboBox_Palette_Dither;
         public System.Windows.Forms.NumericUpDown numericUpDown_Gif_Speed;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel_ElemetsWatchFace;
         private System.Windows.Forms.Panel panel_ElementsOpt;
@@ -5259,7 +5119,6 @@ namespace Watch_Face_Editor
         private ControlLibrary.UCtrl_Humidity_Elm uCtrl_Humidity_Elm;
         private System.Windows.Forms.Button button_PreviewStates_PathGet;
         private System.Windows.Forms.TextBox textBox_PreviewStates_Path;
-        private System.Windows.Forms.RadioButton radioButton_Settings_Open_Download_Your_File;
         private System.Windows.Forms.ToolStripMenuItem обновитьСписокИзображенийToolStripMenuItem;
         private System.Windows.Forms.DataGridViewTextBoxColumn Number;
         private System.Windows.Forms.DataGridViewTextBoxColumn NameFile;
@@ -5349,11 +5208,6 @@ namespace Watch_Face_Editor
         private System.Windows.Forms.Button button_SavePNG_button;
         private System.Windows.Forms.CheckBox checkBox_Buttons_Border;
         private System.Windows.Forms.CheckBox checkBox_Buttons_Area;
-        private System.Windows.Forms.GroupBox groupBox4;
-        private System.Windows.Forms.CheckBox checkBox_Use_ARGB;
-        private System.Windows.Forms.RadioButton radioButton_ARGB_forced;
-        private System.Windows.Forms.RadioButton radioButton_ARGB_color;
-        public System.Windows.Forms.NumericUpDown numericUpDown_ARGB_color_count;
         private System.Windows.Forms.Panel panel_open_saveJson;
         private System.Windows.Forms.Panel panel_projectButton;
         private System.Windows.Forms.Panel panel_imageButton;

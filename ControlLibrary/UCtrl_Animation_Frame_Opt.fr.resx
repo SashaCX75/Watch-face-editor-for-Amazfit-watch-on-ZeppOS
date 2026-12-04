@@ -293,7 +293,7 @@
   <data name="label4.Text" xml:space="preserve">
     <value>Les noms de fichiers d'animation doivent être au format Prefix_X.
 Préfixe - n'importe quel mot. 
-Х – numéro d'image de l'animation à partir de 0. Les numéros d'image sont écrits sans zéros non significatifs.</value>
+X – numéro d'image de l'animation à partir de 0. Les numéros d'image sont écrits sans zéros non significatifs.</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>Sélection d'animations</value>

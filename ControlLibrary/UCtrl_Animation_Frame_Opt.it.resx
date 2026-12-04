@@ -293,7 +293,7 @@
   <data name="label4.Text" xml:space="preserve">
     <value>I nomi dei file di animazione devono essere nel formato Prefisso_X.
 Prefisso: qualsiasi parola.
-Х – numero di fotogramma dell'animazione a partire da 0. I numeri di fotogramma sono scritti senza zeri iniziali.</value>
+X – numero di fotogramma dell'animazione a partire da 0. I numeri di fotogramma sono scritti senza zeri iniziali.</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>Seleziona Animazione</value>

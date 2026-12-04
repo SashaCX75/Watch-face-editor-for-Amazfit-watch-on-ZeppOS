@@ -2308,7 +2308,7 @@ namespace Watch_Face_Editor
             this.uCtrl_Switch_BG_Color_Opt.ValueChanged += new ControlLibrary.UCtrl_Switch_BG_Color_Opt.ValueChangedHandler(this.uCtrl_Switch_BG_Color_Opt_ValueChanged);
             this.uCtrl_Switch_BG_Color_Opt.AddColor += new ControlLibrary.UCtrl_Switch_BG_Color_Opt.AddColorHandler(this.uCtrl_Switch_BG_Color_Opt_AddColor);
             this.uCtrl_Switch_BG_Color_Opt.DelColor += new ControlLibrary.UCtrl_Switch_BG_Color_Opt.DelColorHandler(this.uCtrl_Switch_BG_Color_Opt_DelColor);
-            this.uCtrl_Switch_BG_Color_Opt.СhangeColor += new ControlLibrary.UCtrl_Switch_BG_Color_Opt.СhangeColorHandler(this.uCtrl_Switch_BG_Color_Opt_СhangeColor);
+            this.uCtrl_Switch_BG_Color_Opt.ChangeColor += new ControlLibrary.UCtrl_Switch_BG_Color_Opt.ChangeColorHandler(this.uCtrl_Switch_BG_Color_Opt_ChangeColor);
             this.uCtrl_Switch_BG_Color_Opt.SelectColor += new ControlLibrary.UCtrl_Switch_BG_Color_Opt.SelectColorHandler(this.uCtrl_Switch_BG_Color_Opt_SelectColor);
             this.uCtrl_Switch_BG_Color_Opt.EditToast += new ControlLibrary.UCtrl_Switch_BG_Color_Opt.EditToastHandler(this.uCtrl_Switch_BG_Color_Opt_EditToast);
             this.uCtrl_Switch_BG_Color_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_Switch_BG_Color_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);
@@ -2320,7 +2320,7 @@ namespace Watch_Face_Editor
             this.uCtrl_Switch_Background_Opt.ValueChanged += new ControlLibrary.UCtrl_Switch_Background_Opt.ValueChangedHandler(this.uCtrl_Switch_Background_Opt_ValueChanged);
             this.uCtrl_Switch_Background_Opt.AddImage += new ControlLibrary.UCtrl_Switch_Background_Opt.AddImageHandler(this.uCtrl_Switch_Background_Opt_AddImage);
             this.uCtrl_Switch_Background_Opt.DelImage += new ControlLibrary.UCtrl_Switch_Background_Opt.DelImageHandler(this.uCtrl_Switch_Background_Opt_DelImage);
-            this.uCtrl_Switch_Background_Opt.СhangeImage += new ControlLibrary.UCtrl_Switch_Background_Opt.СhangeImageHandler(this.uCtrl_Switch_Background_Opt_СhangeImage);
+            this.uCtrl_Switch_Background_Opt.ChangeImage += new ControlLibrary.UCtrl_Switch_Background_Opt.ChangeImageHandler(this.uCtrl_Switch_Background_Opt_ChangeImage);
             this.uCtrl_Switch_Background_Opt.SelectImage += new ControlLibrary.UCtrl_Switch_Background_Opt.SelectImageHandler(this.uCtrl_Switch_Background_Opt_SelectImage);
             this.uCtrl_Switch_Background_Opt.EditToast += new ControlLibrary.UCtrl_Switch_Background_Opt.EditToastHandler(this.uCtrl_Switch_Background_Opt_EditToast);
             this.uCtrl_Switch_Background_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_Switch_Background_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);

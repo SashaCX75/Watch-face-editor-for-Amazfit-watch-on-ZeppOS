@@ -2429,18 +2429,18 @@ namespace Watch_Face_Editor
 
             if (disconnectAlert.BluetoothOff != null)
             {
-                uCtrl_DisconnectAlert_Opt.checkBox_disconneсt_vibrate.Checked = disconnectAlert.BluetoothOff.vibrate;
-                uCtrl_DisconnectAlert_Opt.checkBox_disconneсt_toast.Checked = disconnectAlert.BluetoothOff.toastShow;
-                uCtrl_DisconnectAlert_Opt.SetVibratetDisconneсnt(disconnectAlert.BluetoothOff.vibrateType);
-                uCtrl_DisconnectAlert_Opt.textBox_disconneсt_toast_text.Text = disconnectAlert.BluetoothOff.toastText; 
+                uCtrl_DisconnectAlert_Opt.checkBox_disconnect_vibrate.Checked = disconnectAlert.BluetoothOff.vibrate;
+                uCtrl_DisconnectAlert_Opt.checkBox_disconnect_toast.Checked = disconnectAlert.BluetoothOff.toastShow;
+                uCtrl_DisconnectAlert_Opt.SetVibrateDisconnecnt(disconnectAlert.BluetoothOff.vibrateType);
+                uCtrl_DisconnectAlert_Opt.textBox_disconnect_toast_text.Text = disconnectAlert.BluetoothOff.toastText; 
             }
 
             if (disconnectAlert.BluetoothOn != null)
             {
-                uCtrl_DisconnectAlert_Opt.checkBox_conneсt_vibrate.Checked = disconnectAlert.BluetoothOn.vibrate;
-                uCtrl_DisconnectAlert_Opt.checkBox_conneсt_toast.Checked = disconnectAlert.BluetoothOn.toastShow;
-                uCtrl_DisconnectAlert_Opt.SetVibratetConneсnt(disconnectAlert.BluetoothOn.vibrateType);
-                uCtrl_DisconnectAlert_Opt.textBox_conneсt_toast_text.Text = disconnectAlert.BluetoothOn.toastText; 
+                uCtrl_DisconnectAlert_Opt.checkBox_connect_vibrate.Checked = disconnectAlert.BluetoothOn.vibrate;
+                uCtrl_DisconnectAlert_Opt.checkBox_connect_toast.Checked = disconnectAlert.BluetoothOn.toastShow;
+                uCtrl_DisconnectAlert_Opt.SetVibrateConnect(disconnectAlert.BluetoothOn.vibrateType);
+                uCtrl_DisconnectAlert_Opt.textBox_connect_toast_text.Text = disconnectAlert.BluetoothOn.toastText; 
             }
 
             PreviewView = true;
@@ -2467,7 +2467,7 @@ namespace Watch_Face_Editor
             {
                 uCtrl_RepeatingAlert_Opt.checkBox_hour_vibrate.Checked = repeatingAlert.EveryHour.vibrate;
                 uCtrl_RepeatingAlert_Opt.checkBox_hour_toast.Checked = repeatingAlert.EveryHour.toastShow;
-                uCtrl_RepeatingAlert_Opt.SetVibratetHour(repeatingAlert.EveryHour.vibrateType);
+                uCtrl_RepeatingAlert_Opt.SetVibrateHour(repeatingAlert.EveryHour.vibrateType);
                 uCtrl_RepeatingAlert_Opt.textBox_hour_toast_text.Text = repeatingAlert.EveryHour.toastText;
             }
 
@@ -2475,8 +2475,8 @@ namespace Watch_Face_Editor
             {
                 uCtrl_RepeatingAlert_Opt.checkBox_repeat_period_vibrate.Checked = repeatingAlert.RepeatingAlert.vibrate;
                 uCtrl_RepeatingAlert_Opt.checkBox_repeat_period_toast.Checked = repeatingAlert.RepeatingAlert.toastShow;
-                uCtrl_RepeatingAlert_Opt.SetVibratetRepeatPeriod(repeatingAlert.RepeatingAlert.vibrateType);
-                uCtrl_RepeatingAlert_Opt.SetVibratetRepeatPeriodTime(repeatingAlert.RepeatingAlert.repeatPeriod);
+                uCtrl_RepeatingAlert_Opt.SetVibrateRepeatPeriod(repeatingAlert.RepeatingAlert.vibrateType);
+                uCtrl_RepeatingAlert_Opt.SetVibrateRepeatPeriodTime(repeatingAlert.RepeatingAlert.repeatPeriod);
                 uCtrl_RepeatingAlert_Opt.textBox_repeat_period_toast_text.Text = repeatingAlert.RepeatingAlert.toastText;
             }
 
@@ -2873,43 +2873,43 @@ namespace Watch_Face_Editor
 
 
         /// <summary>Читаем общие настройки графика сна</summary>
-        private void Read_SleepChartSettings_Options(SleepChartSettings сhartSettings)
+        private void Read_SleepChartSettings_Options(SleepChartSettings chartSettings)
         {
             PreviewView = false;
 
             uCtrl_SleepChart_Opt.SettingsClear();
             uCtrl_SleepChart_Opt.Visible = true;
 
-            uCtrl_SleepChart_Opt._ChartSettings = сhartSettings;
+            uCtrl_SleepChart_Opt._ChartSettings = chartSettings;
 
-            if (сhartSettings == null)
+            if (chartSettings == null)
             {
                 PreviewView = true;
                 return;
             }
 
-            if (сhartSettings.Background != null) uCtrl_SleepChart_Opt.SetBackground(сhartSettings.Background);
-            uCtrl_SleepChart_Opt.numericUpDown_posX.Value = сhartSettings.X;
-            uCtrl_SleepChart_Opt.numericUpDown_posY.Value = сhartSettings.Y;
+            if (chartSettings.Background != null) uCtrl_SleepChart_Opt.SetBackground(chartSettings.Background);
+            uCtrl_SleepChart_Opt.numericUpDown_posX.Value = chartSettings.X;
+            uCtrl_SleepChart_Opt.numericUpDown_posY.Value = chartSettings.Y;
 
-            uCtrl_SleepChart_Opt.numericUpDown_width.Value = сhartSettings.Width;
-            uCtrl_SleepChart_Opt.numericUpDown_height.Value = сhartSettings.Height;
+            uCtrl_SleepChart_Opt.numericUpDown_width.Value = chartSettings.Width;
+            uCtrl_SleepChart_Opt.numericUpDown_height.Value = chartSettings.Height;
 
-            //uCtrl_SleepChart_Opt.checkBox_graph_fullScreen.Checked = сhartSettings.GraphFullScreen;
+            //uCtrl_SleepChart_Opt.checkBox_graph_fullScreen.Checked = chartSettings.GraphFullScreen;
 
             // Sleep Chart
-            uCtrl_SleepChart_Opt.checkBox_use_chartSleep.Checked = сhartSettings.useSleepChart;
-            uCtrl_SleepChart_Opt.SetDeepSleepColour(StringToColor(сhartSettings.DEEP_STAGE_color));
-            uCtrl_SleepChart_Opt.SetLightSleepColour(StringToColor(сhartSettings.LIGHT_STAGE_color));
-            uCtrl_SleepChart_Opt.SetRemColour(StringToColor(сhartSettings.REM_STAGE_color));
-            uCtrl_SleepChart_Opt.SetWakeupColour(StringToColor(сhartSettings.WAKE_STAGE_color));
+            uCtrl_SleepChart_Opt.checkBox_use_chartSleep.Checked = chartSettings.useSleepChart;
+            uCtrl_SleepChart_Opt.SetDeepSleepColour(StringToColor(chartSettings.DEEP_STAGE_color));
+            uCtrl_SleepChart_Opt.SetLightSleepColour(StringToColor(chartSettings.LIGHT_STAGE_color));
+            uCtrl_SleepChart_Opt.SetRemColour(StringToColor(chartSettings.REM_STAGE_color));
+            uCtrl_SleepChart_Opt.SetWakeupColour(StringToColor(chartSettings.WAKE_STAGE_color));
 
-            uCtrl_SleepChart_Opt.numericUpDown_radius.Value = сhartSettings.Radius;
+            uCtrl_SleepChart_Opt.numericUpDown_radius.Value = chartSettings.Radius;
 
             // Heart Rate Chart
-            uCtrl_SleepChart_Opt.checkBox_use_chartHR.Checked = сhartSettings.useHRChart;
-            uCtrl_SleepChart_Opt.SetHRColour(StringToColor(сhartSettings.HR_color));
-            uCtrl_SleepChart_Opt.numericUpDown_hr_lineWidth.Value = сhartSettings.HR_lineWidth;
+            uCtrl_SleepChart_Opt.checkBox_use_chartHR.Checked = chartSettings.useHRChart;
+            uCtrl_SleepChart_Opt.SetHRColour(StringToColor(chartSettings.HR_color));
+            uCtrl_SleepChart_Opt.numericUpDown_hr_lineWidth.Value = chartSettings.HR_lineWidth;
 
             PreviewView = true;
         }
@@ -4356,15 +4356,15 @@ namespace Watch_Face_Editor
             if (disconnectAlert.BluetoothOff == null) disconnectAlert.BluetoothOff = new BluetoothStateAlert();
             if (disconnectAlert.BluetoothOn == null) disconnectAlert.BluetoothOn = new BluetoothStateAlert();
 
-            disconnectAlert.BluetoothOff.vibrate = uCtrl_DisconnectAlert_Opt.checkBox_disconneсt_vibrate.Checked;
-            disconnectAlert.BluetoothOff.vibrateType = uCtrl_DisconnectAlert_Opt.GetVibratetDisconneсnt();
-            disconnectAlert.BluetoothOff.toastShow = uCtrl_DisconnectAlert_Opt.checkBox_disconneсt_toast.Checked;
-            disconnectAlert.BluetoothOff.toastText = uCtrl_DisconnectAlert_Opt.textBox_disconneсt_toast_text.Text;
+            disconnectAlert.BluetoothOff.vibrate = uCtrl_DisconnectAlert_Opt.checkBox_disconnect_vibrate.Checked;
+            disconnectAlert.BluetoothOff.vibrateType = uCtrl_DisconnectAlert_Opt.GetVibrateDisconnecnt();
+            disconnectAlert.BluetoothOff.toastShow = uCtrl_DisconnectAlert_Opt.checkBox_disconnect_toast.Checked;
+            disconnectAlert.BluetoothOff.toastText = uCtrl_DisconnectAlert_Opt.textBox_disconnect_toast_text.Text;
 
-            disconnectAlert.BluetoothOn.vibrate = uCtrl_DisconnectAlert_Opt.checkBox_conneсt_vibrate.Checked;
-            disconnectAlert.BluetoothOn.vibrateType = uCtrl_DisconnectAlert_Opt.GetVibratetConneсnt();
-            disconnectAlert.BluetoothOn.toastShow = uCtrl_DisconnectAlert_Opt.checkBox_conneсt_toast.Checked;
-            disconnectAlert.BluetoothOn.toastText = uCtrl_DisconnectAlert_Opt.textBox_conneсt_toast_text.Text;
+            disconnectAlert.BluetoothOn.vibrate = uCtrl_DisconnectAlert_Opt.checkBox_connect_vibrate.Checked;
+            disconnectAlert.BluetoothOn.vibrateType = uCtrl_DisconnectAlert_Opt.GetVibrateConnect();
+            disconnectAlert.BluetoothOn.toastShow = uCtrl_DisconnectAlert_Opt.checkBox_connect_toast.Checked;
+            disconnectAlert.BluetoothOn.toastText = uCtrl_DisconnectAlert_Opt.textBox_connect_toast_text.Text;
 
             JSON_Modified = true;
             //PreviewImage();
@@ -4382,13 +4382,13 @@ namespace Watch_Face_Editor
             if (repeatAlert.RepeatingAlert == null) repeatAlert.RepeatingAlert = new PeriodicAlert();
 
             repeatAlert.EveryHour.vibrate = uCtrl_RepeatingAlert_Opt.checkBox_hour_vibrate.Checked;
-            repeatAlert.EveryHour.vibrateType = uCtrl_RepeatingAlert_Opt.GetVibratetHour();
+            repeatAlert.EveryHour.vibrateType = uCtrl_RepeatingAlert_Opt.GetVibrateHour();
             repeatAlert.EveryHour.toastShow = uCtrl_RepeatingAlert_Opt.checkBox_hour_toast.Checked;
             repeatAlert.EveryHour.toastText = uCtrl_RepeatingAlert_Opt.textBox_hour_toast_text.Text;
 
             repeatAlert.RepeatingAlert.vibrate = uCtrl_RepeatingAlert_Opt.checkBox_repeat_period_vibrate.Checked;
-            repeatAlert.RepeatingAlert.vibrateType = uCtrl_RepeatingAlert_Opt.GetVibratetRepeatPeriod();
-            repeatAlert.RepeatingAlert.repeatPeriod = uCtrl_RepeatingAlert_Opt.GetVibratetRepeatPeriodTime();
+            repeatAlert.RepeatingAlert.vibrateType = uCtrl_RepeatingAlert_Opt.GetVibrateRepeatPeriod();
+            repeatAlert.RepeatingAlert.repeatPeriod = uCtrl_RepeatingAlert_Opt.GetVibrateRepeatPeriodTime();
             repeatAlert.RepeatingAlert.toastShow = uCtrl_RepeatingAlert_Opt.checkBox_repeat_period_toast.Checked;
             repeatAlert.RepeatingAlert.toastText = uCtrl_RepeatingAlert_Opt.textBox_repeat_period_toast_text.Text;
 
@@ -4937,7 +4937,7 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Switch_Background_Opt_СhangeImage(List<String> BG_images, List<String> Toast_list, int rowIndex)
+        private void uCtrl_Switch_Background_Opt_ChangeImage(List<String> BG_images, List<String> Toast_list, int rowIndex)
         {
             if (!PreviewView) return;
             if (Watch_Face == null) return;
@@ -5052,7 +5052,7 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Switch_BG_Color_Opt_СhangeColor(List<Color> BG_colors, List<String> Toast_list, int rowIndex)
+        private void uCtrl_Switch_BG_Color_Opt_ChangeColor(List<Color> BG_colors, List<String> Toast_list, int rowIndex)
         {
             if (!PreviewView) return;
             if (Watch_Face == null) return;

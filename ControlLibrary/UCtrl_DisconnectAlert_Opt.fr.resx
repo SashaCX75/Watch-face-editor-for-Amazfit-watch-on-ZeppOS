@@ -118,55 +118,52 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="checkBox_disconneсnt_toast.Size" type="System.Drawing.Size, System.Drawing">
-    <value>69, 17</value>
-  </data>
-  <data name="checkBox_conneсt_toast.Text" xml:space="preserve">
+  <data name="checkBox_connect_toast.Text" xml:space="preserve">
     <value>Message</value>
   </data>
-  <data name="checkBox_conneсt_vibrate.Text" xml:space="preserve">
+  <data name="checkBox_connect_vibrate.Text" xml:space="preserve">
     <value>Vibration</value>
   </data>
-  <data name="checkBox_disconneсt_toast.Text" xml:space="preserve">
+  <data name="checkBox_disconnect_toast.Text" xml:space="preserve">
     <value>Message</value>
   </data>
-  <data name="checkBox_disconneсt_vibrate.Text" xml:space="preserve">
+  <data name="checkBox_disconnect_vibrate.Text" xml:space="preserve">
     <value>Vibration</value>
   </data>
-  <data name="comboBox_conneсt_vibrate_type.Items" xml:space="preserve">
+  <data name="comboBox_connect_vibrate_type.Items" xml:space="preserve">
     <value>Court</value>
   </data>
-  <data name="comboBox_conneсt_vibrate_type.Items1" xml:space="preserve">
+  <data name="comboBox_connect_vibrate_type.Items1" xml:space="preserve">
     <value>Moyen</value>
   </data>
-  <data name="comboBox_conneсt_vibrate_type.Items2" xml:space="preserve">
+  <data name="comboBox_connect_vibrate_type.Items2" xml:space="preserve">
     <value>Long</value>
   </data>
-  <data name="comboBox_conneсt_vibrate_type.Items3" xml:space="preserve">
+  <data name="comboBox_connect_vibrate_type.Items3" xml:space="preserve">
     <value>Long (continu)</value>
   </data>
-  <data name="comboBox_disconneсt_vibrate_type.Items" xml:space="preserve">
+  <data name="comboBox_disconnect_vibrate_type.Items" xml:space="preserve">
     <value>Court</value>
   </data>
-  <data name="comboBox_disconneсt_vibrate_type.Items1" xml:space="preserve">
+  <data name="comboBox_disconnect_vibrate_type.Items1" xml:space="preserve">
     <value>Moyen</value>
   </data>
-  <data name="comboBox_disconneсt_vibrate_type.Items2" xml:space="preserve">
+  <data name="comboBox_disconnect_vibrate_type.Items2" xml:space="preserve">
     <value>Long</value>
   </data>
-  <data name="comboBox_disconneсt_vibrate_type.Items3" xml:space="preserve">
+  <data name="comboBox_disconnect_vibrate_type.Items3" xml:space="preserve">
     <value>Long (continu)</value>
   </data>
-  <data name="groupBox_conneсt.Text" xml:space="preserve">
+  <data name="groupBox_connect.Text" xml:space="preserve">
     <value>Connection rétablie</value>
   </data>
-  <data name="groupBox_disconneсt.Text" xml:space="preserve">
+  <data name="groupBox_disconnect.Text" xml:space="preserve">
     <value>Connection perdue</value>
   </data>
-  <data name="label_conneсt_vibrate.Text" xml:space="preserve">
+  <data name="label_connect_vibrate.Text" xml:space="preserve">
     <value>Type de vibrations</value>
   </data>
-  <data name="label_disconneсt_vibrate.Text" xml:space="preserve">
+  <data name="label_disconnect_vibrate.Text" xml:space="preserve">
     <value>Type de vibrations</value>
   </data>
   <data name="label_hint.Text" xml:space="preserve">

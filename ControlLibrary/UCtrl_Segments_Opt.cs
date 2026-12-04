@@ -324,13 +324,13 @@ namespace ControlLibrary
             if (e.ColumnIndex < 0 || e.RowIndex < 0) return;
 
             DataGridView dataGridView = sender as DataGridView;
-            if (e.ColumnIndex == 0 && MouseСoordinates.X >= 0)
+            if (e.ColumnIndex == 0 && MouseCoordinates.X >= 0)
             {
-                dataGridView.Rows[e.RowIndex].Cells[0].Value = MouseСoordinates.X;
+                dataGridView.Rows[e.RowIndex].Cells[0].Value = MouseCoordinates.X;
             }
-            if (e.ColumnIndex == 1 && MouseСoordinates.Y >= 0)
+            if (e.ColumnIndex == 1 && MouseCoordinates.Y >= 0)
             {
-                dataGridView.Rows[e.RowIndex].Cells[1].Value = MouseСoordinates.Y;
+                dataGridView.Rows[e.RowIndex].Cells[1].Value = MouseCoordinates.Y;
             }
 
             if (ValueChanged != null && !setValue)
@@ -461,8 +461,8 @@ namespace ControlLibrary
                     {
                         if ((imagesCount > 0 && y < imagesCount - 1) || (imagesCount <= 0)) dataGridView.Rows.Add(null, null);
                     }
-                    dataGridView.Rows[y].Cells[0].Value = MouseСoordinates.X;
-                    dataGridView.Rows[y].Cells[1].Value = MouseСoordinates.Y;
+                    dataGridView.Rows[y].Cells[0].Value = MouseCoordinates.X;
+                    dataGridView.Rows[y].Cells[1].Value = MouseCoordinates.Y;
                     //dataGridView.Rows.InsertCopy(y, 0);
                     //dataGridView.Rows.RemoveAt(0);
                     dataGridView.CurrentCell = dataGridView.Rows[0].Cells[0];
@@ -610,7 +610,7 @@ namespace ControlLibrary
         private void contextMenuStrip_XY_InTable_Opening(object sender, CancelEventArgs e)
         {
             if (dataGridView_coordinates_set.CurrentCell == null) e.Cancel = true;
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_XY_InTable.Items[0].Enabled = false;
             }

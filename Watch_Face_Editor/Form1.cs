@@ -4090,7 +4090,7 @@ namespace Watch_Face_Editor
 
                 formPreview.pictureBox_Preview.MouseDoubleClick += (object senderDoubleClick, MouseEventArgs eDoubleClick) =>
                 {
-                    uCtrl_AmPm_Opt.SetMouseСoordinates(MouseClickСoordinates.X, MouseClickСoordinates.Y);
+                    uCtrl_AmPm_Opt.SetMouseCoordinates(MouseClickCoordinates.X, MouseClickCoordinates.Y);
 
                 };
             }
@@ -5760,10 +5760,10 @@ namespace Watch_Face_Editor
             bool exists = Elements.Exists(e => e.GetType().Name == "ElementCalories"); // проверяем что такого элемента нет
             if (!exists)
             {
-                ElementCalories сalories = new ElementCalories();
-                сalories.visible = true;
+                ElementCalories calories = new ElementCalories();
+                calories.visible = true;
 
-                Elements.Insert(0, сalories);
+                Elements.Insert(0, calories);
                 uCtrl_Calories_Elm.SettingsClear();
                 return true;
             }
@@ -29733,7 +29733,7 @@ namespace Watch_Face_Editor
     }
 }
 
-public static class MouseClickСoordinates
+public static class MouseClickCoordinates
 {
     //public static int X { get; set; }
     //public static int Y { get; set; }

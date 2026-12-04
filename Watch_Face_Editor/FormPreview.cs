@@ -105,8 +105,8 @@ namespace Watch_Face_Editor
         }
         private void pictureBox_Preview_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            MouseClickСoordinates.X = (int)Math.Round(e.X / scale, 0);
-            MouseClickСoordinates.Y = (int)Math.Round(e.Y / scale, 0);
+            MouseClickCoordinates.X = (int)Math.Round(e.X / scale, 0);
+            MouseClickCoordinates.Y = (int)Math.Round(e.Y / scale, 0);
             toolTip1.Show(Properties.FormStrings.Message_CopyCoord, this, e.X - 5, e.Y - 7, 2000);
         }
 

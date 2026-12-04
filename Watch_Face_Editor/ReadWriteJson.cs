@@ -16252,12 +16252,12 @@ namespace Watch_Face_Editor
                     {
                         button_switchBG.click_func = "switchBackground();";
                         string optionsSwitchBG = Buttons_Options(button_switchBG, show_level);
-                        string optionsСommentedSwitchBG = SwitchBackground_Сommented_Options(switchBG);
+                        string optionsCommentedSwitchBG = SwitchBackground_Commented_Options(switchBG);
                         if (optionsSwitchBG.Length > 5)
                         {
                             string name = "Button_Switch_BG";
                             items += Environment.NewLine + TabInString(6) + "// " + name + " = hmUI.createWidget(hmUI.widget.SwitchBackground, {" +
-                                optionsСommentedSwitchBG +TabInString(6) + "// });" + Environment.NewLine;
+                                optionsCommentedSwitchBG +TabInString(6) + "// });" + Environment.NewLine;
 
                             variables += TabInString(4) + "let " + name + " = ''" + Environment.NewLine;
                             items += Environment.NewLine + TabInString(6) + name +
@@ -16279,12 +16279,12 @@ namespace Watch_Face_Editor
                     {
                         button_switchBG_Color.click_func = "switchBG_Color();";
                         string optionsSwitchBG = Buttons_Options(button_switchBG_Color, show_level);
-                        string optionsСommentedSwitchBG = SwitchBG_Color_Сommented_Options(switchBG_Color);
+                        string optionsCommentedSwitchBG = SwitchBG_Color_Commented_Options(switchBG_Color);
                         if (optionsSwitchBG.Length > 5)
                         {
                             string name = "Button_Switch_BG_Color";
                             items += Environment.NewLine + TabInString(6) + "// " + name + " = hmUI.createWidget(hmUI.widget.SwitchBG_Color, {" +
-                                optionsСommentedSwitchBG + TabInString(6) + "// });" + Environment.NewLine;
+                                optionsCommentedSwitchBG + TabInString(6) + "// });" + Environment.NewLine;
 
                             variables += TabInString(4) + "let " + name + " = ''" + Environment.NewLine;
                             items += Environment.NewLine + TabInString(6) + name +
@@ -16453,7 +16453,7 @@ namespace Watch_Face_Editor
                     int posX = images.X /*+ offetX*/;
                     int posY = images.Y /*+ offetY*/;
 
-                    string imagesOptions = IMG_IMAGES_Сommented_Options(images, "forecast_image", show_level);
+                    string imagesOptions = IMG_IMAGES_Commented_Options(images, "forecast_image", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.IMG_LEVEL_Options, {" +
                                     imagesOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -16522,7 +16522,7 @@ namespace Watch_Face_Editor
                     int posX = dow_images.X /*+ offetX*/;
                     int posY = dow_images.Y /*+ offetY*/;
 
-                    string imagesOptions = IMG_IMAGES_Сommented_Options(dow_images, "forecast_date_week_img", show_level);
+                    string imagesOptions = IMG_IMAGES_Commented_Options(dow_images, "forecast_date_week_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.IMG_LEVEL_Options, {" +
                                     imagesOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -16587,7 +16587,7 @@ namespace Watch_Face_Editor
                     int posX = text.x /*+ offetX*/;
                     int posY = text.y /*+ offetY*/;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_date_week_img", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_date_week_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -16912,7 +16912,7 @@ namespace Watch_Face_Editor
                     int posY = img_number.imageY /*+ offetY*/;
                     if (useMaxGraphOffset) posX += weatherFewDays.Diagram.Max_offsetX;
 
-                    string imgNumberOptions = IMG_NUMBER_Сommented_Options(img_number, "forecast_high_text_img", show_level);
+                    string imgNumberOptions = IMG_NUMBER_Commented_Options(img_number, "forecast_high_text_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_IMG_Options, {" +
                                     imgNumberOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17065,7 +17065,7 @@ namespace Watch_Face_Editor
                     int posY = text.y /*+ offetY*/;
                     if (useMaxGraphOffset) posX += weatherFewDays.Diagram.Max_offsetX;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_high_text_font", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_high_text_font", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17182,7 +17182,7 @@ namespace Watch_Face_Editor
                     int posY = img_number.imageY /*+ offetY*/;
                     if (useAverageGraphOffset) posX += weatherFewDays.Diagram.Average_offsetX;
 
-                    string imgNumberOptions = IMG_NUMBER_Сommented_Options(img_number, "forecast_average_text_img", show_level);
+                    string imgNumberOptions = IMG_NUMBER_Commented_Options(img_number, "forecast_average_text_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_IMG_Options, {" +
                                     imgNumberOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17335,7 +17335,7 @@ namespace Watch_Face_Editor
                     int posY = text.y /*+ offetY*/;
                     if (useAverageGraphOffset) posX += weatherFewDays.Diagram.Average_offsetX;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_average_text_font", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_average_text_font", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17452,7 +17452,7 @@ namespace Watch_Face_Editor
                     int posY = img_number.imageY /*+ offetY*/;
                     if (useMinGraphOffset) posX += weatherFewDays.Diagram.Min_offsetX;
 
-                    string imgNumberOptions = IMG_NUMBER_Сommented_Options(img_number, "forecast_low_text_img", show_level);
+                    string imgNumberOptions = IMG_NUMBER_Commented_Options(img_number, "forecast_low_text_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_IMG_Options, {" +
                                     imgNumberOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17605,7 +17605,7 @@ namespace Watch_Face_Editor
                     int posY = text.y /*+ offetY*/;
                     if (useMinGraphOffset) posX += weatherFewDays.Diagram.Min_offsetX;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_low_text_font", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_low_text_font", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17721,7 +17721,7 @@ namespace Watch_Face_Editor
                     int posX = img_number.imageX /*+ offetX*/;
                     int posY = img_number.imageY /*+ offetY*/;
 
-                    string imgNumberOptions = IMG_NUMBER_Сommented_Options(img_number, "forecast_high_low_text_img", show_level);
+                    string imgNumberOptions = IMG_NUMBER_Commented_Options(img_number, "forecast_high_low_text_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_IMG_Options, {" +
                                     imgNumberOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17883,7 +17883,7 @@ namespace Watch_Face_Editor
                     int posX = text.x /*+ offetX*/;
                     int posY = text.y /*+ offetY*/;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_high_low_text_font", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_high_low_text_font", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17978,7 +17978,7 @@ namespace Watch_Face_Editor
                 // Icon
                 if (weatherFewDays.Icon != null && weatherFewDays.Icon.visible && index == weatherFewDays.Icon.position && weatherFewDays.Icon.src != null && weatherFewDays.Icon.src.Length > 0)
                 {
-                    string iconOptions = IMG_Сommented_Options(weatherFewDays.Icon, show_level);
+                    string iconOptions = IMG_Commented_Options(weatherFewDays.Icon, show_level);
                     items += Environment.NewLine + Environment.NewLine + TabInString(6) + "// " + optionNameStart + "forecast_icon_img = hmUI.createWidget(hmUI.widget.IMG_Options, {" +
                                     iconOptions + TabInString(6) + "// });";
 
@@ -18298,7 +18298,7 @@ namespace Watch_Face_Editor
                 {
                     chartSleepPosition = elementSleep.SleepChartSettings.position;
                     SleepChartSettings sleep_chart = elementSleep.SleepChartSettings;
-                    chartSleepOptions = SleepChart_Сommented_Options(sleep_chart, show_level);
+                    chartSleepOptions = SleepChart_Commented_Options(sleep_chart, show_level);
                 }
 
                 if (elementSleep.SleepChartSettings.useHRChart)
@@ -22241,7 +22241,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string IMG_Сommented_Options(hmUI_widget_IMG img, string show_level, int tabOffset = 0)
+        private string IMG_Commented_Options(hmUI_widget_IMG img, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
             if (img == null) return options;
@@ -22276,7 +22276,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string IMG_IMAGES_Сommented_Options(hmUI_widget_IMG_LEVEL img_level, string type, string show_level, int tabOffset = 0)
+        private string IMG_IMAGES_Commented_Options(hmUI_widget_IMG_LEVEL img_level, string type, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
             if (img_level == null) return options;
@@ -22477,7 +22477,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string IMG_NUMBER_Сommented_Options(hmUI_widget_IMG_NUMBER img_number, string type, string show_level, int tabOffset = 0)
+        private string IMG_NUMBER_Commented_Options(hmUI_widget_IMG_NUMBER img_number, string type, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
             if (img_number == null) return options;
@@ -24988,7 +24988,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string SwitchBackground_Сommented_Options(ElementSwitchBackground switchBG)
+        private string SwitchBackground_Commented_Options(ElementSwitchBackground switchBG)
         {
             string options = Environment.NewLine;
             if (switchBG == null || switchBG.Button == null || 
@@ -25024,7 +25024,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string SwitchBG_Color_Сommented_Options(ElementSwitchBG_Color switchBG_Color)
+        private string SwitchBG_Color_Commented_Options(ElementSwitchBG_Color switchBG_Color)
         {
             string options = Environment.NewLine;
             if (switchBG_Color == null || switchBG_Color.Button == null ||
@@ -25148,7 +25148,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string TEXT_Сommented_Options(hmUI_widget_TEXT text, string type, string show_level, int tabOffset = 0)
+        private string TEXT_Commented_Options(hmUI_widget_TEXT text, string type, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
             if (text == null) return options;
@@ -25366,7 +25366,7 @@ namespace Watch_Face_Editor
         }
 
 
-        private string SleepChart_Сommented_Options(SleepChartSettings sleep_chart, string show_level, int tabOffset = 0)
+        private string SleepChart_Commented_Options(SleepChartSettings sleep_chart, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
 
@@ -25924,13 +25924,13 @@ namespace Watch_Face_Editor
             {
                 if (disconnectAlert.BluetoothOff.vibrate)
                 {
-                    options += TabInString(7 + tabOffset) + "// disconneсnt_vibrate_type: " +
-                                disconnectAlert.BluetoothOff.vibrateType.ToString() + "," + Environment.NewLine; 
+                    options += TabInString(7 + tabOffset) + "// disconnect_vibrate_type: " +
+                                disconnectAlert.BluetoothOff.vibrateType.ToString() + "," + Environment.NewLine;
                 }
                 if (disconnectAlert.BluetoothOff.toastShow)
                 {
                     string toastText = disconnectAlert.BluetoothOff.toastText.Replace(Environment.NewLine, "\\r\\n");
-                    options += TabInString(7 + tabOffset) + "// disconneсnt_toast_text: " +
+                    options += TabInString(7 + tabOffset) + "// disconnect_toast_text: " +
                                 toastText + "," + Environment.NewLine;  
                 }
             }
@@ -25938,13 +25938,13 @@ namespace Watch_Face_Editor
             {
                 if (disconnectAlert.BluetoothOn.vibrate)
                 {
-                    options += TabInString(7 + tabOffset) + "// conneсnt_vibrate_type: " +
-                               disconnectAlert.BluetoothOn.vibrateType.ToString() + "," + Environment.NewLine; 
+                    options += TabInString(7 + tabOffset) + "// connect_vibrate_type: " +
+                               disconnectAlert.BluetoothOn.vibrateType.ToString() + "," + Environment.NewLine;
                 }
                 if (disconnectAlert.BluetoothOn.toastShow)
                 {
                     string toastText = disconnectAlert.BluetoothOn.toastText.Replace(Environment.NewLine, "\\r\\n");
-                    options += TabInString(7 + tabOffset) + "// conneсnt_toast_text: " +
+                    options += TabInString(7 + tabOffset) + "// connect_toast_text: " +
                               toastText + "," + Environment.NewLine; 
                 }
             }
@@ -48259,34 +48259,51 @@ namespace Watch_Face_Editor
             return anim_rotate;
         }
 
+        /// <summary>Значение параметра по новому имени, а если его нет — по старому (для циферблатов, собранных до переименования)</summary>
+        /// <returns>Значение или null, если нет ни того, ни другого</returns>
+        private static string ParametrNewOrOld(Dictionary<string, string> parametrs, string newKey, string oldKey)
+        {
+            string value;
+            if (parametrs.TryGetValue(newKey, out value)) return value;
+            if (parametrs.TryGetValue(oldKey, out value)) return value;
+            return null;
+        }
+
         private DisconnectAlert Object_DisconnectAlert(Dictionary<string, string> parametrs)
         {
             DisconnectAlert disconnectAlert = new DisconnectAlert();
             int value;
 
-            if (parametrs.ContainsKey("// disconneсnt_vibrate_type") && Int32.TryParse(parametrs["// disconneсnt_vibrate_type"], out value))
+            // раньше маркеры писались с опечаткой и кириллической «с» (\u0441): "disconne\u0441nt_..." и "conne\u0441nt_...".
+            // Циферблаты, собранные до исправления, тоже должны распаковываться, поэтому проверяется и старый вариант
+            string disconnectVibrate = ParametrNewOrOld(parametrs, "// disconnect_vibrate_type", "// disconne\u0441nt_vibrate_type");
+            string disconnectToast = ParametrNewOrOld(parametrs, "// disconnect_toast_text", "// disconne\u0441nt_toast_text");
+            string connectVibrate = ParametrNewOrOld(parametrs, "// connect_vibrate_type", "// conne\u0441nt_vibrate_type");
+            string connectToast = ParametrNewOrOld(parametrs, "// connect_toast_text", "// conne\u0441nt_toast_text");
+
+            if (disconnectVibrate != null && Int32.TryParse(disconnectVibrate, out value))
             {
                 if (disconnectAlert.BluetoothOff == null) disconnectAlert.BluetoothOff = new BluetoothStateAlert();
                 disconnectAlert.BluetoothOff.vibrateType = value;
                 disconnectAlert.BluetoothOff.vibrate = true;
             }
-            if (parametrs.ContainsKey("// disconneсnt_toast_text") && parametrs["// disconneсnt_toast_text"].Length > 0)
+            if (disconnectToast != null && disconnectToast.Length > 0)
             {
                 if (disconnectAlert.BluetoothOff == null) disconnectAlert.BluetoothOff = new BluetoothStateAlert();
-                disconnectAlert.BluetoothOff.toastText = parametrs["// disconneсnt_toast_text"].Replace("\\r\\n", Environment.NewLine);
+                disconnectAlert.BluetoothOff.toastText = disconnectToast.Replace("\\r\\n", Environment.NewLine);
                 disconnectAlert.BluetoothOff.toastShow = true;
             }
 
-            if (parametrs.ContainsKey("// conneсnt_vibrate_type") && Int32.TryParse(parametrs["// conneсnt_vibrate_type"], out value))
+            if (connectVibrate != null && Int32.TryParse(connectVibrate, out value))
             {
                 if (disconnectAlert.BluetoothOn == null) disconnectAlert.BluetoothOn = new BluetoothStateAlert();
                 disconnectAlert.BluetoothOn.vibrateType = value;
                 disconnectAlert.BluetoothOn.vibrate = true;
             }
-            if (parametrs.ContainsKey("// conneсnt_toast_text") && parametrs["// conneсnt_toast_text"].Length > 0)
+            if (connectToast != null && connectToast.Length > 0)
             {
                 if (disconnectAlert.BluetoothOn == null) disconnectAlert.BluetoothOn = new BluetoothStateAlert();
-                disconnectAlert.BluetoothOn.toastText = parametrs["// conneсnt_toast_text"].Replace("\\r\\n", Environment.NewLine);
+                disconnectAlert.BluetoothOn.toastText = connectToast.Replace("\\r\\n", Environment.NewLine);
                 disconnectAlert.BluetoothOn.toastShow = true;
             }
 

@@ -120,9 +120,6 @@
   <data name="checkBox_addZero.Text" xml:space="preserve">
     <value>Přidejte úvodní nuly</value>
   </data>
-  <data name="checkBox_follow.Text" xml:space="preserve">
-    <value>Následujte předchůdce</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="label03.Size" type="System.Drawing.Size, System.Drawing">
     <value>53, 13</value>
@@ -136,9 +133,6 @@
   <data name="label07.Text" xml:space="preserve">
     <value>Symbol "-"</value>
   </data>
-  <data name="label10.Text" xml:space="preserve">
-    <value>jednotky (°F)</value>
-  </data>
   <data name="comboBox_alignment.Items" xml:space="preserve">
     <value>Vlevo, odjet</value>
   </data>
@@ -147,9 +141,6 @@
   </data>
   <data name="comboBox_alignment.Items2" xml:space="preserve">
     <value>Doprava</value>
-  </data>
-  <data name="label08.Text" xml:space="preserve">
-    <value>Jednotky (°C)</value>
   </data>
   <data name="label09.Size" type="System.Drawing.Size, System.Drawing">
     <value>56, 13</value>

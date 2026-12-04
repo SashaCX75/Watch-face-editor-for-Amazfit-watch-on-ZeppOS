@@ -126,9 +126,6 @@
   <data name="Dialog_Title_Font_Add" xml:space="preserve">
     <value>Vyberte soubor písma</value>
   </data>
-  <data name="Dialog_Title_Image" xml:space="preserve">
-    <value>Vyberte Soubory obrázků</value>
-  </data>
   <data name="Dialog_Title_New_Project" xml:space="preserve">
     <value>Vytvoření nového projektu</value>
   </data>
@@ -390,9 +387,6 @@
   <data name="Message_HR_Image_Count_Error" xml:space="preserve">
     <value>Počet snímků pro zobrazení tepové frekvence musí být 6.</value>
   </data>
-  <data name="Message_Image32bit" xml:space="preserve">
-    <value>Obrázek nesmí být monochromatický a musí být v 32bitovém formátu</value>
-  </data>
   <data name="Message_ImageCount_Error" xml:space="preserve">
     <value>Vybrané obrázky jsou mimo rozsah dostupných obrázků.</value>
   </data>
@@ -458,9 +452,6 @@
   </data>
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
     <value>Chcete uložit změny v projektu?</value>
-  </data>
-  <data name="Message_Save_new_JSON" xml:space="preserve">
-    <value>Aktuální projekt ještě nebyl uložen. Chcete to zachovat?</value>
   </data>
   <data name="Message_SendInfo_Caption" xml:space="preserve">
     <value>Přenos technických informací</value>
@@ -569,9 +560,6 @@
   </data>
   <data name="Message_Wrong_ColorScheme" xml:space="preserve">
     <value>Pro model je zadáno neznámé barevné schéma:</value>
-  </data>
-  <data name="Message_Wrong_Original_Image" xml:space="preserve">
-    <value>Neplatný zdrojový formát obrázku</value>
   </data>
   <data name="Message_Wrong_Preview_Exists" xml:space="preserve">
     <value>Vytvoření náhledu obrázku se nezdařilo. Možná už takový obrázek existuje.</value>

@@ -120,9 +120,6 @@
   <data name="checkBox_addZero.Text" xml:space="preserve">
     <value>Aggiungi zeri iniziali</value>
   </data>
-  <data name="checkBox_follow.Text" xml:space="preserve">
-    <value>Segui il precedente</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="label03.Size" type="System.Drawing.Size, System.Drawing">
     <value>57, 13</value>
@@ -136,10 +133,6 @@
   <data name="label07.Text" xml:space="preserve">
     <value>Simbolo "-"</value>
   </data>
-  <data name="label10.Text" xml:space="preserve">
-    <value>Unità di
-misura (°F)</value>
-  </data>
   <data name="comboBox_alignment.Items" xml:space="preserve">
     <value>Sinistra</value>
   </data>
@@ -148,10 +141,6 @@ misura (°F)</value>
   </data>
   <data name="comboBox_alignment.Items2" xml:space="preserve">
     <value>Destra</value>
-  </data>
-  <data name="label08.Text" xml:space="preserve">
-    <value>Unità di
-misura (°C)</value>
   </data>
   <data name="label09.Size" type="System.Drawing.Size, System.Drawing">
     <value>67, 13</value>

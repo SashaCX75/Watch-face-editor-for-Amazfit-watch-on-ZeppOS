@@ -120,9 +120,6 @@
   <data name="checkBox_addZero.Text" xml:space="preserve">
     <value>前面加0</value>
   </data>
-  <data name="checkBox_follow.Text" xml:space="preserve">
-    <value>跟随前者</value>
-  </data>
   <data name="comboBox_alignment.Items" xml:space="preserve">
     <value>左对齐</value>
   </data>
@@ -157,14 +154,8 @@
   <data name="label07.Text" xml:space="preserve">
     <value>符号“-”</value>
   </data>
-  <data name="label08.Text" xml:space="preserve">
-    <value>单位(°C)</value>
-  </data>
   <data name="label09.Text" xml:space="preserve">
     <value>对齐</value>
-  </data>
-  <data name="label10.Text" xml:space="preserve">
-    <value>单位(°F)</value>
   </data>
   <data name="label_alpha.Text" xml:space="preserve">
     <value>透明度</value>

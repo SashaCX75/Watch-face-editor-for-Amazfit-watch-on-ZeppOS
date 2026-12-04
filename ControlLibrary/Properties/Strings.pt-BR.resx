@@ -117,9 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Dialog_Title_JS_Open" xml:space="preserve">
-    <value>Adicionar arquivo JS</value>
-  </data>
   <data name="DOW_StrArray" xml:space="preserve">
     <value>Seg, Ter, Qua, Qui, Sex, Sáb, Dom</value>
   </data>
@@ -149,9 +146,6 @@
   </data>
   <data name="Message_ReadScript_Error" xml:space="preserve">
     <value>Erro ao ler os scripts do usuário</value>
-  </data>
-  <data name="Message_Warning_Caption" xml:space="preserve">
-    <value>Aviso</value>
   </data>
   <data name="SystemFont" xml:space="preserve">
     <value>Fonte do sistema</value>

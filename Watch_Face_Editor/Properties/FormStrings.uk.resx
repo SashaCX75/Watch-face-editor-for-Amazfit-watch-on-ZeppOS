@@ -126,9 +126,6 @@
   <data name="Dialog_Title_Font_Add" xml:space="preserve">
     <value>Виберіть файл шрифту</value>
   </data>
-  <data name="Dialog_Title_Image" xml:space="preserve">
-    <value>Виберіть файли зображень</value>
-  </data>
   <data name="Dialog_Title_New_Project" xml:space="preserve">
     <value>Створення нового проекту</value>
   </data>
@@ -390,9 +387,6 @@
   <data name="Message_HR_Image_Count_Error" xml:space="preserve">
     <value>Кількість зображень для відображення пульсу має дорівнювати 6.</value>
   </data>
-  <data name="Message_Image32bit" xml:space="preserve">
-    <value>Зображення не повинно бути монохромним і має бути у форматі 32bit</value>
-  </data>
   <data name="Message_ImageCount_Error" xml:space="preserve">
     <value>Вибрані зображення перевершують діапазон доступних зображень.</value>
   </data>
@@ -464,9 +458,6 @@
   </data>
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
     <value>Ви хочете зберегти зміни в проекті "</value>
-  </data>
-  <data name="Message_Save_new_JSON" xml:space="preserve">
-    <value>Поточний проект ще не збережено. Ви хочете зберегти його?</value>
   </data>
   <data name="Message_SendInfo_Caption" xml:space="preserve">
     <value>Передача технічної інформації</value>
@@ -575,9 +566,6 @@
   </data>
   <data name="Message_Wrong_ColorScheme" xml:space="preserve">
     <value>Зазначено невідому колірну схему для моделі:</value>
-  </data>
-  <data name="Message_Wrong_Original_Image" xml:space="preserve">
-    <value>Невірний формат вихідного зображення</value>
   </data>
   <data name="Message_Wrong_Preview_Exists" xml:space="preserve">
     <value>Не вдалося створити зображення попереднього перегляду. Можливо, це зображення вже існує.</value>

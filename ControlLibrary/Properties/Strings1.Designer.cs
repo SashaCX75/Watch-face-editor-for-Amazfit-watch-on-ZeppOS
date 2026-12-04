@@ -61,15 +61,6 @@ namespace ControlLibrary.Properties {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Добавить JS файл.
-        /// </summary>
-        internal static string Dialog_Title_JS_Open {
-            get {
-                return ResourceManager.GetString("Dialog_Title_JS_Open", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Пн, Вт, Ср, Чт, Пт, Сб, Вс.
         /// </summary>
         internal static string DOW_StrArray {
@@ -156,15 +147,6 @@ namespace ControlLibrary.Properties {
         internal static string Message_ReadScript_Error {
             get {
                 return ResourceManager.GetString("Message_ReadScript_Error", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Ищет локализованную строку, похожую на Предупреждение.
-        /// </summary>
-        internal static string Message_Warning_Caption {
-            get {
-                return ResourceManager.GetString("Message_Warning_Caption", resourceCulture);
             }
         }
         

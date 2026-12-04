@@ -88,15 +88,6 @@ namespace Watch_Face_Editor.Properties {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Выберите файлы изображений.
-        /// </summary>
-        internal static string Dialog_Title_Image {
-            get {
-                return ResourceManager.GetString("Dialog_Title_Image", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Создание нового проекта.
         /// </summary>
         internal static string Dialog_Title_New_Project {
@@ -880,15 +871,6 @@ namespace Watch_Face_Editor.Properties {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Изображение не должно быть монохромным и должно быть в формате 32bit.
-        /// </summary>
-        internal static string Message_Image32bit {
-            get {
-                return ResourceManager.GetString("Message_Image32bit", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на "Нет связи с сервером".
         /// </summary>
         internal static string Message_NetworkError_Caption {
@@ -1209,15 +1191,6 @@ namespace Watch_Face_Editor.Properties {
         internal static string Message_Save_JSON_Modified_Text2 {
             get {
                 return ResourceManager.GetString("Message_Save_JSON_Modified_Text2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Ищет локализованную строку, похожую на Текущий проект еще не сохранен. Вы хотите сохранить его?.
-        /// </summary>
-        internal static string Message_Save_new_JSON {
-            get {
-                return ResourceManager.GetString("Message_Save_new_JSON", resourceCulture);
             }
         }
         
@@ -1551,15 +1524,6 @@ namespace Watch_Face_Editor.Properties {
         internal static string Message_Wrong_ColorScheme {
             get {
                 return ResourceManager.GetString("Message_Wrong_ColorScheme", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Ищет локализованную строку, похожую на Неверный формат исходного изображения.
-        /// </summary>
-        internal static string Message_Wrong_Original_Image {
-            get {
-                return ResourceManager.GetString("Message_Wrong_Original_Image", resourceCulture);
             }
         }
         

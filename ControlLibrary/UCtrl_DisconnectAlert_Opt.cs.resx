@@ -121,21 +121,6 @@
   <data name="checkBox_disconneсnt_toast.Size" type="System.Drawing.Size, System.Drawing">
     <value>60, 17</value>
   </data>
-  <data name="label_disconneсnt_vibrate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>61, 13</value>
-  </data>
-  <data name="checkBox_disconneсnt_vibrate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>62, 17</value>
-  </data>
-  <data name="checkBox_conneсnt_toast.Size" type="System.Drawing.Size, System.Drawing">
-    <value>60, 17</value>
-  </data>
-  <data name="label_conneсnt_vibrate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>61, 13</value>
-  </data>
-  <data name="checkBox_conneсnt_vibrate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>62, 17</value>
-  </data>
   <data name="checkBox_conneсt_toast.Text" xml:space="preserve">
     <value>Zpráva</value>
   </data>

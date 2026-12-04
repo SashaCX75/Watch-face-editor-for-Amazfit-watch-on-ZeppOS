@@ -126,9 +126,6 @@
   <data name="Dialog_Title_Font_Add" xml:space="preserve">
     <value>Seleziona il file dei Caratteri</value>
   </data>
-  <data name="Dialog_Title_Image" xml:space="preserve">
-    <value>Seleziona i files delle immagini</value>
-  </data>
   <data name="Dialog_Title_New_Project" xml:space="preserve">
     <value>Crea un nuovo progetto</value>
   </data>
@@ -308,9 +305,6 @@ L'immagine non deve essere monocromatica e deve essere in formato 32bit</value>
     <value>
 Il numero di immagini per la frequenza cardiaca dovrebbe essere 6.</value>
   </data>
-  <data name="Message_Image32bit" xml:space="preserve">
-    <value>L'immagine non deve essere monocromatica e deve essere in formato a 32 bit</value>
-  </data>
   <data name="Message_ImageCount_Error" xml:space="preserve">
     <value>Le immagini selezionate sono al di fuori dell'intervallo di immagini disponibili.</value>
   </data>
@@ -367,9 +361,6 @@ Il numero di immagini per la frequenza cardiaca dovrebbe essere 6.</value>
   </data>
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
     <value>Vuoi salvare le modifiche al progetto "</value>
-  </data>
-  <data name="Message_Save_new_JSON" xml:space="preserve">
-    <value>Il progetto attuale non è stato ancora salvato. Vuoi salvarlo?</value>
   </data>
   <data name="Message_SendInfo_Caption" xml:space="preserve">
     <value>Trasmissione di informazioni tecniche</value>
@@ -454,9 +445,6 @@ Il numero di immagini per la frequenza cardiaca dovrebbe essere 6.</value>
   </data>
   <data name="Message_Wrong_ColorScheme" xml:space="preserve">
     <value>E' specificato per il  modello uno di  schema di colori non conosciuto:</value>
-  </data>
-  <data name="Message_Wrong_Original_Image" xml:space="preserve">
-    <value>Formato immagine originale non valido</value>
   </data>
   <data name="Message_Wrong_Preview_Exists" xml:space="preserve">
     <value>Impossibile creare l'immagine di anteprima. Forse un'immagine simile esiste già.</value>

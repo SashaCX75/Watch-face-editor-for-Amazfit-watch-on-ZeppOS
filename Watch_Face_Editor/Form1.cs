@@ -12572,21 +12572,13 @@ namespace Watch_Face_Editor
                 SaveFileName = Watch_Face.WatchFace_Info.WatchFaceName;
             string zipName = ProjectDir + @"\" + SaveFileName + ".zip";
 
-            // замер времени упаковки (лог: Program log.txt рядом с exe в Debug сборке)
-            Logger.WriteLine("* pack_zip (start): " + SelectedModel.name);
-            System.Diagnostics.Stopwatch swPack = System.Diagnostics.Stopwatch.StartNew();
-
             zipName = await CreateWatchFace(zipName);
-            long createMs = swPack.ElapsedMilliseconds;
 
             if (ProgramSettings.CreateZPK && File.Exists(zipName))
             {
-                System.Diagnostics.Stopwatch swZpk = System.Diagnostics.Stopwatch.StartNew();
                 string zpkPath = CreateZPK(zipName);
                 if (zpkPath.Length > 0 && File.Exists(zpkPath)) zipName = zpkPath;
-                Logger.WriteLine("* pack_zip: CreateZPK " + swZpk.ElapsedMilliseconds + " ms");
             }
-            Logger.WriteLine("* pack_zip (end): CreateWatchFace " + createMs + " ms, total " + swPack.ElapsedMilliseconds + " ms");
 
             //if (ProgramSettings.CreateZPK && File.Exists(zipName))
             //{
@@ -12851,8 +12843,6 @@ namespace Watch_Face_Editor
 
         private async Task<string> CreateWatchFace(string zipPath, bool isSimulator = false)
         {
-            System.Diagnostics.Stopwatch swCreate = System.Diagnostics.Stopwatch.StartNew();
-            System.Diagnostics.Stopwatch swPhase = System.Diagnostics.Stopwatch.StartNew();
             try
             {
                 if (File.Exists(zipPath)) File.Delete(zipPath);
@@ -12884,9 +12874,6 @@ namespace Watch_Face_Editor
                 if (!Directory.Exists(tempDir + @"\assets" + dirNames)) Directory.CreateDirectory(tempDir + @"\assets" + dirNames);
             }
             List<string> allImagesFiles = GetRecursFiles(ProjectDir + @"\assets", "*.png", 5, ProjectDir + @"\assets");
-            Logger.WriteLine("* CreateWatchFace: prepare Temp " + swPhase.ElapsedMilliseconds + " ms, images " + allImagesFiles.Count +
-                (isSimulator ? " (simulator: copy only)" : ""));
-            swPhase.Restart();
 
             progressBar1.Value = 0;
             progressBar1.Maximum = allImagesFiles.Count;
@@ -12971,9 +12958,6 @@ namespace Watch_Face_Editor
                     MessageBoxIcon.Error);
                 return "";
             }
-
-            Logger.WriteLine("* CreateWatchFace: images phase " + swPhase.ElapsedMilliseconds + " ms (incl. dialogs, if any)");
-            swPhase.Restart();
 
             App_WatchFace app = new App_WatchFace();
             app.app.appName = Path.GetFileNameWithoutExtension(FileName);
@@ -13077,16 +13061,11 @@ namespace Watch_Face_Editor
                 CopyDirectory(ProjectDir + @"\assets\fonts", tempDir + @"\assets\fonts", false);
             }
 
-            Logger.WriteLine("* CreateWatchFace: app.json and fonts " + swPhase.ElapsedMilliseconds + " ms");
-            swPhase.Restart();
-
             // преобразуем настройки в текстовый файл
             string variables = "";
             string items = "";
 
             JsonToJS(out variables, out items);
-            Logger.WriteLine("* CreateWatchFace: JsonToJS " + swPhase.ElapsedMilliseconds + " ms");
-            swPhase.Restart();
 
 
             string indexText = File.ReadAllText(templatesFileDir + @"\index.js");
@@ -13125,9 +13104,6 @@ namespace Watch_Face_Editor
 
             File.WriteAllText(tempDir + @"\watchface\index.js", indexText, Encoding.UTF8);
 
-            Logger.WriteLine("* CreateWatchFace: index.js " + swPhase.ElapsedMilliseconds + " ms");
-            swPhase.Restart();
-
             // объединяем все в архив
             string startPath = tempDir;
             using (Ionic.Zip.ZipFile zip = new Ionic.Zip.ZipFile())
@@ -13136,12 +13112,9 @@ namespace Watch_Face_Editor
                 zip.CompressionLevel = Ionic.Zlib.CompressionLevel.BestCompression;
                 zip.Save(zipPath);
             }
-            Logger.WriteLine("* CreateWatchFace: zip " + swPhase.ElapsedMilliseconds + " ms (" +
-                (new FileInfo(zipPath).Length / 1024.0).ToString("N0") + " KB), total " + swCreate.ElapsedMilliseconds + " ms");
             return zipPath;
         }
 
-        /// <summary>Сводка времени конвертации картинок при упаковке: сумма, среднее и самые долгие файлы</summary>
         /// <summary>Конвертация картинок проекта в формат часов параллельно, по числу ядер. Вызывается из рабочего потока.
         /// Имена файлов проверяются заранее и по порядку, ошибки конвертации копятся и показываются одним окном после цикла</summary>
         /// <param name="allImagesFiles">Пути картинок относительно папки assets проекта (начинаются с \)</param>
@@ -13159,24 +13132,20 @@ namespace Watch_Face_Editor
             // имена проверяются заранее и по порядку, чтобы предупреждения не шли из параллельных потоков
             foreach (string imgFileName in allImagesFiles) ValidateFileName(imgFileName);
 
-            long[] imageMs = new long[allImagesFiles.Count];
             int imagesDone = 0;
             int threads = Math.Max(1, Environment.ProcessorCount);
             System.Collections.Concurrent.ConcurrentQueue<string> convertErrors = new System.Collections.Concurrent.ConcurrentQueue<string>();
             imageConvertErrors = convertErrors;
-            System.Diagnostics.Stopwatch swLoop = System.Diagnostics.Stopwatch.StartNew();
             try
             {
                 Parallel.For(0, allImagesFiles.Count, new ParallelOptions { MaxDegreeOfParallelism = threads }, index =>
                 {
                     string imgFileName = allImagesFiles[index];
-                    System.Diagnostics.Stopwatch swImage = System.Diagnostics.Stopwatch.StartNew();
                     ImageAutoDetectWriteFormat(
                         sourceAssets + imgFileName,
                         Path.GetDirectoryName(targetAssets + imgFileName),
                         fix_size,
                         fix_color);
-                    imageMs[index] = swImage.ElapsedMilliseconds;
 
                     int done = System.Threading.Interlocked.Increment(ref imagesDone);
                     BeginInvoke(new Action(() =>
@@ -13187,18 +13156,8 @@ namespace Watch_Face_Editor
             }
             finally
             {
-                swLoop.Stop();
                 imageConvertErrors = null;
             }
-
-            List<KeyValuePair<string, long>> imageTimes = new List<KeyValuePair<string, long>>();
-            for (int index = 0; index < allImagesFiles.Count; index++)
-            {
-                imageTimes.Add(new KeyValuePair<string, long>(allImagesFiles[index], imageMs[index]));
-                Logger.WriteLine(string.Format("  image {0,6} ms {1,8:N1} KB  {2}", imageMs[index],
-                    new FileInfo(sourceAssets + allImagesFiles[index]).Length / 1024.0, allImagesFiles[index]));
-            }
-            LogPackImageTimes(imageTimes, swLoop.ElapsedMilliseconds, threads, logName);
 
             if (!convertErrors.IsEmpty)
             {
@@ -13211,17 +13170,6 @@ namespace Watch_Face_Editor
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }));
             }
-        }
-
-        private void LogPackImageTimes(List<KeyValuePair<string, long>> imageTimes, long loopMs, int threads, string logName)
-        {
-            if (imageTimes.Count == 0) return;
-            long convertMs = imageTimes.Sum(t => t.Value);
-            Logger.WriteLine(string.Format("* {5}: images {0}, threads {1}, wall time {2} ms; sum of image times {3} ms (avg {4:N1} ms)",
-                imageTimes.Count, threads, loopMs, convertMs, (double)convertMs / imageTimes.Count, logName));
-            Logger.WriteLine("* " + logName + ": slowest images:");
-            foreach (KeyValuePair<string, long> t in imageTimes.OrderByDescending(t => t.Value).Take(10))
-                Logger.WriteLine(string.Format("  {0,6} ms  {1}", t.Value, t.Key));
         }
 
         private void ValidateFileName(string fileName)

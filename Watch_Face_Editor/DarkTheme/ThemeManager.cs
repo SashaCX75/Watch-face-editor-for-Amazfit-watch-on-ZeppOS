@@ -534,6 +534,15 @@ namespace Watch_Face_Editor.DarkTheme
             TextFormatFlags f = AlignFlags(b.TextAlign) | TextFormatFlags.WordBreak;
             if (b.UseMnemonic) f &= ~TextFormatFlags.NoPrefix;
             Image img = b.Image;
+            // Exact positions: ask WinForms where it puts the image and the text of this button (the same
+            // layout it uses when the button is enabled), so the content does not move when it is disabled.
+            Point imageStart; Rectangle textBounds; TextFormatFlags nativeFlags;
+            if (NativeFlatLayout(b, e, b.FlatAppearance.BorderSize, out imageStart, out textBounds, out nativeFlags))
+            {
+                if (img != null) DrawImageDimmed(g, img, imageStart.X, imageStart.Y);
+                if (!string.IsNullOrEmpty(b.Text)) TextRenderer.DrawText(g, b.Text, b.Font, textBounds, TextDim, nativeFlags);
+                return;
+            }
             if (img == null) { TextRenderer.DrawText(g, b.Text, b.Font, content, TextDim, f); return; }
 
             Size ts = string.IsNullOrEmpty(b.Text) ? Size.Empty : TextRenderer.MeasureText(g, b.Text, b.Font);
@@ -561,6 +570,55 @@ namespace Watch_Face_Editor.DarkTheme
                 Point ip = AlignPoint(img.Size, content, b.ImageAlign);
                 DrawImageDimmed(g, img, ip.X, ip.Y);
                 if (ts.Width > 0) TextRenderer.DrawText(g, b.Text, b.Font, content, TextDim, f);
+            }
+        }
+
+        // Internal WinForms layout of a flat button: ButtonFlatAdapter.PaintFlatLayout(e, up, check, borderSize)
+        // -> LayoutOptions.Layout() -> LayoutData.imageStart / textBounds, text flags from
+        // ButtonBaseAdapter.CreateTextFormatFlags(). Read by reflection; if a runtime does not have these
+        // members, the caller falls back to its own approximate layout.
+        private static MethodInfo flatLayoutMethod, layoutMethod, textFlagsMethod;
+        private static FieldInfo imageStartField, textBoundsField;
+        private static bool flatLayoutFailed;
+
+        private static bool NativeFlatLayout(WinButton b, PaintEventArgs e, int borderSize,
+            out Point imageStart, out Rectangle textBounds, out TextFormatFlags flags)
+        {
+            imageStart = Point.Empty; textBounds = Rectangle.Empty; flags = TextFormatFlags.Default;
+            if (flatLayoutFailed || b.FlatStyle != FlatStyle.Flat) return false;
+            try
+            {
+                const BindingFlags any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+                PropertyInfo adapterProp = typeof(ButtonBase).GetProperty("Adapter", any);
+                object adapter = adapterProp != null ? adapterProp.GetValue(b, null) : null;
+                if (adapter == null) { flatLayoutFailed = true; return false; }
+                if (flatLayoutMethod == null)
+                {
+                    flatLayoutMethod = adapter.GetType().GetMethod("PaintFlatLayout", any, null,
+                        new[] { typeof(PaintEventArgs), typeof(bool), typeof(bool), typeof(int) }, null);
+                    if (flatLayoutMethod == null) { flatLayoutFailed = true; return false; }
+                }
+                object options = flatLayoutMethod.Invoke(adapter, new object[] { e, true, false, borderSize });
+                if (layoutMethod == null) layoutMethod = options.GetType().GetMethod("Layout", any, null, Type.EmptyTypes, null);
+                object data = layoutMethod.Invoke(options, null);
+                if (imageStartField == null)
+                {
+                    Type t = data.GetType();
+                    imageStartField = t.GetField("imageStart", any);
+                    textBoundsField = t.GetField("textBounds", any);
+                    textFlagsMethod = adapter.GetType().GetMethod("CreateTextFormatFlags", any, null, Type.EmptyTypes, null);
+                    if (imageStartField == null || textBoundsField == null || textFlagsMethod == null) { flatLayoutFailed = true; return false; }
+                }
+                imageStart = (Point)imageStartField.GetValue(data);
+                textBounds = (Rectangle)textBoundsField.GetValue(data);
+                flags = (TextFormatFlags)textFlagsMethod.Invoke(adapter, null);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                flatLayoutFailed = true;
+                Debug("native button layout unavailable: " + ex.Message);
+                return false;
             }
         }
 

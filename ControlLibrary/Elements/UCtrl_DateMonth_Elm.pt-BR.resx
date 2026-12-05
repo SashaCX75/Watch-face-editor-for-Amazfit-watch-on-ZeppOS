@@ -225,4 +225,7 @@
   <data name="button_ElementName.Text" xml:space="preserve">
     <value>Mês</value>
   </data>
+  <data name="button_Day_Month_Name_Font.Text" xml:space="preserve">
+    <value>Dia e mês em fonte</value>
+  </data>
 </root>

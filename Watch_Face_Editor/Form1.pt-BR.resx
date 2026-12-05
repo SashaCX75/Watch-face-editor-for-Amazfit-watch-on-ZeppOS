@@ -6897,9 +6897,6 @@ PayPal: sashacx75@gmail.com</value>
   <data name="radioButton_1day_fp.Text" xml:space="preserve">
     <value>1 dia</value>
   </data>
-  <data name="comboBox_AddSystem.Items16" xml:space="preserve">
-    <value>Imagens</value>
-  </data>
   <data name="label_Settings_Unpack.Text" xml:space="preserve">
     <value>Ação se os nomes dos mostradores desempacotados coincidirem</value>
   </data>
@@ -6950,5 +6947,38 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
     <value>Carregar o Preview.States selecionado</value>
+  </data>
+  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+    <value>Imagens</value>
+  </data>
+  <data name="radioButton_unlimited_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>68, 17</value>
+  </data>
+  <data name="radioButton_1hour_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>55, 17</value>
+  </data>
+  <data name="radioButton_12hours_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>66, 17</value>
+  </data>
+  <data name="radioButton_3days_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>56, 17</value>
+  </data>
+  <data name="radioButton_1day_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>51, 17</value>
+  </data>
+  <data name="label_Palette_Dither.Text" xml:space="preserve">
+    <value>Formato das imagens ao gerar o mostrador</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items" xml:space="preserve">
+    <value>Paleta, dithering Riemersma</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items1" xml:space="preserve">
+    <value>Paleta sem dithering (ruim para degradês)</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items2" xml:space="preserve">
+    <value>Paleta, dithering Floyd-Steinberg</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
+    <value>ARGB (sem perda, arquivos maiores)</value>
   </data>
 </root>

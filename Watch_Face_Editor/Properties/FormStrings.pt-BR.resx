@@ -597,4 +597,44 @@
   <data name="Message_CircleScaleBackground_Small" xml:space="preserve">
     <value>O diâmetro da escala ({0} px) é maior que o fundo ({1}x{2} px). Parte da escala não será preenchida com a imagem.</value>
   </data>
+  <data name="Message_LinearScaleCornerRadius_Big" xml:space="preserve">
+    <value>O raio dos cantos ({0} px) é maior que metade da espessura da escala ({1} px). Ao gerar o mostrador, ele será reduzido para {2} px.</value>
+  </data>
+  <data name="Message_NetworkError_Caption" xml:space="preserve">
+    <value>Sem conexão com o servidor</value>
+  </data>
+  <data name="Message_NetworkError_Text" xml:space="preserve">
+    <value>Não foi possível conectar ao servidor {0}.
+Verifique sua conexão com a internet e tente novamente.</value>
+  </data>
+  <data name="Message_NetworkError_Reason" xml:space="preserve">
+    <value>Motivo: {0}</value>
+  </data>
+  <data name="NetworkError_NoNetwork" xml:space="preserve">
+    <value>o computador não está conectado a uma rede.</value>
+  </data>
+  <data name="NetworkError_NameResolution" xml:space="preserve">
+    <value>não foi possível encontrar o servidor pelo nome (sem acesso à internet ou DNS fora do ar).</value>
+  </data>
+  <data name="NetworkError_ConnectFailure" xml:space="preserve">
+    <value>o servidor está indisponível ou a conexão com ele está bloqueada.</value>
+  </data>
+  <data name="NetworkError_Timeout" xml:space="preserve">
+    <value>o servidor não respondeu a tempo.</value>
+  </data>
+  <data name="NetworkError_SecureChannel" xml:space="preserve">
+    <value>não foi possível estabelecer uma conexão segura (HTTPS).</value>
+  </data>
+  <data name="NetworkError_ConnectionLost" xml:space="preserve">
+    <value>a conexão com o servidor foi interrompida.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Width" xml:space="preserve">
+    <value>O comprimento da escala ({0} px) é maior que a largura da imagem de fundo ({1} px). Parte da escala não será preenchida pela imagem.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Height" xml:space="preserve">
+    <value>O comprimento da escala ({0} px) é maior que a altura da imagem de fundo ({1} px). Parte da escala não será preenchida pela imagem.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
+    <value>Com o espelhamento, a imagem de fundo precisa cobrir as duas metades da escala; por isso, é considerado o dobro do comprimento da escala.</value>
+  </data>
 </root>

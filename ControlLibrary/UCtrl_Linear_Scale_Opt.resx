@@ -177,9 +177,9 @@
   <data name="&gt;&gt;label02.ZOrder" xml:space="preserve">
     <value>27</value>
   </data>
-  <metadata name="contextMenuStrip_X.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <data name="contextMenuStrip_X.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>13, 16</value>
-  </metadata>
+  </data>
   <data name="вставитьКоординатуХToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAftJREFUOE+V
@@ -275,9 +275,9 @@
   <data name="&gt;&gt;numericUpDown_scaleLinearX.ZOrder" xml:space="preserve">
     <value>17</value>
   </data>
-  <metadata name="contextMenuStrip_Y.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <data name="contextMenuStrip_Y.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>167, 17</value>
-  </metadata>
+  </data>
   <data name="вставитьКоординатуYToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAftJREFUOE+V
@@ -861,9 +861,9 @@
   <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
     <value>10</value>
   </data>
-  <metadata name="context_WidgetProperty.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <data name="context_WidgetProperty.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>322, 10</value>
-  </metadata>
+  </data>
   <data name="копироватьСвойстваToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 22</value>
   </data>
@@ -939,9 +939,9 @@
   <data name="&gt;&gt;label_alpha.ZOrder" xml:space="preserve">
     <value>8</value>
   </data>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <data name="$this.Localizable" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
+  </data>
   <data name="label_background.Location" type="System.Drawing.Point, System.Drawing">
     <value>20, 231</value>
   </data>
@@ -1127,6 +1127,7 @@
   </data>
   <data name="label_bgSize.Text" xml:space="preserve">
     <value>* Желательно, чтобы размер шкалы совпадал с размером изображения фона.</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="label_bgSize.Visible" type="System.Boolean, mscorlib">
     <value>False</value>

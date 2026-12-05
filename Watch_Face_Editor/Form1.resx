@@ -254,6 +254,7 @@
   </data>
   <data name="label_FilePost_info_storage_used.Text" xml:space="preserve">
     <value>Занято места: -</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="button_OpenDir.TabIndex" type="System.Int32, mscorlib">
     <value>31</value>
@@ -2970,6 +2971,7 @@
   </data>
   <data name="comboBox_Language.Items6" xml:space="preserve">
     <value>Italiano</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="panel_UC_TextWidgets.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -3844,6 +3846,7 @@
   </data>
   <data name="uCtrl_Text_Opt.FollowText" xml:space="preserve">
     <value>Следовать за</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="pictureBox2.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -7469,6 +7472,7 @@
   </data>
   <data name="comboBox_Language.Items" xml:space="preserve">
     <value>Čeština</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="label415.Text" xml:space="preserve">
     <value>С переводом помогали:</value>
@@ -8192,6 +8196,7 @@
   </data>
   <data name="comboBox_Language.Items5" xml:space="preserve">
     <value>French</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="button_CopyAOD.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -8234,6 +8239,7 @@
   </data>
   <data name="comboBox_Language.Items9" xml:space="preserve">
     <value>Українська</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="&gt;&gt;button_JSON.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -8786,6 +8792,7 @@
   </data>
   <data name="comboBox_Language.Items4" xml:space="preserve">
     <value>Español</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="&gt;&gt;panel_UC_AQI.Name" xml:space="preserve">
     <value>panel_UC_AQI</value>
@@ -8834,6 +8841,7 @@
   </data>
   <data name="comboBox_Language.Items8" xml:space="preserve">
     <value>Русский</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="&gt;&gt;uCtrl_FatBurning_Elm.Parent" xml:space="preserve">
     <value>panel_UC_FatBurning</value>
@@ -9132,6 +9140,7 @@
   </data>
   <data name="linkLabel_ZeusCLI.Text" xml:space="preserve">
     <value>Zeus CLI</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="&gt;&gt;userCtrl_Set8.Name" xml:space="preserve">
     <value>userCtrl_Set8</value>
@@ -9420,6 +9429,7 @@
   </data>
   <data name="comboBox_Language.Items7" xml:space="preserve">
     <value>Português (Brasil)</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="uCtrl_SleepChart_Opt.TabIndex" type="System.Int32, mscorlib">
     <value>48</value>
@@ -9546,7 +9556,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAACm
-        DQAAAk1TRnQBSQFMAgEBBgEAAUgBSwFcAUsBEAEAARABAAT/AQkBEAj/AUIBTQE2AQQGAAE2AQQCAAEo
+        DQAAAk1TRnQBSQFMAgEBBgEAAUgBSwFgAUsBEAEAARABAAT/AQkBEAj/AUIBTQE2AQQGAAE2AQQCAAEo
         AwABQAMAASADAAEBAQABCAYAAQgYAAGAAgABgAMAAoABAAGAAwABgAEAAYABAAKAAgADwAEAAcAB3AHA
         AQAB8AHKAaYBAAEzBQABMwEAATMBAAEzAQACMwIAAxYBAAMcAQADIgEAAykBAANVAQADTQEAA0IBAAM5
         AQABgAF8Af8BAAJQAf8BAAGTAQAB1gEAAf8B7AHMAQABxgHWAe8BAAHWAucBAAGQAakBrQIAAf8BMwMA
@@ -13834,6 +13844,7 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="comboBox_Language.Items1" xml:space="preserve">
     <value>Chinese/简体中文</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="comboBox_ConvertingInput_Model.Items18" xml:space="preserve">
     <value>466 (Active 3 Premium)</value>
@@ -15175,6 +15186,7 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="comboBox_Language.Items3" xml:space="preserve">
     <value>English</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="&gt;&gt;label413.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -15814,6 +15826,7 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="comboBox_Language.Items2" xml:space="preserve">
     <value>Deutsch</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="checkBox_Del_Confirm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -18909,42 +18922,42 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;timer_AutoSave.Type" xml:space="preserve">
     <value>System.Windows.Forms.Timer, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <metadata name="dataGridViewImageColumn1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <data name="dataGridViewImageColumn1.UserAddedColumn" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
-  <metadata name="dataGridViewTextBoxColumn1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="dataGridViewTextBoxColumn1.UserAddedColumn" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
-  <metadata name="dataGridViewTextBoxColumn2.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="dataGridViewTextBoxColumn2.UserAddedColumn" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
-  <metadata name="Column1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="Column1.UserAddedColumn" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="$this.Localizable" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
-  <metadata name="NameFile.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="NameFile.UserAddedColumn" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
-  <metadata name="imageList1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  </data>
+  <data name="imageList1.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>17, 17</value>
-  </metadata>
-  <metadata name="Number.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="Number.UserAddedColumn" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
-  <metadata name="ColumnImage.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="ColumnImage.UserAddedColumn" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
-  <metadata name="timer_AutoSave.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  </data>
+  <data name="timer_AutoSave.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>357, 17</value>
-  </metadata>
-  <metadata name="contextMenuStrip_RemoveImage.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  </data>
+  <data name="contextMenuStrip_RemoveImage.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>127, 17</value>
-  </metadata>
-  <metadata name="dataGridViewImageColumn2.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="dataGridViewImageColumn2.UserAddedColumn" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
+  </data>
   <data name="label_Settings_Unpack.Text" xml:space="preserve">
     <value>Действие при совпадении имен распаковываемых циферблатов</value>
   </data>

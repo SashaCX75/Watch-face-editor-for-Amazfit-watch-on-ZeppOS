@@ -82,7 +82,7 @@ namespace ControlLibrary
             }
         }
 
-        /// <summary>Задает индекс выбраноq зоны</summary>
+        /// <summary>Задает индекс выбранной зоны</summary>
         public void SetZoneIndex(int index)
         {
             setValue = true;

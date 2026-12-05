@@ -228,9 +228,9 @@
   <data name="&gt;&gt;label07.ZOrder" xml:space="preserve">
     <value>41</value>
   </data>
-  <metadata name="contextMenuStrip_X.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <data name="contextMenuStrip_X.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>9, 16</value>
-  </metadata>
+  </data>
   <data name="вставитьКоординатуХToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAftJREFUOE+V
@@ -326,9 +326,9 @@
   <data name="&gt;&gt;numericUpDown_X.ZOrder" xml:space="preserve">
     <value>42</value>
   </data>
-  <metadata name="contextMenuStrip_Y.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <data name="contextMenuStrip_Y.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>158, 18</value>
-  </metadata>
+  </data>
   <data name="вставитьКоординатуYToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAftJREFUOE+V
@@ -433,9 +433,9 @@
   <data name="numericUpDown_Size.TabIndex" type="System.Int32, mscorlib">
     <value>154</value>
   </data>
-  <metadata name="toolTip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <data name="toolTip.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>498, 20</value>
-  </metadata>
+  </data>
   <data name="numericUpDown_Size.ToolTip" xml:space="preserve">
     <value>Не рекомендуется устанавливать размер больше 150</value>
   </data>
@@ -1199,6 +1199,7 @@
   </data>
   <data name="checkBox_addZero_bottom.Text" xml:space="preserve">
     <value>Добавлять нули в начале</value>
+    <comment>Do not translate</comment>
   </data>
   <data name="checkBox_addZero_bottom.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -1278,9 +1279,9 @@
   <data name="&gt;&gt;label8.ZOrder" xml:space="preserve">
     <value>17</value>
   </data>
-  <metadata name="context_WidgetProperty.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <data name="context_WidgetProperty.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>316, 20</value>
-  </metadata>
+  </data>
   <data name="копироватьСвойстваToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 22</value>
   </data>
@@ -1944,12 +1945,12 @@
   <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <metadata name="toolTip_Hint360.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <data name="toolTip_Hint360.TrayLocation" type="System.Drawing.Point, System.Drawing">
     <value>595, 20</value>
-  </metadata>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  </data>
+  <data name="$this.Localizable" type="System.Boolean, mscorlib">
     <value>True</value>
-  </metadata>
+  </data>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
     <value>6, 13</value>
   </data>

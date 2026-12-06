@@ -144,7 +144,7 @@
 </value>
   </data>
   <data name="button_Text_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu</value>
+    <value>Údaje po kruhu</value>
   </data>
   <data name="button_Text_rotation.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -163,7 +163,7 @@
 </value>
   </data>
   <data name="button_Text_rotation.Text" xml:space="preserve">
-    <value>Údaje v úhlu</value>
+    <value>Údaje pod úhlem</value>
   </data>
   <data name="button_Number.Text" xml:space="preserve">
     <value>Číselné hodnoty</value>

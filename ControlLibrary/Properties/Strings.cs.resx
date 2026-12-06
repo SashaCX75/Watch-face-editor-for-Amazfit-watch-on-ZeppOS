@@ -135,6 +135,15 @@
   <data name="Hint_Month" xml:space="preserve">
     <value>Názvy měsíců - písmem oddělené čárkou.</value>
   </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* Je vhodné, aby rozměry měřítka (délka a tloušťka) odpovídaly rozměrům obrázku na pozadí.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* Při použití zrcadlového uspořádání by šířka obrázku na pozadí měla být dvojnásobkem délky měřítka a jeho výška by se měla ideálně rovnat tloušťce měřítka.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* V případě zrcadlového zobrazení by výška obrázku na pozadí měla být dvojnásobkem délky měřítka a jeho šířka by měla být ideálně rovna tloušťce měřítka.</value>
+  </data>
   <data name="Message_Del_Caption" xml:space="preserve">
     <value>Smazat soubor</value>
   </data>

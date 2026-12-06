@@ -117,6 +117,10 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="button_del.Location" type="System.Drawing.Point, System.Drawing">
+    <value>130, 3</value>
+  </data>
   <data name="&gt;&gt;tableLayoutPanel_buttons.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
@@ -139,25 +143,21 @@
   <data name="button_del.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
-  <data name="&gt;&gt;button_add.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="button_add.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="tableLayoutPanel_buttons.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
-    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="button_add" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="button_del" Row="0" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,50,Percent,50" /&gt;&lt;Rows Styles="Percent,100" /&gt;&lt;/TableLayoutSettings&gt;</value>
-  </data>
-  <data name="&gt;&gt;tableLayoutPanel_buttons.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
   <data name="Column_Visible.HeaderText" xml:space="preserve">
     <value />
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
-    <value>255, 329</value>
+  <data name="tableLayoutPanel_buttons.Size" type="System.Drawing.Size, System.Drawing">
+    <value>255, 29</value>
+  </data>
+  <data name="button_add.Text" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="&gt;&gt;tableLayoutPanel_buttons.Name" xml:space="preserve">
+    <value>tableLayoutPanel_buttons</value>
   </data>
   <data name="tableLayoutPanel_buttons.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 125</value>
@@ -165,17 +165,11 @@
   <data name="&gt;&gt;Column_Visible.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewCheckBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="button_add.Text" xml:space="preserve">
-    <value>Добавить</value>
-  </data>
-  <data name="&gt;&gt;Column_Index.Name" xml:space="preserve">
-    <value>Column_Index</value>
+  <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
+    <value>255, 329</value>
   </data>
   <data name="button_del.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
-  </data>
-  <data name="tableLayoutPanel_buttons.RowCount" type="System.Int32, mscorlib">
-    <value>1</value>
   </data>
   <data name="dataGridView_images.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -201,11 +195,11 @@
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.UserControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;tableLayoutPanel_buttons.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
   <data name="button_add.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
-  </data>
-  <data name="Column_Index.HeaderText" xml:space="preserve">
-    <value>№</value>
   </data>
   <data name="&gt;&gt;button_del.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -216,17 +210,14 @@
   <data name="button_add.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="Column_Image.HeaderText" xml:space="preserve">
-    <value>Изображение</value>
-  </data>
   <data name="dataGridView_images.Size" type="System.Drawing.Size, System.Drawing">
     <value>255, 125</value>
   </data>
   <data name="&gt;&gt;Column_Image.Name" xml:space="preserve">
     <value>Column_Image</value>
   </data>
-  <data name="button_del.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
+  <data name="&gt;&gt;dataGridView_images.ZOrder" xml:space="preserve">
+    <value>2</value>
   </data>
   <data name="button_add.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 3</value>
@@ -234,35 +225,41 @@
   <data name="&gt;&gt;uCtrl_Icon_Opt.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;button_del.ZOrder" xml:space="preserve">
-    <value>1</value>
+  <data name="&gt;&gt;uCtrl_Icon_Opt.Name" xml:space="preserve">
+    <value>uCtrl_Icon_Opt</value>
   </data>
   <data name="button_del.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Icon_Opt.Name" xml:space="preserve">
-    <value>uCtrl_Icon_Opt</value>
+  <data name="uCtrl_Icon_Opt.Size" type="System.Drawing.Size, System.Drawing">
+    <value>255, 175</value>
+  </data>
+  <data name="tableLayoutPanel_buttons.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="button_add" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="button_del" Row="0" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,50,Percent,50" /&gt;&lt;Rows Styles="Percent,100" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
   <data name="uCtrl_Icon_Opt.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
-  <data name="tableLayoutPanel_buttons.Size" type="System.Drawing.Size, System.Drawing">
-    <value>255, 29</value>
+  <data name="&gt;&gt;dataGridView_images.Name" xml:space="preserve">
+    <value>dataGridView_images</value>
   </data>
   <data name="uCtrl_Icon_Opt.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
   </data>
-  <data name="&gt;&gt;tableLayoutPanel_buttons.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;dataGridView_images.Parent" xml:space="preserve">
+    <value>$this</value>
   </data>
   <data name="&gt;&gt;button_add.Parent" xml:space="preserve">
     <value>tableLayoutPanel_buttons</value>
   </data>
+  <data name="&gt;&gt;uCtrl_Icon_Opt.Type" xml:space="preserve">
+    <value>ControlLibrary.UCtrl_Icon_Opt, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
   <data name="&gt;&gt;button_del.Name" xml:space="preserve">
     <value>button_del</value>
   </data>
-  <data name="&gt;&gt;tableLayoutPanel_buttons.Name" xml:space="preserve">
-    <value>tableLayoutPanel_buttons</value>
+  <data name="&gt;&gt;tableLayoutPanel_buttons.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="uCtrl_Icon_Opt.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 154</value>
@@ -279,32 +276,35 @@
   <data name="&gt;&gt;button_add.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;dataGridView_images.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="&gt;&gt;button_add.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="&gt;&gt;dataGridView_images.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;dataGridView_images.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="&gt;&gt;Column_Image.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Column_Index.Name" xml:space="preserve">
+    <value>Column_Index</value>
+  </data>
+  <data name="button_del.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;uCtrl_Icon_Opt.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Icon_Opt.Type" xml:space="preserve">
-    <value>ControlLibrary.UCtrl_Icon_Opt, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  <data name="Column_Index.HeaderText" xml:space="preserve">
+    <value>№</value>
   </data>
-  <data name="button_del.Location" type="System.Drawing.Point, System.Drawing">
-    <value>130, 3</value>
+  <data name="&gt;&gt;button_del.ZOrder" xml:space="preserve">
+    <value>1</value>
   </data>
-  <data name="&gt;&gt;dataGridView_images.Name" xml:space="preserve">
-    <value>dataGridView_images</value>
+  <data name="tableLayoutPanel_buttons.RowCount" type="System.Int32, mscorlib">
+    <value>1</value>
   </data>
-  <data name="uCtrl_Icon_Opt.Size" type="System.Drawing.Size, System.Drawing">
-    <value>255, 175</value>
+  <data name="Column_Image.HeaderText" xml:space="preserve">
+    <value>Изображение</value>
   </data>
   <metadata name="Column_Visible.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>

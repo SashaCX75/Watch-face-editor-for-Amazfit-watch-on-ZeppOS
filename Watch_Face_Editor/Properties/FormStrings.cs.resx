@@ -309,6 +309,9 @@
   <data name="Message_BG_Not_Image" xml:space="preserve">
     <value>Musíte nastavit obrázek jako hlavní pozadí.</value>
   </data>
+  <data name="Message_CircleScaleBackground_Small" xml:space="preserve">
+    <value>Průměr měřítka ({0} px) je větší než velikost pozadí ({1}x{2} px). Část měřítka nebude obrázkem pokryta.</value>
+  </data>
   <data name="Message_ConfigurationError_Caption" xml:space="preserve">
     <value>Chyba konfigurace</value>
   </data>
@@ -414,6 +417,18 @@
   <data name="Message_LaunchSimulator_Text" xml:space="preserve">
     <value>Spusťte simulátor.</value>
   </data>
+  <data name="Message_LinearScaleBackground_Height" xml:space="preserve">
+    <value>Délka měřítka ({0} px) je větší než výška obrázku na pozadí ({1} px). Část měřítka nebude obrázkem pokryta.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
+    <value>U zrcadlového uspořádání musí obrázek na pozadí pokrývat obě poloviny měřítka; proto se počítá s dvojnásobnou délkou měřítka.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Width" xml:space="preserve">
+    <value>Délka měřítka ({0} px) je větší než šířka obrázku na pozadí ({1} px). Část měřítka nebude obrázkem pokryta.</value>
+  </data>
+  <data name="Message_LinearScaleCornerRadius_Big" xml:space="preserve">
+    <value>Poloměr zaoblení rohů měřítka ({0} px) je větší než polovina jeho tloušťky ({1} px). Při vytváření ciferníku bude tento poloměr zmenšen na {2} px.</value>
+  </data>
   <data name="Message_LoadPreviewStates_Caption" xml:space="preserve">
     <value>Načítání nastavení náhledu</value>
   </data>
@@ -428,6 +443,16 @@
   </data>
   <data name="Message_ModelConfig_ReadError" xml:space="preserve">
     <value>Při čtení konfigurace modelu došlo k chybě</value>
+  </data>
+  <data name="Message_NetworkError_Caption" xml:space="preserve">
+    <value>Žádné spojení se serverem</value>
+  </data>
+  <data name="Message_NetworkError_Reason" xml:space="preserve">
+    <value>Důvod: {0}</value>
+  </data>
+  <data name="Message_NetworkError_Text" xml:space="preserve">
+    <value>Nelze se připojit k serveru {0}.
+Zkontrolujte připojení k internetu a zkuste to znovu.</value>
   </data>
   <data name="Message_Old_OS" xml:space="preserve">
     <value>Tento widget není podporován vybraným modelem hodinek.</value>
@@ -584,6 +609,24 @@
   </data>
   <data name="Month_StrArray" xml:space="preserve">
     <value>Leden, Únor, Březen, Duben, Květen, Červen, Červenec, Srpen, Září, Říjen, Listopad, Prosinec</value>
+  </data>
+  <data name="NetworkError_ConnectFailure" xml:space="preserve">
+    <value>Server je nedostupný nebo je spojení s ním zablokováno.</value>
+  </data>
+  <data name="NetworkError_ConnectionLost" xml:space="preserve">
+    <value>Spojení se serverem bylo přerušeno.</value>
+  </data>
+  <data name="NetworkError_NameResolution" xml:space="preserve">
+    <value>Server s tímto názvem se nepodařilo najít (chybí přístup k internetu nebo nefunguje DNS).</value>
+  </data>
+  <data name="NetworkError_NoNetwork" xml:space="preserve">
+    <value>Počítač není připojen k síti.</value>
+  </data>
+  <data name="NetworkError_SecureChannel" xml:space="preserve">
+    <value>Nepodařilo se navázat zabezpečené spojení (HTTPS).</value>
+  </data>
+  <data name="NetworkError_Timeout" xml:space="preserve">
+    <value>Server neodpověděl ve stanoveném čase.</value>
   </data>
   <data name="Tip_Background" xml:space="preserve">
     <value>Pozadí</value>

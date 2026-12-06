@@ -1589,6 +1589,9 @@
     <EmbeddedResource Include="Elements\UCtrl_Humidity_Elm.zh.resx">
       <DependentUpon>UCtrl_Humidity_Elm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Elements\UCtrl_Images_Elm.cs.resx">
+      <DependentUpon>UCtrl_Images_Elm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Elements\UCtrl_Images_Elm.fr.resx">
       <DependentUpon>UCtrl_Images_Elm.cs</DependentUpon>
     </EmbeddedResource>
@@ -1630,6 +1633,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Elements\UCtrl_Images_Elm.uk.resx">
       <DependentUpon>UCtrl_Images_Elm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UCtrl_Image_Widgets_Opt.cs.resx">
+      <DependentUpon>UCtrl_Image_Widgets_Opt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UCtrl_Image_Widgets_Opt.fr.resx">
       <DependentUpon>UCtrl_Image_Widgets_Opt.cs</DependentUpon>

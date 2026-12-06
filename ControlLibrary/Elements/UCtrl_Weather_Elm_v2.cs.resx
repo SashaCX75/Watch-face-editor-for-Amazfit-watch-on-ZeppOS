@@ -169,7 +169,7 @@
 </value>
   </data>
   <data name="button_Text_Max_Min_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu</value>
+    <value>Údaje po kruhu</value>
   </data>
   <data name="button_Text_Max_Min_rotation.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -216,7 +216,7 @@
 </value>
   </data>
   <data name="button_Text_Max_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu</value>
+    <value>Údaje po kruhu</value>
   </data>
   <data name="button_Text_Max_rotation.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -263,7 +263,7 @@
 </value>
   </data>
   <data name="button_Text_Min_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu</value>
+    <value>Údaje po kruhu</value>
   </data>
   <data name="button_Text_Min_rotation.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -307,7 +307,7 @@
 </value>
   </data>
   <data name="button_Text_Current_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu</value>
+    <value>Údaje po kruhu</value>
   </data>
   <data name="button_Number_Current_Font.Text" xml:space="preserve">
     <value>Data ve fontu</value>

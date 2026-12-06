@@ -178,10 +178,10 @@
 </value>
   </data>
   <data name="button_Text_circle_Target.Text" xml:space="preserve">
-    <value>Kruhová data (týden)</value>
+    <value>Data po kruhu (týden)</value>
   </data>
   <data name="button_Text_rotation_Target.Text" xml:space="preserve">
-    <value>Data úhlu (týden)</value>
+    <value>Data pod úhlem (týden)</value>
   </data>
   <data name="button_Number_Target_Font.Text" xml:space="preserve">
     <value>Data ve fontu (týden)</value>

@@ -315,13 +315,28 @@ des lectures diminuera la quantité de progrès.</value>
   <data name="label2.Text" xml:space="preserve">
     <value>Fin de ligne</value>
   </data>
-  <data name="вставитьСвойстваToolStripMenuItem.Text" xml:space="preserve">
-    <value>Insérer les propriétés</value>
+  <data name="копироватьСвойстваToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>182, 22</value>
   </data>
   <data name="копироватьСвойстваToolStripMenuItem.Text" xml:space="preserve">
     <value>Copier les propriétés</value>
   </data>
+  <data name="вставитьСвойстваToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>182, 22</value>
+  </data>
+  <data name="вставитьСвойстваToolStripMenuItem.Text" xml:space="preserve">
+    <value>Insérer les propriétés</value>
+  </data>
+  <data name="context_WidgetProperty.Size" type="System.Drawing.Size, System.Drawing">
+    <value>183, 48</value>
+  </data>
   <data name="label_alpha.Text" xml:space="preserve">
     <value>Transparence</value>
+  </data>
+  <data name="label_background.Text" xml:space="preserve">
+    <value>Fond de l'échelle</value>
+  </data>
+  <data name="label_cornerRadius.Text" xml:space="preserve">
+    <value>Rayon des coins</value>
   </data>
 </root>

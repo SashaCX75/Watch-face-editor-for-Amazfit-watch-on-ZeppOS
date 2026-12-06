@@ -309,6 +309,9 @@
   <data name="Message_BG_Not_Image" xml:space="preserve">
     <value>Vous devez définir l'image comme arrière-plan principal.</value>
   </data>
+  <data name="Message_CircleScaleBackground_Small" xml:space="preserve">
+    <value>Le diamètre de l'échelle ({0} px) est supérieur à la taille de l'arrière-plan ({1}x{2} px). Une partie de l'échelle ne sera pas remplie par l'image.</value>
+  </data>
   <data name="Message_ConfigurationError_Caption" xml:space="preserve">
     <value>Erreur de configuration</value>
   </data>
@@ -414,6 +417,18 @@
   <data name="Message_LaunchSimulator_Text" xml:space="preserve">
     <value>Lancez le simulateur.</value>
   </data>
+  <data name="Message_LinearScaleBackground_Height" xml:space="preserve">
+    <value>La longueur de l'échelle ({0} px) est supérieure à la hauteur de l'image de fond ({1} px). Une partie de l'échelle ne sera pas recouverte par l'image.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
+    <value>En cas d'image miroir, l'image de fond doit couvrir les deux moitiés de l'échelle, il faut donc tenir compte du double de la longueur de l'échelle.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Width" xml:space="preserve">
+    <value>La longueur de l'échelle ({0} px) est supérieure à la largeur de l'image de fond ({1} px). Une partie de l'échelle ne sera pas remplie par l'image.</value>
+  </data>
+  <data name="Message_LinearScaleCornerRadius_Big" xml:space="preserve">
+    <value>Le rayon des coins de l'échelle ({0} px) est supérieur à la moitié de son épaisseur ({1} px). Lors de la création du cadran, ce rayon sera réduit à {2} px.</value>
+  </data>
   <data name="Message_LoadPreviewStates_Caption" xml:space="preserve">
     <value>Chargement des paramètres d'aperçu</value>
   </data>
@@ -428,6 +443,16 @@
   </data>
   <data name="Message_ModelConfig_ReadError" xml:space="preserve">
     <value>Erreur lors de la lecture de la configuration du modèle</value>
+  </data>
+  <data name="Message_NetworkError_Caption" xml:space="preserve">
+    <value>Aucune connexion au serveur</value>
+  </data>
+  <data name="Message_NetworkError_Reason" xml:space="preserve">
+    <value>Raison : {0}</value>
+  </data>
+  <data name="Message_NetworkError_Text" xml:space="preserve">
+    <value>Impossible de contacter le serveur {0}.
+Vérifiez votre connexion Internet et réessayez.</value>
   </data>
   <data name="Message_Old_OS" xml:space="preserve">
     <value>Ce widget n'est pas pris en charge par le modèle de montre sélectionné.</value>
@@ -584,6 +609,24 @@
   </data>
   <data name="Month_StrArray" xml:space="preserve">
     <value>Jan, Fév, Mar, Avr, Mai, Jun, Jul, Aug, Sep, Oct, Nov, Déc</value>
+  </data>
+  <data name="NetworkError_ConnectFailure" xml:space="preserve">
+    <value>Le serveur est indisponible ou la connexion à celui-ci est bloquée.</value>
+  </data>
+  <data name="NetworkError_ConnectionLost" xml:space="preserve">
+    <value>La connexion au serveur a été interrompue.</value>
+  </data>
+  <data name="NetworkError_NameResolution" xml:space="preserve">
+    <value>Impossible de trouver le serveur par son nom (pas d'accès Internet ou DNS non fonctionnel).</value>
+  </data>
+  <data name="NetworkError_NoNetwork" xml:space="preserve">
+    <value>L'ordinateur n'est pas connecté au réseau.</value>
+  </data>
+  <data name="NetworkError_SecureChannel" xml:space="preserve">
+    <value>Échec de l'établissement d'une connexion sécurisée (HTTPS).</value>
+  </data>
+  <data name="NetworkError_Timeout" xml:space="preserve">
+    <value>Le serveur n'a pas répondu dans le délai imparti.</value>
   </data>
   <data name="Tip_Background" xml:space="preserve">
     <value>Fond</value>

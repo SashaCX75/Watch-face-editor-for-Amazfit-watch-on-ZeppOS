@@ -5480,7 +5480,7 @@ Paypal: sashacx75@gmail.com</value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAACm
-        DQAAAk1TRnQBSQFMAgEBBgEAAXQBLgF8AS4BEAEAARABAAT/AQkBEAj/AUIBTQE2AQQGAAE2AQQCAAEo
+        DQAAAk1TRnQBSQFMAgEBBgEAAXQBLgGAAS4BEAEAARABAAT/AQkBEAj/AUIBTQE2AQQGAAE2AQQCAAEo
         AwABQAMAASADAAEBAQABCAYAAQgYAAGAAgABgAMAAoABAAGAAwABgAEAAYABAAKAAgADwAEAAcAB3AHA
         AQAB8AHKAaYBAAEzBQABMwEAATMBAAEzAQACMwIAAxYBAAMcAQADIgEAAykBAANVAQADTQEAA0IBAAM5
         AQABgAF8Af8BAAJQAf8BAAGTAQAB1gEAAf8B7AHMAQABxgHWAe8BAAHWAucBAAGQAakBrQIAAf8BMwMA
@@ -6926,5 +6926,23 @@ Paypal: sashacx75@gmail.com</value>
   </data>
   <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
     <value>Cargar Preview.States seleccionado</value>
+  </data>
+  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+    <value>Imágenes</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items" xml:space="preserve">
+    <value>Paleta, tramado de Riemersma</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items1" xml:space="preserve">
+    <value>Paleta sin tramado (poco adecuada para degradados)</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items2" xml:space="preserve">
+    <value>Paleta, tramado de Floyd-Steinberg</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
+    <value>ARGB (sin pérdida, archivos de mayor tamaño)</value>
+  </data>
+  <data name="label_Palette_Dither.Text" xml:space="preserve">
+    <value>Formato de imagen al crear la esfera del reloj</value>
   </data>
 </root>

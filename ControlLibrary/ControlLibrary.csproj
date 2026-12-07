@@ -1595,6 +1595,9 @@
     <EmbeddedResource Include="Elements\UCtrl_Images_Elm.de.resx">
       <DependentUpon>UCtrl_Images_Elm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Elements\UCtrl_Images_Elm.es.resx">
+      <DependentUpon>UCtrl_Images_Elm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Elements\UCtrl_Images_Elm.fr.resx">
       <DependentUpon>UCtrl_Images_Elm.cs</DependentUpon>
     </EmbeddedResource>
@@ -1641,6 +1644,9 @@
       <DependentUpon>UCtrl_Image_Widgets_Opt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UCtrl_Image_Widgets_Opt.de.resx">
+      <DependentUpon>UCtrl_Image_Widgets_Opt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UCtrl_Image_Widgets_Opt.es.resx">
       <DependentUpon>UCtrl_Image_Widgets_Opt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UCtrl_Image_Widgets_Opt.fr.resx">

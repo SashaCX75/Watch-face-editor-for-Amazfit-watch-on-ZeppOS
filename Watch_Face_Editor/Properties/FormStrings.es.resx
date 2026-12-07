@@ -309,6 +309,9 @@
   <data name="Message_BG_Not_Image" xml:space="preserve">
     <value>Debes establecer la imagen como fondo principal.</value>
   </data>
+  <data name="Message_CircleScaleBackground_Small" xml:space="preserve">
+    <value>El diámetro de la escala ({0} px) es mayor que el tamaño del fondo ({1}x{2} px). Parte de la escala no quedará cubierta por la imagen.</value>
+  </data>
   <data name="Message_ConfigurationError_Caption" xml:space="preserve">
     <value>Error de configuración</value>
   </data>
@@ -414,6 +417,18 @@
   <data name="Message_LaunchSimulator_Text" xml:space="preserve">
     <value>Iniciando el simulador.</value>
   </data>
+  <data name="Message_LinearScaleBackground_Height" xml:space="preserve">
+    <value>La longitud de la escala ({0} px) es mayor que la altura de la imagen de fondo ({1} px). Una parte de la escala no quedará cubierta por la imagen.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
+    <value>Con el efecto espejo activado, la imagen de fondo debe cubrir ambas mitades de la escala; por tanto, se tiene en cuenta el doble de la longitud de la escala.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Width" xml:space="preserve">
+    <value>La longitud de la escala ({0} px) es mayor que la anchura de la imagen de fondo ({1} px). Una parte de la escala no quedará cubierta por la imagen.</value>
+  </data>
+  <data name="Message_LinearScaleCornerRadius_Big" xml:space="preserve">
+    <value>El radio de las esquinas ({0} px) es mayor que la mitad del ancho de la escala ({1} px). Se reducirá a {2} px cuando se cree la esfera del reloj.</value>
+  </data>
   <data name="Message_LoadPreviewStates_Caption" xml:space="preserve">
     <value>Descargar configuración de vista previa</value>
   </data>
@@ -428,6 +443,16 @@
   </data>
   <data name="Message_ModelConfig_ReadError" xml:space="preserve">
     <value>Error al leer la configuración del modelo</value>
+  </data>
+  <data name="Message_NetworkError_Caption" xml:space="preserve">
+    <value>Sin conexión con el servidor</value>
+  </data>
+  <data name="Message_NetworkError_Reason" xml:space="preserve">
+    <value>Motivo: {0}</value>
+  </data>
+  <data name="Message_NetworkError_Text" xml:space="preserve">
+    <value>No se pudo conectar al servidor {0}.
+Comprueba tu conexión a internet y vuelve a intentarlo.</value>
   </data>
   <data name="Message_Old_OS" xml:space="preserve">
     <value>Este widget no es compatible con el modelo de reloj seleccionado.</value>
@@ -584,6 +609,24 @@
   </data>
   <data name="Month_StrArray" xml:space="preserve">
     <value>Ene, Feb, Mar, Abr, May, Jun, Jul, Ago, Sep, Oct, Nov, Dic</value>
+  </data>
+  <data name="NetworkError_ConnectFailure" xml:space="preserve">
+    <value>el servidor no está disponible o la conexión con él está bloqueada.</value>
+  </data>
+  <data name="NetworkError_ConnectionLost" xml:space="preserve">
+    <value>la conexión con el servidor se interrumpió.</value>
+  </data>
+  <data name="NetworkError_NameResolution" xml:space="preserve">
+    <value>no se pudo resolver el nombre del servidor (no hay acceso a Internet o el DNS no funciona).</value>
+  </data>
+  <data name="NetworkError_NoNetwork" xml:space="preserve">
+    <value>el equipo no está conectado a una red.</value>
+  </data>
+  <data name="NetworkError_SecureChannel" xml:space="preserve">
+    <value>no se pudo establecer una conexión segura (HTTPS).</value>
+  </data>
+  <data name="NetworkError_Timeout" xml:space="preserve">
+    <value>el servidor no respondió a tiempo.</value>
   </data>
   <data name="Tip_Background" xml:space="preserve">
     <value>Fondo esfera</value>

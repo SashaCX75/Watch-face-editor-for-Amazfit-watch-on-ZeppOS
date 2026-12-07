@@ -135,6 +135,15 @@
   <data name="Hint_Month" xml:space="preserve">
     <value>Nombres de los meses en fuente, separados por una coma.</value>
   </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* El tamaño de la escala (longitud y ancho) debería, preferiblemente, coincidir con el tamaño de la imagen de fondo.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* Con el efecto espejo, la anchura de la imagen de fondo debe ser el doble de la longitud de la escala, y su altura, a ser posible, igual al ancho de la escala.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* Con el efecto espejo, la altura de la imagen de fondo debe ser el doble de la longitud de la escala, y su anchura, a ser posible, igual al ancho de la escala.</value>
+  </data>
   <data name="Message_Del_Caption" xml:space="preserve">
     <value>Eliminar archivo *.js</value>
   </data>

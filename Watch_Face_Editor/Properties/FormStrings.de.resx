@@ -309,6 +309,9 @@
   <data name="Message_BG_Not_Image" xml:space="preserve">
     <value>Du musst ein Bild als Haupthintergrund festlegen.</value>
   </data>
+  <data name="Message_CircleScaleBackground_Small" xml:space="preserve">
+    <value>Der Durchmesser der Skala ({0} px) ist größer als der des Hintergrunds ({1} × {2} px). Ein Teil der Skala wird nicht mit dem Bild ausgefüllt.</value>
+  </data>
   <data name="Message_ConfigurationError_Caption" xml:space="preserve">
     <value>Konfigurationsfehler</value>
   </data>
@@ -414,6 +417,18 @@
   <data name="Message_LaunchSimulator_Text" xml:space="preserve">
     <value>Simulator starten</value>
   </data>
+  <data name="Message_LinearScaleBackground_Height" xml:space="preserve">
+    <value>Die Skalenlänge ({0} px) ist größer als die Höhe des Hintergrundbildes ({1} px). Ein Teil der Skala wird nicht mit dem Bild ausgefüllt.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
+    <value>Bei der Spiegelung muss das Hintergrundbild beide Hälften der Skala abdecken, sodass die doppelte Skalenlänge berücksichtigt wird.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Width" xml:space="preserve">
+    <value>Die Skalenlänge ({0} px) ist größer als die Breite des Hintergrundbildes ({1} px). Ein Teil der Skala wird daher nicht mit dem Bild ausgefüllt.</value>
+  </data>
+  <data name="Message_LinearScaleCornerRadius_Big" xml:space="preserve">
+    <value>Der Eckenradius ({0} px) ist größer als die Hälfte der Skalenbreite ({1} px). Er wird beim Erstellen des Zifferblatts auf {2} px reduziert.</value>
+  </data>
   <data name="Message_LoadPreviewStates_Caption" xml:space="preserve">
     <value>Vorschau-Einstellungen herunterladen</value>
   </data>
@@ -428,6 +443,16 @@
   </data>
   <data name="Message_ModelConfig_ReadError" xml:space="preserve">
     <value>Fehler beim Lesen der Modellkonfiguration</value>
+  </data>
+  <data name="Message_NetworkError_Caption" xml:space="preserve">
+    <value>Keine Verbindung zum Server</value>
+  </data>
+  <data name="Message_NetworkError_Reason" xml:space="preserve">
+    <value>Grund: {0}</value>
+  </data>
+  <data name="Message_NetworkError_Text" xml:space="preserve">
+    <value>Die Verbindung zum Server {0} konnte nicht hergestellt werden.
+Bitte überprüfe deine Internetverbindung und versuche es erneut.</value>
   </data>
   <data name="Message_Old_OS" xml:space="preserve">
     <value>Dieses Element wird von dem ausgewählten Uhrenmodell nicht unterstützt.</value>
@@ -584,6 +609,24 @@
   </data>
   <data name="Month_StrArray" xml:space="preserve">
     <value>Jan, Feb, Mär, Apr, Mai, Jun, Jul, Aug, Sep, Okt, Nov, Dez</value>
+  </data>
+  <data name="NetworkError_ConnectFailure" xml:space="preserve">
+    <value>Der Server ist nicht erreichbar oder die Verbindung ist gesperrt.</value>
+  </data>
+  <data name="NetworkError_ConnectionLost" xml:space="preserve">
+    <value>Die Verbindung zum Server wurde unterbrochen.</value>
+  </data>
+  <data name="NetworkError_NameResolution" xml:space="preserve">
+    <value>Der Servername konnte nicht aufgelöst werden (kein Internetzugang oder DNS funktioniert nicht).</value>
+  </data>
+  <data name="NetworkError_NoNetwork" xml:space="preserve">
+    <value>Der Computer ist nicht mit einem Netzwerk verbunden.</value>
+  </data>
+  <data name="NetworkError_SecureChannel" xml:space="preserve">
+    <value>Es konnte keine sichere Verbindung (HTTPS) hergestellt werden.</value>
+  </data>
+  <data name="NetworkError_Timeout" xml:space="preserve">
+    <value>Der Server antwortete nicht rechtzeitig.</value>
   </data>
   <data name="Tip_Background" xml:space="preserve">
     <value>Hintergrund</value>

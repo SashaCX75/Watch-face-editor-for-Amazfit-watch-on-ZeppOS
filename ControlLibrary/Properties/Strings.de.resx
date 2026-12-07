@@ -135,6 +135,15 @@
   <data name="Hint_Month" xml:space="preserve">
     <value>Monatsnamen mit Schriftart, getrennt durch ein Komma.</value>
   </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* Die Größe der Skala (Länge und Breite) sollte möglichst mit der Größe des Hintergrundbildes übereinstimmen.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* Bei aktivierter Spiegelung muss die Breite des Hintergrundbildes doppelt so groß sein wie die Skalenlänge, und seine Höhe sollte vorzugsweise der Skalenbreite entsprechen.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* Bei aktivierter Spiegelung muss die Höhe des Hintergrundbildes doppelt so groß sein wie die Skalenlänge, und seine Breite sollte vorzugsweise der Skalenbreite entsprechen.</value>
+  </data>
   <data name="Message_Del_Caption" xml:space="preserve">
     <value>Datei löschen</value>
   </data>

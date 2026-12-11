@@ -165,4 +165,16 @@
   <data name="button_Number_Font.Text" xml:space="preserve">
     <value>字体值</value>
   </data>
+  <data name="button_Number_Max.Text" xml:space="preserve">
+    <value>最大值</value>
+  </data>
+  <data name="button_Number_Min_Font.Text" xml:space="preserve">
+    <value>最小值字体</value>
+  </data>
+  <data name="button_Number_Max_Font.Text" xml:space="preserve">
+    <value>最大值字体</value>
+  </data>
+  <data name="button_Number_Min.Text" xml:space="preserve">
+    <value>最小值</value>
+  </data>
 </root>

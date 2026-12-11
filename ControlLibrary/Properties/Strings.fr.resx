@@ -174,4 +174,13 @@
   <data name="UCtrl_Text_Opt_Year_true" xml:space="preserve">
     <value>Année complète (4 chiffres)</value>
   </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* Il est préférable que la taille de l'échelle (longueur et largeur) corresponde à celle de l'image de fond.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* Avec le miroir, la largeur de l'image de fond doit être le double de la longueur de l'échelle, et sa hauteur, si possible, égale à la largeur de l'échelle.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* Avec le miroir, la hauteur de l'image de fond doit être le double de la longueur de l'échelle, et sa largeur, si possible, égale à la largeur de l'échelle.</value>
+  </data>
 </root>

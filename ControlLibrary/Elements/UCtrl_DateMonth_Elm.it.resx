@@ -156,4 +156,7 @@
   <data name="button_Text_rotation.Text" xml:space="preserve">
     <value>Dati dell'angolo</value>
   </data>
+  <data name="button_Day_Month_Name_Font.Text" xml:space="preserve">
+    <value>Giorno e mese in font</value>
+  </data>
 </root>

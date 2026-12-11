@@ -333,4 +333,10 @@
   <data name="WorldClockNew" xml:space="preserve">
     <value>世界时间 *</value>
   </data>
+  <data name="CompassV" xml:space="preserve">
+    <value>指南针（垂直）*</value>
+  </data>
+  <data name="HRV" xml:space="preserve">
+    <value>HRV</value>
+  </data>
 </root>

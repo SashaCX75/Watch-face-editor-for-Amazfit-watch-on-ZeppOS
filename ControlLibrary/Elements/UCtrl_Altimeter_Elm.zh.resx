@@ -157,4 +157,22 @@
   <data name="button_Pointer.Text" xml:space="preserve">
     <value>指针</value>
   </data>
+  <data name="button_Number_Font.Text" xml:space="preserve">
+    <value>气压字体（hPa）</value>
+  </data>
+  <data name="button_Number_Target.Text" xml:space="preserve">
+    <value>海拔</value>
+  </data>
+  <data name="button_Number.Text" xml:space="preserve">
+    <value>气压（hPa）</value>
+  </data>
+  <data name="button_Pressure.Text" xml:space="preserve">
+    <value>气压（mmHg）</value>
+  </data>
+  <data name="button_Pressure_Font.Text" xml:space="preserve">
+    <value>气压字体（mmHg）</value>
+  </data>
+  <data name="button_Number_Target_Font.Text" xml:space="preserve">
+    <value>海拔字体</value>
+  </data>
 </root>

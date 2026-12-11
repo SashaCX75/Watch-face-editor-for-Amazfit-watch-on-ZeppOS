@@ -126,4 +126,7 @@
   <data name="button_del.Text" xml:space="preserve">
     <value>Supprimer</value>
   </data>
+  <data name="Column_Index.HeaderText" xml:space="preserve">
+    <value>N°</value>
+  </data>
 </root>

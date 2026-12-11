@@ -321,4 +321,22 @@ della barra.</value>
   <data name="label_alpha.Text" xml:space="preserve">
     <value>Trasparenza</value>
   </data>
+  <data name="comboBox_arcType.Items" xml:space="preserve">
+    <value>Settore</value>
+  </data>
+  <data name="comboBox_arcType.Items1" xml:space="preserve">
+    <value>Arco</value>
+  </data>
+  <data name="label_arcType.Text" xml:space="preserve">
+    <value>Tipo di scala</value>
+  </data>
+  <data name="label_background.Text" xml:space="preserve">
+    <value>Sfondo della scala</value>
+  </data>
+  <data name="label_background.Location" type="System.Drawing.Point, System.Drawing">
+    <value>107, 165</value>
+  </data>
+  <data name="label_background.Size" type="System.Drawing.Size, System.Drawing">
+    <value>120, 13</value>
+  </data>
 </root>

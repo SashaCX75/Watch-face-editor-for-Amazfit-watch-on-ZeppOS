@@ -407,6 +407,9 @@
     <EmbeddedResource Include="CreateZAB_dialog.uk.resx">
       <DependentUpon>CreateZAB_dialog.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CreateZAB_dialog.zh.resx">
+      <DependentUpon>CreateZAB_dialog.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.cs.resx">
       <DependentUpon>Form1.cs</DependentUpon>
       <SubType>Designer</SubType>

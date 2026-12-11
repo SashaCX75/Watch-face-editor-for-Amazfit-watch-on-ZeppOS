@@ -2065,4 +2065,229 @@ PayPal: sashacx75@gmail.com</value>
   <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
     <value>加载选定的Preview.States</value>
   </data>
+  <data name="checkBox_ZeppOsPlayerCapture.Text" xml:space="preserve">
+    <value>启用屏幕捕获</value>
+  </data>
+  <data name="groupBox_simulator.Text" xml:space="preserve">
+    <value>模拟器测试（beta）</value>
+  </data>
+  <data name="label18.Text" xml:space="preserve">
+    <value>要保存的帧数</value>
+  </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>窗口坐标</value>
+  </data>
+  <data name="label_token.Text" xml:space="preserve">
+    <value>令牌</value>
+  </data>
+  <data name="linkLabel_FilePost_API_key.Text" xml:space="preserve">
+    <value>获取 API key</value>
+  </data>
+  <data name="checkBox_GitHub_AskConfirmation.Text" xml:space="preserve">
+    <value>文件名相同时请求确认</value>
+  </data>
+  <data name="label_owner.Text" xml:space="preserve">
+    <value>所有者名称</value>
+  </data>
+  <data name="button_SimulatorConnect.Text" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="btnUploadToGitHub.Text" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="label19.Text" xml:space="preserve">
+    <value>ZeppPlayer – 简单快速的模拟器。大多数新组件在其中无法工作。需要解压 ZeppPlayer 压缩包，并指定 ZeppPlayer.exe 文件的路径。如果下拉列表中看不到表盘，请刷新页面。</value>
+  </data>
+  <data name="radioButtonDxgi.Text" xml:space="preserve">
+    <value>DXGI（更快）</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>此功能面向有经验的用户。使用前需要安装并配置以下工具：</value>
+  </data>
+  <data name="radioButton_3days.Text" xml:space="preserve">
+    <value>3 天</value>
+  </data>
+  <data name="radioButton_1day_fp.Text" xml:space="preserve">
+    <value>1 天</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>捕获区域</value>
+  </data>
+  <data name="groupBox_ZeppPlayer.Text" xml:space="preserve">
+    <value>在 ZeppPlayer 中测试</value>
+  </data>
+  <data name="label_filePath.Text" xml:space="preserve">
+    <value>仓库中的文件路径</value>
+  </data>
+  <data name="radioButton_1hour.Text" xml:space="preserve">
+    <value>1 小时</value>
+  </data>
+  <data name="linkLabel_YouTube_Avoska88.Text" xml:space="preserve">
+    <value>- 作者：Avoska88 (ru)</value>
+  </data>
+  <data name="button_CapturePauseGif.Text" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="linkLabel_ZeppOsPlayer.Text" xml:space="preserve">
+    <value>下载 ZeppOS-Player</value>
+  </data>
+  <data name="button_ZeppPlayer_UpdateScreenPos.Text" xml:space="preserve">
+    <value>更新坐标</value>
+  </data>
+  <data name="checkBox_ZeppPlayerCapture.Text" xml:space="preserve">
+    <value>启用屏幕捕获</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>注意：需要在网站上注册并获取 API key。网站上文件的保存时间不受限制。您可以在网站的个人中心管理已上传的文件。</value>
+  </data>
+  <data name="checkBox_SimulatorCapture.Text" xml:space="preserve">
+    <value>启用屏幕捕获</value>
+  </data>
+  <data name="groupBox_ZeppOsPlayer.Text" xml:space="preserve">
+    <value>在 ZeppOS-Player 中测试</value>
+  </data>
+  <data name="button_createZAB.Text" xml:space="preserve">
+    <value>创建 *.zab 文件</value>
+  </data>
+  <data name="tabPage_Test.Text" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="button_ZeppOsPlayer_UpdateScreenPos.Text" xml:space="preserve">
+    <value>更新坐标</value>
+  </data>
+  <data name="button_ZeppPlayerSend.Text" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>区域偏移</value>
+  </data>
+  <data name="button_SimulatorSend.Text" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="checkBox_AddPreviewQR.Text" xml:space="preserve">
+    <value>添加预览</value>
+  </data>
+  <data name="linkLabel_ZeppPlayer.Text" xml:space="preserve">
+    <value>下载 ZeppPlayer</value>
+  </data>
+  <data name="btnUploadToFilePost.Text" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>注意：生成二维码使用的是第三方网站。如果无法访问该网站或网站无法正常工作，此功能将不可用。二维码是临时的，只在所选时间段内有效。</value>
+  </data>
+  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+    <value>图像</value>
+  </data>
+  <data name="btnUploadToLitterbox.Text" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="button_SimulatorDisconnect.Text" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
+  <data name="button_CaptureStart.Text" xml:space="preserve">
+    <value>开始捕获</value>
+  </data>
+  <data name="radioButton_12hours_fp.Text" xml:space="preserve">
+    <value>12 小时</value>
+  </data>
+  <data name="radioButton_unlimited_fp.Text" xml:space="preserve">
+    <value>无限制</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>需要选择与表盘相对应的仿真器型号。仿真器不是真实的手表，并非所有元素都能正常工作。</value>
+  </data>
+  <data name="checkBox_DrawCursor.Text" xml:space="preserve">
+    <value>显示鼠标指针</value>
+  </data>
+  <data name="label_FilePost_info_uploads_month.Text" xml:space="preserve">
+    <value>本月上传次数: -</value>
+  </data>
+  <data name="checkBox_SendSystemInfo.Text" xml:space="preserve">
+    <value>发送系统信息</value>
+  </data>
+  <data name="radioButtonBitBlt.Text" xml:space="preserve">
+    <value>BitBlt（更稳定）</value>
+  </data>
+  <data name="linkLabel_ES_site.Text" xml:space="preserve">
+    <value>- 作者：@Mr_Pacojones (es)</value>
+  </data>
+  <data name="groupBox_UploadToLitterbox.Text" xml:space="preserve">
+    <value>上传到网站</value>
+  </data>
+  <data name="button_UpdateScreenPos.Text" xml:space="preserve">
+    <value>更新坐标</value>
+  </data>
+  <data name="radioButton_1day.Text" xml:space="preserve">
+    <value>1 天</value>
+  </data>
+  <data name="label22.Text" xml:space="preserve">
+    <value>ZeppOS-Player – 基于 ZeppPlayer 的简单快速的模拟器。需要解压 ZeppOS-Player 压缩包，并指定 ZeppOS-Player.exe 文件的路径。</value>
+  </data>
+  <data name="button_ZeppOsPlayerSend.Text" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="label12.Text" xml:space="preserve">
+    <value>高度：</value>
+  </data>
+  <data name="radioButton_3days_fp.Text" xml:space="preserve">
+    <value>3 天</value>
+  </data>
+  <data name="button_CaptureResumeGif.Text" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="button_CaptureSaveGif.Text" xml:space="preserve">
+    <value>将动画保存为 GIF</value>
+  </data>
+  <data name="button_saveQR.Text" xml:space="preserve">
+    <value>保存二维码</value>
+  </data>
+  <data name="label_GitHub_Instructions.Text" xml:space="preserve">
+    <value>GitHub 设置分步说明：
+1. 访问 GitHub 并登录您的账户。
+2. 点击右上角的个人头像，选择 Settings（设置）。
+3. 在左侧面板中滚动到最底部，点击 Developer settings（开发者设置）。
+4. 进入 Personal access tokens → Fine-grained tokens 部分，点击 Generate new token。
+5. 填写名称（Token name）和有效期（Expiration）。在 Repository access 部分选择 Only select repositories，然后在出现的列表中选择程序要上传文件的仓库。在 Permissions 部分展开 Repository permissions 下拉列表，找到 Contents（内容），将访问级别改为 Read and write（读写）。这会自动授予添加文件的权限。点击页面最底部的 Generate token。
+6. 在 GitHub 网站上打开您的仓库，在顶部标签栏中点击 Settings（设置，齿轮图标），然后选择 Pages。在 Build and deployment 部分，确认 Source 下拉列表中选择的是 Deploy from a branch（从分支部署）。在下方的 Branch 字段中选择您的主分支（通常是 main 或 master），然后点击 Save（保存）按钮。
+
+⚠️重要：令牌以加密形式保存在编辑器的设置文件中，只有当前用户可以访问。
+⚠️注意：上传到 GitHub 的文件并不总是能立即访问，有时需要等待几分钟。</value>
+  </data>
+  <data name="button_CaptureStop.Text" xml:space="preserve">
+    <value>停止捕获</value>
+  </data>
+  <data name="label_GitHub_help.Text" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="radioButton_12hours.Text" xml:space="preserve">
+    <value>12 小时</value>
+  </data>
+  <data name="label13.Text" xml:space="preserve">
+    <value>宽度：</value>
+  </data>
+  <data name="label_repoName.Text" xml:space="preserve">
+    <value>仓库名称（公开）</value>
+  </data>
+  <data name="button_CaptureBreakGif.Text" xml:space="preserve">
+    <value>中断并保存 GIF</value>
+  </data>
+  <data name="radioButton_1hour_fp.Text" xml:space="preserve">
+    <value>1 小时</value>
+  </data>
+  <data name="label_Palette_Dither.Text" xml:space="preserve">
+    <value>创建表盘时的图像格式</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items" xml:space="preserve">
+    <value>调色板，Riemersma 抖动</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items1" xml:space="preserve">
+    <value>调色板，无抖动（不适合渐变）</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items2" xml:space="preserve">
+    <value>调色板，Floyd-Steinberg 抖动</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
+    <value>ARGB（无损，文件更大）</value>
+  </data>
 </root>

@@ -174,4 +174,13 @@
   <data name="UCtrl_Text_Opt_Year_true" xml:space="preserve">
     <value>完整年拼写</value>
   </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* 进度条的尺寸（长度和宽度）最好与背景图像的尺寸一致。</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* 启用双向镜像时，背景图像的宽度应为进度条长度的 2 倍，高度最好等于进度条宽度。</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* 启用双向镜像时，背景图像的高度应为进度条长度的 2 倍，宽度最好等于进度条宽度。</value>
+  </data>
 </root>

@@ -414,4 +414,227 @@
   <data name="ToastBG" xml:space="preserve">
     <value>背景 %s</value>
   </data>
+  <data name="Dialog_Title_SaveQR" xml:space="preserve">
+    <value>保存二维码</value>
+  </data>
+  <data name="FilePost_info_storage_used" xml:space="preserve">
+    <value>已用空间</value>
+  </data>
+  <data name="FilePost_info_uploads_month" xml:space="preserve">
+    <value>本月上传次数</value>
+  </data>
+  <data name="FilterZipZpk" xml:space="preserve">
+    <value>表盘文件 (*.zip; *.zpk)|*.zip; *.zpk</value>
+  </data>
+  <data name="FilterZpk" xml:space="preserve">
+    <value>表盘文件 (*.zpk)|*.zpk</value>
+  </data>
+  <data name="FormName_EditInformation" xml:space="preserve">
+    <value>编辑信息</value>
+  </data>
+  <data name="GitHub_AuthError" xml:space="preserve">
+    <value>授权验证错误</value>
+  </data>
+  <data name="GitHub_CheckingRepository" xml:space="preserve">
+    <value>正在检查仓库是否存在...</value>
+  </data>
+  <data name="GitHub_CheckingToken" xml:space="preserve">
+    <value>正在检查 GitHub 凭据...</value>
+  </data>
+  <data name="GitHub_FileAdded" xml:space="preserve">
+    <value>已添加新文件</value>
+  </data>
+  <data name="GitHub_InvalidToken" xml:space="preserve">
+    <value>提供的 GitHub 令牌无效（错误 401 Unauthorized）。</value>
+  </data>
+  <data name="GitHub_PreparingForLaunch" xml:space="preserve">
+    <value>正在准备启动...</value>
+  </data>
+  <data name="GitHub_RepositoryCheckError" xml:space="preserve">
+    <value>检查仓库时出错</value>
+  </data>
+  <data name="GitHub_RepositoryNotFound1" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="GitHub_RepositoryNotFound2" xml:space="preserve">
+    <value>未找到或无权访问。</value>
+  </data>
+  <data name="GitHub_Stage_CheckExistingFile" xml:space="preserve">
+    <value>正在检查仓库中的现有文件...</value>
+  </data>
+  <data name="GitHub_Stage_ConnectingToAPI" xml:space="preserve">
+    <value>正在连接 GitHub API...</value>
+  </data>
+  <data name="GitHub_Stage_EncodeBase64" xml:space="preserve">
+    <value>正在将数据编码为 Base64...</value>
+  </data>
+  <data name="GitHub_Stage_ReadFile" xml:space="preserve">
+    <value>正在从磁盘读取压缩包...</value>
+  </data>
+  <data name="GitHub_Stage_UpdateFile" xml:space="preserve">
+    <value>正在更新服务器上的文件（上传数据）...</value>
+  </data>
+  <data name="GitHub_Stage_UploadFile" xml:space="preserve">
+    <value>正在服务器上创建新文件（上传数据）...</value>
+  </data>
+  <data name="GitHub_Stage_UploadFileCompleted" xml:space="preserve">
+    <value>上传成功完成！</value>
+  </data>
+  <data name="GitHub_TokenOwnerMismatch1" xml:space="preserve">
+    <value>令牌属于用户</value>
+  </data>
+  <data name="GitHub_TokenOwnerMismatch2" xml:space="preserve">
+    <value>但指定的所有者为</value>
+  </data>
+  <data name="GitHub_UploadCanceled" xml:space="preserve">
+    <value>文件已存在。用户已取消上传。</value>
+  </data>
+  <data name="GitHub_UploadSuccess" xml:space="preserve">
+    <value>上传成功！</value>
+  </data>
+  <data name="Message_AuthorisationError_Caption" xml:space="preserve">
+    <value>授权错误</value>
+  </data>
+  <data name="Message_ConfigurationError_Caption" xml:space="preserve">
+    <value>配置错误</value>
+  </data>
+  <data name="Message_ConnectedSimulator_Text" xml:space="preserve">
+    <value>已连接到模拟器！</value>
+  </data>
+  <data name="Message_DXGI_error_Text" xml:space="preserve">
+    <value>不支持 DXGI。正在切换到 BitBlt。</value>
+  </data>
+  <data name="Message_EmptyFileName" xml:space="preserve">
+    <value>文件名不能为空。</value>
+  </data>
+  <data name="Message_LinearScaleCornerRadius_Big" xml:space="preserve">
+    <value>进度条的圆角半径（{0} px）大于其宽度的一半（{1} px）。创建表盘时，半径将减小到 {2} px。</value>
+  </data>
+  <data name="Message_CircleScaleBackground_Small" xml:space="preserve">
+    <value>进度条直径（{0} px）大于背景尺寸（{1}x{2} px）。部分进度条将不会被图像填充。</value>
+  </data>
+  <data name="Message_Infirmation_Caption" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="Message_InvalidFileName_Caption" xml:space="preserve">
+    <value>无效的文件名</value>
+  </data>
+  <data name="Message_InvalidFileName_Text1" xml:space="preserve">
+    <value>文件名包含可疑字符。</value>
+  </data>
+  <data name="Message_InvalidFileName_Text2" xml:space="preserve">
+    <value>表盘可能无法正常工作。</value>
+  </data>
+  <data name="Message_LaunchSimulator_Text" xml:space="preserve">
+    <value>请启动模拟器。</value>
+  </data>
+  <data name="Message_OpenProject_Text" xml:space="preserve">
+    <value>请打开表盘项目。</value>
+  </data>
+  <data name="Message_SendInfo_Caption" xml:space="preserve">
+    <value>发送技术信息</value>
+  </data>
+  <data name="Message_SendInfo_Text1" xml:space="preserve">
+    <value>应用程序可能会向服务器发送有关系统的技术信息，用于统计和兼容性分析：</value>
+  </data>
+  <data name="Message_SendInfo_Text2" xml:space="preserve">
+    <value>     • 应用程序版本</value>
+  </data>
+  <data name="Message_SendInfo_Text3" xml:space="preserve">
+    <value>     • Windows 版本</value>
+  </data>
+  <data name="Message_SendInfo_Text4" xml:space="preserve">
+    <value>     • 系统语言</value>
+  </data>
+  <data name="Message_SendInfo_Text5" xml:space="preserve">
+    <value>     • 已安装的 .NET 组件版本</value>
+  </data>
+  <data name="Message_SendInfo_Text6" xml:space="preserve">
+    <value>不会发送个人文件和其他用户数据。</value>
+  </data>
+  <data name="Message_SendInfo_Text7" xml:space="preserve">
+    <value>您可以在设置中关闭信息发送。</value>
+  </data>
+  <data name="Message_SimulatorRuning_Text1" xml:space="preserve">
+    <value>模拟器已启动。</value>
+  </data>
+  <data name="Message_SimulatorRuning_Text2" xml:space="preserve">
+    <value>请选择型号并启动仿真器。</value>
+  </data>
+  <data name="Message_Simulator_Disconnected_Text" xml:space="preserve">
+    <value>模拟器已断开连接！</value>
+  </data>
+  <data name="Message_Simulator_NotConnected_Text" xml:space="preserve">
+    <value>模拟器未连接。</value>
+  </data>
+  <data name="Message_Simulator_PushSuccess_Text" xml:space="preserve">
+    <value>发送成功！</value>
+  </data>
+  <data name="Message_Simulator_StillConnecting_Text" xml:space="preserve">
+    <value>仍在连接中... 请稍候。</value>
+  </data>
+  <data name="Message_Warning_InvalidAPIKey_Text" xml:space="preserve">
+    <value>API key 无效</value>
+  </data>
+  <data name="Message_Warning_OverwriteFile_Text" xml:space="preserve">
+    <value>文件 "*.zpk" 已存在。是否覆盖？</value>
+  </data>
+  <data name="Message_Warning_Version_Lower" xml:space="preserve">
+    <value>不能降低表盘的版本号。</value>
+  </data>
+  <data name="Message_ZeppOsPlayerAppNotFound1" xml:space="preserve">
+    <value>找不到正在运行的 ZeppOS-Player。</value>
+  </data>
+  <data name="Message_ZeppOsPlayerAppNotFound2" xml:space="preserve">
+    <value>请启动 ZeppOS-Player 应用，或手动输入坐标。</value>
+  </data>
+  <data name="Message_ZeppOsPlayerNotFound" xml:space="preserve">
+    <value>在指定路径中找不到 ZeppOS-Player。</value>
+  </data>
+  <data name="Message_ZeppPlayerNotFound" xml:space="preserve">
+    <value>在指定路径中找不到 ZeppPlayer。</value>
+  </data>
+  <data name="Message_ZeppPlayerTabNotFound1" xml:space="preserve">
+    <value>找不到正在运行的 ZeppPlayer。</value>
+  </data>
+  <data name="Message_ZeppPlayerTabNotFound2" xml:space="preserve">
+    <value>请在 Chrome 中打开 ZeppPlayer 标签页，或手动输入坐标。</value>
+  </data>
+  <data name="Message_NetworkError_Caption" xml:space="preserve">
+    <value>无法连接到服务器</value>
+  </data>
+  <data name="Message_NetworkError_Text" xml:space="preserve">
+    <value>无法连接到服务器 {0}。
+请检查网络连接后重试。</value>
+  </data>
+  <data name="Message_NetworkError_Reason" xml:space="preserve">
+    <value>原因：{0}</value>
+  </data>
+  <data name="NetworkError_NoNetwork" xml:space="preserve">
+    <value>计算机未连接到网络。</value>
+  </data>
+  <data name="NetworkError_NameResolution" xml:space="preserve">
+    <value>无法解析服务器名称（无法访问互联网或 DNS 不可用）。</value>
+  </data>
+  <data name="NetworkError_ConnectFailure" xml:space="preserve">
+    <value>服务器不可用，或与其连接被阻止。</value>
+  </data>
+  <data name="NetworkError_Timeout" xml:space="preserve">
+    <value>服务器未在规定时间内响应。</value>
+  </data>
+  <data name="NetworkError_SecureChannel" xml:space="preserve">
+    <value>无法建立安全连接（HTTPS）。</value>
+  </data>
+  <data name="NetworkError_ConnectionLost" xml:space="preserve">
+    <value>与服务器的连接已中断。</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Width" xml:space="preserve">
+    <value>进度条长度（{0} px）大于背景图像的宽度（{1} px）。部分进度条将不会被图像填充。</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Height" xml:space="preserve">
+    <value>进度条长度（{0} px）大于背景图像的高度（{1} px）。部分进度条将不会被图像填充。</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
+    <value>启用双向镜像时，背景图像必须覆盖进度条的两半，因此按两倍的进度条长度计算。</value>
+  </data>
 </root>

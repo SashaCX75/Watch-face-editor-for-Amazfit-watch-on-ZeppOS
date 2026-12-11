@@ -141,4 +141,10 @@
 	<data name="button_TimeZone.Text" xml:space="preserve">
 		<value>时区</value>
 	</data>
+  <data name="button_HourPointer.Text" xml:space="preserve">
+    <value>时针</value>
+  </data>
+  <data name="button_MinutePointer.Text" xml:space="preserve">
+    <value>分针</value>
+  </data>
 </root>

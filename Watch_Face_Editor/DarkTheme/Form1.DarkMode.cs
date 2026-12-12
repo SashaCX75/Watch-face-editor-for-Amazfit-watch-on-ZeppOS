@@ -90,9 +90,15 @@ namespace Watch_Face_Editor
         {
             switch (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
             {
+                case "cs": return "Tmavý / světlý motiv";
+                case "de": return "Dunkles / helles Design";
+                case "es": return "Modo oscuro / claro";
+                case "fr": return "Mode sombre / clair";
+                case "it": return "Modalità scura / chiara";
                 case "pt": return "Modo escuro / claro";
                 case "ru": return "Тёмная / светлая тема";
                 case "uk": return "Темна / світла тема";
+                case "zh": return "深色 / 浅色模式";
                 default: return "Dark / light mode";
             }
         }
@@ -194,9 +200,15 @@ namespace Watch_Face_Editor
         {
             switch (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
             {
+                case "cs": return "Styl tmavého motivu:";
+                case "de": return "Stil des dunklen Designs:";
+                case "es": return "Estilo del tema oscuro:";
+                case "fr": return "Style du thème sombre:";
+                case "it": return "Stile del tema scuro:";
                 case "pt": return "Estilo do tema escuro:";
                 case "ru": return "Стиль тёмной темы:";
                 case "uk": return "Стиль темної теми:";
+                case "zh": return "深色主题样式：";
                 default: return "Style for dark theme:";
             }
         }
@@ -206,9 +218,15 @@ namespace Watch_Face_Editor
             bool orange = id == "orange";
             switch (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
             {
+                case "cs": return orange ? "Oranžový" : "Modrý";
+                case "de": return orange ? "Orange" : "Blau";
+                case "es": return orange ? "Naranja" : "Azul";
+                case "fr": return orange ? "Orange" : "Bleu";
+                case "it": return orange ? "Arancione" : "Blu";
                 case "pt": return orange ? "Laranja" : "Azul";
                 case "ru": return orange ? "Оранжевая" : "Синяя";
                 case "uk": return orange ? "Помаранчева" : "Синя";
+                case "zh": return orange ? "橙色" : "蓝色";
                 default: return orange ? "Orange" : "Blue";
             }
         }

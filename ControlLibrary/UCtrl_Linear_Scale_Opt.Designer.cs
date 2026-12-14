@@ -58,6 +58,7 @@ namespace ControlLibrary
             this.checkBox_mirror = new System.Windows.Forms.CheckBox();
             this.checkBox_inversion = new System.Windows.Forms.CheckBox();
             this.label08 = new System.Windows.Forms.Label();
+            this.label_bgSize = new System.Windows.Forms.Label();
             this.comboBox_scaleLinear_lineCap = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.context_WidgetProperty = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -65,6 +66,10 @@ namespace ControlLibrary
             this.вставитьСвойстваToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.numericUpDown_Alpha = new System.Windows.Forms.NumericUpDown();
             this.label_alpha = new System.Windows.Forms.Label();
+            this.label_background = new System.Windows.Forms.Label();
+            this.comboBox_background = new System.Windows.Forms.ComboBox();
+            this.label_cornerRadius = new System.Windows.Forms.Label();
+            this.numericUpDown_cornerRadius = new System.Windows.Forms.NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_scaleLinearX)).BeginInit();
             this.contextMenuStrip_X.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_scaleLinearY)).BeginInit();
@@ -74,14 +79,15 @@ namespace ControlLibrary
             this.groupBox_Orientation.SuspendLayout();
             this.context_WidgetProperty.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_Alpha)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_cornerRadius)).BeginInit();
             this.SuspendLayout();
             // 
             // comboBox_scaleLinear_image_pointer
             // 
+            resources.ApplyResources(this.comboBox_scaleLinear_image_pointer, "comboBox_scaleLinear_image_pointer");
             this.comboBox_scaleLinear_image_pointer.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
             this.comboBox_scaleLinear_image_pointer.DropDownWidth = 135;
             this.comboBox_scaleLinear_image_pointer.FormattingEnabled = true;
-            resources.ApplyResources(this.comboBox_scaleLinear_image_pointer, "comboBox_scaleLinear_image_pointer");
             this.comboBox_scaleLinear_image_pointer.Name = "comboBox_scaleLinear_image_pointer";
             this.comboBox_scaleLinear_image_pointer.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.comboBox_DrawItem);
             this.comboBox_scaleLinear_image_pointer.MeasureItem += new System.Windows.Forms.MeasureItemEventHandler(this.comboBox_MeasureItem);
@@ -96,8 +102,8 @@ namespace ControlLibrary
             // 
             // numericUpDown_scaleLinearX
             // 
-            this.numericUpDown_scaleLinearX.ContextMenuStrip = this.contextMenuStrip_X;
             resources.ApplyResources(this.numericUpDown_scaleLinearX, "numericUpDown_scaleLinearX");
+            this.numericUpDown_scaleLinearX.ContextMenuStrip = this.contextMenuStrip_X;
             this.numericUpDown_scaleLinearX.Maximum = new decimal(new int[] {
             999,
             0,
@@ -115,13 +121,13 @@ namespace ControlLibrary
             // 
             // contextMenuStrip_X
             // 
+            resources.ApplyResources(this.contextMenuStrip_X, "contextMenuStrip_X");
             this.contextMenuStrip_X.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStrip_X.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.вставитьКоординатуХToolStripMenuItem,
             this.копироватьToolStripMenuItemX,
             this.вставитьToolStripMenuItemX});
             this.contextMenuStrip_X.Name = "contextMenuStrip_X";
-            resources.ApplyResources(this.contextMenuStrip_X, "contextMenuStrip_X");
             this.contextMenuStrip_X.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip_X_Opening);
             // 
             // вставитьКоординатуХToolStripMenuItem
@@ -144,8 +150,8 @@ namespace ControlLibrary
             // 
             // numericUpDown_scaleLinearY
             // 
-            this.numericUpDown_scaleLinearY.ContextMenuStrip = this.contextMenuStrip_Y;
             resources.ApplyResources(this.numericUpDown_scaleLinearY, "numericUpDown_scaleLinearY");
+            this.numericUpDown_scaleLinearY.ContextMenuStrip = this.contextMenuStrip_Y;
             this.numericUpDown_scaleLinearY.Maximum = new decimal(new int[] {
             999,
             0,
@@ -163,13 +169,13 @@ namespace ControlLibrary
             // 
             // contextMenuStrip_Y
             // 
+            resources.ApplyResources(this.contextMenuStrip_Y, "contextMenuStrip_Y");
             this.contextMenuStrip_Y.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStrip_Y.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.вставитьКоординатуYToolStripMenuItem,
             this.копироватьToolStripMenuItemY,
             this.вставитьToolStripMenuItemY});
             this.contextMenuStrip_Y.Name = "contextMenuStrip_X";
-            resources.ApplyResources(this.contextMenuStrip_Y, "contextMenuStrip_Y");
             this.contextMenuStrip_Y.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip_Y_Opening);
             // 
             // вставитьКоординатуYToolStripMenuItem
@@ -260,10 +266,10 @@ namespace ControlLibrary
             // 
             // comboBox_scaleLinear_color
             // 
+            resources.ApplyResources(this.comboBox_scaleLinear_color, "comboBox_scaleLinear_color");
             this.comboBox_scaleLinear_color.BackColor = System.Drawing.Color.DarkOrange;
             this.comboBox_scaleLinear_color.DropDownHeight = 1;
             this.comboBox_scaleLinear_color.FormattingEnabled = true;
-            resources.ApplyResources(this.comboBox_scaleLinear_color, "comboBox_scaleLinear_color");
             this.comboBox_scaleLinear_color.Name = "comboBox_scaleLinear_color";
             this.comboBox_scaleLinear_color.Click += new System.EventHandler(this.comboBox_scaleLinear_color_Click);
             this.comboBox_scaleLinear_color.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.comboBox_KeyPress);
@@ -275,9 +281,9 @@ namespace ControlLibrary
             // 
             // groupBox_Orientation
             // 
+            resources.ApplyResources(this.groupBox_Orientation, "groupBox_Orientation");
             this.groupBox_Orientation.Controls.Add(this.radioButton_vertical);
             this.groupBox_Orientation.Controls.Add(this.radioButton_horizontal);
-            resources.ApplyResources(this.groupBox_Orientation, "groupBox_Orientation");
             this.groupBox_Orientation.Name = "groupBox_Orientation";
             this.groupBox_Orientation.TabStop = false;
             this.groupBox_Orientation.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
@@ -317,14 +323,19 @@ namespace ControlLibrary
             resources.ApplyResources(this.label08, "label08");
             this.label08.Name = "label08";
             // 
+            // label_bgSize
+            // 
+            resources.ApplyResources(this.label_bgSize, "label_bgSize");
+            this.label_bgSize.Name = "label_bgSize";
+            // 
             // comboBox_scaleLinear_lineCap
             // 
+            resources.ApplyResources(this.comboBox_scaleLinear_lineCap, "comboBox_scaleLinear_lineCap");
             this.comboBox_scaleLinear_lineCap.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_scaleLinear_lineCap.FormattingEnabled = true;
             this.comboBox_scaleLinear_lineCap.Items.AddRange(new object[] {
             resources.GetString("comboBox_scaleLinear_lineCap.Items"),
             resources.GetString("comboBox_scaleLinear_lineCap.Items1")});
-            resources.ApplyResources(this.comboBox_scaleLinear_lineCap, "comboBox_scaleLinear_lineCap");
             this.comboBox_scaleLinear_lineCap.Name = "comboBox_scaleLinear_lineCap";
             this.comboBox_scaleLinear_lineCap.SelectedIndexChanged += new System.EventHandler(this.comboBox_SelectedIndexChanged);
             // 
@@ -335,25 +346,25 @@ namespace ControlLibrary
             // 
             // context_WidgetProperty
             // 
+            resources.ApplyResources(this.context_WidgetProperty, "context_WidgetProperty");
             this.context_WidgetProperty.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.копироватьСвойстваToolStripMenuItem,
             this.вставитьСвойстваToolStripMenuItem});
             this.context_WidgetProperty.Name = "context_WidgetProperty";
-            resources.ApplyResources(this.context_WidgetProperty, "context_WidgetProperty");
             this.context_WidgetProperty.Opening += new System.ComponentModel.CancelEventHandler(this.context_WidgetProperty_Opening);
             // 
             // копироватьСвойстваToolStripMenuItem
             // 
+            resources.ApplyResources(this.копироватьСвойстваToolStripMenuItem, "копироватьСвойстваToolStripMenuItem");
             this.копироватьСвойстваToolStripMenuItem.Image = global::ControlLibrary.Properties.Resources.copy_prop;
             this.копироватьСвойстваToolStripMenuItem.Name = "копироватьСвойстваToolStripMenuItem";
-            resources.ApplyResources(this.копироватьСвойстваToolStripMenuItem, "копироватьСвойстваToolStripMenuItem");
             this.копироватьСвойстваToolStripMenuItem.Click += new System.EventHandler(this.копироватьСвойстваToolStripMenuItem_Click);
             // 
             // вставитьСвойстваToolStripMenuItem
             // 
+            resources.ApplyResources(this.вставитьСвойстваToolStripMenuItem, "вставитьСвойстваToolStripMenuItem");
             this.вставитьСвойстваToolStripMenuItem.Image = global::ControlLibrary.Properties.Resources.paste_prop;
             this.вставитьСвойстваToolStripMenuItem.Name = "вставитьСвойстваToolStripMenuItem";
-            resources.ApplyResources(this.вставитьСвойстваToolStripMenuItem, "вставитьСвойстваToolStripMenuItem");
             this.вставитьСвойстваToolStripMenuItem.Click += new System.EventHandler(this.вставитьСвойстваToolStripMenuItem_Click);
             // 
             // numericUpDown_Alpha
@@ -374,15 +385,53 @@ namespace ControlLibrary
             // 
             // label_alpha
             // 
-            this.label_alpha.BackColor = System.Drawing.Color.Transparent;
             resources.ApplyResources(this.label_alpha, "label_alpha");
+            this.label_alpha.BackColor = System.Drawing.Color.Transparent;
             this.label_alpha.Name = "label_alpha";
+            // 
+            // label_background
+            // 
+            resources.ApplyResources(this.label_background, "label_background");
+            this.label_background.Name = "label_background";
+            // 
+            // comboBox_background
+            // 
+            resources.ApplyResources(this.comboBox_background, "comboBox_background");
+            this.comboBox_background.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
+            this.comboBox_background.DropDownWidth = 135;
+            this.comboBox_background.FormattingEnabled = true;
+            this.comboBox_background.Name = "comboBox_background";
+            this.comboBox_background.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.comboBox_DrawItem);
+            this.comboBox_background.MeasureItem += new System.Windows.Forms.MeasureItemEventHandler(this.comboBox_MeasureItem);
+            this.comboBox_background.SelectedIndexChanged += new System.EventHandler(this.comboBox_background_SelectedIndexChanged);
+            this.comboBox_background.KeyDown += new System.Windows.Forms.KeyEventHandler(this.comboBox_background_KeyDown);
+            this.comboBox_background.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.comboBox_KeyPress);
+            // 
+            // label_cornerRadius
+            // 
+            resources.ApplyResources(this.label_cornerRadius, "label_cornerRadius");
+            this.label_cornerRadius.Name = "label_cornerRadius";
+            // 
+            // numericUpDown_cornerRadius
+            // 
+            resources.ApplyResources(this.numericUpDown_cornerRadius, "numericUpDown_cornerRadius");
+            this.numericUpDown_cornerRadius.Maximum = new decimal(new int[] {
+            999,
+            0,
+            0,
+            0});
+            this.numericUpDown_cornerRadius.Name = "numericUpDown_cornerRadius";
+            this.numericUpDown_cornerRadius.ValueChanged += new System.EventHandler(this.numericUpDown_ValueChanged);
             // 
             // UCtrl_Linear_Scale_Opt
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ContextMenuStrip = this.context_WidgetProperty;
+            this.Controls.Add(this.numericUpDown_cornerRadius);
+            this.Controls.Add(this.label_cornerRadius);
+            this.Controls.Add(this.comboBox_background);
+            this.Controls.Add(this.label_background);
             this.Controls.Add(this.numericUpDown_Alpha);
             this.Controls.Add(this.label_alpha);
             this.Controls.Add(this.comboBox_scaleLinear_lineCap);
@@ -404,6 +453,7 @@ namespace ControlLibrary
             this.Controls.Add(this.label05);
             this.Controls.Add(this.comboBox_scaleLinear_image_pointer);
             this.Controls.Add(this.label02);
+            this.Controls.Add(this.label_bgSize);
             this.Name = "UCtrl_Linear_Scale_Opt";
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_scaleLinearX)).EndInit();
             this.contextMenuStrip_X.ResumeLayout(false);
@@ -415,6 +465,7 @@ namespace ControlLibrary
             this.groupBox_Orientation.PerformLayout();
             this.context_WidgetProperty.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_Alpha)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_cornerRadius)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -433,6 +484,7 @@ namespace ControlLibrary
         private System.Windows.Forms.Label label07;
         private System.Windows.Forms.GroupBox groupBox_Orientation;
         private System.Windows.Forms.Label label08;
+        private System.Windows.Forms.Label label_bgSize;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip_Y;
         private System.Windows.Forms.ToolStripMenuItem вставитьКоординатуYToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem копироватьToolStripMenuItemY;
@@ -456,5 +508,9 @@ namespace ControlLibrary
         private System.Windows.Forms.ToolStripMenuItem вставитьСвойстваToolStripMenuItem;
         public System.Windows.Forms.NumericUpDown numericUpDown_Alpha;
         private System.Windows.Forms.Label label_alpha;
+        private System.Windows.Forms.Label label_background;
+        private System.Windows.Forms.ComboBox comboBox_background;
+        private System.Windows.Forms.Label label_cornerRadius;
+        public System.Windows.Forms.NumericUpDown numericUpDown_cornerRadius;
     }
 }

@@ -721,7 +721,7 @@ namespace ControlLibrary
         #region contextMenu
         private void contextMenuStrip_X_Opening(object sender, CancelEventArgs e)
         {
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_X.Items[0].Enabled = false;
             }
@@ -742,7 +742,7 @@ namespace ControlLibrary
 
         private void contextMenuStrip_Y_Opening(object sender, CancelEventArgs e)
         {
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_Y.Items[0].Enabled = false;
             }
@@ -774,7 +774,7 @@ namespace ControlLibrary
                     // Get the control that is displaying this context menu
                     Control sourceControl = owner.SourceControl;
                     NumericUpDown numericUpDown = sourceControl as NumericUpDown;
-                    numericUpDown.Value = MouseСoordinates.X;
+                    numericUpDown.Value = MouseCoordinates.X;
                 }
             }
         }
@@ -792,7 +792,7 @@ namespace ControlLibrary
                     // Get the control that is displaying this context menu
                     Control sourceControl = owner.SourceControl;
                     NumericUpDown numericUpDown = sourceControl as NumericUpDown;
-                    numericUpDown.Value = MouseСoordinates.Y;
+                    numericUpDown.Value = MouseCoordinates.Y;
                 }
             }
         }
@@ -848,23 +848,23 @@ namespace ControlLibrary
         #region numericUpDown
         private void numericUpDown_picturesX_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.X < 0) return;
+            if (MouseCoordinates.X < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.X;
+                numericUpDown.Value = MouseCoordinates.X;
             }
         }
 
         private void numericUpDown_picturesY_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.Y < 0) return;
+            if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.Y;
+                numericUpDown.Value = MouseCoordinates.Y;
             }
         }
 
@@ -893,14 +893,14 @@ namespace ControlLibrary
 
         private void numericUpDown_width_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.X < 0) return;
+            if (MouseCoordinates.X < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                if ((MouseСoordinates.X - numericUpDown_buttonX.Value) > 0)
+                if ((MouseCoordinates.X - numericUpDown_buttonX.Value) > 0)
                 {
-                    numericUpDown.Value = MouseСoordinates.X - numericUpDown_buttonX.Value;
+                    numericUpDown.Value = MouseCoordinates.X - numericUpDown_buttonX.Value;
                 }
                 else numericUpDown.Value = 1;
             }
@@ -908,14 +908,14 @@ namespace ControlLibrary
 
         private void numericUpDown_height_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.Y < 0) return;
+            if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                if ((MouseСoordinates.Y - numericUpDown_buttonY.Value) > 0)
+                if ((MouseCoordinates.Y - numericUpDown_buttonY.Value) > 0)
                 {
-                    numericUpDown.Value = MouseСoordinates.Y - numericUpDown_buttonY.Value;
+                    numericUpDown.Value = MouseCoordinates.Y - numericUpDown_buttonY.Value;
                 }
                 else numericUpDown.Value = 1;
             }

@@ -171,4 +171,16 @@
   <data name="button_Number_Font.Text" xml:space="preserve">
     <value>Valore per font</value>
   </data>
+  <data name="button_Number_Max.Text" xml:space="preserve">
+    <value>Valore massimo</value>
+  </data>
+  <data name="button_Number_Min_Font.Text" xml:space="preserve">
+    <value>Min per font</value>
+  </data>
+  <data name="button_Number_Max_Font.Text" xml:space="preserve">
+    <value>Max per font</value>
+  </data>
+  <data name="button_Number_Min.Text" xml:space="preserve">
+    <value>Valore minimo</value>
+  </data>
 </root>

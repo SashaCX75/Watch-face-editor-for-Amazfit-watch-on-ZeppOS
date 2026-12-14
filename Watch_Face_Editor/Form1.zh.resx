@@ -163,22 +163,13 @@
   <data name="userCtrl_Set2.ButtonText" xml:space="preserve">
     <value>预设值 2</value>
   </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>85, 17</value>
-  </data>
   <data name="comboBox_ConvertingOutput_Model.Items" xml:space="preserve">
     <value>自定义大小</value>
   </data>
   <data name="dataGridViewImageColumn1.HeaderText" xml:space="preserve">
     <value>图像</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>85, 17</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>如果解压的表盘名称匹配，则采取行动</value>
-  </data>
-  <data name="comboBox_AddSystem.Items13" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items14" xml:space="preserve">
     <value>闹钟</value>
   </data>
   <data name="Column1.HeaderText" xml:space="preserve">
@@ -199,7 +190,7 @@
   <data name="comboBox_AddDate.Items" xml:space="preserve">
     <value>日期</value>
   </data>
-  <data name="comboBox_AddSystem.Items14" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items15" xml:space="preserve">
     <value>体温</value>
   </data>
   <data name="tabPage_About.Text" xml:space="preserve">
@@ -250,7 +241,7 @@
   <data name="checkBox_WatchSkin_Use.Text" xml:space="preserve">
     <value>保存 *.png 和 *.gif 时使用手表图像</value>
   </data>
-  <data name="comboBox_AddSystem.Items15" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items16" xml:space="preserve">
     <value>文本</value>
   </data>
   <data name="tabPage_Show_Set.Text" xml:space="preserve">
@@ -301,17 +292,11 @@
   <data name="checkBox_Shortcuts_Border.Text" xml:space="preserve">
     <value>框架周围区域</value>
   </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>加载 Preview.States（如果存在）</value>
-  </data>
   <data name="Number.HeaderText" xml:space="preserve">
     <value>#</value>
   </data>
   <data name="button_CopyAOD.Text" xml:space="preserve">
     <value>将项目复制到AOD</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>将图像转换为 ARGB 格式</value>
   </data>
   <data name="dataGridViewImageColumn2.HeaderText" xml:space="preserve">
     <value>图像</value>
@@ -1594,12 +1579,6 @@
         AACAAQAAgAEAAIABAAAAAAAAAAAAAAAAAAAAAAAAgAEAAIABAACAAQAAwAMAAOAHAAD8PwAA
 </value>
   </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
-  </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>打包表盘后的动作</value>
-  </data>
   <data name="button_unpack_zip.Text" xml:space="preserve">
     <value>解包表盘</value>
   </data>
@@ -1614,9 +1593,6 @@
   <data name="label_ConvertingHelp01.Size" type="System.Drawing.Size, System.Drawing">
     <value>274, 13</value>
   </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>仅具有指定数量的颜色</value>
-  </data>
   <data name="checkBox_ShowIn12hourFormat.Text" xml:space="preserve">
     <value>如果可能，以12小时格式显示时间</value>
   </data>
@@ -1629,9 +1605,6 @@
   <data name="comboBox_AddAir.Items1" xml:space="preserve">
     <value>天气</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>同时保存</value>
-  </data>
   <data name="uCtrl_Text_Opt.FollowText" xml:space="preserve">
     <value>跟随</value>
   </data>
@@ -1640,12 +1613,6 @@
   </data>
   <data name="label_AutoSave.Text" xml:space="preserve">
     <value>分钟</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>打开 created .zip</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>不做任何事</value>
   </data>
   <data name="comboBox_AddTime.Items" xml:space="preserve">
     <value>时间</value>
@@ -1677,9 +1644,6 @@
   <data name="checkBox_Buttons_Border.Text" xml:space="preserve">
     <value>显示按钮周围的边框</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>49, 17</value>
-  </data>
   <data name="checkBox_Shortcuts_Area.Size" type="System.Drawing.Size, System.Drawing">
     <value>62, 17</value>
   </data>
@@ -1688,9 +1652,6 @@
   </data>
   <data name="userCtrl_Set10.ButtonText" xml:space="preserve">
     <value>预设值 10</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
   </data>
   <data name="imageList1.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
@@ -1761,10 +1722,7 @@
   <data name="обновитьСписокИзображенийToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>147, 22</value>
   </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>打开项目后</value>
-  </data>
-  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items10" xml:space="preserve">
     <value>顶部图像</value>
   </data>
   <data name="comboBox_AddSystem.Items8" xml:space="preserve">
@@ -1801,9 +1759,6 @@
     <value>捐赠给作者
 PayPal: sashacx75@gmail.com</value>
   </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>让我选择</value>
-  </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>120, 39</value>
   </data>
@@ -1816,9 +1771,6 @@ PayPal: sashacx75@gmail.com</value>
   <data name="label_ConvertingHelp03.Text" xml:space="preserve">
     <value>！！！ 请检查转换后的表盘！！！</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>85, 17</value>
-  </data>
   <data name="button_JsonPreview_Write.Text" xml:space="preserve">
     <value>保存预览值</value>
   </data>
@@ -1830,9 +1782,6 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="button_JsonPreview_Read.Text" xml:space="preserve">
     <value>加载值</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>打开表盘后的动作</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Text" xml:space="preserve">
     <value>显示已编辑分区的所有元素保存gif文件时</value>
@@ -1882,9 +1831,6 @@ PayPal: sashacx75@gmail.com</value>
   <data name="label407.Size" type="System.Drawing.Size, System.Drawing">
     <value>37, 13</value>
   </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>让我选择</value>
-  </data>
   <data name="label413.Size" type="System.Drawing.Size, System.Drawing">
     <value>258, 13</value>
   </data>
@@ -1909,14 +1855,8 @@ PayPal: sashacx75@gmail.com</value>
   <data name="comboBox_AddAir.Items5" xml:space="preserve">
     <value>风力</value>
   </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>转换图像而不损失质量</value>
-  </data>
   <data name="groupBox8.Text" xml:space="preserve">
     <value>快捷区域的高亮类型</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>121, 17</value>
   </data>
   <data name="comboBox_AddTime.Items3" xml:space="preserve">
     <value>可编辑指针</value>
@@ -1951,26 +1891,17 @@ PayPal: sashacx75@gmail.com</value>
   <data name="comboBox_AddAir.Items8" xml:space="preserve">
     <value>天气(预报)</value>
   </data>
-  <data name="comboBox_AddSystem.Items10" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items11" xml:space="preserve">
     <value>按钮</value>
   </data>
   <data name="checkBox_Shortcuts_In_Gif.Text" xml:space="preserve">
     <value>保存gif文件时高亮显示快捷方式</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>让我选择</value>
   </data>
   <data name="button_WatchSkin_PathGet.Text" xml:space="preserve">
     <value>浏览</value>
   </data>
   <data name="button_OpenDir.Text" xml:space="preserve">
     <value>打开文件夹</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>不做任何事</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
   </data>
   <data name="button_CreatePreview.Location" type="System.Drawing.Point, System.Drawing">
     <value>5, 400</value>
@@ -1980,12 +1911,6 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="userCtrl_Set4.ButtonText" xml:space="preserve">
     <value>预设值 4</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>183, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
   </data>
   <data name="comboBox_AddBackground.Items" xml:space="preserve">
     <value>背景</value>
@@ -2002,22 +1927,10 @@ PayPal: sashacx75@gmail.com</value>
   <data name="label4.Text" xml:space="preserve">
     <value>我并非这些教程的作者，对其中所含信息的准确性不承担责任。教程内的信息可能存在过时或不准确的情况。</value>
   </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>不做任何事</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>代替</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>加载解压后的项目</value>
-  </data>
   <data name="tabPageConverting.Text" xml:space="preserve">
     <value>转换表盘</value>
   </data>
-  <data name="comboBox_AddSystem.Items12" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items13" xml:space="preserve">
     <value>指南针</value>
   </data>
   <data name="button_SavePNG_shortcut.Text" xml:space="preserve">
@@ -2056,9 +1969,6 @@ PayPal: sashacx75@gmail.com</value>
   <data name="userCtrl_Set1.ButtonText" xml:space="preserve">
     <value>预设值 1</value>
   </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>107, 17</value>
-  </data>
   <data name="checkBox_JsonWarnings.Size" type="System.Drawing.Size, System.Drawing">
     <value>162, 17</value>
   </data>
@@ -2086,9 +1996,6 @@ PayPal: sashacx75@gmail.com</value>
   <data name="button_RandomPreview.Text" xml:space="preserve">
     <value>随机预览</value>
   </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>强制使用ARGB格式</value>
-  </data>
   <data name="label409.Text" xml:space="preserve">
     <value>该程序是表盘 GTR3pro、GTR3、GTS 3 的编辑器。由于表盘几乎是成熟的程序，因此不可能在该编辑器中实现表盘可用的所有功能。 编辑器应该能够识别在他或dev.huami.com上创建的大多数表盘。 但它无法识别来自 Zepp 应用程序的表盘。</value>
   </data>
@@ -2101,19 +2008,286 @@ PayPal: sashacx75@gmail.com</value>
   <data name="checkBox_WebB.Size" type="System.Drawing.Size, System.Drawing">
     <value>62, 17</value>
   </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>156, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>加载选定的Preview.States</value>
-  </data>
   <data name="checkBox_WebB.Text" xml:space="preserve">
     <value>黑格子</value>
   </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>让我选择</value>
-  </data>
   <data name="label355.Text" xml:space="preserve">
     <value>GIF动画速度</value>
+  </data>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>如果解压的表盘名称匹配，则采取行动</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>让我选择</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>同时保存</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>代替</value>
+  </data>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>打包表盘后的动作</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>让我选择</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>打开 created .zip</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>不做任何事</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>打开表盘后的动作</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>让我选择</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>加载解压后的项目</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>不做任何事</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>打开项目后</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>让我选择</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>加载 Preview.States（如果存在）</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>不做任何事</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>加载选定的Preview.States</value>
+  </data>
+  <data name="checkBox_ZeppOsPlayerCapture.Text" xml:space="preserve">
+    <value>启用屏幕捕获</value>
+  </data>
+  <data name="groupBox_simulator.Text" xml:space="preserve">
+    <value>模拟器测试（beta）</value>
+  </data>
+  <data name="label18.Text" xml:space="preserve">
+    <value>要保存的帧数</value>
+  </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>窗口坐标</value>
+  </data>
+  <data name="label_token.Text" xml:space="preserve">
+    <value>令牌</value>
+  </data>
+  <data name="linkLabel_FilePost_API_key.Text" xml:space="preserve">
+    <value>获取 API key</value>
+  </data>
+  <data name="checkBox_GitHub_AskConfirmation.Text" xml:space="preserve">
+    <value>文件名相同时请求确认</value>
+  </data>
+  <data name="label_owner.Text" xml:space="preserve">
+    <value>所有者名称</value>
+  </data>
+  <data name="button_SimulatorConnect.Text" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="btnUploadToGitHub.Text" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="label19.Text" xml:space="preserve">
+    <value>ZeppPlayer – 简单快速的模拟器。大多数新组件在其中无法工作。需要解压 ZeppPlayer 压缩包，并指定 ZeppPlayer.exe 文件的路径。如果下拉列表中看不到表盘，请刷新页面。</value>
+  </data>
+  <data name="radioButtonDxgi.Text" xml:space="preserve">
+    <value>DXGI（更快）</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>此功能面向有经验的用户。使用前需要安装并配置以下工具：</value>
+  </data>
+  <data name="radioButton_3days.Text" xml:space="preserve">
+    <value>3 天</value>
+  </data>
+  <data name="radioButton_1day_fp.Text" xml:space="preserve">
+    <value>1 天</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>捕获区域</value>
+  </data>
+  <data name="groupBox_ZeppPlayer.Text" xml:space="preserve">
+    <value>在 ZeppPlayer 中测试</value>
+  </data>
+  <data name="label_filePath.Text" xml:space="preserve">
+    <value>仓库中的文件路径</value>
+  </data>
+  <data name="radioButton_1hour.Text" xml:space="preserve">
+    <value>1 小时</value>
+  </data>
+  <data name="linkLabel_YouTube_Avoska88.Text" xml:space="preserve">
+    <value>- 作者：Avoska88 (ru)</value>
+  </data>
+  <data name="button_CapturePauseGif.Text" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="linkLabel_ZeppOsPlayer.Text" xml:space="preserve">
+    <value>下载 ZeppOS-Player</value>
+  </data>
+  <data name="button_ZeppPlayer_UpdateScreenPos.Text" xml:space="preserve">
+    <value>更新坐标</value>
+  </data>
+  <data name="checkBox_ZeppPlayerCapture.Text" xml:space="preserve">
+    <value>启用屏幕捕获</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>注意：需要在网站上注册并获取 API key。网站上文件的保存时间不受限制。您可以在网站的个人中心管理已上传的文件。</value>
+  </data>
+  <data name="checkBox_SimulatorCapture.Text" xml:space="preserve">
+    <value>启用屏幕捕获</value>
+  </data>
+  <data name="groupBox_ZeppOsPlayer.Text" xml:space="preserve">
+    <value>在 ZeppOS-Player 中测试</value>
+  </data>
+  <data name="button_createZAB.Text" xml:space="preserve">
+    <value>创建 *.zab 文件</value>
+  </data>
+  <data name="tabPage_Test.Text" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="button_ZeppOsPlayer_UpdateScreenPos.Text" xml:space="preserve">
+    <value>更新坐标</value>
+  </data>
+  <data name="button_ZeppPlayerSend.Text" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>区域偏移</value>
+  </data>
+  <data name="button_SimulatorSend.Text" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="checkBox_AddPreviewQR.Text" xml:space="preserve">
+    <value>添加预览</value>
+  </data>
+  <data name="linkLabel_ZeppPlayer.Text" xml:space="preserve">
+    <value>下载 ZeppPlayer</value>
+  </data>
+  <data name="btnUploadToFilePost.Text" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>注意：生成二维码使用的是第三方网站。如果无法访问该网站或网站无法正常工作，此功能将不可用。二维码是临时的，只在所选时间段内有效。</value>
+  </data>
+  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+    <value>图像</value>
+  </data>
+  <data name="btnUploadToLitterbox.Text" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="button_SimulatorDisconnect.Text" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
+  <data name="button_CaptureStart.Text" xml:space="preserve">
+    <value>开始捕获</value>
+  </data>
+  <data name="radioButton_12hours_fp.Text" xml:space="preserve">
+    <value>12 小时</value>
+  </data>
+  <data name="radioButton_unlimited_fp.Text" xml:space="preserve">
+    <value>无限制</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>需要选择与表盘相对应的仿真器型号。仿真器不是真实的手表，并非所有元素都能正常工作。</value>
+  </data>
+  <data name="checkBox_DrawCursor.Text" xml:space="preserve">
+    <value>显示鼠标指针</value>
+  </data>
+  <data name="label_FilePost_info_uploads_month.Text" xml:space="preserve">
+    <value>本月上传次数: -</value>
+  </data>
+  <data name="checkBox_SendSystemInfo.Text" xml:space="preserve">
+    <value>发送系统信息</value>
+  </data>
+  <data name="radioButtonBitBlt.Text" xml:space="preserve">
+    <value>BitBlt（更稳定）</value>
+  </data>
+  <data name="linkLabel_ES_site.Text" xml:space="preserve">
+    <value>- 作者：@Mr_Pacojones (es)</value>
+  </data>
+  <data name="groupBox_UploadToLitterbox.Text" xml:space="preserve">
+    <value>上传到网站</value>
+  </data>
+  <data name="button_UpdateScreenPos.Text" xml:space="preserve">
+    <value>更新坐标</value>
+  </data>
+  <data name="radioButton_1day.Text" xml:space="preserve">
+    <value>1 天</value>
+  </data>
+  <data name="label22.Text" xml:space="preserve">
+    <value>ZeppOS-Player – 基于 ZeppPlayer 的简单快速的模拟器。需要解压 ZeppOS-Player 压缩包，并指定 ZeppOS-Player.exe 文件的路径。</value>
+  </data>
+  <data name="button_ZeppOsPlayerSend.Text" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="label12.Text" xml:space="preserve">
+    <value>高度：</value>
+  </data>
+  <data name="radioButton_3days_fp.Text" xml:space="preserve">
+    <value>3 天</value>
+  </data>
+  <data name="button_CaptureResumeGif.Text" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="button_CaptureSaveGif.Text" xml:space="preserve">
+    <value>将动画保存为 GIF</value>
+  </data>
+  <data name="button_saveQR.Text" xml:space="preserve">
+    <value>保存二维码</value>
+  </data>
+  <data name="label_GitHub_Instructions.Text" xml:space="preserve">
+    <value>GitHub 设置分步说明：
+1. 访问 GitHub 并登录您的账户。
+2. 点击右上角的个人头像，选择 Settings（设置）。
+3. 在左侧面板中滚动到最底部，点击 Developer settings（开发者设置）。
+4. 进入 Personal access tokens → Fine-grained tokens 部分，点击 Generate new token。
+5. 填写名称（Token name）和有效期（Expiration）。在 Repository access 部分选择 Only select repositories，然后在出现的列表中选择程序要上传文件的仓库。在 Permissions 部分展开 Repository permissions 下拉列表，找到 Contents（内容），将访问级别改为 Read and write（读写）。这会自动授予添加文件的权限。点击页面最底部的 Generate token。
+6. 在 GitHub 网站上打开您的仓库，在顶部标签栏中点击 Settings（设置，齿轮图标），然后选择 Pages。在 Build and deployment 部分，确认 Source 下拉列表中选择的是 Deploy from a branch（从分支部署）。在下方的 Branch 字段中选择您的主分支（通常是 main 或 master），然后点击 Save（保存）按钮。
+
+⚠️重要：令牌以加密形式保存在编辑器的设置文件中，只有当前用户可以访问。
+⚠️注意：上传到 GitHub 的文件并不总是能立即访问，有时需要等待几分钟。</value>
+  </data>
+  <data name="button_CaptureStop.Text" xml:space="preserve">
+    <value>停止捕获</value>
+  </data>
+  <data name="label_GitHub_help.Text" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="radioButton_12hours.Text" xml:space="preserve">
+    <value>12 小时</value>
+  </data>
+  <data name="label13.Text" xml:space="preserve">
+    <value>宽度：</value>
+  </data>
+  <data name="label_repoName.Text" xml:space="preserve">
+    <value>仓库名称（公开）</value>
+  </data>
+  <data name="button_CaptureBreakGif.Text" xml:space="preserve">
+    <value>中断并保存 GIF</value>
+  </data>
+  <data name="radioButton_1hour_fp.Text" xml:space="preserve">
+    <value>1 小时</value>
+  </data>
+  <data name="label_Palette_Dither.Text" xml:space="preserve">
+    <value>创建表盘时的图像格式</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items" xml:space="preserve">
+    <value>调色板，Riemersma 抖动</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items1" xml:space="preserve">
+    <value>调色板，无抖动（不适合渐变）</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items2" xml:space="preserve">
+    <value>调色板，Floyd-Steinberg 抖动</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
+    <value>ARGB（无损，文件更大）</value>
   </data>
 </root>

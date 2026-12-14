@@ -193,4 +193,7 @@
   <data name="button_Month_Font.Text" xml:space="preserve">
     <value>月份字体</value>
   </data>
+  <data name="button_Day_Month_Name_Font.Text" xml:space="preserve">
+    <value>日期和月份字体</value>
+  </data>
 </root>

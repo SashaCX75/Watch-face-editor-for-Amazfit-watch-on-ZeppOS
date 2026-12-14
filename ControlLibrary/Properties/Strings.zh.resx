@@ -117,9 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Dialog_Title_JS_Open" xml:space="preserve">
-    <value>添加一个 js 文件</value>
-  </data>
   <data name="DOW_StrArray" xml:space="preserve">
     <value>周一,周二,周三,周四,周五,周六,周日</value>
   </data>
@@ -150,9 +147,6 @@
   <data name="Message_ReadScript_Error" xml:space="preserve">
     <value>读取用户脚本时出错</value>
   </data>
-  <data name="Message_Warning_Caption" xml:space="preserve">
-    <value>警告</value>
-  </data>
   <data name="SystemFont" xml:space="preserve">
     <value>系统字体</value>
   </data>
@@ -179,5 +173,14 @@
   </data>
   <data name="UCtrl_Text_Opt_Year_true" xml:space="preserve">
     <value>完整年拼写</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* 进度条的尺寸（长度和宽度）最好与背景图像的尺寸一致。</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* 启用双向镜像时，背景图像的宽度应为进度条长度的 2 倍，高度最好等于进度条宽度。</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* 启用双向镜像时，背景图像的高度应为进度条长度的 2 倍，宽度最好等于进度条宽度。</value>
   </data>
 </root>

@@ -215,12 +215,6 @@
         zqO/TnAxx2CuMF/jKtTrXEWk1Wk1ZkEQhL+gXkz+KXzH3gAAAABJRU5ErkJggg==
 </value>
   </data>
-  <data name="checkBox_addZero.Text" xml:space="preserve">
-    <value>Añadir ceros a la izquierda</value>
-  </data>
-  <data name="checkBox_follow.Text" xml:space="preserve">
-    <value>Sigue al predecesor</value>
-  </data>
   <data name="comboBox_alignment.Items" xml:space="preserve">
     <value>Izquierda</value>
   </data>
@@ -251,14 +245,8 @@
   <data name="label07.Text" xml:space="preserve">
     <value>Simbolo "-"</value>
   </data>
-  <data name="label08.Text" xml:space="preserve">
-    <value>Unidad (°C)</value>
-  </data>
   <data name="label09.Text" xml:space="preserve">
     <value>Alineación</value>
-  </data>
-  <data name="label10.Text" xml:space="preserve">
-    <value>Unidad (°F)</value>
   </data>
   <data name="вставитьToolStripMenuItemX.Text" xml:space="preserve">
     <value>Pegar</value>

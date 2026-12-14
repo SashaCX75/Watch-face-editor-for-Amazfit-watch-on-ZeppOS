@@ -126,9 +126,6 @@
   <data name="Dialog_Title_Font_Add" xml:space="preserve">
     <value>Виберіть файл шрифту</value>
   </data>
-  <data name="Dialog_Title_Image" xml:space="preserve">
-    <value>Виберіть файли зображень</value>
-  </data>
   <data name="Dialog_Title_New_Project" xml:space="preserve">
     <value>Створення нового проекту</value>
   </data>
@@ -390,11 +387,14 @@
   <data name="Message_HR_Image_Count_Error" xml:space="preserve">
     <value>Кількість зображень для відображення пульсу має дорівнювати 6.</value>
   </data>
-  <data name="Message_Image32bit" xml:space="preserve">
-    <value>Зображення не повинно бути монохромним і має бути у форматі 32bit</value>
-  </data>
   <data name="Message_ImageCount_Error" xml:space="preserve">
     <value>Вибрані зображення перевершують діапазон доступних зображень.</value>
+  </data>
+  <data name="Message_LinearScaleCornerRadius_Big" xml:space="preserve">
+    <value>Радіус кутів шкали ({0} px) більший за половину її товщини ({1} px). Під час створення циферблата радіус буде зменшено до {2} px.</value>
+  </data>
+  <data name="Message_CircleScaleBackground_Small" xml:space="preserve">
+    <value>Діаметр шкали ({0} px) більший за розмір фону ({1}x{2} px). Частина шкали не буде зафарбована зображенням.</value>
   </data>
   <data name="Message_ImageFix_Error" xml:space="preserve">
     <value>Помилка конвертації зображення</value>
@@ -458,9 +458,6 @@
   </data>
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
     <value>Ви хочете зберегти зміни в проекті "</value>
-  </data>
-  <data name="Message_Save_new_JSON" xml:space="preserve">
-    <value>Поточний проект ще не збережено. Ви хочете зберегти його?</value>
   </data>
   <data name="Message_SendInfo_Caption" xml:space="preserve">
     <value>Передача технічної інформації</value>
@@ -570,9 +567,6 @@
   <data name="Message_Wrong_ColorScheme" xml:space="preserve">
     <value>Зазначено невідому колірну схему для моделі:</value>
   </data>
-  <data name="Message_Wrong_Original_Image" xml:space="preserve">
-    <value>Невірний формат вихідного зображення</value>
-  </data>
   <data name="Message_Wrong_Preview_Exists" xml:space="preserve">
     <value>Не вдалося створити зображення попереднього перегляду. Можливо, це зображення вже існує.</value>
   </data>
@@ -605,5 +599,42 @@
   </data>
   <data name="ToastBG" xml:space="preserve">
     <value>Фон %s</value>
+  </data>
+  <data name="Message_NetworkError_Caption" xml:space="preserve">
+    <value>Немає зв'язку з сервером</value>
+  </data>
+  <data name="Message_NetworkError_Text" xml:space="preserve">
+    <value>Не вдалося зв'язатися із сервером {0}.
+Перевірте підключення до інтернету та спробуйте ще раз.</value>
+  </data>
+  <data name="Message_NetworkError_Reason" xml:space="preserve">
+    <value>Причина: {0}</value>
+  </data>
+  <data name="NetworkError_NoNetwork" xml:space="preserve">
+    <value>комп'ютер не підключено до мережі.</value>
+  </data>
+  <data name="NetworkError_NameResolution" xml:space="preserve">
+    <value>не вдалося знайти сервер за іменем (немає доступу до інтернету або не працює DNS).</value>
+  </data>
+  <data name="NetworkError_ConnectFailure" xml:space="preserve">
+    <value>сервер недоступний або підключення до нього заблоковано.</value>
+  </data>
+  <data name="NetworkError_Timeout" xml:space="preserve">
+    <value>сервер не відповів за відведений час.</value>
+  </data>
+  <data name="NetworkError_SecureChannel" xml:space="preserve">
+    <value>не вдалося встановити захищене з'єднання (HTTPS).</value>
+  </data>
+  <data name="NetworkError_ConnectionLost" xml:space="preserve">
+    <value>з'єднання із сервером було перервано.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Width" xml:space="preserve">
+    <value>Довжина шкали ({0} px) більша за ширину зображення фону ({1} px). Частина шкали не буде зафарбована зображенням.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Height" xml:space="preserve">
+    <value>Довжина шкали ({0} px) більша за висоту зображення фону ({1} px). Частина шкали не буде зафарбована зображенням.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
+    <value>З дзеркальним відображенням зображення фону має покривати обидві половини шкали, тому враховується подвійна довжина шкали.</value>
   </data>
 </root>

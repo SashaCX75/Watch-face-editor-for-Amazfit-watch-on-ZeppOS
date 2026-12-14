@@ -117,9 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Dialog_Title_JS_Open" xml:space="preserve">
-    <value>Add a JS file</value>
-  </data>
   <data name="DOW_StrArray" xml:space="preserve">
     <value>Mo, Tu, We, Th, Fr, Sa, Su</value>
   </data>
@@ -150,9 +147,6 @@
   <data name="Message_ReadScript_Error" xml:space="preserve">
     <value>Error reading user scripts</value>
   </data>
-  <data name="Message_Warning_Caption" xml:space="preserve">
-    <value>Warning</value>
-  </data>
   <data name="SystemFont" xml:space="preserve">
     <value>System Font</value>
   </data>
@@ -179,5 +173,14 @@
   </data>
   <data name="UCtrl_Text_Opt_Year_true" xml:space="preserve">
     <value>Full spelling of the year</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* The scale size (length and thickness) should preferably match the size of the background image.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* With mirroring enabled, the background image width must be twice the scale length, and its height should preferably match the scale thickness.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* With mirroring enabled, the background image height must be twice the scale length, and its width should preferably match the scale thickness.</value>
   </data>
 </root>

@@ -324,4 +324,16 @@ della barra.</value>
   <data name="label_alpha.Text" xml:space="preserve">
     <value>Trasparenza</value>
   </data>
+  <data name="label_cornerRadius.Text" xml:space="preserve">
+    <value>Raggio degli angoli</value>
+  </data>
+  <data name="label_background.Text" xml:space="preserve">
+    <value>Sfondo della scala</value>
+  </data>
+  <data name="label_cornerRadius.Location" type="System.Drawing.Point, System.Drawing">
+    <value>137, 231</value>
+  </data>
+  <data name="label_cornerRadius.Size" type="System.Drawing.Size, System.Drawing">
+    <value>110, 17</value>
+  </data>
 </root>

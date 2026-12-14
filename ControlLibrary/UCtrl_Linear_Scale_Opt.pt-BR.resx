@@ -340,4 +340,10 @@ diminuem o progresso.</value>
   <data name="label_alpha.Text" xml:space="preserve">
     <value>Transparência</value>
   </data>
+  <data name="label_background.Text" xml:space="preserve">
+    <value>Fundo</value>
+  </data>
+  <data name="label_cornerRadius.Text" xml:space="preserve">
+    <value>Raio dos cantos</value>
+  </data>
 </root>

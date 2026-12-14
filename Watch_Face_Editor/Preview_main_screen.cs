@@ -411,23 +411,7 @@ namespace Watch_Face_Editor
                         if (imageIndex < ListImagesFullName.Count)
                         {
                             src = OpenFileStream(ListImagesFullName[imageIndex]);
-                            if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                            {
-                                int w = src.Width;
-                                int h = src.Height;
-                                // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                                ColorMatrix colorMatrix = new ColorMatrix();
-                                colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                                // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                                ImageAttributes imgAttributes = new ImageAttributes();
-                                imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                                // Указываем прямоугольник, куда будет помещено изображение
-                                Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                                gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                            }
-                            else gPanel.DrawImage(src, x, y);
+                            DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                             //gPanel.DrawImage(src, x, y);
                         }
                     } 
@@ -2582,10 +2566,10 @@ namespace Watch_Face_Editor
                             }
 
                             DrawScaleCircle(gPanel, x, y, radius, width, lineCap, startAngle, fullAngle, progressCircle,
-                                color, inversion, alpha, showProgressArea, showCentrHend);
+                                color, inversion, alpha, showProgressArea, showCentrHend, circleScaleHour.src, circleScaleHour.arc_type);
 
                             if (mirror) DrawScaleCircle(gPanel, x, y, radius, width, lineCap, startAngle, -fullAngle, progressCircle,
-                                 color, inversion, alpha, showProgressArea, showCentrHend);
+                                 color, inversion, alpha, showProgressArea, showCentrHend, circleScaleHour.src, circleScaleHour.arc_type);
                         }
 
                         if (circleScaleMinute != null && index == circleScaleMinute.position && circleScaleMinute.visible)
@@ -2622,10 +2606,10 @@ namespace Watch_Face_Editor
                             float progressCircle = (minute + second / 60f) / 60f;
 
                             DrawScaleCircle(gPanel, x, y, radius, width, lineCap, startAngle, fullAngle, progressCircle,
-                                color, inversion, alpha, showProgressArea, showCentrHend);
+                                color, inversion, alpha, showProgressArea, showCentrHend, circleScaleMinute.src, circleScaleMinute.arc_type);
 
                             if (mirror) DrawScaleCircle(gPanel, x, y, radius, width, lineCap, startAngle, -fullAngle, progressCircle,
-                                 color, inversion, alpha, showProgressArea, showCentrHend);
+                                 color, inversion, alpha, showProgressArea, showCentrHend, circleScaleMinute.src, circleScaleMinute.arc_type);
                         }
 
                         if (circleScaleSecond != null && index == circleScaleSecond.position && circleScaleSecond.visible)
@@ -2661,10 +2645,10 @@ namespace Watch_Face_Editor
                             float progressCircle = second / 60f;
 
                             DrawScaleCircle(gPanel, x, y, radius, width, lineCap, startAngle, fullAngle, progressCircle,
-                                color, inversion, alpha, showProgressArea, showCentrHend);
+                                color, inversion, alpha, showProgressArea, showCentrHend, circleScaleSecond.src, circleScaleSecond.arc_type);
 
                             if (mirror) DrawScaleCircle(gPanel, x, y, radius, width, lineCap, startAngle, -fullAngle, progressCircle,
-                                 color, inversion, alpha, showProgressArea, showCentrHend);
+                                 color, inversion, alpha, showProgressArea, showCentrHend, circleScaleSecond.src, circleScaleSecond.arc_type);
                         }
                     }
 
@@ -3353,6 +3337,82 @@ namespace Watch_Face_Editor
                             }
                         }
 
+                        if (DateMonth.Day_Month_Name_Font != null && index == DateMonth.Day_Month_Name_Font.position && DateMonth.Day_Month_Name_Font.visible)
+                        {
+                            hmUI_widget_TEXT day_month_font = DateMonth.Day_Month_Name_Font;
+                            string[] monthArrey = (day_month_font.unit_string ?? "").Split(',');
+
+                            if (monthArrey.Length == 12)
+                            {
+                                string valueDayStr = WatchFacePreviewSet.DateTime.Date.Day.ToString();
+                                if (day_month_font.padding) valueDayStr = valueDayStr.PadLeft(2, '0');
+                                string valueMonthStr = monthArrey[WatchFacePreviewSet.DateTime.Date.Month - 1].Trim();
+                                string delimeter = string.IsNullOrEmpty(day_month_font.separator) ? " " : day_month_font.separator;
+                                string valueStr = valueDayStr + delimeter + valueMonthStr;
+
+                                int x = day_month_font.x;
+                                int y = day_month_font.y;
+                                int h = day_month_font.h;
+                                int w = day_month_font.w;
+
+                                int size = day_month_font.text_size;
+                                int space_h = day_month_font.char_space;
+                                int space_v = day_month_font.line_space;
+
+                                Color color = StringToColor(day_month_font.color);
+                                int alpha = day_month_font.alpha;
+                                string align_h = day_month_font.align_h;
+                                string align_v = day_month_font.align_v;
+                                string text_style = day_month_font.text_style;
+
+                                if (day_month_font.centreHorizontally)
+                                {
+                                    x = (SelectedModel.background.w - w) / 2;
+                                    align_h = "CENTER_H";
+                                }
+                                if (day_month_font.centreVertically)
+                                {
+                                    y = (SelectedModel.background.h - h) / 2;
+                                    align_v = "CENTER_V";
+                                }
+
+                                bool use_text_circle = day_month_font.use_text_circle;
+                                int radius = day_month_font.radius;
+                                int start_angle = day_month_font.start_angle;
+                                int end_angle = day_month_font.end_angle;
+                                int mode = day_month_font.mode;
+
+                                if (day_month_font.font != null && day_month_font.font.Length > 3 && FontsList.ContainsKey(day_month_font.font))
+                                {
+                                    string font_fileName = FontsList[day_month_font.font];
+                                    if (SelectedModel.versionOS >= 2 && File.Exists(font_fileName))
+                                    {
+                                        Font drawFont = null;
+                                        using (System.Drawing.Text.PrivateFontCollection fonts = new System.Drawing.Text.PrivateFontCollection())
+                                        {
+                                            fonts.AddFontFile(font_fileName);
+                                            drawFont = new Font(fonts.Families[0], size, GraphicsUnit.World);
+                                        }
+
+                                        Draw_text_userFont(gPanel, x, y, w, h, drawFont, size, space_h, space_v, color, alpha, valueStr,
+                                            align_h, align_v, text_style, BBorder,
+                                            showCentrHend, use_text_circle, radius, start_angle, end_angle, mode);
+                                    }
+                                    else
+                                    {
+                                        Draw_text(gPanel, x, y, w, h, size, space_h, space_v, color, alpha, valueStr, align_h, align_v, text_style, BBorder,
+                                                    showCentrHend, use_text_circle, radius, start_angle, end_angle, mode);
+                                    }
+
+                                }
+                                else
+                                {
+                                    Draw_text(gPanel, x, y, w, h, size, space_h, space_v, color, alpha, valueStr, align_h, align_v, text_style, BBorder,
+                                                    showCentrHend, use_text_circle, radius, start_angle, end_angle, mode);
+                                }
+                            }
+                        }
+
                         if (DateMonth.Text_rotation != null && DateMonth.Text_rotation.img_First != null && DateMonth.Text_rotation.img_First.Length > 0 &&
                             index == DateMonth.Text_rotation.position && DateMonth.Text_rotation.visible)
                         {
@@ -3656,23 +3716,7 @@ namespace Watch_Face_Editor
                         if (imageIndex < ListImagesFullName.Count)
                         {
                             src = OpenFileStream(ListImagesFullName[imageIndex]);
-                                if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                                {
-                                    int w = src.Width;
-                                    int h = src.Height;
-                                    // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                                    ColorMatrix colorMatrix = new ColorMatrix();
-                                    colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                                    // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                                    ImageAttributes imgAttributes = new ImageAttributes();
-                                    imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                                    // Указываем прямоугольник, куда будет помещено изображение
-                                    Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                                    gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                                }
-                                else gPanel.DrawImage(src, x, y);
+                                DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                         }
                     }
                     }
@@ -4224,10 +4268,18 @@ namespace Watch_Face_Editor
                         valueSegmentIndex = IMG_progress_index(elementValue, goal, segmentCount, "ElementHeart");
                     }
 
+                    // для предпросмотра: текущий пульс ± 15..30; генератор с зерном от пульса,
+                    // чтобы значения не менялись при каждой перерисовке
+                    Random heartRandom = new Random(WatchFacePreviewSet.Activity.HeartRate);
+                    int heartMax = WatchFacePreviewSet.Activity.HeartRate + heartRandom.Next(15, 31);
+                    int heartMin = Math.Max(WatchFacePreviewSet.Activity.HeartRate - heartRandom.Next(15, 31), 0);
+
                     DrawActivity(gPanel, img_level, img_prorgess, img_number, font_number, text_rotation, text_circle, img_number_target, font_number_target,
                         text_rotation_target, text_circle_target, img_pointer, circle_scale, linear_scale, icon, elementValue, value_lenght, goal,
                         progress, valueImgIndex, valueSegmentIndex, BBorder, showProgressArea,
-                        showCentrHend, "ElementHeart");
+                        showCentrHend, "ElementHeart", false,
+                        activityElementHeart.Number_Max, activityElementHeart.Number_Max_Font, heartMax,
+                        activityElementHeart.Number_Min, activityElementHeart.Number_Min_Font, heartMin);
 
 
                     break;
@@ -5435,6 +5487,26 @@ namespace Watch_Face_Editor
                     break;
                 #endregion
 
+                #region ElementImages
+                case "ElementImages":
+                    ElementImages elementImages = (ElementImages)element;
+                    if (!elementImages.visible) return;
+                    if (elementImages.Images == null) break;
+
+                    foreach (hmUI_widget_IMG img in elementImages.Images)
+                    {
+                        if (img == null || !img.visible || img.src == null || img.src.Length == 0) continue;
+                        int imageIndex = ListImages.IndexOf(img.src);
+                        if (imageIndex < 0 || imageIndex >= ListImagesFullName.Count) continue;
+
+                        Bitmap imgSrc = OpenFileStream(ListImagesFullName[imageIndex]);
+                        if (imgSrc == null) continue;
+                        DrawImgWidget(gPanel, imgSrc, img, img.x, img.y, BBorder);
+                        imgSrc.Dispose();
+                    }
+                    break;
+                #endregion
+
 
                 #region ElementAnimation
                 case "ElementAnimation":
@@ -6155,7 +6227,9 @@ namespace Watch_Face_Editor
             hmUI_widget_TEXT numberTarget_font, hmUI_widget_IMG_NUMBER text_rotationTarget, Text_Circle text_circleTarget, hmUI_widget_IMG_POINTER pointer, Circle_Scale circleScale, Linear_Scale linearScale,
             hmUI_widget_IMG icon, float value, int value_lenght, int goal, float progress,
             int valueImgIndex, int valueSegmentIndex, bool BBorder, bool showProgressArea, bool showCentrHend, string elementName,
-            bool ActivityGoal_Calories = false)
+            bool ActivityGoal_Calories = false,
+            hmUI_widget_IMG_NUMBER numberMax = null, hmUI_widget_TEXT numberMax_font = null, int valueMax = 0,
+            hmUI_widget_IMG_NUMBER numberMin = null, hmUI_widget_TEXT numberMin_font = null, int valueMin = 0)
         {
             if (progress < 0) progress = 0;
             if (progress > 1) progress = 1;
@@ -6602,6 +6676,15 @@ namespace Watch_Face_Editor
                     }
                 }
 
+                if (numberMax != null && index == numberMax.position && numberMax.visible)
+                    DrawNumberValue(gPanel, numberMax, valueMax, value_lenght, BBorder);
+                if (numberMax_font != null && index == numberMax_font.position && numberMax_font.visible)
+                    DrawFontValue(gPanel, numberMax_font, valueMax, value_lenght, unit, BBorder, showCentrHend);
+                if (numberMin != null && index == numberMin.position && numberMin.visible)
+                    DrawNumberValue(gPanel, numberMin, valueMin, value_lenght, BBorder);
+                if (numberMin_font != null && index == numberMin_font.position && numberMin_font.visible)
+                    DrawFontValue(gPanel, numberMin_font, valueMin, value_lenght, unit, BBorder, showCentrHend);
+
                 if (text_rotationTarget != null && text_rotationTarget.img_First != null && text_rotationTarget.img_First.Length > 0 &&
                     index == text_rotationTarget.position && text_rotationTarget.visible)
                 {
@@ -6742,10 +6825,10 @@ namespace Watch_Face_Editor
                         : progress;
 
                     DrawScaleCircle(gPanel, x, y, radius, width, lineCap, startAngle, fullAngle, progressCircle,
-                        color, inversion, alpha, showProgressArea, showCentrHend);
+                        color, inversion, alpha, showProgressArea, showCentrHend, circleScale.src, circleScale.arc_type);
 
                     if (mirror) DrawScaleCircle(gPanel, x, y, radius, width, lineCap, startAngle, -fullAngle, progressCircle,
-                         color, inversion, alpha, showProgressArea, showCentrHend);
+                         color, inversion, alpha, showProgressArea, showCentrHend, circleScale.src, circleScale.arc_type);
                 }
 
                 if (linearScale != null && index == linearScale.position && linearScale.visible)
@@ -6764,11 +6847,23 @@ namespace Watch_Face_Editor
                     if (linearScale.pointer != null && linearScale.pointer.Length > 0)
                         pointer_index = ListImages.IndexOf(linearScale.pointer);
 
-                    DrawScaleLinear(gPanel, x, y, lenght, width, line_cap, pointer_index, vertical, progress,
-                        color, inversion, alpha, showProgressArea);
+                    if (!string.IsNullOrEmpty(linearScale.src))
+                    {
+                        // шкала с фоном (IMG_LINE_PROGRESS); инверсия меняет сторону, от которой заполняется шкала
+                        DrawScaleLinearImage(gPanel, x, y, lenght, width, linearScale.src, linearScale.corner_radius,
+                            pointer_index, vertical, progress, inversion, alpha, showProgressArea, mirror);
 
-                    if (mirror) DrawScaleLinear(gPanel, x, y, -lenght, width, line_cap, pointer_index, vertical, progress,
-                        color, inversion, alpha, showProgressArea);
+                        if (mirror) DrawScaleLinearImage(gPanel, x, y, -lenght, width, linearScale.src, linearScale.corner_radius,
+                            pointer_index, vertical, progress, inversion, alpha, showProgressArea, mirror);
+                    }
+                    else
+                    {
+                        DrawScaleLinear(gPanel, x, y, lenght, width, line_cap, pointer_index, vertical, progress,
+                            color, inversion, alpha, showProgressArea);
+
+                        if (mirror) DrawScaleLinear(gPanel, x, y, -lenght, width, line_cap, pointer_index, vertical, progress,
+                            color, inversion, alpha, showProgressArea);
+                    }
                 }
 
                 if (icon != null && icon.src != null && icon.src.Length > 0 &&
@@ -6781,23 +6876,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                         //gPanel.DrawImage(src, x, y);
                     }
                 }
@@ -6817,6 +6896,92 @@ namespace Watch_Face_Editor
         /// <param name="BBorder">Рисовать рамку по координатам, вокруг элементов с выравниванием</param>
         /// <param name="showProgressArea">Подсвечивать круговую шкалу при наличии фонового изображения</param>
         /// <param name="showCentrHend">Подсвечивать центр стрелки</param>
+        /// <summary>Рисуем число картинками (с иконкой-разделителем)</summary>
+        private void DrawNumberValue(Graphics gPanel, hmUI_widget_IMG_NUMBER number, int value, int value_lenght, bool BBorder)
+        {
+            if (number.img_First == null || number.img_First.Length == 0) return;
+            int imageIndex = ListImages.IndexOf(number.img_First);
+            int separator_index = -1;
+            if (number.unit != null && number.unit.Length > 0)
+                separator_index = ListImages.IndexOf(number.unit);
+
+            Draw_dagital_text(gPanel, imageIndex, number.imageX, number.imageY, number.space, AlignmentToInt(number.align),
+                value, number.alpha, number.zero, value_lenght, separator_index, number.angle, BBorder);
+
+            if (number.icon != null && number.icon.Length > 0)
+            {
+                imageIndex = ListImages.IndexOf(number.icon);
+                if (imageIndex < 0) return;
+                Bitmap src = OpenFileStream(ListImagesFullName[imageIndex]);
+                int x = number.iconPosX;
+                int y = number.iconPosY;
+                if (SelectedModel.versionOS >= 2.1 && number.icon_alpha != 255)
+                {
+                    ColorMatrix colorMatrix = new ColorMatrix();
+                    colorMatrix.Matrix33 = number.icon_alpha / 255f;
+                    ImageAttributes imgAttributes = new ImageAttributes();
+                    imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
+                    gPanel.DrawImage(src, new Rectangle(x, y, src.Width, src.Height), 0, 0, src.Width, src.Height, GraphicsUnit.Pixel, imgAttributes);
+                }
+                else gPanel.DrawImage(src, x, y);
+            }
+        }
+
+        /// <summary>Рисуем число системным или пользовательским шрифтом</summary>
+        private void DrawFontValue(Graphics gPanel, hmUI_widget_TEXT number_font, int value, int value_lenght, string unit,
+            bool BBorder, bool showCentrHend)
+        {
+            int x = number_font.x;
+            int y = number_font.y;
+            int h = number_font.h;
+            int w = number_font.w;
+            int size = number_font.text_size;
+            Color color = StringToColor(number_font.color);
+            string align_h = number_font.align_h;
+            string align_v = number_font.align_v;
+
+            string valueStr = value.ToString();
+            if (number_font.padding) valueStr = valueStr.PadLeft(value_lenght, '0');
+            if (number_font.unit_type > 0)
+            {
+                string unitStr = unit;
+                if (number_font.unit_type == 2) unitStr = unitStr.ToUpper();
+                valueStr += unitStr;
+            }
+
+            if (number_font.centreHorizontally)
+            {
+                x = (SelectedModel.background.w - w) / 2;
+                align_h = "CENTER_H";
+            }
+            if (number_font.centreVertically)
+            {
+                y = (SelectedModel.background.h - h) / 2;
+                align_v = "CENTER_V";
+            }
+
+            if (number_font.font != null && number_font.font.Length > 3 && FontsList.ContainsKey(number_font.font) &&
+                SelectedModel.versionOS >= 2 && File.Exists(FontsList[number_font.font]))
+            {
+                Font drawFont = null;
+                using (System.Drawing.Text.PrivateFontCollection fonts = new System.Drawing.Text.PrivateFontCollection())
+                {
+                    fonts.AddFontFile(FontsList[number_font.font]);
+                    drawFont = new Font(fonts.Families[0], size, GraphicsUnit.World);
+                }
+
+                Draw_text_userFont(gPanel, x, y, w, h, drawFont, size, number_font.char_space, number_font.line_space, color, number_font.alpha,
+                    valueStr, align_h, align_v, number_font.text_style, BBorder, showCentrHend,
+                    number_font.use_text_circle, number_font.radius, number_font.start_angle, number_font.end_angle, number_font.mode);
+            }
+            else
+            {
+                Draw_text(gPanel, x, y, w, h, size, number_font.char_space, number_font.line_space, color, number_font.alpha,
+                    valueStr, align_h, align_v, number_font.text_style, BBorder, showCentrHend,
+                    number_font.use_text_circle, number_font.radius, number_font.start_angle, number_font.end_angle, number_font.mode);
+            }
+        }
+
         private void DrawDistance(Graphics gPanel, hmUI_widget_IMG_NUMBER number, hmUI_widget_TEXT number_font, hmUI_widget_IMG_NUMBER text_rotation,
             Text_Circle text_circle, hmUI_widget_IMG icon, float distance_value, bool BBorder, bool showCentrHend)
         {
@@ -7028,23 +7193,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                     }
                 }
 
@@ -7214,23 +7363,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                     }
                 }
 
@@ -7916,23 +8049,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                     }
                 }
 
@@ -8994,23 +9111,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                         //gPanel.DrawImage(src, x, y);
                     }
                 }
@@ -9909,23 +10010,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && weather_FewDays.Icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = weather_FewDays.Icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(iconPosX, iconPosY, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, iconPosX, iconPosY);
+                        DrawImgWidget(gPanel, src, weather_FewDays.Icon, iconPosX, iconPosY, BBorder);
                         //gPanel.DrawImage(src, iconPosX, iconPosY);
                     }
                 }
@@ -10650,23 +10735,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && sleep.Icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = sleep.Icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(iconPosX, iconPosY, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, iconPosX, iconPosY);
+                        DrawImgWidget(gPanel, src, sleep.Icon, iconPosX, iconPosY, BBorder);
                         //gPanel.DrawImage(src, iconPosX, iconPosY);
                     }
                 }
@@ -11395,23 +11464,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                         //gPanel.DrawImage(src, x, y);
                     }
                 }
@@ -11904,23 +11957,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                         //gPanel.DrawImage(src, x, y);
                     }
                 }
@@ -12327,23 +12364,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                         //gPanel.DrawImage(src, x, y);
                     }
                 }
@@ -12543,7 +12564,7 @@ namespace Watch_Face_Editor
                 }
 
                 if (windSpeed != null && windSpeed.img_First != null && windSpeed.img_First.Length > 0 &&
-                    index == windSpeed.position && windSpeed.visible && SelectedModel.versionOS > 4)
+                    index == windSpeed.position && windSpeed.visible && SelectedModel.versionOS >= 4)
                 {
                     int imageIndex = ListImages.IndexOf(windSpeed.img_First);
                     int x = windSpeed.imageX;
@@ -12591,7 +12612,7 @@ namespace Watch_Face_Editor
                     }
                 }
 
-                if (windSpeed_font != null && index == windSpeed_font.position && windSpeed_font.visible && SelectedModel.versionOS > 4)
+                if (windSpeed_font != null && index == windSpeed_font.position && windSpeed_font.visible && SelectedModel.versionOS >= 4)
                 {
                     int x = windSpeed_font.x;
                     int y = windSpeed_font.y;
@@ -12771,23 +12792,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                         gPanel.DrawImage(src, x, y);
                     }
                 }
@@ -12963,23 +12968,7 @@ namespace Watch_Face_Editor
                     if (imageIndex < ListImagesFullName.Count)
                     {
                         src = OpenFileStream(ListImagesFullName[imageIndex]);
-                        if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                        {
-                            int w = src.Width;
-                            int h = src.Height;
-                            // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                            ColorMatrix colorMatrix = new ColorMatrix();
-                            colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                            // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                            ImageAttributes imgAttributes = new ImageAttributes();
-                            imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                            // Указываем прямоугольник, куда будет помещено изображение
-                            Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                            gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                        }
-                        else gPanel.DrawImage(src, x, y);
+                        DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                         //gPanel.DrawImage(src, x, y);
                     }
                 }
@@ -13347,28 +13336,57 @@ namespace Watch_Face_Editor
                         {
                             Bitmap src = new Bitmap(1, 1);
                             src = OpenFileStream(ListImagesFullName[imageIndex]);
-                            if (SelectedModel.versionOS >= 2.1 && icon.alpha != 255)
-                            {
-                                int w = src.Width;
-                                int h = src.Height;
-                                // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
-                                ColorMatrix colorMatrix = new ColorMatrix();
-                                colorMatrix.Matrix33 = icon.alpha / 255f; // значение от 0 до 1
-
-                                // Создаем объект ImageAttributes и применяем к нему матрицу цветов
-                                ImageAttributes imgAttributes = new ImageAttributes();
-                                imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-
-                                // Указываем прямоугольник, куда будет помещено изображение
-                                Rectangle rect_alpha = new Rectangle(x, y, w, h);
-                                gPanel.DrawImage(src, rect_alpha, 0, 0, w, h, GraphicsUnit.Pixel, imgAttributes);
-                            }
-                            else gPanel.DrawImage(src, x, y);
+                            DrawImgWidget(gPanel, src, icon, x, y, BBorder);
                             src.Dispose();
                         }
                     }
+
+                    // стрелки мирового времени (время города = время предпросмотра - 1 час, как у текста)
+                    int worldHour = WatchFacePreviewSet.DateTime.Time.Hour - 1;
+                    if (worldHour < 0) worldHour += 24;
+                    int worldMinute = WatchFacePreviewSet.DateTime.Time.Minute;
+
+                    hmUI_widget_IMG_POINTER hourPointer = worldClock.HourPointer;
+                    if (hourPointer != null && hourPointer.src != null && hourPointer.src.Length > 0 &&
+                        index == hourPointer.position && hourPointer.visible)
+                    {
+                        int fullAngl = hourPointer.end_angle - hourPointer.start_angle;
+                        int hour12 = worldHour % 12;
+                        float angle = hourPointer.start_angle + fullAngl * hour12 / 12f + fullAngl * worldMinute / (60f * 12);
+                        DrawWorldClockPointer(gPanel, hourPointer, angle, showCentrHend);
+                    }
+
+                    hmUI_widget_IMG_POINTER minutePointer = worldClock.MinutePointer;
+                    if (minutePointer != null && minutePointer.src != null && minutePointer.src.Length > 0 &&
+                        index == minutePointer.position && minutePointer.visible)
+                    {
+                        int fullAngl = minutePointer.end_angle - minutePointer.start_angle;
+                        float angle = minutePointer.start_angle + fullAngl * worldMinute / 60f;
+                        DrawWorldClockPointer(gPanel, minutePointer, angle, showCentrHend);
+                    }
                 }
 
+            }
+        }
+
+        /// <summary>Рисуем стрелку мирового времени и ее центральную накладку</summary>
+        private void DrawWorldClockPointer(Graphics gPanel, hmUI_widget_IMG_POINTER pointer, float angle, bool showCentrHend)
+        {
+            int image_index = ListImages.IndexOf(pointer.src);
+            DrawPointer(gPanel, pointer.center_x, pointer.center_y, pointer.pos_x, pointer.pos_y, image_index, angle, showCentrHend);
+
+            if (pointer.cover_path != null && pointer.cover_path.Length > 0)
+            {
+                int cover_index = ListImages.IndexOf(pointer.cover_path);
+                if (cover_index >= 0 && cover_index < ListImagesFullName.Count)
+                {
+                    Bitmap cover = OpenFileStream(ListImagesFullName[cover_index]);
+                    if (cover != null)
+                    {
+                        gPanel.DrawImage(cover, pointer.cover_x, pointer.cover_y);
+                        cover.Dispose();
+                    }
+                }
             }
         }
 
@@ -13908,7 +13926,7 @@ namespace Watch_Face_Editor
                 }
                 using (Pen pen2 = new Pen(Color.Black, 1))
                 {
-                    pen2.DashStyle = DashStyle.Dot;
+                    pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                     graphics.DrawRectangle(pen2, rect);
                 }
             }
@@ -14193,7 +14211,7 @@ namespace Watch_Face_Editor
                 }
                 using (Pen pen2 = new Pen(Color.Black, 1))
                 {
-                    pen2.DashStyle = DashStyle.Dot;
+                    pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                     graphics.DrawRectangle(pen2, rect);
                 }
             }
@@ -14471,7 +14489,7 @@ namespace Watch_Face_Editor
                 }
                 using (Pen pen2 = new Pen(Color.Black, 1))
                 {
-                    pen2.DashStyle = DashStyle.Dot;
+                    pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                     graphics.DrawRectangle(pen2, rect);
                 }
             }
@@ -14759,7 +14777,7 @@ namespace Watch_Face_Editor
                 }
                 using (Pen pen2 = new Pen(Color.Black, 1))
                 {
-                    pen2.DashStyle = DashStyle.Dot;
+                    pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                     graphics.DrawRectangle(pen2, rect);
                 }
             }
@@ -14983,7 +15001,7 @@ namespace Watch_Face_Editor
                     }
                     using (Pen pen2 = new Pen(Color.Black, 1))
                     {
-                        pen2.DashStyle = DashStyle.Dot;
+                        pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                         graphics.DrawRectangle(pen2, rect);
                     }
                 }
@@ -15234,7 +15252,7 @@ namespace Watch_Face_Editor
                     }
                     using (Pen pen2 = new Pen(Color.Black, 1))
                     {
-                        pen2.DashStyle = DashStyle.Dot;
+                        pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                         graphics.DrawRectangle(pen2, rect);
                     }
                 }
@@ -15470,7 +15488,7 @@ namespace Watch_Face_Editor
                     }
                     using (Pen pen2 = new Pen(Color.Black, 1))
                     {
-                        pen2.DashStyle = DashStyle.Dot;
+                        pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                         graphics.DrawRectangle(pen2, rect);
                     }
                 }
@@ -15669,7 +15687,7 @@ namespace Watch_Face_Editor
                 }
                 using (Pen pen2 = new Pen(Color.Black, 1))
                 {
-                    pen2.DashStyle = DashStyle.Dot;
+                    pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                     graphics.DrawRectangle(pen2, rect);
                 }
                 graphics.Transform = transformMatrix;
@@ -16029,7 +16047,7 @@ namespace Watch_Face_Editor
                 }
                 using (Pen pen1 = new Pen(Color.Black, 1))
                 {
-                    pen1.DashStyle = DashStyle.Dash;
+                    pen1.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                     graphics.DrawArc(pen1, x - radius, y - radius, 2 * radius, 2 * radius, startAngle, (float)fullAngle);
                     int ArcWidth = (int)(radius - image_height);
                     if (reverse_direction) ArcWidth = (int)(radius + image_height);
@@ -16307,7 +16325,7 @@ namespace Watch_Face_Editor
                 }
                 using (Pen pen2 = new Pen(Color.Black, 1))
                 {
-                    pen2.DashStyle = DashStyle.Dash;
+                    pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                     graphics.DrawArc(pen2, centerX - radius - size / 2, centerY - radius - size / 2, radius * 2 + size, radius * 2 + size, startAngle, sweepAngle);
                     graphics.DrawArc(pen2, centerX - smallRadius - size / 2, centerY - smallRadius - size / 2, smallRadius * 2 + size, smallRadius * 2 + size, startAngle, sweepAngle);
                 }
@@ -16676,7 +16694,7 @@ namespace Watch_Face_Editor
                 }
                 using (Pen pen2 = new Pen(Color.Black, 1))
                 {
-                    pen2.DashStyle = DashStyle.Dot;
+                    pen2.DashPattern = new float[] { 4, 4 }; // как в DrawImgWidgetBorder
                     graphics.DrawRectangle(pen2, rect);
                 }
             }
@@ -16703,10 +16721,24 @@ namespace Watch_Face_Editor
         /// <param name="showProgressArea">Подсвечивать полную длину шкалы</param>
         private void DrawScaleCircle(Graphics graphics, int x, int y, float radius, float width,
             int lineCap, float startAngle, float fullAngle, float position, Color color,
-            bool inversion, int alpha, bool showProgressArea, bool showCentrHend)
+            bool inversion, int alpha, bool showProgressArea, bool showCentrHend, string bg_src = null, int arc_type = 1)
         {
             if (radius <= width) return;
             Logger.WriteLine("* DrawScaleCircle");
+            // фон шкалы (IMG_ARC_PROGRESS): сектор или дуга вырезаются из картинки, левый верхний угол
+            // которой смещён от центра на внешний радиус; у дуги концы скруглённые
+            Bitmap bgImage = null;
+            bool sector = false;
+            if (!string.IsNullOrEmpty(bg_src))
+            {
+                int bgIndex = ListImages.IndexOf(bg_src);
+                if (bgIndex >= 0 && bgIndex < ListImagesFullName.Count)
+                {
+                    bgImage = OpenFileStream(ListImagesFullName[bgIndex]);
+                    sector = arc_type == 0;
+                    lineCap = 0;
+                }
+            }
             startAngle = startAngle - 90;
             if (position > 1) position = 1;
             if (inversion)
@@ -16750,6 +16782,53 @@ namespace Watch_Face_Editor
                     pen.EndCap = LineCap.Round;
                     pen.StartCap = LineCap.Round;
                     break;
+            }
+
+            if (bgImage != null)
+            {
+                Bitmap texture = bgImage;
+                if (SelectedModel.versionOS >= 2.1 && alpha != 255)
+                {
+                    texture = new Bitmap(bgImage.Width, bgImage.Height);
+                    using (Graphics g = Graphics.FromImage(texture))
+                    {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        colorMatrix.Matrix33 = alpha / 255f;
+                        ImageAttributes imgAttributes = new ImageAttributes();
+                        imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
+                        g.DrawImage(bgImage, new Rectangle(0, 0, bgImage.Width, bgImage.Height), 0, 0,
+                            bgImage.Width, bgImage.Height, GraphicsUnit.Pixel, imgAttributes);
+                    }
+                }
+                TextureBrush textureBrush = new TextureBrush(texture, WrapMode.Clamp);
+                textureBrush.TranslateTransform(x - radius, y - radius);
+                pen.Brush = textureBrush;
+
+                if (sector)
+                {
+                    // сектор: заливка от центра до радиуса на угол прогресса
+                    if (Math.Abs(valueAngle) > 0.01)
+                        graphics.FillPie(textureBrush, x - radius, y - radius, 2 * radius, 2 * radius, startAngle, valueAngle);
+                    if (showCentrHend)
+                    {
+                        using (Pen pen1 = new Pen(Color.White, 1))
+                        {
+                            graphics.DrawLine(pen1, new Point(x - 5, y), new Point(x + 5, y));
+                            graphics.DrawLine(pen1, new Point(x, y - 5), new Point(x, y + 5));
+                        }
+                    }
+                    if (showProgressArea)
+                    {
+                        using (Pen pen2 = new Pen(Color.Black, 1))
+                        {
+                            pen2.DashStyle = DashStyle.Dash;
+                            graphics.DrawPie(pen2, x - radius, y - radius, 2 * radius, 2 * radius, startAngle, fullAngle);
+                        }
+                    }
+                    graphics.TextRenderingHint = antiAlias;
+                    graphics.SmoothingMode = smoothingMode;
+                    return;
+                }
             }
 
             int srcX = (int)(x - radius);
@@ -16979,6 +17058,116 @@ namespace Watch_Face_Editor
 
             Logger.WriteLine("* DrawScaleLinear (end)");
 
+        }
+
+        /// <summary>Линейная шкала с фоном (IMG_LINE_PROGRESS): по значению открывается часть картинки,
+        /// левый верхний угол которой совпадает с левым верхним углом шкалы</summary>
+        /// <param name="lenght">Длина шкалы; знак задаёт направление роста (вправо/вниз или влево/вверх)</param>
+        /// <param name="width">Толщина шкалы</param>
+        /// <param name="bg_src">Картинка фона</param>
+        /// <param name="cornerRadius">Радиус закругления углов открытой части</param>
+        /// <param name="position">Отображаемая величина от 0 до 1</param>
+        /// <param name="inversion">Заполнение с дальнего конца шкалы (inverse у IMG_LINE_PROGRESS)</param>
+        /// <param name="mirror">Шкала с зеркалом: одна картинка на обе половины, правая (нижняя) половина
+        /// открывает часть картинки, смещённую на длину шкалы (start_x/start_y у IMG_LINE_PROGRESS)</param>
+        private void DrawScaleLinearImage(Graphics graphics, int x, int y, int lenght, int width, string bg_src, int cornerRadius,
+            int pointer_index, bool vertical, float position, bool inversion, int alpha, bool showProgressArea, bool mirror = false)
+        {
+            int imageOffset = mirror && lenght > 0 ? lenght : 0;
+            Logger.WriteLine("* DrawScaleLinearImage");
+            if (position > 1) position = 1;
+            if (position < 0) position = 0;
+            int bgIndex = ListImages.IndexOf(bg_src);
+            if (bgIndex < 0 || bgIndex >= ListImagesFullName.Count) return;
+
+            // полная область шкалы
+            Rectangle area = vertical ?
+                new Rectangle(x, lenght < 0 ? y + lenght : y, width, Math.Abs(lenght)) :
+                new Rectangle(lenght < 0 ? x + lenght : x, y, Math.Abs(lenght), width);
+            if (area.Width <= 0 || area.Height <= 0) return;
+
+            // открытая часть растёт от начала шкалы (start_x/start_y) в сторону длины,
+            // при инверсии — от конца шкалы навстречу началу
+            if (inversion)
+            {
+                if (vertical) y += lenght;
+                else x += lenght;
+                lenght = -lenght;
+            }
+            int realLenght = (int)(lenght * position);
+            Rectangle visible = vertical ?
+                new Rectangle(x, realLenght < 0 ? y + realLenght : y, width, Math.Abs(realLenght)) :
+                new Rectangle(realLenght < 0 ? x + realLenght : x, y, Math.Abs(realLenght), width);
+
+            try
+            {
+                Bitmap bgImage = OpenFileStream(ListImagesFullName[bgIndex]);
+                ImageAttributes imgAttributes = null;
+                if (SelectedModel.versionOS >= 2.1 && alpha != 255)
+                {
+                    ColorMatrix colorMatrix = new ColorMatrix();
+                    colorMatrix.Matrix33 = alpha / 255f;
+                    imgAttributes = new ImageAttributes();
+                    imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
+                }
+
+                if (visible.Width > 0 && visible.Height > 0)
+                {
+                    GraphicsState state = graphics.Save();
+                    SmoothingMode smoothingMode = graphics.SmoothingMode;
+                    graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                    using (GraphicsPath path = RoundedRectPath(visible, cornerRadius))
+                    {
+                        graphics.SetClip(path, CombineMode.Intersect);
+                        int imageX = vertical ? area.X : area.X - imageOffset;
+                        int imageY = vertical ? area.Y - imageOffset : area.Y;
+                        graphics.DrawImage(bgImage, new Rectangle(imageX, imageY, bgImage.Width, bgImage.Height),
+                            0, 0, bgImage.Width, bgImage.Height, GraphicsUnit.Pixel, imgAttributes);
+                    }
+                    graphics.SmoothingMode = smoothingMode;
+                    graphics.Restore(state);
+                }
+
+                if (pointer_index >= 0 && pointer_index < ListImagesFullName.Count)
+                {
+                    Bitmap pointer = OpenFileStream(ListImagesFullName[pointer_index]);
+                    int pos_x = vertical ? x + width / 2 - pointer.Width / 2 : x + realLenght - pointer.Width / 2;
+                    int pos_y = vertical ? y + realLenght - pointer.Height / 2 : y + width / 2 - pointer.Height / 2;
+                    graphics.DrawImage(pointer, pos_x, pos_y);
+                }
+
+                if (showProgressArea)
+                {
+                    using (HatchBrush lightBrush = new HatchBrush(HatchStyle.Percent20, Color.White, Color.Transparent))
+                    using (HatchBrush darkBrush = new HatchBrush(HatchStyle.Percent10, Color.Black, Color.Transparent))
+                    {
+                        graphics.FillRectangle(lightBrush, area);
+                        graphics.FillRectangle(darkBrush, area);
+                    }
+                }
+            }
+            catch (Exception) { }
+
+            Logger.WriteLine("* DrawScaleLinearImage (end)");
+        }
+
+        /// <summary>Прямоугольник со скруглёнными углами (радиус не больше половины меньшей стороны)</summary>
+        private GraphicsPath RoundedRectPath(Rectangle rect, int radius)
+        {
+            GraphicsPath path = new GraphicsPath();
+            int r = Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2);
+            if (r <= 0)
+            {
+                path.AddRectangle(rect);
+                return path;
+            }
+            int d = 2 * r;
+            path.AddArc(rect.X, rect.Y, d, d, 180, 90);
+            path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90);
+            path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90);
+            path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
         }
 
         /// <summary>Линейная шкала закругленная</summary>
@@ -17721,6 +17910,85 @@ namespace Watch_Face_Editor
                 size = TextRenderer.MeasureText(graphics, stringCache, drawFont);
             }
             return size;
+        }
+
+        /// <summary>Рисует виджет IMG (иконку, картинку) с учетом прозрачности и размеров w/h.
+        /// Без масштабирования изображение обрезается по w/h, с масштабированием вписывается пропорционально</summary>
+        private void DrawImgWidget(Graphics gPanel, Bitmap src, hmUI_widget_IMG img, int x, int y, bool BBorder)
+        {
+            if (src == null || img == null) return;
+            int imgW = src.Width;
+            int imgH = src.Height;
+            // обрезка и масштабирование только если заданы и ширина, и высота
+            bool sizeMode = img.w > 0 && img.h > 0;
+            bool alphaMode = SelectedModel.versionOS >= 2.1 && img.alpha != 255;
+
+            // область виджета: заданный размер или размер изображения
+            int boxW = sizeMode ? img.w.Value : imgW;
+            int boxH = sizeMode ? img.h.Value : imgH;
+
+            if (!sizeMode && !alphaMode)
+            {
+                gPanel.DrawImage(src, x, y);
+                DrawImgWidgetBorder(gPanel, x, y, boxW, boxH, BBorder);
+                return;
+            }
+
+            ImageAttributes imgAttributes = null;
+            if (alphaMode)
+            {
+                // Создаем матрицу цветов для изменения прозрачности (альфа-канал)
+                ColorMatrix colorMatrix = new ColorMatrix();
+                colorMatrix.Matrix33 = img.alpha / 255f; // значение от 0 до 1
+                imgAttributes = new ImageAttributes();
+                imgAttributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
+            }
+
+            if (img.auto_scale == true && sizeMode)
+            {
+                // пропорционально вписываем в заданный размер, выравнивание по левому верхнему углу
+                float scale = Math.Min((float)boxW / imgW, (float)boxH / imgH);
+                int drawW = Math.Max(1, (int)Math.Round(imgW * scale));
+                int drawH = Math.Max(1, (int)Math.Round(imgH * scale));
+                Rectangle rect = new Rectangle(x, y, drawW, drawH);
+                gPanel.DrawImage(src, rect, 0, 0, imgW, imgH, GraphicsUnit.Pixel, imgAttributes);
+            }
+            else
+            {
+                // обрезаем по заданному размеру
+                int drawW = Math.Min(boxW, imgW);
+                int drawH = Math.Min(boxH, imgH);
+                Rectangle rect = new Rectangle(x, y, drawW, drawH);
+                gPanel.DrawImage(src, rect, 0, 0, drawW, drawH, GraphicsUnit.Pixel, imgAttributes);
+            }
+            DrawImgWidgetBorder(gPanel, x, y, boxW, boxH, BBorder);
+        }
+
+        /// <summary>Подсветка контура области виджета IMG (переключатель checkBox_border)</summary>
+        private void DrawImgWidgetBorder(Graphics gPanel, int x, int y, int w, int h, bool BBorder)
+        {
+            if (!BBorder || w <= 0 || h <= 0) return;
+            Rectangle rect = new Rectangle(x, y, w - 1, h - 1);
+            //using (Pen pen1 = new Pen(Color.White, 1))
+            //{
+            //    gPanel.DrawRectangle(pen1, rect);
+            //}
+            //using (Pen pen2 = new Pen(Color.Black, 1))
+            //{
+            //    pen2.DashStyle = DashStyle.Dot;
+            //    gPanel.DrawRectangle(pen2, rect);
+            //}
+
+            // белая линия + черные штрихи 4/4 (лучше видно на любом фоне)
+            using (Pen pen1 = new Pen(Color.White, 1))
+            {
+                gPanel.DrawRectangle(pen1, rect);
+            }
+            using (Pen pen2 = new Pen(Color.Black, 1))
+            {
+                pen2.DashPattern = new float[] { 4, 4 };
+                gPanel.DrawRectangle(pen2, rect);
+            }
         }
     }
 }

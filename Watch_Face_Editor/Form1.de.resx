@@ -318,22 +318,22 @@
   <data name="comboBox_AddSystem.Items8" xml:space="preserve">
     <value>Bild</value>
   </data>
-  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items10" xml:space="preserve">
     <value>Oberes Bild</value>
   </data>
-  <data name="comboBox_AddSystem.Items10" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items11" xml:space="preserve">
     <value>Buttons</value>
   </data>
-  <data name="comboBox_AddSystem.Items12" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items13" xml:space="preserve">
     <value>Kompass</value>
   </data>
-  <data name="comboBox_AddSystem.Items13" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items14" xml:space="preserve">
     <value>Wecker</value>
   </data>
-  <data name="comboBox_AddSystem.Items14" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items15" xml:space="preserve">
     <value>Körpertemperatur</value>
   </data>
-  <data name="comboBox_AddSystem.Items15" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items16" xml:space="preserve">
     <value>Text</value>
   </data>
   <data name="comboBox_AddAir.Items" xml:space="preserve">
@@ -690,6 +690,30 @@
   <data name="groupBox_ZeppPlayer.Text" xml:space="preserve">
     <value>ZeppPlayer-Test</value>
   </data>
+  <data name="button_ZeppOsPlayer_UpdateScreenPos.Text" xml:space="preserve">
+    <value>Update coordinates</value>
+  </data>
+  <data name="checkBox_ZeppOsPlayerCapture.Size" type="System.Drawing.Size, System.Drawing">
+    <value>169, 17</value>
+  </data>
+  <data name="checkBox_ZeppOsPlayerCapture.Text" xml:space="preserve">
+    <value>Bildschirmaufnahme aktivieren</value>
+  </data>
+  <data name="button_ZeppOsPlayerSend.Text" xml:space="preserve">
+    <value>Senden</value>
+  </data>
+  <data name="linkLabel_ZeppOsPlayer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 13</value>
+  </data>
+  <data name="linkLabel_ZeppOsPlayer.Text" xml:space="preserve">
+    <value>ZeppOS-Player runterladen</value>
+  </data>
+  <data name="label22.Text" xml:space="preserve">
+    <value>ZeppOS-Player – Ein einfacher und schneller Simulator auf Basis von ZeppPlayer. Das ZeppOS-Player-Archiv muss entpackt und der Pfad zur Datei „ZeppOS-Player.exe“ angegeben werden.</value>
+  </data>
+  <data name="groupBox_ZeppOsPlayer.Text" xml:space="preserve">
+    <value>Test im ZeppOS-Player</value>
+  </data>
   <data name="checkBox_AddPreviewQR.Size" type="System.Drawing.Size, System.Drawing">
     <value>126, 17</value>
   </data>
@@ -756,6 +780,39 @@
   <data name="panel_GitHub.Size" type="System.Drawing.Size, System.Drawing">
     <value>515, 446</value>
   </data>
+  <data name="radioButton_unlimited_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>80, 17</value>
+  </data>
+  <data name="radioButton_unlimited_fp.Text" xml:space="preserve">
+    <value>Unbegrenzt</value>
+  </data>
+  <data name="radioButton_1hour_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>68, 17</value>
+  </data>
+  <data name="radioButton_1hour_fp.Text" xml:space="preserve">
+    <value>1 Stunde</value>
+  </data>
+  <data name="radioButton_12hours_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>80, 17</value>
+  </data>
+  <data name="radioButton_12hours_fp.Text" xml:space="preserve">
+    <value>12 Stunden</value>
+  </data>
+  <data name="radioButton_3days_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>59, 17</value>
+  </data>
+  <data name="radioButton_3days_fp.Text" xml:space="preserve">
+    <value>3 Tage</value>
+  </data>
+  <data name="radioButton_1day_fp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 17</value>
+  </data>
+  <data name="radioButton_1day_fp.Text" xml:space="preserve">
+    <value>1 Tag</value>
+  </data>
+  <data name="linkLabel_FilePost_API_key.Size" type="System.Drawing.Size, System.Drawing">
+    <value>111, 13</value>
+  </data>
   <data name="linkLabel_FilePost_API_key.Text" xml:space="preserve">
     <value>API-Schlüssel abrufen</value>
   </data>
@@ -814,7 +871,7 @@
     <value>WF im Entwicklermodus erstellen (für erfahrene Benutzer, ermöglicht die Anzeige von Protokollen)</value>
   </data>
   <data name="label_AutoSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>207, 628</value>
+    <value>207, 332</value>
   </data>
   <data name="label_AutoSave.Size" type="System.Drawing.Size, System.Drawing">
     <value>44, 13</value>
@@ -823,7 +880,7 @@
     <value>minuten</value>
   </data>
   <data name="numericUpDown_AutoSave_Time.Location" type="System.Drawing.Point, System.Drawing">
-    <value>154, 624</value>
+    <value>154, 328</value>
   </data>
   <data name="checkBox_AutoSave.Text" xml:space="preserve">
     <value>Automatisch speichern alle</value>
@@ -839,27 +896,6 @@
   </data>
   <data name="checkBox_CreateZPK.Text" xml:space="preserve">
     <value>*.zpk-Datei erstellen</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>213, 17</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>Bilder in das ARGB-Format konvertieren</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Size" type="System.Drawing.Size, System.Drawing">
-    <value>229, 17</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>Verwendung des ARGB-Formats erzwingen</value>
-  </data>
-  <data name="radioButton_ARGB_color.Size" type="System.Drawing.Size, System.Drawing">
-    <value>237, 17</value>
-  </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>Nur mit der angegebenen Anzahl von Farben</value>
-  </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Bilder ohne Qualitätsverlust konvertieren</value>
   </data>
   <data name="button_SavePNG_button.Text" xml:space="preserve">
     <value>Vorschau der Tasten speichern</value>
@@ -889,10 +925,10 @@
     <value>Zurücksetzen</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>407, 17</value>
+    <value>370, 17</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Text" xml:space="preserve">
-    <value>Alle Elemente der bearbeiteten Bereiche beim Speichern einer Gif-Datei anzeigen</value>
+    <value>Alle Elemente bearbeitbarer Bereiche beim Speichern als GIF anzeigen</value>
   </data>
   <data name="button_WatchSkin_PathGet.Text" xml:space="preserve">
     <value>Durchsuchen</value>
@@ -963,98 +999,8 @@
   <data name="label356.Text" xml:space="preserve">
     <value>Sprache:</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>Nichts tun</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>Öffne erstellte .zip</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>Lass mich wählen</value>
-  </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>Aktion nach dem Packen des Ziffernblatts</value>
-  </data>
   <data name="button_PreviewStates_PathGet.Text" xml:space="preserve">
     <value>Durchsuchen</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>199, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>Lade ausgewählten Vorschau-Status</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>Nichts tun</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>322, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>Vorschau-Status aus dem Projektordner laden (falls vorhanden)</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>Lass mich wählen</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Nach dem Öffnen des Projekts</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>Nichts tun</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>180, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>Laden Sie das entpackte Projekt</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>Lass mich wählen</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Aktion nach dem Entpacken des Ziffernblatts</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>66, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>Ersetzen</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>106, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>Beides speichern</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>Lass mich wählen</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Aktion, wenn die Namen der entpackten Zifferblätter übereinstimmen</value>
   </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>250, 39</value>
@@ -5559,6 +5505,9 @@ PayPal: sashacx75@gmail.com</value>
   <data name="button_RefreshPreview.Text" xml:space="preserve">
     <value>Vorschau aktualisieren</value>
   </data>
+  <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
+    <value>Hervorhebung von gesamter Fortschrittsanzeige</value>
+  </data>
   <data name="checkBox_Show_Shortcuts.Text" xml:space="preserve">
     <value>Verknüpfungsbereich anzeigen</value>
   </data>
@@ -5594,7 +5543,7 @@ PayPal: sashacx75@gmail.com</value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAACm
-        DQAAAk1TRnQBSQFMAgEBBgEAAQQBNQEUATUBEAEAARABAAT/AQkBEAj/AUIBTQE2AQQGAAE2AQQCAAEo
+        DQAAAk1TRnQBSQFMAgEBBgEAARwBNQEgATUBEAEAARABAAT/AQkBEAj/AUIBTQE2AQQGAAE2AQQCAAEo
         AwABQAMAASADAAEBAQABCAYAAQgYAAGAAgABgAMAAoABAAGAAwABgAEAAYABAAKAAgADwAEAAcAB3AHA
         AQAB8AHKAaYBAAEzBQABMwEAATMBAAEzAQACMwIAAxYBAAMcAQADIgEAAykBAANVAQADTQEAA0IBAAM5
         AQABgAF8Af8BAAJQAf8BAAGTAQAB1gEAAf8B7AHMAQABxgHWAe8BAAHWAucBAAGQAakBrQIAAf8BMwMA
@@ -6954,40 +6903,73 @@ PayPal: sashacx75@gmail.com</value>
         AACAAQAAgAEAAIABAAAAAAAAAAAAAAAAAAAAAAAAgAEAAIABAACAAQAAwAMAAOAHAAD8PwAA
 </value>
   </data>
-  <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Hervorhebung von gesamter Fortschrittsanzeige</value>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>Aktion, wenn die Namen der entpackten Zifferblätter übereinstimmen</value>
   </data>
-  <data name="button_ZeppOsPlayerSend.Text" xml:space="preserve">
-    <value>Senden</value>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>Lass mich wählen</value>
   </data>
-  <data name="button_ZeppOsPlayer_UpdateScreenPos.Text" xml:space="preserve">
-    <value>Update coordinates</value>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>Beides speichern</value>
   </data>
-  <data name="checkBox_ZeppOsPlayerCapture.Text" xml:space="preserve">
-    <value>Bildschirmaufnahme aktivieren</value>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>Ersetzen</value>
   </data>
-  <data name="groupBox_ZeppOsPlayer.Text" xml:space="preserve">
-    <value>Test im ZeppOS-Player</value>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>Aktion nach dem Packen des Ziffernblatts</value>
   </data>
-  <data name="label22.Text" xml:space="preserve">
-    <value>ZeppOS-Player – Ein einfacher und schneller Simulator auf Basis von ZeppPlayer. Das ZeppOS-Player-Archiv muss entpackt und der Pfad zur Datei „ZeppOS-Player.exe“ angegeben werden.</value>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>Lass mich wählen</value>
   </data>
-  <data name="linkLabel_ZeppOsPlayer.Text" xml:space="preserve">
-    <value>ZeppOS-Player runterladen</value>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>Öffne erstellte .zip</value>
   </data>
-  <data name="radioButton_12hours_fp.Text" xml:space="preserve">
-    <value>12 Stunden</value>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>Nichts tun</value>
   </data>
-  <data name="radioButton_1day_fp.Text" xml:space="preserve">
-    <value>1 Tag</value>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>Aktion nach dem Entpacken des Ziffernblatts</value>
   </data>
-  <data name="radioButton_1hour_fp.Text" xml:space="preserve">
-    <value>1 Stunde</value>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>Lass mich wählen</value>
   </data>
-  <data name="radioButton_3days_fp.Text" xml:space="preserve">
-    <value>3 Tage</value>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>Laden Sie das entpackte Projekt</value>
   </data>
-  <data name="radioButton_unlimited_fp.Text" xml:space="preserve">
-    <value>Unbegrenzt</value>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>Nichts tun</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>Nach dem Öffnen des Projekts</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>Lass mich wählen</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>Vorschau-Status aus dem Projektordner laden (falls vorhanden)</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>Nichts tun</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>Lade ausgewählten Vorschau-Status</value>
+  </data>
+  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+    <value>Bilder</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items" xml:space="preserve">
+    <value>Palette, Riemersma-Dithering</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items1" xml:space="preserve">
+    <value>Palette ohne Dithering (ungeeignet für Farbverläufe)</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items2" xml:space="preserve">
+    <value>Palette, Floyd-Steinberg-Dithering</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
+    <value>ARGB (verlustfrei, größere Dateien)</value>
+  </data>
+  <data name="label_Palette_Dither.Text" xml:space="preserve">
+    <value>Bildformat beim Erstellen des Zifferblatts</value>
   </data>
 </root>

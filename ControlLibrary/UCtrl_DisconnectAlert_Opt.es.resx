@@ -118,70 +118,70 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="checkBox_disconneсt_toast.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="checkBox_disconnect_toast.Size" type="System.Drawing.Size, System.Drawing">
     <value>66, 17</value>
   </data>
-  <data name="checkBox_disconneсt_toast.Text" xml:space="preserve">
+  <data name="checkBox_disconnect_toast.Text" xml:space="preserve">
     <value>Mensaje</value>
   </data>
-  <data name="comboBox_disconneсt_vibrate_type.Items" xml:space="preserve">
+  <data name="comboBox_disconnect_vibrate_type.Items" xml:space="preserve">
     <value>Pequeño</value>
   </data>
-  <data name="comboBox_disconneсt_vibrate_type.Items1" xml:space="preserve">
+  <data name="comboBox_disconnect_vibrate_type.Items1" xml:space="preserve">
     <value>Medio</value>
   </data>
-  <data name="comboBox_disconneсt_vibrate_type.Items2" xml:space="preserve">
+  <data name="comboBox_disconnect_vibrate_type.Items2" xml:space="preserve">
     <value>Largo</value>
   </data>
-  <data name="comboBox_disconneсt_vibrate_type.Items3" xml:space="preserve">
+  <data name="comboBox_disconnect_vibrate_type.Items3" xml:space="preserve">
     <value>Largo (continuo)</value>
   </data>
-  <data name="label_disconneсt_vibrate.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="label_disconnect_vibrate.Size" type="System.Drawing.Size, System.Drawing">
     <value>89, 13</value>
   </data>
-  <data name="label_disconneсt_vibrate.Text" xml:space="preserve">
+  <data name="label_disconnect_vibrate.Text" xml:space="preserve">
     <value>Tipo de vibración</value>
   </data>
-  <data name="checkBox_disconneсt_vibrate.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="checkBox_disconnect_vibrate.Size" type="System.Drawing.Size, System.Drawing">
     <value>70, 17</value>
   </data>
-  <data name="checkBox_disconneсt_vibrate.Text" xml:space="preserve">
+  <data name="checkBox_disconnect_vibrate.Text" xml:space="preserve">
     <value>Vibración</value>
   </data>
-  <data name="groupBox_disconneсt.Text" xml:space="preserve">
+  <data name="groupBox_disconnect.Text" xml:space="preserve">
     <value>Conexión perdida</value>
   </data>
-  <data name="checkBox_conneсt_toast.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="checkBox_connect_toast.Size" type="System.Drawing.Size, System.Drawing">
     <value>66, 17</value>
   </data>
-  <data name="checkBox_conneсt_toast.Text" xml:space="preserve">
+  <data name="checkBox_connect_toast.Text" xml:space="preserve">
     <value>Mensaje</value>
   </data>
-  <data name="comboBox_conneсt_vibrate_type.Items" xml:space="preserve">
+  <data name="comboBox_connect_vibrate_type.Items" xml:space="preserve">
     <value>Pequeño</value>
   </data>
-  <data name="comboBox_conneсt_vibrate_type.Items1" xml:space="preserve">
+  <data name="comboBox_connect_vibrate_type.Items1" xml:space="preserve">
     <value>Medio</value>
   </data>
-  <data name="comboBox_conneсt_vibrate_type.Items2" xml:space="preserve">
+  <data name="comboBox_connect_vibrate_type.Items2" xml:space="preserve">
     <value>Largo</value>
   </data>
-  <data name="comboBox_conneсt_vibrate_type.Items3" xml:space="preserve">
+  <data name="comboBox_connect_vibrate_type.Items3" xml:space="preserve">
     <value>Largo (continuo)</value>
   </data>
-  <data name="label_conneсt_vibrate.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="label_connect_vibrate.Size" type="System.Drawing.Size, System.Drawing">
     <value>89, 13</value>
   </data>
-  <data name="label_conneсt_vibrate.Text" xml:space="preserve">
+  <data name="label_connect_vibrate.Text" xml:space="preserve">
     <value>Tipo de vibración</value>
   </data>
-  <data name="checkBox_conneсt_vibrate.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="checkBox_connect_vibrate.Size" type="System.Drawing.Size, System.Drawing">
     <value>70, 17</value>
   </data>
-  <data name="checkBox_conneсt_vibrate.Text" xml:space="preserve">
+  <data name="checkBox_connect_vibrate.Text" xml:space="preserve">
     <value>Vibración</value>
   </data>
-  <data name="groupBox_conneсt.Text" xml:space="preserve">
+  <data name="groupBox_connect.Text" xml:space="preserve">
     <value>Conexión restaurada</value>
   </data>
   <data name="label_hint.Text" xml:space="preserve">

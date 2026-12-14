@@ -138,6 +138,12 @@
   <data name="button_Icon.Text" xml:space="preserve">
     <value>Ikona</value>
   </data>
+  <data name="button_HourPointer.Text" xml:space="preserve">
+    <value>Hodinová ručička</value>
+  </data>
+  <data name="button_MinutePointer.Text" xml:space="preserve">
+    <value>Minutová ručička</value>
+  </data>
   <data name="button_ElementName.Text" xml:space="preserve">
     <value>Světový čas</value>
   </data>

@@ -331,4 +331,10 @@
   <data name="label_alpha.Text" xml:space="preserve">
     <value>透明度</value>
   </data>
+  <data name="label_cornerRadius.Text" xml:space="preserve">
+    <value>圆角半径</value>
+  </data>
+  <data name="label_background.Text" xml:space="preserve">
+    <value>进度条背景</value>
+  </data>
 </root>

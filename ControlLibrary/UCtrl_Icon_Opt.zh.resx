@@ -269,4 +269,16 @@
   <data name="label_alpha.Text" xml:space="preserve">
     <value>透明度</value>
   </data>
+  <data name="checkBox_auto_scale.Text" xml:space="preserve">
+    <value>缩放图像</value>
+  </data>
+  <data name="label_size.Text" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="вставитьСвойстваToolStripMenuItem.Text" xml:space="preserve">
+    <value>插入属性</value>
+  </data>
+  <data name="копироватьСвойстваToolStripMenuItem.Text" xml:space="preserve">
+    <value>复制属性</value>
+  </data>
 </root>

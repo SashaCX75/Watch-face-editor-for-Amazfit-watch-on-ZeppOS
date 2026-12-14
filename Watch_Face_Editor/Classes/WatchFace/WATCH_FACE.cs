@@ -98,6 +98,7 @@ namespace Watch_Face_Editor
                 {
                     src = this.BackgroundImage.src,
                     x = this.BackgroundImage.x,
+                    auto_scale = this.BackgroundImage.auto_scale,
                     y = this.BackgroundImage.y,
                     h = this.BackgroundImage.h,
                     w = this.BackgroundImage.w,
@@ -1320,6 +1321,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Second.line_cap,
                     mirror = this.Second.mirror,
                     inversion = this.Second.inversion,
+                    src = this.Second.src,
+                    arc_type = this.Second.arc_type,
                     alpha = this.Second.alpha,
 
                     position = this.Second.position,
@@ -1344,6 +1347,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Minute.line_cap,
                     mirror = this.Minute.mirror,
                     inversion = this.Minute.inversion,
+                    src = this.Minute.src,
+                    arc_type = this.Minute.arc_type,
                     alpha = this.Minute.alpha,
 
                     position = this.Minute.position,
@@ -1368,6 +1373,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Hour.line_cap,
                     mirror = this.Hour.mirror,
                     inversion = this.Hour.inversion,
+                    src = this.Hour.src,
+                    arc_type = this.Hour.arc_type,
                     alpha = this.Hour.alpha,
 
                     position = this.Hour.position,
@@ -1410,6 +1417,38 @@ namespace Watch_Face_Editor
         public Button ButtonNext { get; set; }
         public Button ButtonPrev { get; set; }
         public hmUI_widget_IMG Icon { get; set; }
+
+        /// <summary>Часовая стрелка мирового времени</summary>
+        public hmUI_widget_IMG_POINTER HourPointer { get; set; }
+
+        /// <summary>Минутная стрелка мирового времени</summary>
+        public hmUI_widget_IMG_POINTER MinutePointer { get; set; }
+
+        private static hmUI_widget_IMG_POINTER ClonePointer(hmUI_widget_IMG_POINTER pointer)
+        {
+            if (pointer == null) return null;
+            return new hmUI_widget_IMG_POINTER
+            {
+                src = pointer.src,
+                center_x = pointer.center_x,
+                center_y = pointer.center_y,
+                pos_x = pointer.pos_x,
+                pos_y = pointer.pos_y,
+                start_angle = pointer.start_angle,
+                end_angle = pointer.end_angle,
+                cover_path = pointer.cover_path,
+                cover_x = pointer.cover_x,
+                cover_y = pointer.cover_y,
+                scale = pointer.scale,
+                scale_x = pointer.scale_x,
+                scale_y = pointer.scale_y,
+
+                position = pointer.position,
+                visible = pointer.visible,
+                show_level = pointer.show_level,
+                type = pointer.type,
+            };
+        }
 
         public object Clone()
         {
@@ -1625,6 +1664,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -1649,6 +1689,8 @@ namespace Watch_Face_Editor
                 ButtonNext = ButtonNext,
                 ButtonPrev = ButtonPrev,
                 Icon = Icon,
+                HourPointer = ClonePointer(this.HourPointer),
+                MinutePointer = ClonePointer(this.MinutePointer),
             };
         }
     }
@@ -1977,6 +2019,7 @@ namespace Watch_Face_Editor
         public hmUI_widget_IMG_NUMBER Number { get; set; }
         public hmUI_widget_TEXT Number_Font { get; set; }
         public hmUI_widget_TEXT Month_Font { get; set; }
+        public hmUI_widget_TEXT Day_Month_Name_Font { get; set; }
         public hmUI_widget_IMG_NUMBER Text_rotation { get; set; }
         public Text_Circle Text_circle { get; set; }
         public hmUI_widget_IMG_LEVEL Images { get; set; }
@@ -2120,6 +2163,47 @@ namespace Watch_Face_Editor
                 };
             }
 
+            hmUI_widget_TEXT Day_Month_Name_Font = null;
+            if (this.Day_Month_Name_Font != null)
+            {
+                Day_Month_Name_Font = new hmUI_widget_TEXT
+                {
+                    x = this.Day_Month_Name_Font.x,
+                    y = this.Day_Month_Name_Font.y,
+                    w = this.Day_Month_Name_Font.w,
+                    h = this.Day_Month_Name_Font.h,
+                    color = this.Day_Month_Name_Font.color,
+                    color_2 = this.Day_Month_Name_Font.color_2,
+                    use_color_2 = this.Day_Month_Name_Font.use_color_2,
+                    align_h = this.Day_Month_Name_Font.align_h,
+                    align_v = this.Day_Month_Name_Font.align_v,
+                    text_size = this.Day_Month_Name_Font.text_size,
+                    text_style = this.Day_Month_Name_Font.text_style,
+                    line_space = this.Day_Month_Name_Font.line_space,
+                    char_space = this.Day_Month_Name_Font.char_space,
+                    font = this.Day_Month_Name_Font.font,
+                    padding = this.Day_Month_Name_Font.padding,
+                    unit_type = this.Day_Month_Name_Font.unit_type,
+                    unit_string = this.Day_Month_Name_Font.unit_string,
+                    separator = this.Day_Month_Name_Font.separator,
+                    unit_end = this.Day_Month_Name_Font.unit_end,
+                    centreHorizontally = this.Day_Month_Name_Font.centreHorizontally,
+                    centreVertically = this.Day_Month_Name_Font.centreVertically,
+                    alpha = this.Day_Month_Name_Font.alpha,
+
+                    use_text_circle = this.Day_Month_Name_Font.use_text_circle,
+                    radius = this.Day_Month_Name_Font.radius,
+                    start_angle = this.Day_Month_Name_Font.start_angle,
+                    end_angle = this.Day_Month_Name_Font.end_angle,
+                    mode = this.Day_Month_Name_Font.mode,
+
+                    position = this.Day_Month_Name_Font.position,
+                    visible = this.Day_Month_Name_Font.visible,
+                    show_level = this.Day_Month_Name_Font.show_level,
+                    type = this.Day_Month_Name_Font.type,
+                };
+            }
+
             hmUI_widget_IMG_NUMBER Text_rotation = null;
             if (this.Text_rotation != null)
             {
@@ -2206,6 +2290,7 @@ namespace Watch_Face_Editor
                 Number = Number,
                 Number_Font = Number_Font,
                 Month_Font = Month_Font,
+                Day_Month_Name_Font = Day_Month_Name_Font,
                 Text_rotation = Text_rotation,
                 Text_circle = Text_circle,
                 Images = Images,
@@ -2368,6 +2453,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -3627,6 +3713,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -3652,6 +3740,8 @@ namespace Watch_Face_Editor
                     inversion = this.Linear_Scale.inversion,
                     vertical = this.Linear_Scale.vertical,
                     alpha = this.Linear_Scale.alpha,
+                    src = this.Linear_Scale.src,
+                    corner_radius = this.Linear_Scale.corner_radius,
 
                     position = this.Linear_Scale.position,
                     visible = this.Linear_Scale.visible,
@@ -3666,6 +3756,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -3932,6 +4023,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -3957,6 +4050,8 @@ namespace Watch_Face_Editor
                     inversion = this.Linear_Scale.inversion,
                     vertical = this.Linear_Scale.vertical,
                     alpha = this.Linear_Scale.alpha,
+                    src = this.Linear_Scale.src,
+                    corner_radius = this.Linear_Scale.corner_radius,
 
                     position = this.Linear_Scale.position,
                     visible = this.Linear_Scale.visible,
@@ -3971,6 +4066,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -4368,6 +4464,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -4393,6 +4491,8 @@ namespace Watch_Face_Editor
                     inversion = this.Linear_Scale.inversion,
                     vertical = this.Linear_Scale.vertical,
                     alpha = this.Linear_Scale.alpha,
+                    src = this.Linear_Scale.src,
+                    corner_radius = this.Linear_Scale.corner_radius,
 
                     position = this.Linear_Scale.position,
                     visible = this.Linear_Scale.visible,
@@ -4407,6 +4507,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -4462,6 +4563,86 @@ namespace Watch_Face_Editor
         public Circle_Scale Circle_Scale { get; set; }
         public Linear_Scale Linear_Scale { get; set; }
         public hmUI_widget_IMG Icon { get; set; }
+
+        /// <summary>Максимальный пульс за сегодня (картинками)</summary>
+        public hmUI_widget_IMG_NUMBER Number_Max { get; set; }
+        /// <summary>Максимальный пульс за сегодня (шрифтом)</summary>
+        public hmUI_widget_TEXT Number_Max_Font { get; set; }
+        /// <summary>Минимальный пульс за сегодня (картинками)</summary>
+        public hmUI_widget_IMG_NUMBER Number_Min { get; set; }
+        /// <summary>Минимальный пульс за сегодня (шрифтом)</summary>
+        public hmUI_widget_TEXT Number_Min_Font { get; set; }
+
+        private static hmUI_widget_IMG_NUMBER CloneNumber(hmUI_widget_IMG_NUMBER source)
+        {
+            if (source == null) return null;
+            return new hmUI_widget_IMG_NUMBER
+            {
+                imageX = source.imageX,
+                imageY = source.imageY,
+                space = source.space,
+                angle = source.angle,
+                zero = source.zero,
+                align = source.align,
+                img_First = source.img_First,
+                unit = source.unit,
+                imperial_unit = source.imperial_unit,
+                icon = source.icon,
+                iconPosX = source.iconPosX,
+                iconPosY = source.iconPosY,
+                negative_image = source.negative_image,
+                invalid_image = source.invalid_image,
+                dot_image = source.dot_image,
+                follow = source.follow,
+                alpha = source.alpha,
+                icon_alpha = source.icon_alpha,
+
+                position = source.position,
+                visible = source.visible,
+                show_level = source.show_level,
+                type = source.type,
+            };
+        }
+
+        private static hmUI_widget_TEXT CloneText(hmUI_widget_TEXT source)
+        {
+            if (source == null) return null;
+            return new hmUI_widget_TEXT
+            {
+                x = source.x,
+                y = source.y,
+                w = source.w,
+                h = source.h,
+                color = source.color,
+                color_2 = source.color_2,
+                use_color_2 = source.use_color_2,
+                align_h = source.align_h,
+                align_v = source.align_v,
+                text_size = source.text_size,
+                text_style = source.text_style,
+                line_space = source.line_space,
+                char_space = source.char_space,
+                font = source.font,
+                padding = source.padding,
+                unit_type = source.unit_type,
+                unit_string = source.unit_string,
+                unit_end = source.unit_end,
+                centreHorizontally = source.centreHorizontally,
+                centreVertically = source.centreVertically,
+                alpha = source.alpha,
+
+                use_text_circle = source.use_text_circle,
+                radius = source.radius,
+                start_angle = source.start_angle,
+                end_angle = source.end_angle,
+                mode = source.mode,
+
+                position = source.position,
+                visible = source.visible,
+                show_level = source.show_level,
+                type = source.type,
+            };
+        }
 
         public object Clone()
         {
@@ -4674,6 +4855,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -4699,6 +4882,8 @@ namespace Watch_Face_Editor
                     inversion = this.Linear_Scale.inversion,
                     vertical = this.Linear_Scale.vertical,
                     alpha = this.Linear_Scale.alpha,
+                    src = this.Linear_Scale.src,
+                    corner_radius = this.Linear_Scale.corner_radius,
 
                     position = this.Linear_Scale.position,
                     visible = this.Linear_Scale.visible,
@@ -4713,6 +4898,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -4740,6 +4926,10 @@ namespace Watch_Face_Editor
                 Circle_Scale = Circle_Scale,
                 Linear_Scale = Linear_Scale,
                 Icon = Icon,
+                Number_Max = CloneNumber(this.Number_Max),
+                Number_Max_Font = CloneText(this.Number_Max_Font),
+                Number_Min = CloneNumber(this.Number_Min),
+                Number_Min_Font = CloneText(this.Number_Min_Font),
             };
         }
     }
@@ -5007,6 +5197,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -5032,6 +5224,8 @@ namespace Watch_Face_Editor
                     inversion = this.Linear_Scale.inversion,
                     vertical = this.Linear_Scale.vertical,
                     alpha = this.Linear_Scale.alpha,
+                    src = this.Linear_Scale.src,
+                    corner_radius = this.Linear_Scale.corner_radius,
 
                     position = this.Linear_Scale.position,
                     visible = this.Linear_Scale.visible,
@@ -5046,6 +5240,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -5238,6 +5433,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -5630,6 +5826,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -5655,6 +5853,8 @@ namespace Watch_Face_Editor
                     inversion = this.Linear_Scale.inversion,
                     vertical = this.Linear_Scale.vertical,
                     alpha = this.Linear_Scale.alpha,
+                    src = this.Linear_Scale.src,
+                    corner_radius = this.Linear_Scale.corner_radius,
 
                     position = this.Linear_Scale.position,
                     visible = this.Linear_Scale.visible,
@@ -5669,6 +5869,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -5951,6 +6152,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -5976,6 +6179,8 @@ namespace Watch_Face_Editor
                     inversion = this.Linear_Scale.inversion,
                     vertical = this.Linear_Scale.vertical,
                     alpha = this.Linear_Scale.alpha,
+                    src = this.Linear_Scale.src,
+                    corner_radius = this.Linear_Scale.corner_radius,
 
                     position = this.Linear_Scale.position,
                     visible = this.Linear_Scale.visible,
@@ -5990,6 +6195,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -6177,6 +6383,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -6362,6 +6569,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -6755,6 +6963,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -6780,6 +6990,8 @@ namespace Watch_Face_Editor
                     inversion = this.Linear_Scale.inversion,
                     vertical = this.Linear_Scale.vertical,
                     alpha = this.Linear_Scale.alpha,
+                    src = this.Linear_Scale.src,
+                    corner_radius = this.Linear_Scale.corner_radius,
 
                     position = this.Linear_Scale.position,
                     visible = this.Linear_Scale.visible,
@@ -6794,6 +7006,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -7305,6 +7518,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -7450,6 +7664,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -7565,7 +7780,7 @@ namespace Watch_Face_Editor
                 };
             }
 
-            /*Weather_Diagram Diagram = null;
+            Weather_Diagram Diagram = null;
             if (this.Diagram != null)
             {
                 Diagram = new Weather_Diagram
@@ -7598,11 +7813,12 @@ namespace Watch_Face_Editor
                     Use_average_diagram = this.Diagram.Use_average_diagram,
 
                     PositionOnGraph = this.Diagram.PositionOnGraph,
+                    GraphFullScreen = this.Diagram.GraphFullScreen,
 
                     position = this.Diagram.position,
                     visible = this.Diagram.visible,
                 };
-            }*/
+            }
 
             hmUI_widget_IMG_NUMBER Number_Max = null;
             if (this.Number_Max != null)
@@ -7954,6 +8170,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -8308,6 +8525,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -8498,6 +8716,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -8793,6 +9012,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -9218,6 +9438,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -9504,6 +9725,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -9802,6 +10024,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -10039,6 +10262,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -10160,6 +10384,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -10353,6 +10578,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -10368,6 +10595,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -10565,6 +10793,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -10580,6 +10810,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -10777,6 +11008,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -10792,6 +11025,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -10913,6 +11147,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -11030,6 +11265,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -11223,6 +11459,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -11238,6 +11476,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -11435,6 +11674,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -11450,6 +11691,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -11764,6 +12006,8 @@ namespace Watch_Face_Editor
                     line_cap = this.Circle_Scale.line_cap,
                     mirror = this.Circle_Scale.mirror,
                     inversion = this.Circle_Scale.inversion,
+                    src = this.Circle_Scale.src,
+                    arc_type = this.Circle_Scale.arc_type,
                     alpha = this.Circle_Scale.alpha,
 
                     position = this.Circle_Scale.position,
@@ -11779,6 +12023,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -12195,6 +12440,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,
@@ -12237,6 +12483,54 @@ namespace Watch_Face_Editor
         public bool visible = true;
     }
 
+    /// <summary>Набор из нескольких изображений</summary>
+    public class ElementImages : ICloneable
+    {
+        public string elementName = "ElementImages";
+
+        /// <summary>Видимость элемента</summary>
+        public bool visible = true;
+
+        /// <summary>Список изображений</summary>
+        public List<hmUI_widget_IMG> Images { get; set; }
+
+        public static hmUI_widget_IMG CopyImage(hmUI_widget_IMG img)
+        {
+            if (img == null) return null;
+            return new hmUI_widget_IMG
+            {
+                x = img.x,
+                auto_scale = img.auto_scale,
+                y = img.y,
+                w = img.w,
+                h = img.h,
+                src = img.src,
+                alpha = img.alpha,
+
+                position = img.position,
+                visible = img.visible,
+                show_level = img.show_level,
+            };
+        }
+
+        public object Clone()
+        {
+            List<hmUI_widget_IMG> images = null;
+            if (this.Images != null)
+            {
+                images = new List<hmUI_widget_IMG>();
+                foreach (hmUI_widget_IMG img in this.Images) images.Add(CopyImage(img));
+            }
+
+            return new ElementImages
+            {
+                elementName = this.elementName,
+                visible = this.visible,
+                Images = images,
+            };
+        }
+    }
+
     public class ElementImage : ICloneable
     {
         public string elementName = "ElementImage";
@@ -12258,6 +12552,7 @@ namespace Watch_Face_Editor
                 Icon = new hmUI_widget_IMG
                 {
                     x = this.Icon.x,
+                    auto_scale = this.Icon.auto_scale,
                     y = this.Icon.y,
                     w = this.Icon.w,
                     h = this.Icon.h,

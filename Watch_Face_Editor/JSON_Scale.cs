@@ -303,6 +303,8 @@ namespace Watch_Face_Editor
                     Scale_Button(elementWorldClock.ButtonPrev, scale);
                     Scale_Button(elementWorldClock.ButtonNext, scale);
                     Scale_IMG(elementWorldClock.Icon, scale);
+                    Scale_IMG_POINTER(elementWorldClock.HourPointer, scale);
+                    Scale_IMG_POINTER(elementWorldClock.MinutePointer, scale);
                     break;
                 case "ElementDateDay":
                     ElementDateDay elementDateDay = (ElementDateDay)elements;
@@ -319,6 +321,7 @@ namespace Watch_Face_Editor
                     Scale_IMG_NUMBER(elementDateMonth.Number, scale);
                     Scale_TEXT(elementDateMonth.Number_Font, scale);
                     Scale_TEXT(elementDateMonth.Month_Font, scale);
+                    Scale_TEXT(elementDateMonth.Day_Month_Name_Font, scale);
                     Scale_IMG_NUMBER(elementDateMonth.Text_rotation, scale);
                     Scale_Text_Circle(elementDateMonth.Text_circle, scale);
                     Scale_IMG_POINTER(elementDateMonth.Pointer, scale);
@@ -404,6 +407,10 @@ namespace Watch_Face_Editor
                     Scale_Circle_Scale(elementHeart.Circle_Scale, scale);
                     Scale_Linear_Scale(elementHeart.Linear_Scale, scale);
                     Scale_IMG(elementHeart.Icon, scale);
+                    Scale_IMG_NUMBER(elementHeart.Number_Max, scale);
+                    Scale_TEXT(elementHeart.Number_Max_Font, scale);
+                    Scale_IMG_NUMBER(elementHeart.Number_Min, scale);
+                    Scale_TEXT(elementHeart.Number_Min_Font, scale);
                     break;
                 case "ElementPAI":
                     ElementPAI elementPAI = (ElementPAI)elements;
@@ -627,6 +634,13 @@ namespace Watch_Face_Editor
                     ElementImage elementImage = (ElementImage)elements;
                     Scale_IMG(elementImage.Icon, scale);
                     break;
+                case "ElementImages":
+                    ElementImages elementImages = (ElementImages)elements;
+                    if (elementImages.Images != null)
+                    {
+                        foreach (hmUI_widget_IMG img in elementImages.Images) Scale_IMG(img, scale);
+                    }
+                    break;
                 case "ElementCompass":
                     ElementCompass elementCompass = (ElementCompass)elements;
                     Scale_IMG_LEVEL(elementCompass.Images, scale);
@@ -758,6 +772,7 @@ namespace Watch_Face_Editor
             linear_scale.start_y = (int)Math.Round(linear_scale.start_y * scale, MidpointRounding.AwayFromZero);
             linear_scale.line_width = (int)Math.Round(linear_scale.line_width * scale, MidpointRounding.AwayFromZero);
             linear_scale.lenght = (int)Math.Round(linear_scale.lenght * scale, MidpointRounding.AwayFromZero);
+            linear_scale.corner_radius = (int)Math.Round(linear_scale.corner_radius * scale, MidpointRounding.AwayFromZero);
         }
 
         private void Scale_Circle_Scale(Circle_Scale circle_scale, float scale)

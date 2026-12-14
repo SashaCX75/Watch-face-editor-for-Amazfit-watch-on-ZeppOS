@@ -117,9 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Dialog_Title_JS_Open" xml:space="preserve">
-    <value>Aggiungi un file JS</value>
-  </data>
   <data name="DOW_StrArray" xml:space="preserve">
     <value>Lu, Ma, Me, Gi, Ve, Sa, Do</value>
   </data>
@@ -150,9 +147,6 @@
   <data name="Message_ReadScript_Error" xml:space="preserve">
     <value>Errore nella lettura dello script utente</value>
   </data>
-  <data name="Message_Warning_Caption" xml:space="preserve">
-    <value>Attenzione</value>
-  </data>
   <data name="SystemFont" xml:space="preserve">
     <value>Font di sistema</value>
   </data>
@@ -179,5 +173,14 @@
   </data>
   <data name="UCtrl_Text_Opt_Year_true" xml:space="preserve">
     <value>Ortografia completa dell'anno</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint" xml:space="preserve">
+    <value>* È preferibile che le dimensioni della scala (lunghezza e spessore) coincidano con quelle dell'immagine di sfondo.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_H" xml:space="preserve">
+    <value>* Con l'avanzamento speculare, la larghezza dell'immagine di sfondo deve essere il doppio della lunghezza della scala e l'altezza, se possibile, pari allo spessore.</value>
+  </data>
+  <data name="LinearScale_BgSize_Hint_Mirror_V" xml:space="preserve">
+    <value>* Con l'avanzamento speculare, l'altezza dell'immagine di sfondo deve essere il doppio della lunghezza della scala e la larghezza, se possibile, pari allo spessore.</value>
   </data>
 </root>

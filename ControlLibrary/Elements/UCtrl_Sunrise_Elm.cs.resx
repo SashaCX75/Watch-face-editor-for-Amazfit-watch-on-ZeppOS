@@ -146,16 +146,16 @@
     <value>Východ / západ slunce</value>
   </data>
   <data name="button_Sunrise_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu (východ slunce)</value>
+    <value>Východ slunce po kruhu</value>
   </data>
   <data name="button_Sunrise_rotation.Text" xml:space="preserve">
-    <value>Hodnota úhlu (východ slunce)</value>
+    <value>Východ slunce pod úhlem</value>
   </data>
   <data name="button_Sunset_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu (západ slunce)</value>
+    <value>Západ slunce po kruhu</value>
   </data>
   <data name="button_Sunset_rotation.Text" xml:space="preserve">
-    <value>Hodnota úhlu (západ slunce)</value>
+    <value>Západ slunce pod úhlem</value>
   </data>
   <data name="button_Sunrise_Font.Text" xml:space="preserve">
     <value>Data ve fontu (východ slunce)</value>

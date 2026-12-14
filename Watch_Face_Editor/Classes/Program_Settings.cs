@@ -37,6 +37,8 @@ namespace Watch_Face_Editor
         public bool Show_Buttons = true;
         public bool Show_CircleScale_Area = false;
         public bool Show_Widgets_Area = true;
+        public bool DarkMode = false; // experimental dark mode
+        public string DarkAccent = "blue"; // dark mode identity: "blue" (Zepp app) or "orange" (Zepp OS)
 
         public bool Shortcuts_Area = true;
         public bool Shortcuts_Border = true;
@@ -52,12 +54,14 @@ namespace Watch_Face_Editor
         public bool ARGB_encoding_color = false;
         public bool ARGB_encoding_forced = true;
         public int ARGB_encoding_color_count = 255;
+        // dithering when converting images to a 256-color palette: "Riemersma" (default), "None" or "FloydSteinberg"
+        public string Palette_Dither = "Riemersma";
 
         public float Scale = 1f;
         public float Gif_Speed = 1f;
         public int Animation_Preview_Speed = 4;
 
-        public bool DrawAllWidgets = false;
+        public bool DrawAllWidgets = true;
 
         public string City_Name = "City Name";
 
@@ -77,6 +81,15 @@ namespace Watch_Face_Editor
         public string GitHub_filePath = "/";
         public string GitHub_token = "";
         public bool GitHub_AskConfirmation = false;
+
+        /// <summary>Сервер для загрузки файлов на тестирование: "Litterbox", "FilePost" или "GitHub"</summary>
+        public string Upload_Server = "Litterbox";
+        /// <summary>Срок хранения файла на Litterbox: "1h", "12h", "24h" или "72h"</summary>
+        public string Litterbox_Lifetime = "1h";
+        /// <summary>Срок хранения файла на FilePost: "1h", "12h", "1d", "3d" или "unlimited"</summary>
+        public string FilePost_Lifetime = "unlimited";
+        /// <summary>Добавлять к ссылке на файл QR-код с изображением предпросмотра</summary>
+        public bool AddPreviewQR = false;
 
         public int[] CustomColors = { };
 

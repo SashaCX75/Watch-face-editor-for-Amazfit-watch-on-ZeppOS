@@ -154,4 +154,7 @@
   <data name="radioButton_EditableBackground.Text" xml:space="preserve">
     <value>可编辑背景</value>
   </data>
+  <data name="button_EditInformation.Text" xml:space="preserve">
+    <value>编辑信息</value>
+  </data>
 </root>

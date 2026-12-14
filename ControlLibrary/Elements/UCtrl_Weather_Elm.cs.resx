@@ -201,16 +201,16 @@
     <value>Počasí</value>
   </data>
   <data name="button_Text_Max_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu (max)</value>
+    <value>Údaje po kruhu (max)</value>
   </data>
   <data name="button_Text_Max_rotation.Text" xml:space="preserve">
-    <value>Hodnota v úhlu (max)</value>
+    <value>Hodnota pod úhlem (max)</value>
   </data>
   <data name="button_Text_Min_circle.Text" xml:space="preserve">
-    <value>Údaje o kruhu (min)</value>
+    <value>Údaje po kruhu (min)</value>
   </data>
   <data name="button_Text_Min_rotation.Text" xml:space="preserve">
-    <value>Hodnota v úhlu (min)</value>
+    <value>Hodnota pod úhlem (min)</value>
   </data>
   <data name="button_Number_Font.Text" xml:space="preserve">
     <value>Data ve fontu</value>

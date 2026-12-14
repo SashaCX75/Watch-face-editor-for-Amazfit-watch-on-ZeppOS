@@ -20,6 +20,7 @@ namespace ControlLibrary
         private int[] CustomColors = { }; // пользовательские цвета
 
         private bool Font_mode;
+        private bool TextCircle_mode = true;
         public Dictionary<string, Object> WidgetProperty = new Dictionary<string, Object>();
 
         public UCtrl_Text_Widgets_Opt()
@@ -321,6 +322,21 @@ namespace ControlLibrary
             }
         }
 
+        /// <summary>Доступность настроек текста по окружности (ZeppOS 3 и выше)</summary>
+        [Description("Доступность настроек текста по окружности (ZeppOS 3 и выше)")]
+        public virtual bool TextCircle
+        {
+            get
+            {
+                return TextCircle_mode;
+            }
+            set
+            {
+                TextCircle_mode = value;
+                panel1.Enabled = TextCircle_mode;
+            }
+        }
+
         [Browsable(true)]
         [Description("Происходит при нажатии кнопки добавления шрифта")]
         public event AddFont_ClickHandler AddFont_Click;
@@ -409,7 +425,7 @@ namespace ControlLibrary
         #region contextMenu
         private void contextMenuStrip_X_Opening(object sender, CancelEventArgs e)
         {
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_X.Items[0].Enabled = false;
             }
@@ -430,7 +446,7 @@ namespace ControlLibrary
 
         private void contextMenuStrip_Y_Opening(object sender, CancelEventArgs e)
         {
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_Y.Items[0].Enabled = false;
             }
@@ -462,7 +478,7 @@ namespace ControlLibrary
                     // Get the control that is displaying this context menu
                     Control sourceControl = owner.SourceControl;
                     NumericUpDown numericUpDown = sourceControl as NumericUpDown;
-                    numericUpDown.Value = MouseСoordinates.X;
+                    numericUpDown.Value = MouseCoordinates.X;
                 }
             }
         }
@@ -480,7 +496,7 @@ namespace ControlLibrary
                     // Get the control that is displaying this context menu
                     Control sourceControl = owner.SourceControl;
                     NumericUpDown numericUpDown = sourceControl as NumericUpDown;
-                    numericUpDown.Value = MouseСoordinates.Y;
+                    numericUpDown.Value = MouseCoordinates.Y;
                 }
             }
         }
@@ -536,23 +552,23 @@ namespace ControlLibrary
         #region numericUpDown
         private void numericUpDown_picturesX_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.X < 0) return;
+            if (MouseCoordinates.X < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.X;
+                numericUpDown.Value = MouseCoordinates.X;
             }
         }
 
         private void numericUpDown_picturesY_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.Y < 0) return;
+            if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.Y;
+                numericUpDown.Value = MouseCoordinates.Y;
             }
         }
 
@@ -594,14 +610,14 @@ namespace ControlLibrary
 
         private void numericUpDown_Width_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.X < 0) return;
+            if (MouseCoordinates.X < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                if ((MouseСoordinates.X - numericUpDown_X.Value) > 0)
+                if ((MouseCoordinates.X - numericUpDown_X.Value) > 0)
                 {
-                    numericUpDown.Value = MouseСoordinates.X - numericUpDown_X.Value;
+                    numericUpDown.Value = MouseCoordinates.X - numericUpDown_X.Value;
                 }
                 else numericUpDown.Value = 1;
             }
@@ -609,14 +625,14 @@ namespace ControlLibrary
 
         private void numericUpDown_Height_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.Y < 0) return;
+            if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                if ((MouseСoordinates.Y - numericUpDown_Y.Value) > 0)
+                if ((MouseCoordinates.Y - numericUpDown_Y.Value) > 0)
                 {
-                    numericUpDown.Value = MouseСoordinates.Y - numericUpDown_Y.Value;
+                    numericUpDown.Value = MouseCoordinates.Y - numericUpDown_Y.Value;
                 }
                 else numericUpDown.Value = 1;
             }
@@ -1070,7 +1086,7 @@ namespace ControlLibrary
             if (numericUpDown_Size.Value > 150)
             {
                 string text = toolTip.GetToolTip(numericUpDown_Size);
-                Point p = new Point(MouseСoordinates.X, MouseСoordinates.Y);
+                Point p = new Point(MouseCoordinates.X, MouseCoordinates.Y);
                 toolTip.Show(text, numericUpDown_Size, p, 1500);
             }
             int rowIndex = -1;

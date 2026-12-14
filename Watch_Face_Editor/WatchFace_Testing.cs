@@ -82,24 +82,162 @@ namespace Watch_Face_Editor
 
         # region Файлообменники
 
+        /// <summary>Определяет, вызвана ли ошибка отсутствием связи с сервером (нет интернета, не найден сервер,
+        /// тайм-аут, прерванное соединение), и возвращает понятную причину</summary>
+        private static bool TryGetNetworkErrorReason(Exception ex, out string reason)
+        {
+            reason = null;
+            for (Exception e = ex; e != null; e = e.InnerException)
+            {
+                if (e is AggregateException aggregate && aggregate.InnerExceptions.Count > 0)
+                {
+                    if (TryGetNetworkErrorReason(aggregate.InnerExceptions[0], out reason)) break;
+                    continue;
+                }
+                if (e is WebException webEx)
+                {
+                    switch (webEx.Status)
+                    {
+                        case WebExceptionStatus.NameResolutionFailure:
+                        case WebExceptionStatus.ProxyNameResolutionFailure:
+                            reason = Properties.FormStrings.NetworkError_NameResolution;
+                            break;
+                        case WebExceptionStatus.ConnectFailure:
+                            reason = Properties.FormStrings.NetworkError_ConnectFailure;
+                            break;
+                        case WebExceptionStatus.Timeout:
+                            reason = Properties.FormStrings.NetworkError_Timeout;
+                            break;
+                        case WebExceptionStatus.SecureChannelFailure:
+                        case WebExceptionStatus.TrustFailure:
+                            reason = Properties.FormStrings.NetworkError_SecureChannel;
+                            break;
+                        case WebExceptionStatus.ConnectionClosed:
+                        case WebExceptionStatus.ReceiveFailure:
+                        case WebExceptionStatus.SendFailure:
+                        case WebExceptionStatus.KeepAliveFailure:
+                        case WebExceptionStatus.PipelineFailure:
+                            reason = Properties.FormStrings.NetworkError_ConnectionLost;
+                            break;
+                    }
+                    if (reason != null) break;
+                }
+                else if (e is SocketException socketEx)
+                {
+                    switch (socketEx.SocketErrorCode)
+                    {
+                        case SocketError.HostNotFound:
+                        case SocketError.TryAgain:
+                        case SocketError.NoData:
+                            reason = Properties.FormStrings.NetworkError_NameResolution;
+                            break;
+                        case SocketError.TimedOut:
+                            reason = Properties.FormStrings.NetworkError_Timeout;
+                            break;
+                        case SocketError.ConnectionReset:
+                        case SocketError.ConnectionAborted:
+                        case SocketError.Shutdown:
+                            reason = Properties.FormStrings.NetworkError_ConnectionLost;
+                            break;
+                        default:
+                            reason = Properties.FormStrings.NetworkError_ConnectFailure;
+                            break;
+                    }
+                    break;
+                }
+                else if (e is TaskCanceledException)
+                {
+                    // HttpClient сообщает о тайм-ауте отменой задачи
+                    reason = Properties.FormStrings.NetworkError_Timeout;
+                    break;
+                }
+                else if (e is HttpRequestException && e.InnerException == null)
+                {
+                    reason = Properties.FormStrings.NetworkError_ConnectFailure;
+                    break;
+                }
+            }
+            if (reason == null) return false;
+
+            // если у компьютера вообще нет активного сетевого подключения, это и есть причина
+            try
+            {
+                if (!System.Net.NetworkInformation.NetworkInterface.GetIsNetworkAvailable())
+                    reason = Properties.FormStrings.NetworkError_NoNetwork;
+            }
+            catch { }
+            return true;
+        }
+
+        /// <summary>Сообщение об ошибке обмена с сервером. Если причина в сети — предупреждение с понятной причиной,
+        /// иначе — исходный текст ошибки</summary>
+        /// <param name="server">Имя сервера для сообщения (например, filepost.dev)</param>
+        /// <returns>true, если это была сетевая ошибка</returns>
+        private bool ShowServerError(Exception ex, string server, string caption)
+        {
+            if (TryGetNetworkErrorReason(ex, out string reason))
+            {
+                MessageBox.Show(
+                    string.Format(Properties.FormStrings.Message_NetworkError_Text, server) + Environment.NewLine + Environment.NewLine +
+                        string.Format(Properties.FormStrings.Message_NetworkError_Reason, reason),
+                    Properties.FormStrings.Message_NetworkError_Caption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return true;
+            }
+            MessageBox.Show(ex.Message, caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return false;
+        }
+
+        /// <summary>Диалог выбора файла для загрузки, когда проект не открыт. По умолчанию показываются *.zpk,
+        /// вторым фильтром — *.zip. Выбранный zip упаковывается в zpk во временной папке Temp
+        /// (ее очищают после загрузки)</summary>
+        /// <returns>Путь к zpk файлу или пустая строка, если файл не выбран или не удалось его подготовить</returns>
+        private string SelectZpkForUpload()
+        {
+            string fileName;
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Filter = Properties.FormStrings.FilterZpk + "|" + Properties.FormStrings.FilterZip;
+                openFileDialog.FilterIndex = 1;
+                openFileDialog.RestoreDirectory = true;
+                openFileDialog.Multiselect = false;
+                //openFileDialog.Title = Properties.FormStrings.Dialog_Title_Unpack;
+
+                if (openFileDialog.ShowDialog() != DialogResult.OK) return "";
+                fileName = openFileDialog.FileName;
+            }
+
+            string zpkName = fileName;
+            if (string.Equals(Path.GetExtension(fileName), ".zip", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    string tempDir = Path.Combine(Application.StartupPath, "Temp");
+                    Directory.CreateDirectory(tempDir);
+                    string tempZpk = Path.Combine(tempDir, Path.GetFileNameWithoutExtension(fileName) + ".zpk");
+                    zpkName = CreateZPK(fileName, tempZpk);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return "";
+                }
+                if (string.IsNullOrEmpty(zpkName) || !File.Exists(zpkName)) return "";
+            }
+
+            NameForQR = Path.GetFileNameWithoutExtension(zpkName);
+            return zpkName;
+        }
+
         private async void btnUploadToLitterbox_Click(object sender, EventArgs e)
         {
             string zpkName = "";
             bool fromProject = true;
             if (ProjectDir == null || Watch_Face == null)
             {
-                OpenFileDialog openFileDialog = new OpenFileDialog();
-                openFileDialog.Filter = Properties.FormStrings.FilterZpk;
-                openFileDialog.RestoreDirectory = true;
-                openFileDialog.Multiselect = false;
-                //openFileDialog.Title = Properties.FormStrings.Dialog_Title_Unpack;
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    zpkName = openFileDialog.FileName;
-                    NameForQR = Path.GetFileNameWithoutExtension(zpkName);
-                    fromProject = false;
-                }
+                zpkName = SelectZpkForUpload();
+                if (zpkName.Length > 0) fromProject = false;
             }
             else
             {
@@ -154,13 +292,8 @@ namespace Watch_Face_Editor
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(
-                        ex.Message,
-                        "Upload error",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error
-                    );
-
+                    progressBar1.Visible = false;
+                    ShowServerError(ex, "litterbox.catbox.moe", "Upload error");
                 }
 
                 string tempDir = Application.StartupPath + @"\Temp";
@@ -171,7 +304,17 @@ namespace Watch_Face_Editor
         private async void btnUploadToFilePost_Click(object sender, EventArgs e)
         {
             string apiKey = textBox_FilePost_API_key.Text;
-            bool isApiKeyValid = await CheckFilePostApiKeyAsync(apiKey);
+            bool isApiKeyValid;
+            try
+            {
+                isApiKeyValid = await CheckFilePostApiKeyAsync(apiKey);
+            }
+            catch (Exception ex)
+            {
+                // без интернета или при сбое сервера проверка ключа не проходит — дальше не идём
+                ShowServerError(ex, "filepost.dev", Properties.FormStrings.Message_Error_Caption);
+                return;
+            }
 
             if (!isApiKeyValid)
             {
@@ -188,18 +331,8 @@ namespace Watch_Face_Editor
             bool fromProject = true;
             if (ProjectDir == null || Watch_Face == null)
             {
-                OpenFileDialog openFileDialog = new OpenFileDialog();
-                openFileDialog.Filter = Properties.FormStrings.FilterZpk;
-                openFileDialog.RestoreDirectory = true;
-                openFileDialog.Multiselect = false;
-                //openFileDialog.Title = Properties.FormStrings.Dialog_Title_Unpack;
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    zpkName = openFileDialog.FileName;
-                    NameForQR = Path.GetFileNameWithoutExtension(zpkName);
-                    fromProject = false;
-                }
+                zpkName = SelectZpkForUpload();
+                if (zpkName.Length > 0) fromProject = false;
             }
             else
             {
@@ -254,13 +387,14 @@ namespace Watch_Face_Editor
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(
-                        ex.Message,
-                        "Upload error",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error
-                    );
-
+                    progressBar1.Visible = false;
+                    if (ShowServerError(ex, "filepost.dev", "Upload error"))
+                    {
+                        // связи нет — сведения об аккаунте запрашивать бессмысленно
+                        string tempDirectory = Application.StartupPath + @"\Temp";
+                        if (Directory.Exists(tempDirectory)) DeleteDirectory(tempDirectory);
+                        return;
+                    }
                 }
 
                 panel_FilePost_info.Visible = true;
@@ -292,12 +426,7 @@ namespace Watch_Face_Editor
                     label_FilePost_info_email.Text = "E-mail: -";
                     label_FilePost_info_uploads_month.Text = Properties.FormStrings.FilePost_info_uploads_month + ": -";
                     label_FilePost_info_storage_used.Text = Properties.FormStrings.FilePost_info_storage_used + ": -";
-                    MessageBox.Show(
-                        ex.Message,
-                        "Get account info error",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error
-                    );
+                    ShowServerError(ex, "filepost.dev", "Get account info error");
                 }
             }
         }
@@ -308,18 +437,8 @@ namespace Watch_Face_Editor
             bool fromProject = true;
             if (ProjectDir == null || Watch_Face == null)
             {
-                OpenFileDialog openFileDialog = new OpenFileDialog();
-                openFileDialog.Filter = Properties.FormStrings.FilterZpk;
-                openFileDialog.RestoreDirectory = true;
-                openFileDialog.Multiselect = false;
-                //openFileDialog.Title = Properties.FormStrings.Dialog_Title_Unpack;
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    zpkName = openFileDialog.FileName;
-                    NameForQR = Path.GetFileNameWithoutExtension(zpkName);
-                    fromProject = false;
-                }
+                zpkName = SelectZpkForUpload();
+                if (zpkName.Length > 0) fromProject = false;
             }
             else
             {
@@ -432,8 +551,9 @@ namespace Watch_Face_Editor
                     catch (Exception ex)
                     {
                         Console.WriteLine($"\nНепредвиденная ошибка: {ex.Message}");
-                        MessageBox.Show(ex.Message, Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        lblStatus.Text = Properties.FormStrings.Message_Error_Caption;
+                        if (ShowServerError(ex, "github.com", Properties.FormStrings.Message_Error_Caption))
+                            lblStatus.Text = Properties.FormStrings.Message_NetworkError_Caption;
+                        else lblStatus.Text = Properties.FormStrings.Message_Error_Caption;
                     }
                     finally
                     {
@@ -1280,6 +1400,70 @@ namespace Watch_Face_Editor
             panel_FilePost.Location = panel_Litterbox.Location;
             panel_GitHub.Location = panel_Litterbox.Location;
             panel_FilePost_info.Visible = false;
+
+            RadioButton radioButton = sender as RadioButton;
+            if (Settings_Load || /*uploadServerForced ||*/ radioButton == null || !radioButton.Checked) return;
+            if (radioButton_FilePost.Checked) ProgramSettings.Upload_Server = "FilePost";
+            else if (radioButton_GitHub.Checked) ProgramSettings.Upload_Server = "GitHub";
+            else ProgramSettings.Upload_Server = "Litterbox";
+            Save_Settings();
+        }
+
+        ///// <summary>true, пока сервер выбирается программно (конвертация) и его не нужно запоминать</summary>
+        //private bool uploadServerForced = false;
+
+        /// <summary>Запоминаем срок хранения файла на сервере</summary>
+        private void radioButton_UploadLifetime_CheckedChanged(object sender, EventArgs e)
+        {
+            RadioButton radioButton = sender as RadioButton;
+            if (Settings_Load || radioButton == null || !radioButton.Checked) return;
+
+            if (radioButton_12hours.Checked) ProgramSettings.Litterbox_Lifetime = "12h";
+            else if (radioButton_1day.Checked) ProgramSettings.Litterbox_Lifetime = "24h";
+            else if (radioButton_3days.Checked) ProgramSettings.Litterbox_Lifetime = "72h";
+            else ProgramSettings.Litterbox_Lifetime = "1h";
+
+            if (radioButton_1hour_fp.Checked) ProgramSettings.FilePost_Lifetime = "1h";
+            else if (radioButton_12hours_fp.Checked) ProgramSettings.FilePost_Lifetime = "12h";
+            else if (radioButton_1day_fp.Checked) ProgramSettings.FilePost_Lifetime = "1d";
+            else if (radioButton_3days_fp.Checked) ProgramSettings.FilePost_Lifetime = "3d";
+            else ProgramSettings.FilePost_Lifetime = "unlimited";
+
+            Save_Settings();
+        }
+
+        /// <summary>Восстанавливаем выбранный сервер и сроки хранения файлов из настроек</summary>
+        private void SetUploadSettings()
+        {
+            switch (ProgramSettings.Litterbox_Lifetime)
+            {
+                case "12h": radioButton_12hours.Checked = true; break;
+                case "24h": radioButton_1day.Checked = true; break;
+                case "72h": radioButton_3days.Checked = true; break;
+                default: radioButton_1hour.Checked = true; break;
+            }
+            switch (ProgramSettings.FilePost_Lifetime)
+            {
+                case "1h": radioButton_1hour_fp.Checked = true; break;
+                case "12h": radioButton_12hours_fp.Checked = true; break;
+                case "1d": radioButton_1day_fp.Checked = true; break;
+                case "3d": radioButton_3days_fp.Checked = true; break;
+                default: radioButton_unlimited_fp.Checked = true; break;
+            }
+            switch (ProgramSettings.Upload_Server)
+            {
+                case "FilePost": radioButton_FilePost.Checked = true; break;
+                case "GitHub": radioButton_GitHub.Checked = true; break;
+                default: radioButton_Litterbox.Checked = true; break;
+            }
+            checkBox_AddPreviewQR.Checked = ProgramSettings.AddPreviewQR;
+        }
+
+        private void checkBox_AddPreviewQR_CheckedChanged(object sender, EventArgs e)
+        {
+            if (Settings_Load) return;
+            ProgramSettings.AddPreviewQR = checkBox_AddPreviewQR.Checked;
+            Save_Settings();
         }
 
         private void panel_GitHub_VisibleChanged(object sender, EventArgs e)
@@ -1595,28 +1779,13 @@ namespace Watch_Face_Editor
 
                                 Invoke(new Action(() =>
                                 {
-                                    checkBox_Use_ARGB.Checked = false;
+                                    //checkBox_Use_ARGB.Checked = false;
+                                    SetPaletteDitherCombo();
                                 }));
                             }
                         }
 
-                        foreach (string imgFileName in allImagesFiles)
-                        {
-                            string newDir = Path.GetDirectoryName(projectPath + @"\assets" + imgFileName);
-
-                            ImageAutoDetectWriteFormat(
-                                ProjectDir + @"\assets" + imgFileName,
-                                newDir,
-                                fix_size,
-                                fix_color);
-
-                            ValidateFileName(imgFileName);
-
-                            Invoke(new Action(() =>
-                            {
-                                progressBar1.Value++;
-                            }));
-                        }
+                        ConvertProjectImagesParallel(allImagesFiles, projectPath + @"\assets", fix_size, fix_color, "CreateWatchFace_ZeppPlayer");
                     }
                     else
                     {
@@ -1637,6 +1806,8 @@ namespace Watch_Face_Editor
             }
             catch (Exception ex)
             {
+                // ошибка внутри параллельного цикла приходит обернутой в AggregateException
+                if (ex is AggregateException aggregate && aggregate.InnerExceptions.Count > 0) ex = aggregate.InnerExceptions[0];
                 MessageBox.Show(
                     "Error creating the watch face" + Environment.NewLine + Environment.NewLine + ex.Message,
                     Properties.FormStrings.Message_Error_Caption,
@@ -2470,7 +2641,8 @@ namespace Watch_Face_Editor
             {
                 // Прочие ошибки (например, проблемы с сетью)
                 //throw new Exception($"Ошибка проверки авторизации: {ex.Message}", ex);
-                throw new Exception(Properties.FormStrings.GitHub_AuthError + ": " + ex.Message + ", " + ex);
+                // исходная ошибка сохраняется во InnerException: по ней распознаётся отсутствие сети
+                throw new Exception(Properties.FormStrings.GitHub_AuthError + ": " + ex.Message + ", " + ex, ex);
             }
         }
         
@@ -2504,7 +2676,8 @@ namespace Watch_Face_Editor
             catch (Exception ex) when (!(ex is NotFoundException || ex is UnauthorizedAccessException))
             {
                 //throw new Exception($"Ошибка при проверке репозитория: {ex.Message}", ex);
-                throw new Exception(Properties.FormStrings.GitHub_RepositoryCheckError + ": " + ex.Message + ". " + ex);
+                // исходная ошибка сохраняется во InnerException: по ней распознаётся отсутствие сети
+                throw new Exception(Properties.FormStrings.GitHub_RepositoryCheckError + ": " + ex.Message + ". " + ex, ex);
             }
         }
     }

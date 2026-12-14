@@ -55,8 +55,6 @@ namespace Watch_Face_Editor
         string StartFileNameZip; // имя файла из параметров запуска
         float currentDPI; // масштаб экрана
         Point cursorPos = new Point(0, 0); // положение курсора при начале перетягивания элементов
-        List<Color> colorMapList = new List<Color>(); // карта цветов для конвертации изображений
-        int ImageWidth; // ширина изображения для конвертации изображений
         Dictionary<string, string> FontsList = new Dictionary<string, string>();  // список имен шрифтов во временной папке
         Dictionary<string, Object> WidgetProperty = new Dictionary<string, Object>();
 
@@ -213,6 +211,7 @@ namespace Watch_Face_Editor
                 Logger.WriteLine("Ошибка чтения настроек " + ex);
             }
 
+            DarkTheme.ThemeManager.Install(ProgramSettings != null && ProgramSettings.DarkMode, ProgramSettings?.DarkAccent); // experimental dark mode
             InitializeComponent();
 
             WatchFacePreviewSet = new Watch_Face_Preview_Set();
@@ -261,6 +260,7 @@ namespace Watch_Face_Editor
                 dataGridView_ImagesList.Columns[3].DefaultCellStyle.ForeColor = Color.Black;
                 dataGridView_ImagesList.Columns[3].DefaultCellStyle.BackColor = Color.White;
             }
+            DarkMode_Init(); // experimental dark mode (DarkTheme/Form1.DarkMode.cs)
 
             #region sistem font
             //byte[] fontData = Properties.Resources.OpenSans_Regular;
@@ -402,22 +402,16 @@ namespace Watch_Face_Editor
 
             Logger.WriteLine("Set Settings");
 
-            radioButton_Settings_Unpack_Dialog.Checked = ProgramSettings.Settings_Unpack_Dialog;
-            radioButton_Settings_Unpack_Replace.Checked = ProgramSettings.Settings_Unpack_Replace;
-            radioButton_Settings_Unpack_Save.Checked = ProgramSettings.Settings_Unpack_Save;
-
-            radioButton_Settings_Pack_Dialog.Checked = ProgramSettings.Settings_Pack_Dialog;
-            radioButton_Settings_Pack_DoNotning.Checked = ProgramSettings.Settings_Pack_DoNotning;
-            radioButton_Settings_Pack_GoToFile.Checked = ProgramSettings.Settings_Pack_GoToFile;
-
-            radioButton_Settings_AfterUnpack_Dialog.Checked = ProgramSettings.Settings_AfterUnpack_Dialog;
-            radioButton_Settings_AfterUnpack_DoNothing.Checked = ProgramSettings.Settings_AfterUnpack_DoNothing;
-            radioButton_Settings_AfterUnpack_Download.Checked = ProgramSettings.Settings_AfterUnpack_Download;
-
-            radioButton_Settings_Open_Dialog.Checked = ProgramSettings.Settings_Open_Dialog;
-            radioButton_Settings_Open_DoNotning.Checked = ProgramSettings.Settings_Open_DoNotning;
-            radioButton_Settings_Open_Download.Checked = ProgramSettings.Settings_Open_Download;
-            radioButton_Settings_Open_Download_Your_File.Checked = ProgramSettings.Settings_Open_Download_Your_File;
+            // пункты списков идут в том же порядке, что и переключатели, которые они заменили
+            comboBox_Settings_Unpack.SelectedIndex = SettingsChoiceIndex(0, ProgramSettings.Settings_Unpack_Dialog,
+                ProgramSettings.Settings_Unpack_Save, ProgramSettings.Settings_Unpack_Replace);
+            comboBox_Settings_Pack.SelectedIndex = SettingsChoiceIndex(1, ProgramSettings.Settings_Pack_Dialog,
+                ProgramSettings.Settings_Pack_GoToFile, ProgramSettings.Settings_Pack_DoNotning);
+            comboBox_Settings_AfterUnpack.SelectedIndex = SettingsChoiceIndex(1, ProgramSettings.Settings_AfterUnpack_Dialog,
+                ProgramSettings.Settings_AfterUnpack_Download, ProgramSettings.Settings_AfterUnpack_DoNothing);
+            comboBox_Settings_Open.SelectedIndex = SettingsChoiceIndex(1, ProgramSettings.Settings_Open_Dialog,
+                ProgramSettings.Settings_Open_Download, ProgramSettings.Settings_Open_DoNotning, ProgramSettings.Settings_Open_Download_Your_File);
+            SetPaletteDitherCombo();
 
             textBox_PreviewStates_Path.Text = ProgramSettings.PreviewStates_Path;
             //ProgramSettings.Watch_Model меняем при чтении списка моделей
@@ -440,10 +434,11 @@ namespace Watch_Face_Editor
             //checkBox_Buttons_Image.Checked = ProgramSettings.Buttons_Image;
             checkBox_Buttons_In_Gif.Checked = ProgramSettings.Buttons_In_Gif;
 
-            checkBox_Use_ARGB.Checked = ProgramSettings.Use_ARGB_encoding;
-            radioButton_ARGB_color.Checked = ProgramSettings.ARGB_encoding_color;
-            numericUpDown_ARGB_color_count.Value = ProgramSettings.ARGB_encoding_color_count;
-            radioButton_ARGB_forced.Checked = ProgramSettings.ARGB_encoding_forced;
+            // groupBox4 убран из настроек: формат ARGB выбирается в comboBox_Palette_Dither (SetPaletteDitherCombo)
+            //checkBox_Use_ARGB.Checked = ProgramSettings.Use_ARGB_encoding;
+            //radioButton_ARGB_color.Checked = ProgramSettings.ARGB_encoding_color;
+            //numericUpDown_ARGB_color_count.Value = ProgramSettings.ARGB_encoding_color_count;
+            //radioButton_ARGB_forced.Checked = ProgramSettings.ARGB_encoding_forced;
 
             //ProgramSettings.Scale меняем при открытии предпросмотра
 
@@ -479,6 +474,7 @@ namespace Watch_Face_Editor
             textBox_GitHub_repoName.Text = ProgramSettings.GitHub_repoName;
             textBox_GitHub_filePath.Text = ProgramSettings.GitHub_filePath;
             checkBox_GitHub_AskConfirmation.Checked = ProgramSettings.GitHub_AskConfirmation;
+            SetUploadSettings();
 
             //ProgramSettings.CustomColors передаем цвета при открытии свойст виджета
 
@@ -532,6 +528,7 @@ namespace Watch_Face_Editor
             StartJsonPreview();
             SetPreferences(userCtrl_Set1);
             PreviewView = true;
+            InitImageDragDrop();
             Logger.WriteLine("* Form1_Load (end)");
         }
 
@@ -581,6 +578,7 @@ namespace Watch_Face_Editor
             uCtrl_TemperatureGraph_Opt.AutoSize = true;
             uCtrl_SleepChart_Opt.AutoSize = true;
             uCtrl_Text_Widgets_Opt.AutoSize = true;
+            uCtrl_Image_Widgets_Opt.AutoSize = true;
             uCtrl_JS_script_Opt.AutoSize = true;
 
             groupBox_UploadToLitterbox.AutoSize = true;
@@ -776,22 +774,26 @@ namespace Watch_Face_Editor
         private void Save_Settings()
         {
             if (Settings_Load) return;
-            ProgramSettings.Settings_Unpack_Dialog = radioButton_Settings_Unpack_Dialog.Checked;
-            ProgramSettings.Settings_Unpack_Replace = radioButton_Settings_Unpack_Replace.Checked;
-            ProgramSettings.Settings_Unpack_Save = radioButton_Settings_Unpack_Save.Checked;
+            int unpack = comboBox_Settings_Unpack.SelectedIndex;
+            ProgramSettings.Settings_Unpack_Dialog = unpack == 0;
+            ProgramSettings.Settings_Unpack_Save = unpack == 1;
+            ProgramSettings.Settings_Unpack_Replace = unpack == 2;
 
-            ProgramSettings.Settings_Pack_Dialog = radioButton_Settings_Pack_Dialog.Checked;
-            ProgramSettings.Settings_Pack_DoNotning = radioButton_Settings_Pack_DoNotning.Checked;
-            ProgramSettings.Settings_Pack_GoToFile = radioButton_Settings_Pack_GoToFile.Checked;
+            int pack = comboBox_Settings_Pack.SelectedIndex;
+            ProgramSettings.Settings_Pack_Dialog = pack == 0;
+            ProgramSettings.Settings_Pack_GoToFile = pack == 1;
+            ProgramSettings.Settings_Pack_DoNotning = pack == 2;
 
-            ProgramSettings.Settings_AfterUnpack_Dialog = radioButton_Settings_AfterUnpack_Dialog.Checked;
-            ProgramSettings.Settings_AfterUnpack_DoNothing = radioButton_Settings_AfterUnpack_DoNothing.Checked;
-            ProgramSettings.Settings_AfterUnpack_Download = radioButton_Settings_AfterUnpack_Download.Checked;
+            int afterUnpack = comboBox_Settings_AfterUnpack.SelectedIndex;
+            ProgramSettings.Settings_AfterUnpack_Dialog = afterUnpack == 0;
+            ProgramSettings.Settings_AfterUnpack_Download = afterUnpack == 1;
+            ProgramSettings.Settings_AfterUnpack_DoNothing = afterUnpack == 2;
 
-            ProgramSettings.Settings_Open_Dialog = radioButton_Settings_Open_Dialog.Checked;
-            ProgramSettings.Settings_Open_DoNotning = radioButton_Settings_Open_DoNotning.Checked;
-            ProgramSettings.Settings_Open_Download = radioButton_Settings_Open_Download.Checked;
-            ProgramSettings.Settings_Open_Download_Your_File = radioButton_Settings_Open_Download_Your_File.Checked;
+            int open = comboBox_Settings_Open.SelectedIndex;
+            ProgramSettings.Settings_Open_Dialog = open == 0;
+            ProgramSettings.Settings_Open_Download = open == 1;
+            ProgramSettings.Settings_Open_DoNotning = open == 2;
+            ProgramSettings.Settings_Open_Download_Your_File = open == 3;
             //ProgramSettings.PreviewStates_Path меняем при выборе файла в диалоге выбора файла
 
             //ProgramSettings.Watch_Model меняем при смене модели в comboBox_watch_model
@@ -814,10 +816,22 @@ namespace Watch_Face_Editor
             ProgramSettings.Buttons_Border = checkBox_Buttons_Border.Checked;
             ProgramSettings.Buttons_In_Gif = checkBox_Buttons_In_Gif.Checked;
 
-            ProgramSettings.Use_ARGB_encoding = checkBox_Use_ARGB.Checked;
-            ProgramSettings.ARGB_encoding_color = radioButton_ARGB_color.Checked;
-            ProgramSettings.ARGB_encoding_forced = radioButton_ARGB_forced.Checked;
-            ProgramSettings.ARGB_encoding_color_count = (int)numericUpDown_ARGB_color_count.Value;
+            // groupBox4 убран из настроек: формат ARGB выбирается последним пунктом comboBox_Palette_Dither
+            //ProgramSettings.Use_ARGB_encoding = checkBox_Use_ARGB.Checked;
+            //ProgramSettings.ARGB_encoding_color = radioButton_ARGB_color.Checked;
+            //ProgramSettings.ARGB_encoding_forced = radioButton_ARGB_forced.Checked;
+            //ProgramSettings.ARGB_encoding_color_count = (int)numericUpDown_ARGB_color_count.Value;
+            int imageFormat = comboBox_Palette_Dither.SelectedIndex;
+            if (imageFormat == PaletteDitherItemARGB)
+            {
+                ProgramSettings.Use_ARGB_encoding = true;
+                ProgramSettings.ARGB_encoding_forced = true;
+            }
+            else if (imageFormat >= 0)
+            {
+                ProgramSettings.Use_ARGB_encoding = false;
+                ProgramSettings.Palette_Dither = PaletteDitherItems[imageFormat];
+            }
 
             //ProgramSettings.Scale меняем при смене масштаба
             //ProgramSettings.Gif_Speed меняем при выборе скорости в numericUpDown_Gif_Speed
@@ -856,10 +870,46 @@ namespace Watch_Face_Editor
             File.WriteAllText(Application.StartupPath + @"\Settings.json", JSON_String, Encoding.UTF8);
         }
 
-        private void radioButton_Settings_CheckedChanged(object sender, EventArgs e)
+        private void comboBox_Settings_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (Settings_Load) return;
             Save_Settings();
+        }
+
+        private void comboBox_Settings_Open_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // путь к Preview.States нужен только для пункта "Загрузить выбранный Preview.States"
+            bool yourFile = comboBox_Settings_Open.SelectedIndex == 3;
+            textBox_PreviewStates_Path.Enabled = yourFile;
+            button_PreviewStates_PathGet.Enabled = yourFile;
+            if (Settings_Load) return;
+            Save_Settings();
+        }
+
+        private void comboBox_Palette_Dither_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (Settings_Load) return;
+            Save_Settings();
+        }
+
+        /// <summary>Режимы перевода в палитру в порядке пунктов comboBox_Palette_Dither (значения ProgramSettings.Palette_Dither)</summary>
+        private static readonly string[] PaletteDitherItems = { "Riemersma", "None", "FloydSteinberg" };
+        /// <summary>Последний пункт comboBox_Palette_Dither: формат ARGB без палитры</summary>
+        private const int PaletteDitherItemARGB = 3;
+
+        /// <summary>Выбирает в comboBox_Palette_Dither текущий формат картинок из настроек</summary>
+        private void SetPaletteDitherCombo()
+        {
+            comboBox_Palette_Dither.SelectedIndex = ProgramSettings.Use_ARGB_encoding ? PaletteDitherItemARGB :
+                Array.IndexOf(PaletteDitherItems, PaletteDither());
+        }
+
+        /// <summary>Номер первого включенного варианта (для выпадающих списков, которые заменили группы переключателей)</summary>
+        /// <param name="defaultIndex">Номер пункта, если не включен ни один вариант</param>
+        private static int SettingsChoiceIndex(int defaultIndex, params bool[] choices)
+        {
+            int index = Array.IndexOf(choices, true);
+            return index >= 0 ? index : defaultIndex;
         }
 
         private void comboBox_Language_SelectedIndexChanged(object sender, EventArgs e)
@@ -1450,20 +1500,30 @@ namespace Watch_Face_Editor
             Panel panel = (Panel)UControl.Parent;
             if (panel != null && panel.Tag != null)
             {
+                // кнопка уже отпущена, а метка нажатия осталась
+                if ((Control.MouseButtons & MouseButtons.Left) == 0)
+                {
+                    panel.Tag = null;
+                    return;
+                }
+
                 int cursorX = Cursor.Position.X;
                 int cursorY = Cursor.Position.Y;
                 int dX = Math.Abs(cursorX - cursorPos.X);
                 int dY = Math.Abs(cursorY - cursorPos.Y);
-                if (panel.Name == "panel_UC_Background" || panel.Name == "panel_UC_Shortcuts" || panel.Name == "panel_UC_DisconnectAlert" || 
-                    panel.Name == "panel_UC_EditableTimePointer" || panel.Name == "panel_UC_EditableElements" || 
+                // перетаскивание только при сдвиге больше 5 px. DoDragDrop забирает отпускание кнопки, и клик пропадает,
+                // а WM_MOUSEMOVE приходит и без движения: дрожание мыши, прокрутка списка при получении кнопкой фокуса,
+                // сдвиг окон под курсором
+                if (dX <= 5 && dY <= 5) return;
+
+                bool fixedElement = panel.Name == "panel_UC_Background" || panel.Name == "panel_UC_Shortcuts" || panel.Name == "panel_UC_DisconnectAlert" ||
+                    panel.Name == "panel_UC_EditableTimePointer" || panel.Name == "panel_UC_EditableElements" ||
                     panel.Name == "panel_UC_RepeatingAlert" || panel.Name == "panel_UC_TopImage" ||
-                    panel.Name == "panel_UC_Buttons" || panel.Name == "panel_UC_Switch_Background")
-                {
-                    panel.DoDragDrop(sender, DragDropEffects.None);
-                    return;
-                }
-                if (dX > 5 || dY > 5)
-                    panel.DoDragDrop(sender, DragDropEffects.Move);
+                    panel.Name == "panel_UC_Buttons" || panel.Name == "panel_UC_Switch_Background";
+                // неперетаскиваемые элементы: только курсор «нельзя»
+                panel.DoDragDrop(sender, fixedElement ? DragDropEffects.None : DragDropEffects.Move);
+                // отпускание кнопки забрал DoDragDrop, Control_MouseUp не вызовется
+                panel.Tag = null;
             }
         }
 
@@ -1530,6 +1590,7 @@ namespace Watch_Face_Editor
             if (e.Data.GetDataPresent(typeof(UCtrl_BioCharge_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Sleep_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_TextWidgets_Elm))) typeReturn = false;
+            if (e.Data.GetDataPresent(typeof(UCtrl_Images_Elm))) typeReturn = false;
 
             if (e.Data.GetDataPresent(typeof(UCtrl_JSscript_Elm))) typeReturn = false;
             //if (typeReturn) return;
@@ -1942,6 +2003,14 @@ namespace Watch_Face_Editor
                         if (draggedUCtrl_Elm != null) draggedPanel = (Panel)draggedUCtrl_Elm.Parent;
                         break;
 
+                    case "ControlLibrary.UCtrl_Images_Elm":
+                        ElementImages images =
+                            (ElementImages)Elements.Find(e1 => e1.GetType().Name == "ElementImages");
+                        index = Elements.IndexOf(images);
+                        draggedUCtrl_Elm = (UCtrl_Images_Elm)e.Data.GetData(typeof(UCtrl_Images_Elm));
+                        if (draggedUCtrl_Elm != null) draggedPanel = (Panel)draggedUCtrl_Elm.Parent;
+                        break;
+
 
 
                     case "ControlLibrary.UCtrl_JSscript_Elm":
@@ -2159,6 +2228,9 @@ namespace Watch_Face_Editor
                 case "TextWidgets":
                     uCtrl_Text_Widgets_Opt.Visible = true;
                     break;
+                case "ImageWidgets":
+                    uCtrl_Image_Widgets_Opt.Visible = true;
+                    break;
                 case "Script":
                     uCtrl_JS_script_Opt.Visible = true;
                     break;
@@ -2203,6 +2275,7 @@ namespace Watch_Face_Editor
             uCtrl_TemperatureGraph_Opt.Visible = false;
             uCtrl_SleepChart_Opt.Visible = false;
             uCtrl_Text_Widgets_Opt.Visible = false;
+            uCtrl_Image_Widgets_Opt.Visible = false;
             uCtrl_JS_script_Opt.Visible = false;
         }
 
@@ -2263,6 +2336,7 @@ namespace Watch_Face_Editor
             if (selectElementName != "BioCharge") uCtrl_BioCharge_Elm.ResetHighlightState();
             if (selectElementName != "Sleep") uCtrl_Sleep_Elm.ResetHighlightState();
             if (selectElementName != "TextWidgets") uCtrl_TextWidgets_Elm.ResetHighlightState();
+            if (selectElementName != "Images") uCtrl_Images_Elm.ResetHighlightState();
 
             if (selectElementName != "DisconnectAlert") uCtrl_DisconnectAlert_Elm.ResetHighlightState();
             if (selectElementName != "RepeatingAlert") uCtrl_RepeatingAlert_Elm.ResetHighlightState();
@@ -2350,6 +2424,7 @@ namespace Watch_Face_Editor
             uCtrl_BioCharge_Elm.SettingsClear();
             uCtrl_Sleep_Elm.SettingsClear();
             uCtrl_TextWidgets_Elm.SettingsClear();
+            uCtrl_Images_Elm.SettingsClear();
 
             uCtrl_DisconnectAlert_Elm.SettingsClear();
             uCtrl_RepeatingAlert_Elm.SettingsClear();
@@ -2361,6 +2436,7 @@ namespace Watch_Face_Editor
 
         private void uCtrl_Background_Elm_SelectChanged(object sender, EventArgs eventArgs)
         {
+            Logger.WriteLine("* Background_Elm_SelectChanged Start");
             ResetHighlightState("Background");
 
             string preview = "";
@@ -2394,6 +2470,7 @@ namespace Watch_Face_Editor
             }
             ShowElemenOptions("Background");
             Read_Background_Options(background, editable_background, Editable_background_ShowOnAOD, preview, id);
+            Logger.WriteLine("* Background_Elm_SelectChanged End");
         }
 
         private void uCtrl_DigitalTime_Elm_SelectChanged(object sender, EventArgs eventArgs)
@@ -2998,6 +3075,7 @@ namespace Watch_Face_Editor
                 hmUI_widget_IMG icon = null;
                 hmUI_widget_TEXT text = null;
                 Button button = null;
+                hmUI_widget_IMG_POINTER img_pointer = null;
 
                 switch (selectElement)
                 {
@@ -3007,6 +3085,26 @@ namespace Watch_Face_Editor
                             text = worldClock.Time;
                             Read_Text_Options(text, true, true, true, true);
                             ShowElemenOptions("SystemFont");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "HourPointer":
+                        if (uCtrl_WorldClock_Elm.checkBox_HourPointer.Checked)
+                        {
+                            img_pointer = worldClock.HourPointer;
+                            Read_ImgPointer_Options(img_pointer, false);
+                            uCtrl_Pointer_Opt.TimeMode = false;
+                            ShowElemenOptions("Pointer");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "MinutePointer":
+                        if (uCtrl_WorldClock_Elm.checkBox_MinutePointer.Checked)
+                        {
+                            img_pointer = worldClock.MinutePointer;
+                            Read_ImgPointer_Options(img_pointer, false);
+                            uCtrl_Pointer_Opt.TimeMode = false;
+                            ShowElemenOptions("Pointer");
                         }
                         else HideAllElemenrOptions();
                         break;
@@ -3410,7 +3508,9 @@ namespace Watch_Face_Editor
             uCtrl_Images_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_Segments_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_Linear_Scale_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
+            uCtrl_Circle_Scale_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_Icon_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
+            uCtrl_Image_Widgets_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_Weather_FewDays_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_SleepChart_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_Shortcut_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
@@ -3733,29 +3833,32 @@ namespace Watch_Face_Editor
             openFileDialog.Title = Properties.FormStrings.Dialog_Title_Dial_Settings;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                //FileName = Path.GetFileName(openFileDialog.FileName);
-                //ProjectDir = Path.GetDirectoryName(openFileDialog.FileName);
-
-                Logger.WriteLine("* Add_Images_Click");
-                string dirName = ProjectDir + @"\assets\";
-                foreach(string fileFullName in openFileDialog.FileNames)
-                {
-                    string fileName = Path.GetFileName(fileFullName);
-                    fileName = fileName.Replace(" ", "_");
-                    string newFileName = dirName + fileName;
-                    if (File.Exists(newFileName))
-                    {
-                        DialogResult dialogResult = MessageBox.Show(Properties.FormStrings.Message_Warning_Image_Exist1
-                            + fileName + Environment.NewLine + Properties.FormStrings.Message_Warning_Image_Exist2, 
-                            Properties.FormStrings.Message_Warning_Caption,
-                        MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
-                        if (dialogResult == DialogResult.Yes) File.Copy(fileFullName, newFileName, true); ;
-                    }
-                    else File.Copy(fileFullName, newFileName, true);
-                }
-                LoadImage(dirName);
+                AddImagesToProject(openFileDialog.FileNames);
             }
             Logger.WriteLine("* Add_Images (end)");
+        }
+
+        // Copies image files into the project. Shared by the button and by drag and drop.
+        private void AddImagesToProject(string[] fileNames)
+        {
+            Logger.WriteLine("* Add_Images_Click");
+            string dirName = ProjectDir + @"\assets\";
+            foreach(string fileFullName in fileNames)
+            {
+                string fileName = Path.GetFileName(fileFullName);
+                fileName = fileName.Replace(" ", "_");
+                string newFileName = dirName + fileName;
+                if (File.Exists(newFileName))
+                {
+                    DialogResult dialogResult = MessageBox.Show(Properties.FormStrings.Message_Warning_Image_Exist1
+                        + fileName + Environment.NewLine + Properties.FormStrings.Message_Warning_Image_Exist2, 
+                        Properties.FormStrings.Message_Warning_Caption,
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+                    if (dialogResult == DialogResult.Yes) File.Copy(fileFullName, newFileName, true); ;
+                }
+                else File.Copy(fileFullName, newFileName, true);
+            }
+            LoadImage(dirName);
         }
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)
@@ -3987,7 +4090,7 @@ namespace Watch_Face_Editor
 
                 formPreview.pictureBox_Preview.MouseDoubleClick += (object senderDoubleClick, MouseEventArgs eDoubleClick) =>
                 {
-                    uCtrl_AmPm_Opt.SetMouseСoordinates(MouseClickСoordinates.X, MouseClickСoordinates.Y);
+                    uCtrl_AmPm_Opt.SetMouseCoordinates(MouseClickCoordinates.X, MouseClickCoordinates.Y);
 
                 };
             }
@@ -4749,6 +4852,19 @@ namespace Watch_Face_Editor
             }
             if (comboBox_AddSystem.SelectedIndex == 8)
             {
+                if (AddImages())
+                {
+                    ShowElemetsWatchFace();
+                    JSON_Modified = true;
+                    FormText();
+
+                    panel_WatchfaceElements.AutoScrollPosition = new Point(
+                        Math.Abs(panel_WatchfaceElements.AutoScrollPosition.X),
+                        panel_WatchfaceElements.VerticalScroll.Maximum);
+                }
+            }
+            if (comboBox_AddSystem.SelectedIndex == 9)
+            {
                 if (radioButton_ScreenNormal.Checked)
                 {
                     if (AddTopImage())
@@ -4761,7 +4877,7 @@ namespace Watch_Face_Editor
                 else MessageBox.Show(Properties.FormStrings.Message_ElementAOD_Text, Properties.FormStrings.Message_Warning_Caption,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            if (comboBox_AddSystem.SelectedIndex == 9)
+            if (comboBox_AddSystem.SelectedIndex == 10)
             {
                 if (radioButton_ScreenNormal.Checked)
                 {
@@ -4775,7 +4891,7 @@ namespace Watch_Face_Editor
                 else MessageBox.Show(Properties.FormStrings.Message_ElementAOD_Text, Properties.FormStrings.Message_Warning_Caption,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            if (comboBox_AddSystem.SelectedIndex == 10)
+            if (comboBox_AddSystem.SelectedIndex == 11)
             {
                 if (AddScript())
                 {
@@ -4788,7 +4904,7 @@ namespace Watch_Face_Editor
                         panel_WatchfaceElements.VerticalScroll.Maximum);
                 }
             }
-            if (comboBox_AddSystem.SelectedIndex == 11)
+            if (comboBox_AddSystem.SelectedIndex == 12)
             {
                 if (SelectedModel.versionOS >= 2)
                 {
@@ -4811,7 +4927,7 @@ namespace Watch_Face_Editor
                 else MessageBox.Show(Properties.FormStrings.Message_Old_OS, Properties.FormStrings.Message_Warning_Caption,
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            if (comboBox_AddSystem.SelectedIndex == 12)
+            if (comboBox_AddSystem.SelectedIndex == 13)
             {
                 if (AddAlarmClock())
                 {
@@ -4824,7 +4940,7 @@ namespace Watch_Face_Editor
                         panel_WatchfaceElements.VerticalScroll.Maximum);
                 }
             }
-            if (comboBox_AddSystem.SelectedIndex == 13)
+            if (comboBox_AddSystem.SelectedIndex == 14)
             {
                 if (AddBodyTemp())
                 {
@@ -4837,7 +4953,7 @@ namespace Watch_Face_Editor
                         panel_WatchfaceElements.VerticalScroll.Maximum);
                 }
             }
-            if (comboBox_AddSystem.SelectedIndex == 14)
+            if (comboBox_AddSystem.SelectedIndex == 15)
             {
                 if (AddTextWidgets())
                 {
@@ -5644,10 +5760,10 @@ namespace Watch_Face_Editor
             bool exists = Elements.Exists(e => e.GetType().Name == "ElementCalories"); // проверяем что такого элемента нет
             if (!exists)
             {
-                ElementCalories сalories = new ElementCalories();
-                сalories.visible = true;
+                ElementCalories calories = new ElementCalories();
+                calories.visible = true;
 
-                Elements.Insert(0, сalories);
+                Elements.Insert(0, calories);
                 uCtrl_Calories_Elm.SettingsClear();
                 return true;
             }
@@ -6805,6 +6921,40 @@ namespace Watch_Face_Editor
             return false;
         }
 
+        /// <summary>Добавляем набор изображений в циферблат</summary>
+        private bool AddImages()
+        {
+            if (!PreviewView) return false;
+            List<object> Elements = new List<object>();
+            if (Watch_Face == null) Watch_Face = new WATCH_FACE();
+            if (radioButton_ScreenNormal.Checked)
+            {
+                if (Watch_Face.ScreenNormal == null) Watch_Face.ScreenNormal = new ScreenNormal();
+                if (Watch_Face.ScreenNormal.Elements == null) Watch_Face.ScreenNormal.Elements = new List<object>();
+                Elements = Watch_Face.ScreenNormal.Elements;
+            }
+            else
+            {
+                if (Watch_Face.ScreenAOD == null) Watch_Face.ScreenAOD = new ScreenAOD();
+                if (Watch_Face.ScreenAOD.Elements == null) Watch_Face.ScreenAOD.Elements = new List<object>();
+                Elements = Watch_Face.ScreenAOD.Elements;
+            }
+
+            bool exists = Elements.Exists(e => e.GetType().Name == "ElementImages"); // проверяем что такого элемента нет
+            if (!exists)
+            {
+                ElementImages images = new ElementImages();
+                images.visible = true;
+                images.Images = new List<hmUI_widget_IMG>();
+                Elements.Insert(0, images);
+                uCtrl_Images_Elm.SettingsClear();
+                return true;
+            }
+            else MessageBox.Show(Properties.FormStrings.Message_Widget_Exists, Properties.FormStrings.Message_Warning_Caption,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return false;
+        }
+
 
         /// <summary>Отображаем элемынты в соответствии с json файлом</summary>
         private void ShowElemetsWatchFace()
@@ -6872,6 +7022,7 @@ namespace Watch_Face_Editor
             uCtrl_BioCharge_Elm.Visible = false;
             uCtrl_Sleep_Elm.Visible = false;
             uCtrl_TextWidgets_Elm.Visible = false;
+            uCtrl_Images_Elm.Visible = false;
 
             uCtrl_DisconnectAlert_Elm.Visible = false;
             uCtrl_RepeatingAlert_Elm.Visible = false;
@@ -7293,6 +7444,16 @@ namespace Watch_Face_Editor
                                     uCtrl_WorldClock_Elm.checkBox_Icon.Checked = WorldClock.Icon.visible;
                                     elementOptions.Add(WorldClock.Icon.position, "Icon");
                                 }
+                                if (WorldClock.HourPointer != null)
+                                {
+                                    uCtrl_WorldClock_Elm.checkBox_HourPointer.Checked = WorldClock.HourPointer.visible;
+                                    elementOptions.Add(WorldClock.HourPointer.position, "HourPointer");
+                                }
+                                if (WorldClock.MinutePointer != null)
+                                {
+                                    uCtrl_WorldClock_Elm.checkBox_MinutePointer.Checked = WorldClock.MinutePointer.visible;
+                                    elementOptions.Add(WorldClock.MinutePointer.position, "MinutePointer");
+                                }
 
                             uCtrl_WorldClock_Elm.SetOptionsPosition(elementOptions);
 
@@ -7371,6 +7532,11 @@ namespace Watch_Face_Editor
                                 {
                                     uCtrl_DateMonth_Elm.checkBox_Month_Font.Checked = DateMonth.Month_Font.visible;
                                     elementOptions.Add(DateMonth.Month_Font.position, "Month_Font");
+                                }
+                                if (DateMonth.Day_Month_Name_Font != null)
+                                {
+                                    uCtrl_DateMonth_Elm.checkBox_Day_Month_Name_Font.Checked = DateMonth.Day_Month_Name_Font.visible;
+                                    elementOptions.Add(DateMonth.Day_Month_Name_Font.position, "Day_Month_Name_Font");
                                 }
                                 if (DateMonth.Text_rotation != null)
                                 {
@@ -7830,6 +7996,26 @@ namespace Watch_Face_Editor
                                 {
                                     uCtrl_Heart_Elm.checkBox_Icon.Checked = Heart.Icon.visible;
                                     elementOptions.Add(Heart.Icon.position, "Icon");
+                                }
+                                if (Heart.Number_Max != null)
+                                {
+                                    uCtrl_Heart_Elm.checkBox_Number_Max.Checked = Heart.Number_Max.visible;
+                                    elementOptions.Add(Heart.Number_Max.position, "Number_Max");
+                                }
+                                if (Heart.Number_Max_Font != null)
+                                {
+                                    uCtrl_Heart_Elm.checkBox_Number_Max_Font.Checked = Heart.Number_Max_Font.visible;
+                                    elementOptions.Add(Heart.Number_Max_Font.position, "Number_Max_Font");
+                                }
+                                if (Heart.Number_Min != null)
+                                {
+                                    uCtrl_Heart_Elm.checkBox_Number_Min.Checked = Heart.Number_Min.visible;
+                                    elementOptions.Add(Heart.Number_Min.position, "Number_Min");
+                                }
+                                if (Heart.Number_Min_Font != null)
+                                {
+                                    uCtrl_Heart_Elm.checkBox_Number_Min_Font.Checked = Heart.Number_Min_Font.visible;
+                                    elementOptions.Add(Heart.Number_Min_Font.position, "Number_Min_Font");
                                 }
 
                                 uCtrl_Heart_Elm.SetOptionsPosition(elementOptions);
@@ -8823,7 +9009,7 @@ namespace Watch_Face_Editor
                                     elementOptions.Add(Wind.Icon.position, "Icon");
                                 }
                             
-                                uCtrl_Wind_Elm.WindSpeed_available = SelectedModel.versionOS > 4;
+                                uCtrl_Wind_Elm.WindSpeed_available = SelectedModel.versionOS >= 4;
 
                                 uCtrl_Wind_Elm.SetOptionsPosition(elementOptions);
 
@@ -9440,6 +9626,16 @@ namespace Watch_Face_Editor
                                 //SetElementPositionInGUI(type, i + 1);
                                 break;
                             #endregion
+
+                            #region ElementImages
+                            case "ElementImages":
+                                ElementImages Images = (ElementImages)element;
+                                uCtrl_Images_Elm.SetVisibilityElementStatus(Images.visible);
+
+                                uCtrl_Images_Elm.Visible = true;
+                                SetElementPositionInGUI(type, count - i - 2);
+                                break;
+                            #endregion
                     }
 
 #if !DEBUG
@@ -9925,6 +10121,13 @@ namespace Watch_Face_Editor
                     break;
                 #endregion
 
+                #region ElementImages
+                case "ElementImages":
+                    uCtrl_Images_Elm.Visible = true;
+                    SetElementPositionInGUI(type, count - i - 2);
+                    break;
+                #endregion
+
                 #region ElementScript
                 case "ElementScript":
                     uCtrl_JSscript_Elm.Visible = true;
@@ -10095,6 +10298,9 @@ namespace Watch_Face_Editor
                     break;
                 case "ElementTextWidgets":
                     panel = panel_UC_TextWidgets;
+                    break;
+                case "ElementImages":
+                    panel = panel_UC_Images;
                     break;
 
                 case "Buttons":
@@ -10887,6 +11093,9 @@ namespace Watch_Face_Editor
                     break;
                 case "UCtrl_TextWidgets_Elm":
                     objectName = "ElementTextWidgets";
+                    break;
+                case "UCtrl_Images_Elm":
+                    objectName = "ElementImages";
                     break;
 
                 case "UCtrl_JSscript_Elm":
@@ -12319,7 +12528,9 @@ namespace Watch_Face_Editor
 
             uCtrl_Weather_FewDay_Elm.GraphUse = SelectedModel.versionOS >= 3;
             uCtrl_HRV_Elm.Progress_available = SelectedModel.versionOS >= 5;
-            uCtrl_Wind_Elm.WindSpeed_available = SelectedModel.versionOS > 4;
+            uCtrl_Wind_Elm.WindSpeed_available = SelectedModel.versionOS >= 4;
+            uCtrl_Text_SystemFont_Opt.TextCircle = SelectedModel.versionOS >= 3;
+            uCtrl_Text_Widgets_Opt.TextCircle = SelectedModel.versionOS >= 3;
 
             uCtrl_AnalogTime_Elm.SecondsOnAOD((SelectedModel.versionOS < 4.4 || radioButton_ScreenNormal.Checked));
             uCtrl_DigitalTime_Elm_v2.SecondsOnAOD((SelectedModel.versionOS < 4.4 || radioButton_ScreenNormal.Checked));
@@ -12711,28 +12922,13 @@ namespace Watch_Face_Editor
 
                                 Invoke(new Action(() =>
                                 {
-                                    checkBox_Use_ARGB.Checked = false;
+                                    //checkBox_Use_ARGB.Checked = false;
+                                    SetPaletteDitherCombo();
                                 }));
                             }
                         }
 
-                        foreach (string imgFileName in allImagesFiles)
-                        {
-                            string newDir = Path.GetDirectoryName(tempDir + @"\assets" + imgFileName);
-
-                            ImageAutoDetectWriteFormat(
-                                ProjectDir + @"\assets" + imgFileName,
-                                newDir,
-                                fix_size,
-                                fix_color);
-
-                            ValidateFileName(imgFileName);
-
-                            Invoke(new Action(() =>
-                            {
-                                progressBar1.Value++;
-                            }));
-                        }
+                        ConvertProjectImagesParallel(allImagesFiles, tempDir + @"\assets", fix_size, fix_color, "CreateWatchFace");
                     }
                     else
                     {
@@ -12753,6 +12949,8 @@ namespace Watch_Face_Editor
             }
             catch (Exception ex)
             {
+                // ошибка внутри параллельного цикла приходит обернутой в AggregateException
+                if (ex is AggregateException aggregate && aggregate.InnerExceptions.Count > 0) ex = aggregate.InnerExceptions[0];
                 MessageBox.Show(
                     "Error creating the watch face" + Environment.NewLine + Environment.NewLine + ex.Message,
                     Properties.FormStrings.Message_Error_Caption,
@@ -12915,6 +13113,63 @@ namespace Watch_Face_Editor
                 zip.Save(zipPath);
             }
             return zipPath;
+        }
+
+        /// <summary>Конвертация картинок проекта в формат часов параллельно, по числу ядер. Вызывается из рабочего потока.
+        /// Имена файлов проверяются заранее и по порядку, ошибки конвертации копятся и показываются одним окном после цикла</summary>
+        /// <param name="allImagesFiles">Пути картинок относительно папки assets проекта (начинаются с \)</param>
+        /// <param name="targetAssets">Папка assets, куда пишутся сконвертированные картинки</param>
+        /// <param name="logName">Имя вызывающей функции для лога</param>
+        private void ConvertProjectImagesParallel(List<string> allImagesFiles, string targetAssets, bool fix_size, int fix_color, string logName)
+        {
+            string sourceAssets = ProjectDir + @"\assets";
+            string packMode = !ProgramSettings.Use_ARGB_encoding ? "palette" :
+                (ProgramSettings.ARGB_encoding_forced ? "ARGB forced" :
+                "ARGB auto (from " + ProgramSettings.ARGB_encoding_color_count + " colors)");
+            Logger.WriteLine("* " + logName + ": images mode " + packMode + ", palette dither " + PaletteDither() +
+                ", fix_size " + fix_size + ", colorScheme " + fix_color);
+
+            // имена проверяются заранее и по порядку, чтобы предупреждения не шли из параллельных потоков
+            foreach (string imgFileName in allImagesFiles) ValidateFileName(imgFileName);
+
+            int imagesDone = 0;
+            int threads = Math.Max(1, Environment.ProcessorCount);
+            System.Collections.Concurrent.ConcurrentQueue<string> convertErrors = new System.Collections.Concurrent.ConcurrentQueue<string>();
+            imageConvertErrors = convertErrors;
+            try
+            {
+                Parallel.For(0, allImagesFiles.Count, new ParallelOptions { MaxDegreeOfParallelism = threads }, index =>
+                {
+                    string imgFileName = allImagesFiles[index];
+                    ImageAutoDetectWriteFormat(
+                        sourceAssets + imgFileName,
+                        Path.GetDirectoryName(targetAssets + imgFileName),
+                        fix_size,
+                        fix_color);
+
+                    int done = System.Threading.Interlocked.Increment(ref imagesDone);
+                    BeginInvoke(new Action(() =>
+                    {
+                        if (done > progressBar1.Value && done <= progressBar1.Maximum) progressBar1.Value = done;
+                    }));
+                });
+            }
+            finally
+            {
+                imageConvertErrors = null;
+            }
+
+            if (!convertErrors.IsEmpty)
+            {
+                string[] errors = convertErrors.ToArray();
+                string errorText = string.Join(Environment.NewLine + Environment.NewLine, errors.Take(5));
+                if (errors.Length > 5) errorText += Environment.NewLine + Environment.NewLine + "... (+" + (errors.Length - 5) + ")";
+                Invoke(new Action(() =>
+                {
+                    MessageBox.Show(errorText, Properties.FormStrings.Message_Warning_Caption,
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }));
+            }
         }
 
         private void ValidateFileName(string fileName)
@@ -14634,6 +14889,8 @@ namespace Watch_Face_Editor
                 if (worldClock.ButtonPrev == null) worldClock.ButtonPrev = new Button();
                 if (worldClock.ButtonNext == null) worldClock.ButtonNext = new Button();
                 if (worldClock.Icon == null) worldClock.Icon = new hmUI_widget_IMG();
+                if (worldClock.HourPointer == null) worldClock.HourPointer = new hmUI_widget_IMG_POINTER();
+                if (worldClock.MinutePointer == null) worldClock.MinutePointer = new hmUI_widget_IMG_POINTER();
 
                 Dictionary<string, int> elementOptions = uCtrl_WorldClock_Elm.GetOptionsPosition();
                 if (elementOptions.ContainsKey("Time")) worldClock.Time.position = elementOptions["Time"];
@@ -14643,6 +14900,8 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("ButtonPrev")) worldClock.ButtonPrev.position = elementOptions["ButtonPrev"];
                 if (elementOptions.ContainsKey("ButtonNext")) worldClock.ButtonNext.position = elementOptions["ButtonNext"];
                 if (elementOptions.ContainsKey("Icon")) worldClock.Icon.position = elementOptions["Icon"];
+                if (elementOptions.ContainsKey("HourPointer")) worldClock.HourPointer.position = elementOptions["HourPointer"];
+                if (elementOptions.ContainsKey("MinutePointer")) worldClock.MinutePointer.position = elementOptions["MinutePointer"];
 
                 CheckBox checkBox = (CheckBox)sender;
                 string name = checkBox.Name;
@@ -14668,6 +14927,12 @@ namespace Watch_Face_Editor
                         break;
                     case "checkBox_Icon":
                         worldClock.Icon.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_HourPointer":
+                        worldClock.HourPointer.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_MinutePointer":
+                        worldClock.MinutePointer.visible = checkBox.Checked;
                         break;
                 }
 
@@ -14716,6 +14981,8 @@ namespace Watch_Face_Editor
                 if (worldClock.ButtonPrev == null) worldClock.ButtonPrev = new Button();
                 if (worldClock.ButtonNext == null) worldClock.ButtonNext = new Button();
                 if (worldClock.Icon == null) worldClock.Icon = new hmUI_widget_IMG();
+                if (worldClock.HourPointer == null) worldClock.HourPointer = new hmUI_widget_IMG_POINTER();
+                if (worldClock.MinutePointer == null) worldClock.MinutePointer = new hmUI_widget_IMG_POINTER();
 
                 //Dictionary<string, int> elementOptions = uCtrl_AnalogTime_Elm.GetOptionsPosition();
                 if (elementOptions.ContainsKey("Time")) worldClock.Time.position = elementOptions["Time"];
@@ -14725,6 +14992,8 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("ButtonPrev")) worldClock.ButtonPrev.position = elementOptions["ButtonPrev"];
                 if (elementOptions.ContainsKey("ButtonNext")) worldClock.ButtonNext.position = elementOptions["ButtonNext"];
                 if (elementOptions.ContainsKey("Icon")) worldClock.Icon.position = elementOptions["Icon"];
+                if (elementOptions.ContainsKey("HourPointer")) worldClock.HourPointer.position = elementOptions["HourPointer"];
+                if (elementOptions.ContainsKey("MinutePointer")) worldClock.MinutePointer.position = elementOptions["MinutePointer"];
 
             }
 
@@ -15085,6 +15354,16 @@ namespace Watch_Face_Editor
                         {
                             text = dateMonth.Month_Font;
                             Read_Text_Options(text, false, false, false, false, false, true);
+                            ShowElemenOptions("SystemFont");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Day_Month_Name_Font":
+                        if (uCtrl_DateMonth_Elm.checkBox_Day_Month_Name_Font.Checked)
+                        {
+                            text = dateMonth.Day_Month_Name_Font;
+                            Read_Text_Options(text, false, false, true, false, false, true);
+                            uCtrl_Text_SystemFont_Opt.ZeroBottomMode = true; // ведущий ноль у числа (дополнительный переключатель)
                             ShowElemenOptions("SystemFont");
                         }
                         else HideAllElemenrOptions();
@@ -16132,6 +16411,44 @@ namespace Watch_Face_Editor
                             icon = heart.Icon;
                             Read_Icon_Options(icon);
                             ShowElemenOptions("Icon");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Number_Max":
+                        if (uCtrl_Heart_Elm.checkBox_Number_Max.Checked)
+                        {
+                            img_number = heart.Number_Max;
+                            // изображение ошибки хранится в negative_image (как у компаса): при отсутствии данных выводится '-'
+                            Read_ImgNumber_Options(img_number, false, false, "", true, false, true, true, _compass: true);
+                            ShowElemenOptions("Text");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Number_Max_Font":
+                        if (uCtrl_Heart_Elm.checkBox_Number_Max_Font.Checked)
+                        {
+                            text = heart.Number_Max_Font;
+                            Read_Text_Options(text, true, true);
+                            ShowElemenOptions("SystemFont");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Number_Min":
+                        if (uCtrl_Heart_Elm.checkBox_Number_Min.Checked)
+                        {
+                            img_number = heart.Number_Min;
+                            // изображение ошибки хранится в negative_image (как у компаса): при отсутствии данных выводится '-'
+                            Read_ImgNumber_Options(img_number, false, false, "", true, false, true, true, _compass: true);
+                            ShowElemenOptions("Text");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Number_Min_Font":
+                        if (uCtrl_Heart_Elm.checkBox_Number_Min_Font.Checked)
+                        {
+                            text = heart.Number_Min_Font;
+                            Read_Text_Options(text, true, true);
+                            ShowElemenOptions("SystemFont");
                         }
                         else HideAllElemenrOptions();
                         break;
@@ -19574,6 +19891,44 @@ namespace Watch_Face_Editor
             }
         }
 
+        /// <summary>Находим набор изображений на текущем экране (основной/AOD)</summary>
+        private ElementImages FindImagesElement()
+        {
+            List<object> elements = null;
+            if (radioButton_ScreenNormal.Checked)
+            {
+                if (Watch_Face != null && Watch_Face.ScreenNormal != null) elements = Watch_Face.ScreenNormal.Elements;
+            }
+            else
+            {
+                if (Watch_Face != null && Watch_Face.ScreenAOD != null) elements = Watch_Face.ScreenAOD.Elements;
+            }
+            if (elements == null) return null;
+            return (ElementImages)elements.Find(e => e.GetType().Name == "ElementImages");
+        }
+
+        private void uCtrl_Images_Elm_SelectChanged(object sender, EventArgs eventArgs)
+        {
+            ResetHighlightState("Images");
+
+            ElementImages images = FindImagesElement();
+            if (images != null)
+            {
+                Read_ImageWidgets_Options(images);
+                ShowElemenOptions("ImageWidgets");
+            }
+        }
+
+        private void uCtrl_Images_Elm_VisibleElementChanged(object sender, EventArgs eventArgs, bool visible)
+        {
+            ElementImages images = FindImagesElement();
+            if (images != null) images.visible = visible;
+
+            JSON_Modified = true;
+            PreviewImage();
+            FormText();
+        }
+
         private void uCtrl_Image_Elm_SelectChanged(object sender, EventArgs eventArgs)
         {
             ResetHighlightState("Image");
@@ -19685,11 +20040,13 @@ namespace Watch_Face_Editor
 
         private void uCtrl_Buttons_Elm_SelectChanged(object sender, EventArgs eventArgs)
         {
+            Logger.WriteLine("Buttons_Elm Clicked");
             ResetHighlightState("Buttons");
 
             ElementButtons buttons = null;
             if (Watch_Face != null && Watch_Face.Buttons != null) buttons = Watch_Face.Buttons;
 
+            Logger.WriteLine($"Buttons_Elm Clicked, buttons is null: {buttons == null}");
             if (buttons != null)
             {
                 List<Button> buttonsList = null;
@@ -19870,11 +20227,18 @@ namespace Watch_Face_Editor
                     dateMonth.Month_Font.unit_string = Properties.FormStrings.Month_StrArray;
                     if (LastColor.last_color != null) dateMonth.Month_Font.color = ColorToString((Color)LastColor.last_color);
                 }
+                if (dateMonth.Day_Month_Name_Font == null)
+                {
+                    dateMonth.Day_Month_Name_Font = new hmUI_widget_TEXT();
+                    dateMonth.Day_Month_Name_Font.unit_string = Properties.FormStrings.Month_StrArray;
+                    if (LastColor.last_color != null) dateMonth.Day_Month_Name_Font.color = ColorToString((Color)LastColor.last_color);
+                }
 
                 Dictionary<string, int> elementOptions = uCtrl_DateMonth_Elm.GetOptionsPosition();
                 if (elementOptions.ContainsKey("Number")) dateMonth.Number.position = elementOptions["Number"];
                 if (elementOptions.ContainsKey("Number_Font")) dateMonth.Number_Font.position = elementOptions["Number_Font"];
                 if (elementOptions.ContainsKey("Month_Font")) dateMonth.Month_Font.position = elementOptions["Month_Font"];
+                if (elementOptions.ContainsKey("Day_Month_Name_Font")) dateMonth.Day_Month_Name_Font.position = elementOptions["Day_Month_Name_Font"];
                 if (elementOptions.ContainsKey("Text_rotation")) dateMonth.Text_rotation.position = elementOptions["Text_rotation"];
                 if (elementOptions.ContainsKey("Text_circle")) dateMonth.Text_circle.position = elementOptions["Text_circle"];
                 if (elementOptions.ContainsKey("Pointer")) dateMonth.Pointer.position = elementOptions["Pointer"];
@@ -19895,6 +20259,9 @@ namespace Watch_Face_Editor
                         break;
                     case "checkBox_Month_Font":
                         dateMonth.Month_Font.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Day_Month_Name_Font":
+                        dateMonth.Day_Month_Name_Font.visible = checkBox.Checked;
                         break;
                     case "checkBox_Text_rotation":
                         dateMonth.Text_rotation.visible = checkBox.Checked;
@@ -20155,11 +20522,17 @@ namespace Watch_Face_Editor
                     dateMonth.Month_Font = new hmUI_widget_TEXT();
                     dateMonth.Month_Font.unit_string = Properties.FormStrings.Month_StrArray;
                 }
+                if (dateMonth.Day_Month_Name_Font == null)
+                {
+                    dateMonth.Day_Month_Name_Font = new hmUI_widget_TEXT();
+                    dateMonth.Day_Month_Name_Font.unit_string = Properties.FormStrings.Month_StrArray;
+                }
 
                 //Dictionary<string, int> elementOptions = uCtrl_AnalogTime_Elm.GetOptionsPosition();
                 if (elementOptions.ContainsKey("Number")) dateMonth.Number.position = elementOptions["Number"];
                 if (elementOptions.ContainsKey("Number_Font")) dateMonth.Number_Font.position = elementOptions["Number_Font"];
                 if (elementOptions.ContainsKey("Month_Font")) dateMonth.Month_Font.position = elementOptions["Month_Font"];
+                if (elementOptions.ContainsKey("Day_Month_Name_Font")) dateMonth.Day_Month_Name_Font.position = elementOptions["Day_Month_Name_Font"];
                 if (elementOptions.ContainsKey("Text_rotation")) dateMonth.Text_rotation.position = elementOptions["Text_rotation"];
                 if (elementOptions.ContainsKey("Text_circle")) dateMonth.Text_circle.position = elementOptions["Text_circle"];
                 if (elementOptions.ContainsKey("Pointer")) dateMonth.Pointer.position = elementOptions["Pointer"];
@@ -20616,6 +20989,13 @@ namespace Watch_Face_Editor
                             }
                             Watch_Face.ScreenAOD.Elements.Add(textWidgetsElementNew);
                             break;
+                        #endregion
+
+                        #region ElementImages
+                        case "ElementImages":
+                            ElementImages imagesElement = (ElementImages)element;
+                            Watch_Face.ScreenAOD.Elements.Add((ElementImages)imagesElement.Clone());
+                            break;
                             #endregion
 
                     }
@@ -20961,6 +21341,10 @@ namespace Watch_Face_Editor
                 if (heart.Circle_Scale == null) heart.Circle_Scale = new Circle_Scale();
                 if (heart.Linear_Scale == null) heart.Linear_Scale = new Linear_Scale();
                 if (heart.Icon == null) heart.Icon = new hmUI_widget_IMG();
+                if (heart.Number_Max == null) heart.Number_Max = new hmUI_widget_IMG_NUMBER();
+                if (heart.Number_Max_Font == null) heart.Number_Max_Font = new hmUI_widget_TEXT();
+                if (heart.Number_Min == null) heart.Number_Min = new hmUI_widget_IMG_NUMBER();
+                if (heart.Number_Min_Font == null) heart.Number_Min_Font = new hmUI_widget_TEXT();
 
                 if (elementOptions.ContainsKey("Images")) heart.Images.position = elementOptions["Images"];
                 if (elementOptions.ContainsKey("Segments")) heart.Segments.position = elementOptions["Segments"];
@@ -20972,6 +21356,10 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Circle_Scale")) heart.Circle_Scale.position = elementOptions["Circle_Scale"];
                 if (elementOptions.ContainsKey("Linear_Scale")) heart.Linear_Scale.position = elementOptions["Linear_Scale"];
                 if (elementOptions.ContainsKey("Icon")) heart.Icon.position = elementOptions["Icon"];
+                if (elementOptions.ContainsKey("Number_Max")) heart.Number_Max.position = elementOptions["Number_Max"];
+                if (elementOptions.ContainsKey("Number_Max_Font")) heart.Number_Max_Font.position = elementOptions["Number_Max_Font"];
+                if (elementOptions.ContainsKey("Number_Min")) heart.Number_Min.position = elementOptions["Number_Min"];
+                if (elementOptions.ContainsKey("Number_Min_Font")) heart.Number_Min_Font.position = elementOptions["Number_Min_Font"];
 
             }
 
@@ -24402,6 +24790,18 @@ namespace Watch_Face_Editor
                     if (LastColor.last_color != null) heart.Linear_Scale.color = ColorToString((Color)LastColor.last_color);
                 }
                 if (heart.Icon == null) heart.Icon = new hmUI_widget_IMG();
+                if (heart.Number_Max == null) heart.Number_Max = new hmUI_widget_IMG_NUMBER();
+                if (heart.Number_Max_Font == null)
+                {
+                    heart.Number_Max_Font = new hmUI_widget_TEXT();
+                    if (LastColor.last_color != null) heart.Number_Max_Font.color = ColorToString((Color)LastColor.last_color);
+                }
+                if (heart.Number_Min == null) heart.Number_Min = new hmUI_widget_IMG_NUMBER();
+                if (heart.Number_Min_Font == null)
+                {
+                    heart.Number_Min_Font = new hmUI_widget_TEXT();
+                    if (LastColor.last_color != null) heart.Number_Min_Font.color = ColorToString((Color)LastColor.last_color);
+                }
 
                 Dictionary<string, int> elementOptions = uCtrl_Heart_Elm.GetOptionsPosition();
                 if (elementOptions.ContainsKey("Images")) heart.Images.position = elementOptions["Images"];
@@ -24414,11 +24814,27 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Circle_Scale")) heart.Circle_Scale.position = elementOptions["Circle_Scale"];
                 if (elementOptions.ContainsKey("Linear_Scale")) heart.Linear_Scale.position = elementOptions["Linear_Scale"];
                 if (elementOptions.ContainsKey("Icon")) heart.Icon.position = elementOptions["Icon"];
+                if (elementOptions.ContainsKey("Number_Max")) heart.Number_Max.position = elementOptions["Number_Max"];
+                if (elementOptions.ContainsKey("Number_Max_Font")) heart.Number_Max_Font.position = elementOptions["Number_Max_Font"];
+                if (elementOptions.ContainsKey("Number_Min")) heart.Number_Min.position = elementOptions["Number_Min"];
+                if (elementOptions.ContainsKey("Number_Min_Font")) heart.Number_Min_Font.position = elementOptions["Number_Min_Font"];
 
                 CheckBox checkBox = (CheckBox)sender;
                 string name = checkBox.Name;
                 switch (name)
                 {
+                    case "checkBox_Number_Max":
+                        heart.Number_Max.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Number_Max_Font":
+                        heart.Number_Max_Font.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Number_Min":
+                        heart.Number_Min.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Number_Min_Font":
+                        heart.Number_Min_Font.visible = checkBox.Checked;
+                        break;
                     case "checkBox_Images":
                         heart.Images.visible = checkBox.Checked;
                         break;
@@ -27323,9 +27739,57 @@ namespace Watch_Face_Editor
             saveFileDialog.Title = Properties.FormStrings.Dialog_Title_SaveGIF;
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                progressBar1.Maximum = 13;
+                // Переключаемый фон, редактируемые фон, стрелки и элементы: все варианты только если включено
+                // DrawAllWidgets, иначе один кадр с первым вариантом
+                int GifVariantsCount(int count) { return ProgramSettings.DrawAllWidgets ? count : Math.Min(count, 1); }
+
+                // Обработчик работает синхронно в потоке интерфейса, поэтому полоса перерисовывается принудительно
+                void GifProgressStep()
+                {
+                    if (progressBar1.Value < progressBar1.Maximum) progressBar1.Value++;
+                    progressBar1.Refresh();
+                }
+
+                // число кадров (те же условия, что и при их создании ниже) + шаг на запись файла
+                int gifFrames = 1; // первый набор сохраняется всегда
+                ControlLibrary.UCtrl_Set[] gifSets = { userCtrl_Set2, userCtrl_Set3, userCtrl_Set4, userCtrl_Set5, userCtrl_Set6,
+                    userCtrl_Set7, userCtrl_Set8, userCtrl_Set9, userCtrl_Set10, userCtrl_Set11, userCtrl_Set12 };
+                foreach (ControlLibrary.UCtrl_Set set in gifSets)
+                    if (set.numericUpDown_Calories_Set.Value != 1234) gifFrames++;
+                if (Watch_Face != null)
+                {
+                    if (checkBox_Shortcuts_In_Gif.Checked && Watch_Face.Shortcuts != null && Watch_Face.Shortcuts.visible) gifFrames++;
+                    if (checkBox_Buttons_In_Gif.Checked && Watch_Face.Buttons != null && Watch_Face.Buttons.enable &&
+                        Watch_Face.Buttons.Button != null && Watch_Face.Buttons.Button.Count > 0) gifFrames++;
+                    if (Watch_Face.ScreenAOD != null &&
+                        (Watch_Face.ScreenAOD.Background != null || (Watch_Face.ScreenAOD.Elements != null && Watch_Face.ScreenAOD.Elements.Count > 0)))
+                        gifFrames += 2;
+                    Background gifBackground = Watch_Face.ScreenNormal != null ? Watch_Face.ScreenNormal.Background : null;
+                    if (gifBackground != null && gifBackground.visible)
+                    {
+                        if (gifBackground.BackgroundImage != null && !string.IsNullOrEmpty(gifBackground.BackgroundImage.src) &&
+                            Watch_Face.SwitchBackground != null && Watch_Face.SwitchBackground.enable && Watch_Face.SwitchBackground.bg_list != null)
+                            gifFrames += GifVariantsCount(Watch_Face.SwitchBackground.bg_list.Count);
+                        if (gifBackground.BackgroundColor != null &&
+                            Watch_Face.SwitchBG_Color != null && Watch_Face.SwitchBG_Color.enable && Watch_Face.SwitchBG_Color.color_list != null)
+                            gifFrames += GifVariantsCount(Watch_Face.SwitchBG_Color.color_list.Count);
+                    }
+                    if (gifBackground != null && gifBackground.Editable_Background != null && gifBackground.Editable_Background.enable_edit_bg &&
+                        gifBackground.Editable_Background.BackgroundList != null)
+                        gifFrames += GifVariantsCount(gifBackground.Editable_Background.BackgroundList.Count);
+                    if (Watch_Face.ElementEditablePointers != null && Watch_Face.ElementEditablePointers.visible &&
+                        Watch_Face.ElementEditablePointers.config != null)
+                        gifFrames += GifVariantsCount(Watch_Face.ElementEditablePointers.config.Count);
+                    if (Watch_Face.Editable_Elements != null && Watch_Face.Editable_Elements.visible &&
+                        Watch_Face.Editable_Elements.Watchface_edit_group != null)
+                        gifFrames += GifVariantsCount(Watch_Face.Editable_Elements.Watchface_edit_group.Count);
+                }
+
+                progressBar1.Maximum = gifFrames + 1;
                 progressBar1.Value = 0;
                 progressBar1.Visible = true;
+                progressBar1.Refresh();
+                button_SaveGIF.Enabled = false;
                 Bitmap bitmap = new Bitmap(SelectedModel.background.w, SelectedModel.background.h, PixelFormat.Format32bppArgb);
                 Bitmap mask = new Bitmap(Application.StartupPath + @"\Mask\" + SelectedModel.maskImage);
 
@@ -27451,6 +27915,7 @@ namespace Watch_Face_Editor
                             collection.Add(item);
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            GifProgressStep();
                             //WidgetDrawIndex++;
                         }
                     }
@@ -27480,6 +27945,7 @@ namespace Watch_Face_Editor
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
                         collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        GifProgressStep();
                     }
 
                     // Buttons
@@ -27502,6 +27968,7 @@ namespace Watch_Face_Editor
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
                         collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        GifProgressStep();
                     }
 
                     //WidgetDrawIndex = -1;
@@ -27530,6 +27997,7 @@ namespace Watch_Face_Editor
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
                         collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        GifProgressStep();
 
 
                         SetPreferences(userCtrl_Set1);
@@ -27549,6 +28017,7 @@ namespace Watch_Face_Editor
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
                         collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        GifProgressStep();
                     }
 
                     // Переключаемый фон
@@ -27565,7 +28034,7 @@ namespace Watch_Face_Editor
                         {
                             ElementSwitchBackground switchBG = Watch_Face.SwitchBackground;
                             int switchBGIndex = switchBG.select_index;
-                            for (int i = 0; i < switchBG.bg_list.Count; i++)
+                            for (int i = 0; i < GifVariantsCount(switchBG.bg_list.Count); i++)
                             {
                                 bitmap = bitmapTemp;
                                 gPanel = Graphics.FromImage(bitmap);
@@ -27577,6 +28046,7 @@ namespace Watch_Face_Editor
                                 MagickImage item_bg_edit = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                                 collection.Add(item_bg_edit);
                                 collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                                GifProgressStep();
                             }
                             switchBG.select_index = switchBGIndex;
                         }
@@ -27588,7 +28058,7 @@ namespace Watch_Face_Editor
                         {
                             ElementSwitchBG_Color switchBG_Color = Watch_Face.SwitchBG_Color;
                             int switchBGIndex = switchBG_Color.select_index;
-                            for (int i = 0; i < switchBG_Color.color_list.Count; i++)
+                            for (int i = 0; i < GifVariantsCount(switchBG_Color.color_list.Count); i++)
                             {
                                 bitmap = bitmapTemp;
                                 gPanel = Graphics.FromImage(bitmap);
@@ -27600,13 +28070,14 @@ namespace Watch_Face_Editor
                                 MagickImage item_bg_edit = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                                 collection.Add(item_bg_edit);
                                 collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                                GifProgressStep();
                             }
                             switchBG_Color.select_index = switchBGIndex;
                         }
 
                     }
 
-
+                    // Редактируемый фон
                     Logger.WriteLine("SaveGIF_Editable_Background");
                     // Editable_Background
                     if (Watch_Face.ScreenNormal != null && Watch_Face.ScreenNormal.Background != null &&
@@ -27617,7 +28088,7 @@ namespace Watch_Face_Editor
                         int bg_index = Watch_Face.ScreenNormal.Background.Editable_Background.selected_background;
                         //int link = radioButton_ScreenNormal.Checked ? 0 : 1;
                         int link_AOD = 0;
-                        for (int index = 0; index < Watch_Face.ScreenNormal.Background.Editable_Background.BackgroundList.Count; index++)
+                        for (int index = 0; index < GifVariantsCount(Watch_Face.ScreenNormal.Background.Editable_Background.BackgroundList.Count); index++)
                         {
                             bitmap = bitmapTemp;
                             gPanel = Graphics.FromImage(bitmap);
@@ -27632,11 +28103,13 @@ namespace Watch_Face_Editor
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value); 
+                            GifProgressStep();
                         }
                         Watch_Face.ScreenNormal.Background.Editable_Background.selected_background = bg_index;
                     }
 
 
+                    // Редактируемые стрелки
                     Logger.WriteLine("SaveGIF_Editable_Pointers");
                     // Editable_Pointers
                     if (Watch_Face.ElementEditablePointers != null && 
@@ -27647,7 +28120,7 @@ namespace Watch_Face_Editor
                         int p_index = Watch_Face.ElementEditablePointers.selected_pointers;
                         //int link = radioButton_ScreenNormal.Checked ? 0 : 1;
                         int link_AOD = 0;
-                        for (int index = 0; index < Watch_Face.ElementEditablePointers.config.Count; index++)
+                        for (int index = 0; index < GifVariantsCount(Watch_Face.ElementEditablePointers.config.Count); index++)
                         {
                             bitmap = bitmapTemp;
                             gPanel = Graphics.FromImage(bitmap);
@@ -27662,10 +28135,12 @@ namespace Watch_Face_Editor
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            GifProgressStep();
                         }
                         Watch_Face.ElementEditablePointers.selected_pointers = p_index;
                     }
 
+                    // Редактируемые фон элементы
                     Logger.WriteLine("SaveGIF_Editable_Elements edit mode");
                     // Editable_Elements edit mode
                     if(Watch_Face.Editable_Elements != null &&
@@ -27681,7 +28156,7 @@ namespace Watch_Face_Editor
                         }
                         //int link = radioButton_ScreenNormal.Checked ? 0 : 1;
                         int link_AOD = 0;
-                        for (int index = 0; index < Watch_Face.Editable_Elements.Watchface_edit_group.Count; index++) // поочередно выбираем все зоны
+                        for (int index = 0; index < GifVariantsCount(Watch_Face.Editable_Elements.Watchface_edit_group.Count); index++) // поочередно выбираем все зоны
                         {
                             bitmap = bitmapTemp;
                             gPanel = Graphics.FromImage(bitmap);
@@ -27711,6 +28186,7 @@ namespace Watch_Face_Editor
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            GifProgressStep();
                         }
                         for (int index = 0; index < Watch_Face.Editable_Elements.Watchface_edit_group.Count; index++)
                         {
@@ -27731,6 +28207,8 @@ namespace Watch_Face_Editor
 
                     // Save gif
                     collection.Write(saveFileDialog.FileName);
+                    progressBar1.Value = progressBar1.Maximum;
+                    progressBar1.Refresh();
                 }
                 switch (SetNumber)
                 {
@@ -27780,6 +28258,7 @@ namespace Watch_Face_Editor
                 bitmap.Dispose();
 
                 progressBar1.Visible = false;
+                button_SaveGIF.Enabled = true;
             }
             Logger.WriteLine("* SaveGIF (end)");
         }
@@ -28143,7 +28622,10 @@ namespace Watch_Face_Editor
                 // сохранение если файл не сохранен
                 if (SaveRequest() == DialogResult.Cancel) return;
 
-                radioButton_Litterbox.Checked = true;
+                // выбранный сервер для тестирования при конвертации не сбрасываем
+                //uploadServerForced = true;
+                //radioButton_Litterbox.Checked = true;
+                //uploadServerForced = false;
                 checkBox_ZeppPlayerCapture.Checked = false;
                 checkBox_SimulatorCapture.Checked = false;
 
@@ -28577,22 +29059,6 @@ namespace Watch_Face_Editor
             }
         }
 
-        private void radioButton_Settings_Open_Download_Your_File_CheckedChanged(object sender, EventArgs e)
-        {
-            textBox_PreviewStates_Path.Enabled = radioButton_Settings_Open_Download_Your_File.Checked;
-            button_PreviewStates_PathGet.Enabled = radioButton_Settings_Open_Download_Your_File.Checked;
-            if (Settings_Load) return;
-
-            ProgramSettings.Settings_Open_Download_Your_File = radioButton_Settings_Open_Download_Your_File.Checked;
-
-            string JSON_String = JsonConvert.SerializeObject(ProgramSettings, Formatting.Indented, new JsonSerializerSettings
-            {
-                //DefaultValueHandling = DefaultValueHandling.Ignore,
-                NullValueHandling = NullValueHandling.Ignore
-            });
-            File.WriteAllText(Application.StartupPath + @"\Settings.json", JSON_String, Encoding.UTF8);
-        }
-
         private void button_PreviewStates_PathGet_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
@@ -28639,32 +29105,35 @@ namespace Watch_Face_Editor
             openFileDialog.Title = Properties.FormStrings.Dialog_Title_Dial_Settings;
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                //FileName = Path.GetFileName(openFileDialog.FileName);
-                //ProjectDir = Path.GetDirectoryName(openFileDialog.FileName);
-
-                Logger.WriteLine("* Add_Images_Click");
-                string dirImgName = ProjectDir + @"\assets\";
-                string dirName = ProjectDir + @"\assets\animation\";
-                if (!Directory.Exists(dirName)) Directory.CreateDirectory(dirName);
-                foreach (string fileFullName in openFileDialog.FileNames)
-                {
-                    string fileName = Path.GetFileName(fileFullName);
-                    fileName = fileName.Replace(" ", "_");
-                    if (fileName.IndexOf("_") < 0) fileName = "anim_" + fileName;
-                    string newFileName = dirName + fileName;
-                    if (File.Exists(newFileName))
-                    {
-                        DialogResult dialogResult = MessageBox.Show(Properties.FormStrings.Message_Warning_Image_Exist1
-                            + fileName + Environment.NewLine + Properties.FormStrings.Message_Warning_Image_Exist2,
-                            Properties.FormStrings.Message_Warning_Caption,
-                        MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
-                        if (dialogResult == DialogResult.Yes) File.Copy(fileFullName, newFileName, true); ;
-                    }
-                    else File.Copy(fileFullName, newFileName, true);
-                }
-                LoadImage(dirImgName);
+                AddAnimImagesToProject(openFileDialog.FileNames);
             }
             Logger.WriteLine("* Add_Anim_Images (end)");
+        }
+
+        // Copies animation frames into the project. Shared by the button and by drag and drop.
+        private void AddAnimImagesToProject(string[] fileNames)
+        {
+            Logger.WriteLine("* Add_Images_Click");
+            string dirImgName = ProjectDir + @"\assets\";
+            string dirName = ProjectDir + @"\assets\animation\";
+            if (!Directory.Exists(dirName)) Directory.CreateDirectory(dirName);
+            foreach (string fileFullName in fileNames)
+            {
+                string fileName = Path.GetFileName(fileFullName);
+                fileName = fileName.Replace(" ", "_");
+                if (fileName.IndexOf("_") < 0) fileName = "anim_" + fileName;
+                string newFileName = dirName + fileName;
+                if (File.Exists(newFileName))
+                {
+                    DialogResult dialogResult = MessageBox.Show(Properties.FormStrings.Message_Warning_Image_Exist1
+                        + fileName + Environment.NewLine + Properties.FormStrings.Message_Warning_Image_Exist2,
+                        Properties.FormStrings.Message_Warning_Caption,
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+                    if (dialogResult == DialogResult.Yes) File.Copy(fileFullName, newFileName, true); ;
+                }
+                else File.Copy(fileFullName, newFileName, true);
+            }
+            LoadImage(dirImgName);
         }
 
         private void uCtrl_Animation_Elm_ShowAnimation(object sender, EventArgs eventArgs)
@@ -28927,20 +29396,21 @@ namespace Watch_Face_Editor
             pictureBoxpictureBox_buymeacoff.Visible = false;
         }
 
-        private void checkBox_Use_ARGB_CheckedChanged(object sender, EventArgs e)
-        {
-            bool check = checkBox_Use_ARGB.Checked;
-            radioButton_ARGB_color.Enabled = check;
-            radioButton_ARGB_forced.Enabled = check;
-            numericUpDown_ARGB_color_count.Enabled = check;
+        // groupBox4 убран из настроек, формат ARGB выбирается в comboBox_Palette_Dither
+        //private void checkBox_Use_ARGB_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    bool check = checkBox_Use_ARGB.Checked;
+        //    radioButton_ARGB_color.Enabled = check;
+        //    radioButton_ARGB_forced.Enabled = check;
+        //    numericUpDown_ARGB_color_count.Enabled = check;
 
-            checkBox_UnvisibleSettings_CheckedChanged(sender, e);
-        }
+        //    checkBox_UnvisibleSettings_CheckedChanged(sender, e);
+        //}
 
-        private void numericUpDown_ARGB_color_count_ValueChanged(object sender, EventArgs e)
-        {
-            radioButton_Settings_CheckedChanged(sender, e);
-        }
+        //private void numericUpDown_ARGB_color_count_ValueChanged(object sender, EventArgs e)
+        //{
+        //    radioButton_Settings_CheckedChanged(sender, e);
+        //}
 
         private void uCtrl_Text_SystemFont_Opt_AddFont_Click(object sender, EventArgs eventArgs)
         {
@@ -29263,7 +29733,7 @@ namespace Watch_Face_Editor
     }
 }
 
-public static class MouseClickСoordinates
+public static class MouseClickCoordinates
 {
     //public static int X { get; set; }
     //public static int Y { get; set; }

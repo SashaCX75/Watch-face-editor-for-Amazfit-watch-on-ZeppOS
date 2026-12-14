@@ -1261,6 +1261,26 @@ namespace Watch_Face_Editor
                         break;
                     #endregion
 
+                    #region ElementImages
+                    case "ElementImages":
+                        ElementImages Images = null;
+                        try
+                        {
+                            Images = JsonConvert.DeserializeObject<ElementImages>(elementStr, new JsonSerializerSettings
+                            {
+                                //DefaultValueHandling = DefaultValueHandling.Ignore,
+                                NullValueHandling = NullValueHandling.Ignore
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show(Properties.FormStrings.Message_JsonError_Text + Environment.NewLine + ex,
+                                Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                        if (Images != null) NewElements.Add(Images);
+                        break;
+                    #endregion
+
                     #region ElementTextWidgets
                     case "ElementTextWidgets":
                         ElementTextWidgets TextWidgets = null;
@@ -1658,6 +1678,7 @@ namespace Watch_Face_Editor
             uCtrl_Icon_Opt.numericUpDown_iconX.Value = img.x;
             uCtrl_Icon_Opt.numericUpDown_iconY.Value = img.y;
             uCtrl_Icon_Opt.numericUpDown_Alpha.Value = img.alpha;
+            uCtrl_Icon_Opt.SetSize(img.w, img.h, img.auto_scale);
 
             PreviewView = true;
         }
@@ -1671,6 +1692,7 @@ namespace Watch_Face_Editor
 
             uCtrl_Icon_Opt._Icon = img_status;
             uCtrl_Icon_Opt.Alpha = SelectedModel.versionOS >= 2.1;
+            uCtrl_Icon_Opt.SizeMode = false; // у статусов размер не задается
 
             //userCtrl_Background_Options.SettingsClear();
 
@@ -2152,6 +2174,8 @@ namespace Watch_Face_Editor
 
             uCtrl_Circle_Scale_Opt.checkBox_mirror.Checked = circle_scale.mirror;
             uCtrl_Circle_Scale_Opt.checkBox_inversion.Checked = circle_scale.inversion;
+            uCtrl_Circle_Scale_Opt.SetBackground(circle_scale.src);
+            uCtrl_Circle_Scale_Opt.SetArcType(circle_scale.arc_type);
 
             PreviewView = true;
         }
@@ -2198,6 +2222,9 @@ namespace Watch_Face_Editor
 
             uCtrl_Linear_Scale_Opt.radioButton_horizontal.Checked = !linear_scale.vertical;
             uCtrl_Linear_Scale_Opt.radioButton_vertical.Checked = linear_scale.vertical;
+
+            uCtrl_Linear_Scale_Opt.numericUpDown_cornerRadius.Value = Math.Max(0, Math.Min(999, linear_scale.corner_radius));
+            uCtrl_Linear_Scale_Opt.SetBackground(linear_scale.src);
 
             PreviewView = true;
         }
@@ -2316,6 +2343,7 @@ namespace Watch_Face_Editor
             uCtrl_Text_SystemFont_Opt.DOWMode = DOWMode;
             uCtrl_Text_SystemFont_Opt.MonthMode = MonthMode;
             uCtrl_Text_SystemFont_Opt.Alpha = SelectedModel.versionOS >= 3.5;
+            uCtrl_Text_SystemFont_Opt.TextCircle = SelectedModel.versionOS >= 3;
 
             uCtrl_Text_SystemFont_Opt._ElementWithSystemFont = system_font;
             //uCtrl_Text_SystemFont_Opt.fonts_path = ProjectDir + @"\assets\fonts\";
@@ -2345,6 +2373,8 @@ namespace Watch_Face_Editor
             uCtrl_Text_SystemFont_Opt.SetFont(system_font.font);
 
             uCtrl_Text_SystemFont_Opt.SetUnitText(system_font.unit_string);
+            // список названий и разделитель одновременно (число и название месяца)
+            if (unitStrMode && (DOWMode || MonthMode)) uCtrl_Text_SystemFont_Opt.SetSeparatorText(system_font.separator == " " ? "" : system_font.separator); // пустое поле = один пробел
 
             uCtrl_Text_SystemFont_Opt.checkBox_addZero.Checked = system_font.padding;
             uCtrl_Text_SystemFont_Opt.SetUnitType(system_font.unit_type);
@@ -2399,18 +2429,18 @@ namespace Watch_Face_Editor
 
             if (disconnectAlert.BluetoothOff != null)
             {
-                uCtrl_DisconnectAlert_Opt.checkBox_disconneсt_vibrate.Checked = disconnectAlert.BluetoothOff.vibrate;
-                uCtrl_DisconnectAlert_Opt.checkBox_disconneсt_toast.Checked = disconnectAlert.BluetoothOff.toastShow;
-                uCtrl_DisconnectAlert_Opt.SetVibratetDisconneсnt(disconnectAlert.BluetoothOff.vibrateType);
-                uCtrl_DisconnectAlert_Opt.textBox_disconneсt_toast_text.Text = disconnectAlert.BluetoothOff.toastText; 
+                uCtrl_DisconnectAlert_Opt.checkBox_disconnect_vibrate.Checked = disconnectAlert.BluetoothOff.vibrate;
+                uCtrl_DisconnectAlert_Opt.checkBox_disconnect_toast.Checked = disconnectAlert.BluetoothOff.toastShow;
+                uCtrl_DisconnectAlert_Opt.SetVibrateDisconnecnt(disconnectAlert.BluetoothOff.vibrateType);
+                uCtrl_DisconnectAlert_Opt.textBox_disconnect_toast_text.Text = disconnectAlert.BluetoothOff.toastText; 
             }
 
             if (disconnectAlert.BluetoothOn != null)
             {
-                uCtrl_DisconnectAlert_Opt.checkBox_conneсt_vibrate.Checked = disconnectAlert.BluetoothOn.vibrate;
-                uCtrl_DisconnectAlert_Opt.checkBox_conneсt_toast.Checked = disconnectAlert.BluetoothOn.toastShow;
-                uCtrl_DisconnectAlert_Opt.SetVibratetConneсnt(disconnectAlert.BluetoothOn.vibrateType);
-                uCtrl_DisconnectAlert_Opt.textBox_conneсt_toast_text.Text = disconnectAlert.BluetoothOn.toastText; 
+                uCtrl_DisconnectAlert_Opt.checkBox_connect_vibrate.Checked = disconnectAlert.BluetoothOn.vibrate;
+                uCtrl_DisconnectAlert_Opt.checkBox_connect_toast.Checked = disconnectAlert.BluetoothOn.toastShow;
+                uCtrl_DisconnectAlert_Opt.SetVibrateConnect(disconnectAlert.BluetoothOn.vibrateType);
+                uCtrl_DisconnectAlert_Opt.textBox_connect_toast_text.Text = disconnectAlert.BluetoothOn.toastText; 
             }
 
             PreviewView = true;
@@ -2437,7 +2467,7 @@ namespace Watch_Face_Editor
             {
                 uCtrl_RepeatingAlert_Opt.checkBox_hour_vibrate.Checked = repeatingAlert.EveryHour.vibrate;
                 uCtrl_RepeatingAlert_Opt.checkBox_hour_toast.Checked = repeatingAlert.EveryHour.toastShow;
-                uCtrl_RepeatingAlert_Opt.SetVibratetHour(repeatingAlert.EveryHour.vibrateType);
+                uCtrl_RepeatingAlert_Opt.SetVibrateHour(repeatingAlert.EveryHour.vibrateType);
                 uCtrl_RepeatingAlert_Opt.textBox_hour_toast_text.Text = repeatingAlert.EveryHour.toastText;
             }
 
@@ -2445,8 +2475,8 @@ namespace Watch_Face_Editor
             {
                 uCtrl_RepeatingAlert_Opt.checkBox_repeat_period_vibrate.Checked = repeatingAlert.RepeatingAlert.vibrate;
                 uCtrl_RepeatingAlert_Opt.checkBox_repeat_period_toast.Checked = repeatingAlert.RepeatingAlert.toastShow;
-                uCtrl_RepeatingAlert_Opt.SetVibratetRepeatPeriod(repeatingAlert.RepeatingAlert.vibrateType);
-                uCtrl_RepeatingAlert_Opt.SetVibratetRepeatPeriodTime(repeatingAlert.RepeatingAlert.repeatPeriod);
+                uCtrl_RepeatingAlert_Opt.SetVibrateRepeatPeriod(repeatingAlert.RepeatingAlert.vibrateType);
+                uCtrl_RepeatingAlert_Opt.SetVibrateRepeatPeriodTime(repeatingAlert.RepeatingAlert.repeatPeriod);
                 uCtrl_RepeatingAlert_Opt.textBox_repeat_period_toast_text.Text = repeatingAlert.RepeatingAlert.toastText;
             }
 
@@ -2512,6 +2542,7 @@ namespace Watch_Face_Editor
             uCtrl_Text_Widgets_Opt.SettingsClear(ProgramSettings.CustomColors);
             uCtrl_Text_Widgets_Opt.Visible = true;
             if (SelectedModel.versionOS >= 2) uCtrl_Text_Widgets_Opt.UserFont = true;
+            uCtrl_Text_Widgets_Opt.TextCircle = SelectedModel.versionOS >= 3;
             uCtrl_Text_Widgets_Opt._TextWidgets = textWidgets;
 
             if (textWidgets.Text == null) textWidgets.Text = new List<hmUI_widget_TEXT>();
@@ -2523,6 +2554,155 @@ namespace Watch_Face_Editor
 
             PreviewView = true;
         }
+
+        #region ImageWidgets
+        /// <summary>Читаем настройки набора изображений</summary>
+        private void Read_ImageWidgets_Options(ElementImages images)
+        {
+            PreviewView = false;
+
+            uCtrl_Image_Widgets_Opt.SettingsClear();
+            uCtrl_Image_Widgets_Opt.Visible = true;
+            uCtrl_Image_Widgets_Opt.Alpha = SelectedModel.versionOS >= 2.1;
+            uCtrl_Image_Widgets_Opt._ImageWidgets = images;
+
+            if (images.Images == null) images.Images = new List<hmUI_widget_IMG>();
+            uCtrl_Image_Widgets_Opt.UpdateImageList(ImageWidgets_NameList(images.Images), ImageWidgets_VisibleList(images.Images));
+
+            PreviewView = true;
+        }
+
+        private List<hmUI_widget_IMG> ImageWidgets_List()
+        {
+            ElementImages images = (ElementImages)uCtrl_Image_Widgets_Opt._ImageWidgets;
+            if (images == null) return null;
+            if (images.Images == null) images.Images = new List<hmUI_widget_IMG>();
+            return images.Images;
+        }
+
+        private List<String> ImageWidgets_NameList(List<hmUI_widget_IMG> imagesList)
+        {
+            List<String> nameList = new List<String>();
+            if (imagesList == null) return nameList;
+            foreach (hmUI_widget_IMG img in imagesList) nameList.Add(img.src ?? "");
+            return nameList;
+        }
+
+        private List<bool> ImageWidgets_VisibleList(List<hmUI_widget_IMG> imagesList)
+        {
+            List<bool> visibleList = new List<bool>();
+            if (imagesList == null) return visibleList;
+            foreach (hmUI_widget_IMG img in imagesList) visibleList.Add(img.visible);
+            return visibleList;
+        }
+
+        /// <summary>Читаем настройки для выбранного изображения</summary>
+        private void uCtrl_Image_Widgets_Opt_SelectImageWidget(int rowIndex)
+        {
+            List<hmUI_widget_IMG> imagesList = ImageWidgets_List();
+            if (imagesList == null) return;
+
+            bool previewView = PreviewView;
+            PreviewView = false;
+            if (rowIndex >= 0 && rowIndex < imagesList.Count)
+            {
+                hmUI_widget_IMG img = imagesList[rowIndex];
+                uCtrl_Image_Widgets_Opt.SetImage(img.src);
+                uCtrl_Image_Widgets_Opt.numericUpDown_X.Value = img.x;
+                uCtrl_Image_Widgets_Opt.numericUpDown_Y.Value = img.y;
+                uCtrl_Image_Widgets_Opt.numericUpDown_Alpha.Value = img.alpha;
+                uCtrl_Image_Widgets_Opt.SetSize(img.w, img.h, img.auto_scale);
+            }
+            PreviewView = previewView;
+        }
+
+        private void uCtrl_Image_Widgets_Opt_ValueChanged(object sender, EventArgs eventArgs, int rowIndex)
+        {
+            if (!PreviewView) return;
+            List<hmUI_widget_IMG> imagesList = ImageWidgets_List();
+            if (imagesList == null) return;
+
+            if (rowIndex >= 0 && rowIndex < imagesList.Count)
+            {
+                hmUI_widget_IMG img = imagesList[rowIndex];
+                img.src = uCtrl_Image_Widgets_Opt.GetImage();
+                img.x = (int)uCtrl_Image_Widgets_Opt.numericUpDown_X.Value;
+                img.y = (int)uCtrl_Image_Widgets_Opt.numericUpDown_Y.Value;
+                img.alpha = (int)uCtrl_Image_Widgets_Opt.numericUpDown_Alpha.Value;
+                img.w = uCtrl_Image_Widgets_Opt.GetWidth();
+                img.h = uCtrl_Image_Widgets_Opt.GetHeight();
+                img.auto_scale = uCtrl_Image_Widgets_Opt.GetAutoScale();
+
+                JSON_Modified = true;
+                PreviewImage();
+                FormText();
+            }
+        }
+
+        private void uCtrl_Image_Widgets_Opt_VisibleImageChanged(int rowIndex, bool visible)
+        {
+            if (!PreviewView) return;
+            List<hmUI_widget_IMG> imagesList = ImageWidgets_List();
+            if (imagesList == null) return;
+
+            if (rowIndex >= 0 && rowIndex < imagesList.Count)
+            {
+                imagesList[rowIndex].visible = visible;
+
+                JSON_Modified = true;
+                PreviewImage();
+                FormText();
+            }
+        }
+
+        private void uCtrl_Image_Widgets_Opt_AddImage(int rowIndex)
+        {
+            List<hmUI_widget_IMG> imagesList = ImageWidgets_List();
+            if (imagesList == null) return;
+
+            // новое изображение берет параметры выбранного, чтобы его было удобно сдвинуть
+            hmUI_widget_IMG img = new hmUI_widget_IMG();
+            if (imagesList.Count > 0)
+            {
+                img.src = uCtrl_Image_Widgets_Opt.GetImage();
+                img.x = (int)uCtrl_Image_Widgets_Opt.numericUpDown_X.Value;
+                img.y = (int)uCtrl_Image_Widgets_Opt.numericUpDown_Y.Value;
+                img.alpha = (int)uCtrl_Image_Widgets_Opt.numericUpDown_Alpha.Value;
+                img.w = uCtrl_Image_Widgets_Opt.GetWidth();
+                img.h = uCtrl_Image_Widgets_Opt.GetHeight();
+                img.auto_scale = uCtrl_Image_Widgets_Opt.GetAutoScale();
+            }
+            img.visible = true;
+
+            if (rowIndex < 0 || rowIndex >= imagesList.Count - 1)
+            {
+                imagesList.Add(img);
+                rowIndex = imagesList.Count - 1;
+            }
+            else imagesList.Insert(++rowIndex, img);
+
+            uCtrl_Image_Widgets_Opt.UpdateImageList(ImageWidgets_NameList(imagesList), ImageWidgets_VisibleList(imagesList), rowIndex);
+
+            JSON_Modified = true;
+            PreviewImage();
+            FormText();
+        }
+
+        private void uCtrl_Image_Widgets_Opt_DelImage(int rowIndex)
+        {
+            List<hmUI_widget_IMG> imagesList = ImageWidgets_List();
+            if (imagesList == null) return;
+
+            if (rowIndex >= 0 && rowIndex < imagesList.Count) imagesList.RemoveAt(rowIndex);
+            if (rowIndex >= imagesList.Count) rowIndex = imagesList.Count - 1;
+
+            uCtrl_Image_Widgets_Opt.UpdateImageList(ImageWidgets_NameList(imagesList), ImageWidgets_VisibleList(imagesList), rowIndex);
+
+            JSON_Modified = true;
+            PreviewImage();
+            FormText();
+        }
+        #endregion
 
         /// <summary>Читаем настройки кнопки</summary>
         private void Read_ButtonOne_Options(Button button)
@@ -2693,43 +2873,43 @@ namespace Watch_Face_Editor
 
 
         /// <summary>Читаем общие настройки графика сна</summary>
-        private void Read_SleepChartSettings_Options(SleepChartSettings сhartSettings)
+        private void Read_SleepChartSettings_Options(SleepChartSettings chartSettings)
         {
             PreviewView = false;
 
             uCtrl_SleepChart_Opt.SettingsClear();
             uCtrl_SleepChart_Opt.Visible = true;
 
-            uCtrl_SleepChart_Opt._ChartSettings = сhartSettings;
+            uCtrl_SleepChart_Opt._ChartSettings = chartSettings;
 
-            if (сhartSettings == null)
+            if (chartSettings == null)
             {
                 PreviewView = true;
                 return;
             }
 
-            if (сhartSettings.Background != null) uCtrl_SleepChart_Opt.SetBackground(сhartSettings.Background);
-            uCtrl_SleepChart_Opt.numericUpDown_posX.Value = сhartSettings.X;
-            uCtrl_SleepChart_Opt.numericUpDown_posY.Value = сhartSettings.Y;
+            if (chartSettings.Background != null) uCtrl_SleepChart_Opt.SetBackground(chartSettings.Background);
+            uCtrl_SleepChart_Opt.numericUpDown_posX.Value = chartSettings.X;
+            uCtrl_SleepChart_Opt.numericUpDown_posY.Value = chartSettings.Y;
 
-            uCtrl_SleepChart_Opt.numericUpDown_width.Value = сhartSettings.Width;
-            uCtrl_SleepChart_Opt.numericUpDown_height.Value = сhartSettings.Height;
+            uCtrl_SleepChart_Opt.numericUpDown_width.Value = chartSettings.Width;
+            uCtrl_SleepChart_Opt.numericUpDown_height.Value = chartSettings.Height;
 
-            //uCtrl_SleepChart_Opt.checkBox_graph_fullScreen.Checked = сhartSettings.GraphFullScreen;
+            //uCtrl_SleepChart_Opt.checkBox_graph_fullScreen.Checked = chartSettings.GraphFullScreen;
 
             // Sleep Chart
-            uCtrl_SleepChart_Opt.checkBox_use_chartSleep.Checked = сhartSettings.useSleepChart;
-            uCtrl_SleepChart_Opt.SetDeepSleepColour(StringToColor(сhartSettings.DEEP_STAGE_color));
-            uCtrl_SleepChart_Opt.SetLightSleepColour(StringToColor(сhartSettings.LIGHT_STAGE_color));
-            uCtrl_SleepChart_Opt.SetRemColour(StringToColor(сhartSettings.REM_STAGE_color));
-            uCtrl_SleepChart_Opt.SetWakeupColour(StringToColor(сhartSettings.WAKE_STAGE_color));
+            uCtrl_SleepChart_Opt.checkBox_use_chartSleep.Checked = chartSettings.useSleepChart;
+            uCtrl_SleepChart_Opt.SetDeepSleepColour(StringToColor(chartSettings.DEEP_STAGE_color));
+            uCtrl_SleepChart_Opt.SetLightSleepColour(StringToColor(chartSettings.LIGHT_STAGE_color));
+            uCtrl_SleepChart_Opt.SetRemColour(StringToColor(chartSettings.REM_STAGE_color));
+            uCtrl_SleepChart_Opt.SetWakeupColour(StringToColor(chartSettings.WAKE_STAGE_color));
 
-            uCtrl_SleepChart_Opt.numericUpDown_radius.Value = сhartSettings.Radius;
+            uCtrl_SleepChart_Opt.numericUpDown_radius.Value = chartSettings.Radius;
 
             // Heart Rate Chart
-            uCtrl_SleepChart_Opt.checkBox_use_chartHR.Checked = сhartSettings.useHRChart;
-            uCtrl_SleepChart_Opt.SetHRColour(StringToColor(сhartSettings.HR_color));
-            uCtrl_SleepChart_Opt.numericUpDown_hr_lineWidth.Value = сhartSettings.HR_lineWidth;
+            uCtrl_SleepChart_Opt.checkBox_use_chartHR.Checked = chartSettings.useHRChart;
+            uCtrl_SleepChart_Opt.SetHRColour(StringToColor(chartSettings.HR_color));
+            uCtrl_SleepChart_Opt.numericUpDown_hr_lineWidth.Value = chartSettings.HR_lineWidth;
 
             PreviewView = true;
         }
@@ -2879,7 +3059,7 @@ namespace Watch_Face_Editor
                     background.BackgroundColor = null;
                     uCtrl_Switch_Background_Elm.EnableElement = false;
                     uCtrl_Switch_BG_Color_Elm.EnableElement = false;
-                    uCtrl_Switch_Background_Elm.Visible = false;
+                    //uCtrl_Switch_Background_Elm.Visible = false;
                 }
                 else
                 {
@@ -3108,6 +3288,8 @@ namespace Watch_Face_Editor
             if (Watch_Face == null) return;
             Circle_Scale circle_scale = (Circle_Scale)uCtrl_Circle_Scale_Opt._CircleScale;
             if (circle_scale == null) return;
+            int oldRadius = circle_scale.radius;
+            string oldSrc = circle_scale.src;
 
             circle_scale.center_x = (int)uCtrl_Circle_Scale_Opt.numericUpDown_scaleCircleX.Value;
             circle_scale.center_y = (int)uCtrl_Circle_Scale_Opt.numericUpDown_scaleCircleY.Value;
@@ -3124,12 +3306,39 @@ namespace Watch_Face_Editor
 
             circle_scale.color = ColorToString(uCtrl_Circle_Scale_Opt.GetColorScale());
 
+            circle_scale.src = uCtrl_Circle_Scale_Opt.GetBackground();
+            circle_scale.arc_type = uCtrl_Circle_Scale_Opt.GetArcType();
+            // с фоном шкала рисуется через IMG_ARC_PROGRESS, инверсия не используется
+            bool noBackground = string.IsNullOrEmpty(circle_scale.src);
             circle_scale.mirror = uCtrl_Circle_Scale_Opt.checkBox_mirror.Checked;
-            circle_scale.inversion = uCtrl_Circle_Scale_Opt.checkBox_inversion.Checked;
+            circle_scale.inversion = noBackground && uCtrl_Circle_Scale_Opt.checkBox_inversion.Checked;
 
             JSON_Modified = true;
             PreviewImage();
             FormText();
+
+            if (!noBackground && (circle_scale.radius != oldRadius || circle_scale.src != oldSrc))
+                CheckCircleScaleBackgroundSize(circle_scale, oldRadius, oldSrc);
+        }
+
+        /// <summary>Предупреждение, если диаметр шкалы с фоном (IMG_ARC_PROGRESS) больше ширины или высоты картинки фона.
+        /// При изменении радиуса предупреждаем только при переходе через границу, чтобы не повторять сообщение на каждом шаге</summary>
+        private void CheckCircleScaleBackgroundSize(Circle_Scale circle_scale, int oldRadius, string oldSrc)
+        {
+            int imageIndex = ListImages.IndexOf(circle_scale.src);
+            if (imageIndex < 0 || imageIndex >= ListImagesFullName.Count) return;
+            Bitmap bg = OpenFileStream(ListImagesFullName[imageIndex]);
+            if (bg == null) return;
+
+            int diameter = 2 * circle_scale.radius;
+            if (diameter <= bg.Width && diameter <= bg.Height) return;
+
+            bool sameBackground = circle_scale.src == oldSrc;
+            int oldDiameter = 2 * oldRadius;
+            if (sameBackground && (oldDiameter > bg.Width || oldDiameter > bg.Height)) return; // уже предупреждали
+
+            MessageBox.Show(string.Format(Properties.FormStrings.Message_CircleScaleBackground_Small, diameter, bg.Width, bg.Height),
+                Properties.FormStrings.Message_Warning_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void uCtrl_Linear_Scale_Opt_ValueChanged(object sender, EventArgs eventArgs)
@@ -3138,6 +3347,9 @@ namespace Watch_Face_Editor
             if (Watch_Face == null) return;
             Linear_Scale linear_scale = (Linear_Scale)uCtrl_Linear_Scale_Opt._LinearScale;
             if (linear_scale == null) return;
+            bool oldRadiusTooBig = !string.IsNullOrEmpty(linear_scale.src) && linear_scale.corner_radius > linear_scale.line_width / 2;
+            string oldSrc = linear_scale.src;
+            int oldLenght = linear_scale.lenght;
 
             linear_scale.pointer = uCtrl_Linear_Scale_Opt.GetImagePointer();
             linear_scale.color = ColorToString(uCtrl_Linear_Scale_Opt.GetColorScale());
@@ -3152,12 +3364,54 @@ namespace Watch_Face_Editor
 
             linear_scale.vertical = uCtrl_Linear_Scale_Opt.radioButton_vertical.Checked;
 
+            linear_scale.src = uCtrl_Linear_Scale_Opt.GetBackground();
+            linear_scale.corner_radius = (int)uCtrl_Linear_Scale_Opt.numericUpDown_cornerRadius.Value;
+            // с фоном шкала рисуется через IMG_LINE_PROGRESS; зеркало и инверсия с фоном оставлены для проверки на часах
+            //bool noBackground = string.IsNullOrEmpty(linear_scale.src);
+            //linear_scale.mirror = noBackground && uCtrl_Linear_Scale_Opt.checkBox_mirror.Checked;
+            //linear_scale.inversion = noBackground && uCtrl_Linear_Scale_Opt.checkBox_inversion.Checked;
             linear_scale.mirror = uCtrl_Linear_Scale_Opt.checkBox_mirror.Checked;
             linear_scale.inversion = uCtrl_Linear_Scale_Opt.checkBox_inversion.Checked;
 
             JSON_Modified = true;
             PreviewImage();
             FormText();
+
+            // радиус углов шкалы с фоном больше половины толщины шкалы: в JS он будет уменьшен.
+            // Предупреждаем только при переходе через границу, чтобы не повторять сообщение на каждом шаге
+            bool radiusTooBig = !string.IsNullOrEmpty(linear_scale.src) && linear_scale.corner_radius > linear_scale.line_width / 2;
+            if (radiusTooBig && !oldRadiusTooBig)
+                MessageBox.Show(string.Format(Properties.FormStrings.Message_LinearScaleCornerRadius_Big,
+                    linear_scale.corner_radius, linear_scale.line_width, linear_scale.line_width / 2),
+                    Properties.FormStrings.Message_Warning_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+            if (!string.IsNullOrEmpty(linear_scale.src) && (linear_scale.src != oldSrc || linear_scale.lenght != oldLenght))
+                CheckLinearScaleBackgroundSize(linear_scale, oldLenght, oldSrc);
+        }
+
+        /// <summary>Предупреждение, если длина шкалы с фоном (IMG_LINE_PROGRESS) больше ширины картинки фона
+        /// (у вертикальной шкалы — больше высоты). С зеркалом картинка должна покрывать обе половины, то есть две длины шкалы.
+        /// При изменении длины предупреждаем только при переходе через границу, чтобы не повторять сообщение на каждом шаге</summary>
+        private void CheckLinearScaleBackgroundSize(Linear_Scale linear_scale, int oldLenght, string oldSrc)
+        {
+            int imageIndex = ListImages.IndexOf(linear_scale.src);
+            if (imageIndex < 0 || imageIndex >= ListImagesFullName.Count) return;
+            Bitmap bg = OpenFileStream(ListImagesFullName[imageIndex]);
+            if (bg == null) return;
+
+            int factor = linear_scale.mirror ? 2 : 1;
+            int imageLenght = linear_scale.vertical ? bg.Height : bg.Width;
+            int needLenght = factor * Math.Abs(linear_scale.lenght);
+            if (needLenght <= imageLenght) return;
+
+            bool sameBackground = linear_scale.src == oldSrc;
+            if (sameBackground && factor * Math.Abs(oldLenght) > imageLenght) return; // уже предупреждали
+
+            string text = string.Format(linear_scale.vertical ?
+                Properties.FormStrings.Message_LinearScaleBackground_Height : Properties.FormStrings.Message_LinearScaleBackground_Width,
+                needLenght, imageLenght);
+            if (linear_scale.mirror) text += Environment.NewLine + Environment.NewLine + Properties.FormStrings.Message_LinearScaleBackground_Mirror;
+            MessageBox.Show(text, Properties.FormStrings.Message_Warning_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void uCtrl_Icon_Opt_ValueChanged(object sender, EventArgs eventArgs)
@@ -3174,6 +3428,9 @@ namespace Watch_Face_Editor
                 icon.x = (int)uCtrl_Icon_Opt.numericUpDown_iconX.Value;
                 icon.y = (int)uCtrl_Icon_Opt.numericUpDown_iconY.Value;
                 icon.alpha = (int)uCtrl_Icon_Opt.numericUpDown_Alpha.Value;
+                icon.w = uCtrl_Icon_Opt.GetWidth();
+                icon.h = uCtrl_Icon_Opt.GetHeight();
+                icon.auto_scale = uCtrl_Icon_Opt.GetAutoScale();
             }
             else if (type == "hmUI_widget_IMG_STATUS")
             {
@@ -3239,6 +3496,8 @@ namespace Watch_Face_Editor
 
             systemFont.font = uCtrl_Text_SystemFont_Opt.GetFont();
             systemFont.unit_string = uCtrl_Text_SystemFont_Opt.GetUnitText();
+            if (uCtrl_Text_SystemFont_Opt.UnitStrMode && (uCtrl_Text_SystemFont_Opt.DOWMode || uCtrl_Text_SystemFont_Opt.MonthMode))
+                systemFont.separator = uCtrl_Text_SystemFont_Opt.GetSeparatorText();
 
             systemFont.padding = uCtrl_Text_SystemFont_Opt.checkBox_addZero.Checked;
             systemFont.unit_type = uCtrl_Text_SystemFont_Opt.GetUnitType();
@@ -4097,15 +4356,15 @@ namespace Watch_Face_Editor
             if (disconnectAlert.BluetoothOff == null) disconnectAlert.BluetoothOff = new BluetoothStateAlert();
             if (disconnectAlert.BluetoothOn == null) disconnectAlert.BluetoothOn = new BluetoothStateAlert();
 
-            disconnectAlert.BluetoothOff.vibrate = uCtrl_DisconnectAlert_Opt.checkBox_disconneсt_vibrate.Checked;
-            disconnectAlert.BluetoothOff.vibrateType = uCtrl_DisconnectAlert_Opt.GetVibratetDisconneсnt();
-            disconnectAlert.BluetoothOff.toastShow = uCtrl_DisconnectAlert_Opt.checkBox_disconneсt_toast.Checked;
-            disconnectAlert.BluetoothOff.toastText = uCtrl_DisconnectAlert_Opt.textBox_disconneсt_toast_text.Text;
+            disconnectAlert.BluetoothOff.vibrate = uCtrl_DisconnectAlert_Opt.checkBox_disconnect_vibrate.Checked;
+            disconnectAlert.BluetoothOff.vibrateType = uCtrl_DisconnectAlert_Opt.GetVibrateDisconnecnt();
+            disconnectAlert.BluetoothOff.toastShow = uCtrl_DisconnectAlert_Opt.checkBox_disconnect_toast.Checked;
+            disconnectAlert.BluetoothOff.toastText = uCtrl_DisconnectAlert_Opt.textBox_disconnect_toast_text.Text;
 
-            disconnectAlert.BluetoothOn.vibrate = uCtrl_DisconnectAlert_Opt.checkBox_conneсt_vibrate.Checked;
-            disconnectAlert.BluetoothOn.vibrateType = uCtrl_DisconnectAlert_Opt.GetVibratetConneсnt();
-            disconnectAlert.BluetoothOn.toastShow = uCtrl_DisconnectAlert_Opt.checkBox_conneсt_toast.Checked;
-            disconnectAlert.BluetoothOn.toastText = uCtrl_DisconnectAlert_Opt.textBox_conneсt_toast_text.Text;
+            disconnectAlert.BluetoothOn.vibrate = uCtrl_DisconnectAlert_Opt.checkBox_connect_vibrate.Checked;
+            disconnectAlert.BluetoothOn.vibrateType = uCtrl_DisconnectAlert_Opt.GetVibrateConnect();
+            disconnectAlert.BluetoothOn.toastShow = uCtrl_DisconnectAlert_Opt.checkBox_connect_toast.Checked;
+            disconnectAlert.BluetoothOn.toastText = uCtrl_DisconnectAlert_Opt.textBox_connect_toast_text.Text;
 
             JSON_Modified = true;
             //PreviewImage();
@@ -4123,13 +4382,13 @@ namespace Watch_Face_Editor
             if (repeatAlert.RepeatingAlert == null) repeatAlert.RepeatingAlert = new PeriodicAlert();
 
             repeatAlert.EveryHour.vibrate = uCtrl_RepeatingAlert_Opt.checkBox_hour_vibrate.Checked;
-            repeatAlert.EveryHour.vibrateType = uCtrl_RepeatingAlert_Opt.GetVibratetHour();
+            repeatAlert.EveryHour.vibrateType = uCtrl_RepeatingAlert_Opt.GetVibrateHour();
             repeatAlert.EveryHour.toastShow = uCtrl_RepeatingAlert_Opt.checkBox_hour_toast.Checked;
             repeatAlert.EveryHour.toastText = uCtrl_RepeatingAlert_Opt.textBox_hour_toast_text.Text;
 
             repeatAlert.RepeatingAlert.vibrate = uCtrl_RepeatingAlert_Opt.checkBox_repeat_period_vibrate.Checked;
-            repeatAlert.RepeatingAlert.vibrateType = uCtrl_RepeatingAlert_Opt.GetVibratetRepeatPeriod();
-            repeatAlert.RepeatingAlert.repeatPeriod = uCtrl_RepeatingAlert_Opt.GetVibratetRepeatPeriodTime();
+            repeatAlert.RepeatingAlert.vibrateType = uCtrl_RepeatingAlert_Opt.GetVibrateRepeatPeriod();
+            repeatAlert.RepeatingAlert.repeatPeriod = uCtrl_RepeatingAlert_Opt.GetVibrateRepeatPeriodTime();
             repeatAlert.RepeatingAlert.toastShow = uCtrl_RepeatingAlert_Opt.checkBox_repeat_period_toast.Checked;
             repeatAlert.RepeatingAlert.toastText = uCtrl_RepeatingAlert_Opt.textBox_repeat_period_toast_text.Text;
 
@@ -4678,7 +4937,7 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Switch_Background_Opt_СhangeImage(List<String> BG_images, List<String> Toast_list, int rowIndex)
+        private void uCtrl_Switch_Background_Opt_ChangeImage(List<String> BG_images, List<String> Toast_list, int rowIndex)
         {
             if (!PreviewView) return;
             if (Watch_Face == null) return;
@@ -4793,7 +5052,7 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Switch_BG_Color_Opt_СhangeColor(List<Color> BG_colors, List<String> Toast_list, int rowIndex)
+        private void uCtrl_Switch_BG_Color_Opt_ChangeColor(List<Color> BG_colors, List<String> Toast_list, int rowIndex)
         {
             if (!PreviewView) return;
             if (Watch_Face == null) return;
@@ -5209,6 +5468,90 @@ namespace Watch_Face_Editor
         }
 
         ///////////
+        /// <summary>Свойства изображения для копирования (общие для иконок и набора изображений)</summary>
+        private hmUI_widget_IMG ImgWidgetPropertyFromControl(string src, int x, int y, int alpha, int? w, int? h, bool? autoScale)
+        {
+            hmUI_widget_IMG img = new hmUI_widget_IMG();
+            img.src = src;
+            img.x = x;
+            img.y = y;
+            img.alpha = alpha;
+            img.w = w;
+            img.h = h;
+            img.auto_scale = autoScale;
+            return img;
+        }
+
+        private void uCtrl_Icon_Opt_WidgetProperty_Copy(object sender, EventArgs eventArgs)
+        {
+            if (WidgetProperty.ContainsKey("hmUI_widget_IMG")) WidgetProperty.Remove("hmUI_widget_IMG");
+            hmUI_widget_IMG img = ImgWidgetPropertyFromControl(uCtrl_Icon_Opt.GetIcon(),
+                (int)uCtrl_Icon_Opt.numericUpDown_iconX.Value, (int)uCtrl_Icon_Opt.numericUpDown_iconY.Value,
+                (int)uCtrl_Icon_Opt.numericUpDown_Alpha.Value,
+                uCtrl_Icon_Opt.GetWidth(), uCtrl_Icon_Opt.GetHeight(), uCtrl_Icon_Opt.GetAutoScale());
+
+            WidgetProperty.Add("hmUI_widget_IMG", img);
+            uCtrl_Icon_Opt.WidgetProperty = WidgetProperty;
+            uCtrl_Image_Widgets_Opt.WidgetProperty = WidgetProperty;
+        }
+
+        private void uCtrl_Icon_Opt_WidgetProperty_Paste(object sender, EventArgs eventArgs)
+        {
+            if (!WidgetProperty.ContainsKey("hmUI_widget_IMG")) return;
+            Object obj = null;
+            WidgetProperty.TryGetValue("hmUI_widget_IMG", out obj);
+            if (obj == null) return;
+            hmUI_widget_IMG img = (hmUI_widget_IMG)obj;
+            if (uCtrl_Icon_Opt._Icon == null) return;
+
+            PreviewView = false;
+
+            uCtrl_Icon_Opt.SetIcon(img.src);
+            uCtrl_Icon_Opt.numericUpDown_iconX.Value = img.x;
+            uCtrl_Icon_Opt.numericUpDown_iconY.Value = img.y;
+            if (uCtrl_Icon_Opt.Alpha) uCtrl_Icon_Opt.numericUpDown_Alpha.Value = img.alpha;
+            if (uCtrl_Icon_Opt.SizeMode) uCtrl_Icon_Opt.SetSize(img.w, img.h, img.auto_scale);
+
+            PreviewView = true;
+            uCtrl_Icon_Opt_ValueChanged(sender, eventArgs);
+        }
+
+        private void uCtrl_Image_Widgets_Opt_WidgetProperty_Copy(object sender, EventArgs eventArgs)
+        {
+            if (uCtrl_Image_Widgets_Opt.GetSelectedRowIndex() < 0) return;
+            if (WidgetProperty.ContainsKey("hmUI_widget_IMG")) WidgetProperty.Remove("hmUI_widget_IMG");
+            hmUI_widget_IMG img = ImgWidgetPropertyFromControl(uCtrl_Image_Widgets_Opt.GetImage(),
+                (int)uCtrl_Image_Widgets_Opt.numericUpDown_X.Value, (int)uCtrl_Image_Widgets_Opt.numericUpDown_Y.Value,
+                (int)uCtrl_Image_Widgets_Opt.numericUpDown_Alpha.Value,
+                uCtrl_Image_Widgets_Opt.GetWidth(), uCtrl_Image_Widgets_Opt.GetHeight(), uCtrl_Image_Widgets_Opt.GetAutoScale());
+
+            WidgetProperty.Add("hmUI_widget_IMG", img);
+            uCtrl_Icon_Opt.WidgetProperty = WidgetProperty;
+            uCtrl_Image_Widgets_Opt.WidgetProperty = WidgetProperty;
+        }
+
+        private void uCtrl_Image_Widgets_Opt_WidgetProperty_Paste(object sender, EventArgs eventArgs)
+        {
+            if (!WidgetProperty.ContainsKey("hmUI_widget_IMG")) return;
+            Object obj = null;
+            WidgetProperty.TryGetValue("hmUI_widget_IMG", out obj);
+            if (obj == null) return;
+            hmUI_widget_IMG img = (hmUI_widget_IMG)obj;
+            int rowIndex = uCtrl_Image_Widgets_Opt.GetSelectedRowIndex();
+            if (rowIndex < 0) return;
+
+            PreviewView = false;
+
+            uCtrl_Image_Widgets_Opt.SetImage(img.src);
+            uCtrl_Image_Widgets_Opt.numericUpDown_X.Value = img.x;
+            uCtrl_Image_Widgets_Opt.numericUpDown_Y.Value = img.y;
+            if (uCtrl_Image_Widgets_Opt.Alpha) uCtrl_Image_Widgets_Opt.numericUpDown_Alpha.Value = img.alpha;
+            uCtrl_Image_Widgets_Opt.SetSize(img.w, img.h, img.auto_scale);
+
+            PreviewView = true;
+            uCtrl_Image_Widgets_Opt_ValueChanged(sender, eventArgs, rowIndex);
+        }
+
         private void uCtrl_Text_Opt_WidgetProperty_Copy(object sender, EventArgs eventArgs)
         {
             if (WidgetProperty.ContainsKey("hmUI_widget_IMG_NUMBER")) WidgetProperty.Remove("hmUI_widget_IMG_NUMBER");
@@ -5419,6 +5762,8 @@ namespace Watch_Face_Editor
 
             circle_scale.mirror = uCtrl_Circle_Scale_Opt.checkBox_mirror.Checked;
             circle_scale.inversion = uCtrl_Circle_Scale_Opt.checkBox_inversion.Checked;
+            circle_scale.src = uCtrl_Circle_Scale_Opt.GetBackground();
+            circle_scale.arc_type = uCtrl_Circle_Scale_Opt.GetArcType();
 
             WidgetProperty.Add("Circle_Scale", circle_scale);
             uCtrl_Circle_Scale_Opt.WidgetProperty = WidgetProperty;
@@ -5454,6 +5799,8 @@ namespace Watch_Face_Editor
 
             uCtrl_Circle_Scale_Opt.checkBox_mirror.Checked = circle_scale.mirror;
             uCtrl_Circle_Scale_Opt.checkBox_inversion.Checked = circle_scale.inversion;
+            uCtrl_Circle_Scale_Opt.SetBackground(circle_scale.src);
+            uCtrl_Circle_Scale_Opt.SetArcType(circle_scale.arc_type);
 
             PreviewView = true;
             uCtrl_Circle_Scale_Opt_ValueChanged(sender, eventArgs);
@@ -5479,6 +5826,9 @@ namespace Watch_Face_Editor
 
             linear_scale.mirror = uCtrl_Linear_Scale_Opt.checkBox_mirror.Checked;
             linear_scale.inversion = uCtrl_Linear_Scale_Opt.checkBox_inversion.Checked;
+
+            linear_scale.src = uCtrl_Linear_Scale_Opt.GetBackground();
+            linear_scale.corner_radius = (int)uCtrl_Linear_Scale_Opt.numericUpDown_cornerRadius.Value;
 
             WidgetProperty.Add("Linear_Scale", linear_scale);
             uCtrl_Linear_Scale_Opt.WidgetProperty = WidgetProperty;
@@ -5524,6 +5874,9 @@ namespace Watch_Face_Editor
 
             uCtrl_Linear_Scale_Opt.radioButton_horizontal.Checked = !linear_scale.vertical;
             uCtrl_Linear_Scale_Opt.radioButton_vertical.Checked = linear_scale.vertical;
+
+            uCtrl_Linear_Scale_Opt.numericUpDown_cornerRadius.Value = Math.Max(0, Math.Min(999, linear_scale.corner_radius));
+            uCtrl_Linear_Scale_Opt.SetBackground(linear_scale.src);
 
             PreviewView = true;
             uCtrl_Linear_Scale_Opt_ValueChanged(sender, eventArgs);
@@ -5665,6 +6018,8 @@ namespace Watch_Face_Editor
 
             systemFont.font = uCtrl_Text_SystemFont_Opt.GetFont();
             systemFont.unit_string = uCtrl_Text_SystemFont_Opt.GetUnitText();
+            if (uCtrl_Text_SystemFont_Opt.UnitStrMode && (uCtrl_Text_SystemFont_Opt.DOWMode || uCtrl_Text_SystemFont_Opt.MonthMode))
+                systemFont.separator = uCtrl_Text_SystemFont_Opt.GetSeparatorText();
 
             systemFont.padding = uCtrl_Text_SystemFont_Opt.checkBox_addZero.Checked;
             systemFont.unit_type = uCtrl_Text_SystemFont_Opt.GetUnitType();
@@ -5714,6 +6069,9 @@ namespace Watch_Face_Editor
 
             uCtrl_Text_SystemFont_Opt.SetFont(system_font.font);
             uCtrl_Text_SystemFont_Opt.SetUnitText(system_font.unit_string);
+            if (system_font.separator != null && uCtrl_Text_SystemFont_Opt.UnitStrMode &&
+                (uCtrl_Text_SystemFont_Opt.DOWMode || uCtrl_Text_SystemFont_Opt.MonthMode))
+                uCtrl_Text_SystemFont_Opt.SetSeparatorText(system_font.separator == " " ? "" : system_font.separator); // пустое поле = один пробел
 
             uCtrl_Text_SystemFont_Opt.checkBox_addZero.Checked = system_font.padding;
             uCtrl_Text_SystemFont_Opt.SetUnitType(system_font.unit_type);

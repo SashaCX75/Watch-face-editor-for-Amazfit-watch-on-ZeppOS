@@ -215,7 +215,7 @@ le fichier dans le programme par défaut</value>
     <value />
   </data>
   <data name="button_user_functions_Create.ToolTip" xml:space="preserve">
-    <value>Сréer le fichier *.јs</value>
+    <value>Créer le fichier *.js</value>
   </data>
   <data name="button_user_functions_Del.ToolTip" xml:space="preserve">
     <value>Supprimer le fichier *.js</value>
@@ -233,7 +233,7 @@ le fichier dans le programme par défaut</value>
     <value />
   </data>
   <data name="button_user_script_start_Create.ToolTip" xml:space="preserve">
-    <value>Сréer le fichier *.јs</value>
+    <value>Créer le fichier *.js</value>
   </data>
   <data name="button_user_script_start_Del.ToolTip" xml:space="preserve">
     <value>Supprimer le fichier *.js</value>
@@ -251,7 +251,7 @@ le fichier dans le programme par défaut</value>
     <value />
   </data>
   <data name="button_user_script_Create.ToolTip" xml:space="preserve">
-    <value>Сréer le fichier *.јs</value>
+    <value>Créer le fichier *.js</value>
   </data>
   <data name="button_user_script_Del.ToolTip" xml:space="preserve">
     <value>Supprimer le fichier *.js</value>
@@ -269,7 +269,7 @@ le fichier dans le programme par défaut</value>
     <value />
   </data>
   <data name="button_user_script_beforeShortcuts_Create.ToolTip" xml:space="preserve">
-    <value>Сréer le fichier *.јs</value>
+    <value>Créer le fichier *.js</value>
   </data>
   <data name="button_user_script_beforeShortcuts_Del.ToolTip" xml:space="preserve">
     <value>Supprimer le fichier *.js</value>
@@ -287,7 +287,7 @@ le fichier dans le programme par défaut</value>
     <value />
   </data>
   <data name="button_user_script_end_Create.ToolTip" xml:space="preserve">
-    <value>Сréer le fichier *.јs</value>
+    <value>Créer le fichier *.js</value>
   </data>
   <data name="button_user_script_end_Del.ToolTip" xml:space="preserve">
     <value>Supprimer le fichier *.js</value>
@@ -305,7 +305,7 @@ le fichier dans le programme par défaut</value>
     <value />
   </data>
   <data name="button_resume_call_Create.ToolTip" xml:space="preserve">
-    <value>Сréer le fichier *.јs</value>
+    <value>Créer le fichier *.js</value>
   </data>
   <data name="button_resume_call_Del.ToolTip" xml:space="preserve">
     <value>Supprimer le fichier *.js</value>
@@ -323,7 +323,7 @@ le fichier dans le programme par défaut</value>
     <value />
   </data>
   <data name="button_pause_call_Create.ToolTip" xml:space="preserve">
-    <value>Сréer le fichier *.јs</value>
+    <value>Créer le fichier *.js</value>
   </data>
   <data name="button_pause_call_Del.ToolTip" xml:space="preserve">
     <value>Supprimer le fichier *.js</value>

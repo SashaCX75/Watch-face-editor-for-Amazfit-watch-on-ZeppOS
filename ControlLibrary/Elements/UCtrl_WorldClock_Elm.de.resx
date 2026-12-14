@@ -138,6 +138,12 @@
   <data name="button_Icon.Text" xml:space="preserve">
     <value>Symbol</value>
   </data>
+  <data name="button_HourPointer.Text" xml:space="preserve">
+    <value>Stundenzeiger</value>
+  </data>
+  <data name="button_MinutePointer.Text" xml:space="preserve">
+    <value>Minutenzeiger</value>
+  </data>
   <data name="button_ElementName.Text" xml:space="preserve">
     <value>Weltzeit</value>
   </data>

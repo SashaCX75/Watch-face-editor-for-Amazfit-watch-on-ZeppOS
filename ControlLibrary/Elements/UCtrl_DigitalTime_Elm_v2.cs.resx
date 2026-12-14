@@ -138,7 +138,7 @@
 </value>
   </data>
   <data name="button_Seconds_circle.Text" xml:space="preserve">
-    <value>Vteřiny do kruhu</value>
+    <value>Vteřiny po kruhu</value>
   </data>
   <data name="button_Seconds_rotation.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -185,7 +185,7 @@
 </value>
   </data>
   <data name="button_Minutes_circle.Text" xml:space="preserve">
-    <value>Minuty do kruhu</value>
+    <value>Minuty po kruhu</value>
   </data>
   <data name="button_Minutes_rotation.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -232,7 +232,7 @@
 </value>
   </data>
   <data name="button_Hours_circle.Text" xml:space="preserve">
-    <value>Hodiny do kruhu</value>
+    <value>Hodiny po kruhu</value>
   </data>
   <data name="button_Hours_rotation.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

@@ -176,4 +176,10 @@ S-南
 W-西部
 NW-西北</value>
   </data>
+  <data name="button_WindSpeed_Font.Text" xml:space="preserve">
+    <value>风速字体（km/h）</value>
+  </data>
+  <data name="button_WindSpeed.Text" xml:space="preserve">
+    <value>风速（km/h）</value>
+  </data>
 </root>

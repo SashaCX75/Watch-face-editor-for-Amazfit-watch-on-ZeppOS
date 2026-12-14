@@ -61,15 +61,6 @@ namespace ControlLibrary.Properties {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Добавить JS файл.
-        /// </summary>
-        internal static string Dialog_Title_JS_Open {
-            get {
-                return ResourceManager.GetString("Dialog_Title_JS_Open", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Пн, Вт, Ср, Чт, Пт, Сб, Вс.
         /// </summary>
         internal static string DOW_StrArray {
@@ -160,15 +151,6 @@ namespace ControlLibrary.Properties {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Предупреждение.
-        /// </summary>
-        internal static string Message_Warning_Caption {
-            get {
-                return ResourceManager.GetString("Message_Warning_Caption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Системный шрифт.
         /// </summary>
         internal static string SystemFont {
@@ -246,6 +228,32 @@ namespace ControlLibrary.Properties {
         internal static string UCtrl_Text_Opt_Year_true {
             get {
                 return ResourceManager.GetString("UCtrl_Text_Opt_Year_true", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на * Желательно, чтобы размер шкалы (длина и толщина) совпадал с размером изображения фона..
+        /// </summary>
+        internal static string LinearScale_BgSize_Hint {
+            get {
+                return ResourceManager.GetString("LinearScale_BgSize_Hint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на * При зеркальном отображении ширина изображения фона должна быть в 2 раза больше длины шкалы, а высота желательно равна толщине шкалы..
+        /// </summary>
+        internal static string LinearScale_BgSize_Hint_Mirror_H {
+            get {
+                return ResourceManager.GetString("LinearScale_BgSize_Hint_Mirror_H", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на * При зеркальном отображении высота изображения фона должна быть в 2 раза больше длины шкалы, а ширина желательно равна толщине шкалы..
+        /// </summary>
+        internal static string LinearScale_BgSize_Hint_Mirror_V {
+            get {
+                return ResourceManager.GetString("LinearScale_BgSize_Hint_Mirror_V", resourceCulture);
             }
         }
     }

@@ -31,6 +31,11 @@ namespace ControlLibrary
 
             pictureBox_Del.BackColor = Color.Transparent;
 
+            // неактивные иконки (вместе с кнопкой в EnableElement) рисуются блеклыми
+            AppUtils.DimWhenDisabled(pictureBox_NotShow);
+            AppUtils.DimWhenDisabled(pictureBox_Show);
+            AppUtils.DimWhenDisabled(pictureBox_Del);
+
             if (!AppUtils.IsLightTheme())
             {
                 foreach (Control ctrl in this.Controls)
@@ -68,6 +73,7 @@ namespace ControlLibrary
             {
                 enable_element = value;
                 button_ElementName.Enabled = enable_element;
+                pictureBox_Del.Enabled = enable_element;
             }
         }
 

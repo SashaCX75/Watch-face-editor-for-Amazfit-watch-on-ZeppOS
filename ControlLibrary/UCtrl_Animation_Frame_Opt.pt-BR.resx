@@ -290,7 +290,7 @@
   <data name="label4.Text" xml:space="preserve">
     <value>Os nomes dos arquivos de animação devem estar no formato Prefixo_X.
 Prefixo - qualquer palavra.
-Х – número do quadro da animação, começando em 0. Os números dos quadros são escritos sem zeros à esquerda.</value>
+X – número do quadro da animação, começando em 0. Os números dos quadros são escritos sem zeros à esquerda.</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>Selecionar animação</value>

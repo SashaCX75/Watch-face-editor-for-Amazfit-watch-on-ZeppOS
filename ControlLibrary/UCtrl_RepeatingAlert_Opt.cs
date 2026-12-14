@@ -25,7 +25,7 @@ namespace ControlLibrary
         }
 
         /// <summary>Устанавливает номер типа вибрации каждый час 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public void SetVibratetHour(int type)
+        public void SetVibrateHour(int type)
         {
             int result;
             switch (type)
@@ -53,7 +53,7 @@ namespace ControlLibrary
         }
 
         /// <summary>Возвращает номер типа вибрации каждый час 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public int GetVibratetHour()
+        public int GetVibrateHour()
         {
             int result;
             switch (comboBox_hour_vibrate_type.SelectedIndex)
@@ -81,7 +81,7 @@ namespace ControlLibrary
         }
 
         /// <summary>Устанавливает номер типа вибрации для повторяющихся сигналов 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public void SetVibratetRepeatPeriod(int type)
+        public void SetVibrateRepeatPeriod(int type)
         {
             int result;
             switch (type)
@@ -109,7 +109,7 @@ namespace ControlLibrary
         }
 
         /// <summary>Возвращает номер типа вибрации для повторяющихся сигналов 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public int GetVibratetRepeatPeriod()
+        public int GetVibrateRepeatPeriod()
         {
             int result;
             switch (comboBox_repeat_period_vibrate_type.SelectedIndex)
@@ -139,7 +139,7 @@ namespace ControlLibrary
 
 
         /// <summary>Устанавливает номер типа вибрации каждые 30 минут 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public void SetVibratetRepeatPeriodTime(int type)
+        public void SetVibrateRepeatPeriodTime(int type)
         {
             int result;
             switch (type)
@@ -169,7 +169,7 @@ namespace ControlLibrary
         }
 
         /// <summary>Возвращает номер типа вибрации каждые 30 минут 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public int GetVibratetRepeatPeriodTime()
+        public int GetVibrateRepeatPeriodTime()
         {
             int result;
             switch (comboBox_repeat_period_time.SelectedIndex)

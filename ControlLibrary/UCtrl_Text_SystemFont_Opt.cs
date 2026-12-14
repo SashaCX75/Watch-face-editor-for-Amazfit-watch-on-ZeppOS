@@ -37,7 +37,11 @@ namespace ControlLibrary
         private bool Alignments_enabled = true;
         private bool Use_2_color = false;
         private bool Alpha_mode = false;
+        private bool TextCircle_mode = true;
         private bool SityName_mode = false;
+        private bool ZeroBottom_mode = false;
+        private int zeroBottomShift = 0; // на сколько сдвинуты подписи под panel1
+        private bool zeroSync = false;
 
         public UCtrl_Text_SystemFont_Opt()
         {
@@ -428,6 +432,52 @@ namespace ControlLibrary
             }
         }
 
+        /// <summary>Дублирующий переключатель ведущих нулей над panel1 (под списком названий). Нужен, когда основной закрыт
+        /// списком названий (число и название месяца). Позиция считается от текущих размеров, поэтому не зависит от масштаба экрана</summary>
+        [Description("Дублирующий переключатель ведущих нулей над панелью текста по окружности")]
+        public virtual bool ZeroBottomMode
+        {
+            get
+            {
+                return ZeroBottom_mode;
+            }
+            set
+            {
+                if (value == ZeroBottom_mode) return;
+                ZeroBottom_mode = value;
+
+                this.SuspendLayout();
+                if (ZeroBottom_mode)
+                {
+                    // встает между списком названий и panel1, panel1 и подписи под ней сдвигаются вниз
+                    int gap = Math.Max(0, panel1.Top - textBox_DOW.Bottom);
+                    checkBox_addZero_bottom.Text = checkBox_addZero.Text;
+                    checkBox_addZero_bottom.Left = checkBox_addZero.Left;
+                    checkBox_addZero_bottom.Top = panel1.Top;
+                    zeroBottomShift = checkBox_addZero_bottom.Height + gap;
+
+                    zeroSync = true;
+                    checkBox_addZero_bottom.Checked = checkBox_addZero.Checked;
+                    zeroSync = false;
+                }
+                panel1.Top += ZeroBottom_mode ? zeroBottomShift : -zeroBottomShift;
+                label8.Top += ZeroBottom_mode ? zeroBottomShift : -zeroBottomShift;
+                label5.Top += ZeroBottom_mode ? zeroBottomShift : -zeroBottomShift;
+                label7.Top += ZeroBottom_mode ? zeroBottomShift : -zeroBottomShift;
+                if (!ZeroBottom_mode) zeroBottomShift = 0;
+                checkBox_addZero_bottom.Visible = ZeroBottom_mode;
+                this.ResumeLayout();
+            }
+        }
+
+        private void checkBox_addZero_bottom_CheckedChanged(object sender, EventArgs e)
+        {
+            if (zeroSync) return;
+            zeroSync = true;
+            checkBox_addZero.Checked = checkBox_addZero_bottom.Checked; // событие изменения идет от основного переключателя
+            zeroSync = false;
+        }
+
         /// <summary>Режим отображения года</summary>
         [Description("Режим отображения года")]
         public virtual bool Year
@@ -489,6 +539,21 @@ namespace ControlLibrary
                 Alpha_mode = value;
                 label_alpha.Enabled = Alpha_mode;
                 numericUpDown_Alpha.Enabled = Alpha_mode;
+            }
+        }
+
+        /// <summary>Доступность настроек текста по окружности (ZeppOS 3 и выше)</summary>
+        [Description("Доступность настроек текста по окружности (ZeppOS 3 и выше)")]
+        public virtual bool TextCircle
+        {
+            get
+            {
+                return TextCircle_mode;
+            }
+            set
+            {
+                TextCircle_mode = value;
+                panel1.Enabled = TextCircle_mode;
             }
         }
 
@@ -684,6 +749,12 @@ namespace ControlLibrary
 
         private void checkBox_CheckedChanged(object sender, EventArgs e)
         {
+            if (sender == checkBox_addZero && ZeroBottom_mode && !zeroSync)
+            {
+                zeroSync = true;
+                checkBox_addZero_bottom.Checked = checkBox_addZero.Checked;
+                zeroSync = false;
+            }
             if (ValueChanged != null && !setValue)
             {
                 EventArgs eventArgs = new EventArgs();
@@ -695,7 +766,7 @@ namespace ControlLibrary
         #region contextMenu
         private void contextMenuStrip_X_Opening(object sender, CancelEventArgs e)
         {
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_X.Items[0].Enabled = false;
             }
@@ -716,7 +787,7 @@ namespace ControlLibrary
 
         private void contextMenuStrip_Y_Opening(object sender, CancelEventArgs e)
         {
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_Y.Items[0].Enabled = false;
             }
@@ -748,7 +819,7 @@ namespace ControlLibrary
                     // Get the control that is displaying this context menu
                     Control sourceControl = owner.SourceControl;
                     NumericUpDown numericUpDown = sourceControl as NumericUpDown;
-                    numericUpDown.Value = MouseСoordinates.X;
+                    numericUpDown.Value = MouseCoordinates.X;
                 }
             }
         }
@@ -766,7 +837,7 @@ namespace ControlLibrary
                     // Get the control that is displaying this context menu
                     Control sourceControl = owner.SourceControl;
                     NumericUpDown numericUpDown = sourceControl as NumericUpDown;
-                    numericUpDown.Value = MouseСoordinates.Y;
+                    numericUpDown.Value = MouseCoordinates.Y;
                 }
             }
         }
@@ -822,23 +893,23 @@ namespace ControlLibrary
         #region numericUpDown
         private void numericUpDown_picturesX_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.X < 0) return;
+            if (MouseCoordinates.X < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.X;
+                numericUpDown.Value = MouseCoordinates.X;
             }
         }
 
         private void numericUpDown_picturesY_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.Y < 0) return;
+            if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.Y;
+                numericUpDown.Value = MouseCoordinates.Y;
             }
         }
 
@@ -865,14 +936,14 @@ namespace ControlLibrary
 
         private void numericUpDown_Width_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.X < 0) return;
+            if (MouseCoordinates.X < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                if ((MouseСoordinates.X - numericUpDown_X.Value) > 0)
+                if ((MouseCoordinates.X - numericUpDown_X.Value) > 0)
                 {
-                    numericUpDown.Value = MouseСoordinates.X - numericUpDown_X.Value;
+                    numericUpDown.Value = MouseCoordinates.X - numericUpDown_X.Value;
                 }
                 else numericUpDown.Value = 1;
             }
@@ -880,14 +951,14 @@ namespace ControlLibrary
 
         private void numericUpDown_Height_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.Y < 0) return;
+            if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                if ((MouseСoordinates.Y - numericUpDown_Y.Value) > 0)
+                if ((MouseCoordinates.Y - numericUpDown_Y.Value) > 0)
                 {
-                    numericUpDown.Value = MouseСoordinates.Y - numericUpDown_Y.Value;
+                    numericUpDown.Value = MouseCoordinates.Y - numericUpDown_Y.Value;
                 }
                 else numericUpDown.Value = 1;
             }
@@ -962,6 +1033,18 @@ namespace ControlLibrary
             else return textBox_DOW.Text;
         }
 
+        /// <summary>Разделитель, когда одновременно задаются названия месяцев (поле разделителя отдельно от списка названий)</summary>
+        public void SetSeparatorText(string text)
+        {
+            textBox_unit_string.Text = text ?? "";
+        }
+
+        /// <summary>Разделитель, когда одновременно задаются названия месяцев</summary>
+        public string GetSeparatorText()
+        {
+            return textBox_unit_string.Text;
+        }
+
         public void SetMode(int mode)
         {
             if (mode == 1) radioButton_counterclockwise.Checked = true;
@@ -1000,6 +1083,7 @@ namespace ControlLibrary
             comboBox_alignmentVertical.Enabled = true;
             checkBox_CentreVertically.Checked = false;
 
+            ZeroBottomMode = false;
             checkBox_unit.CheckState = CheckState.Unchecked;
             checkBox_addZero.Checked = false;
             checkBox_inEnd.Checked = false;
@@ -1194,7 +1278,7 @@ namespace ControlLibrary
             if(numericUpDown_Size.Value > 150) 
             {
                 string text = toolTip.GetToolTip(numericUpDown_Size);
-                Point p = new Point(MouseСoordinates.X, MouseСoordinates.Y); 
+                Point p = new Point(MouseCoordinates.X, MouseCoordinates.Y); 
                 toolTip.Show(text, numericUpDown_Size, p, 1500);
             }
             if (ValueChanged != null && !setValue)

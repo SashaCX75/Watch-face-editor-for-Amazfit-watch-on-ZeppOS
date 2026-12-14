@@ -18,13 +18,13 @@ namespace ControlLibrary
         {
             InitializeComponent();
             setValue = true;
-            comboBox_disconneсt_vibrate_type.SelectedIndex = 0;
-            comboBox_conneсt_vibrate_type.SelectedIndex = 0;
+            comboBox_disconnect_vibrate_type.SelectedIndex = 0;
+            comboBox_connect_vibrate_type.SelectedIndex = 0;
             setValue = false;
         }
 
         /// <summary>Устанавливает номер типа вибрации при обрыве связи 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public void SetVibratetDisconneсnt(int type)
+        public void SetVibrateDisconnecnt(int type)
         {
             int result;
             switch (type)
@@ -48,14 +48,14 @@ namespace ControlLibrary
                     break;
 
             }
-            comboBox_disconneсt_vibrate_type.SelectedIndex = result;
+            comboBox_disconnect_vibrate_type.SelectedIndex = result;
         }
 
         /// <summary>Возвращает номер типа вибрации при обрыве связи 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public int GetVibratetDisconneсnt()
+        public int GetVibrateDisconnecnt()
         {
             int result;
-            switch (comboBox_disconneсt_vibrate_type.SelectedIndex)
+            switch (comboBox_disconnect_vibrate_type.SelectedIndex)
             {
                 case 0:
                     result = 25;
@@ -79,13 +79,13 @@ namespace ControlLibrary
             return result;
         }
         /// <summary>Возвращает SelectedIndex выпадающего списка</summary>
-        public int GetSelectedIndexVibratetDisconneсnt()
+        public int GetSelectedIndexVibrateDisconnecnt()
         {
-            return comboBox_disconneсt_vibrate_type.SelectedIndex;
+            return comboBox_disconnect_vibrate_type.SelectedIndex;
         }
 
         /// <summary>Устанавливает номер типа вибрации при востановлении связи 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public void SetVibratetConneсnt(int type)
+        public void SetVibrateConnect(int type)
         {
             int result;
             switch (type)
@@ -109,14 +109,14 @@ namespace ControlLibrary
                     break;
 
             }
-            comboBox_conneсt_vibrate_type.SelectedIndex = result;
+            comboBox_connect_vibrate_type.SelectedIndex = result;
         }
 
         /// <summary>Возвращает номер типа вибрации при востановлении связи 25=короткая; 0=средняя; 9=длинная; 27=длинная непрерывная</summary>
-        public int GetVibratetConneсnt()
+        public int GetVibrateConnect()
         {
             int result;
-            switch (comboBox_conneсt_vibrate_type.SelectedIndex)
+            switch (comboBox_connect_vibrate_type.SelectedIndex)
             {
                 case 0:
                     result = 25;
@@ -140,9 +140,9 @@ namespace ControlLibrary
             return result;
         }
         /// <summary>Возвращает SelectedIndex выпадающего списка</summary>
-        public int GetSelectedIndexVibratetConneсnt()
+        public int GetSelectedIndexVibrateConnect()
         {
-            return comboBox_conneсt_vibrate_type.SelectedIndex;
+            return comboBox_connect_vibrate_type.SelectedIndex;
         }
 
         [Browsable(true)]
@@ -221,26 +221,26 @@ namespace ControlLibrary
             }
         }
 
-        private void checkBox_disconneсt_vibrate_CheckStateChanged(object sender, EventArgs e)
+        private void checkBox_disconnect_vibrate_CheckStateChanged(object sender, EventArgs e)
         {
-            label_disconneсt_vibrate.Enabled = checkBox_disconneсt_vibrate.Checked;
-            comboBox_disconneсt_vibrate_type.Enabled = checkBox_disconneсt_vibrate.Checked;
+            label_disconnect_vibrate.Enabled = checkBox_disconnect_vibrate.Checked;
+            comboBox_disconnect_vibrate_type.Enabled = checkBox_disconnect_vibrate.Checked;
         }
 
-        private void checkBox_conneсt_vibrate_CheckStateChanged(object sender, EventArgs e)
+        private void checkBox_connect_vibrate_CheckStateChanged(object sender, EventArgs e)
         {
-            label_conneсt_vibrate.Enabled = checkBox_conneсt_vibrate.Checked;
-            comboBox_conneсt_vibrate_type.Enabled = checkBox_conneсt_vibrate.Checked;
+            label_connect_vibrate.Enabled = checkBox_connect_vibrate.Checked;
+            comboBox_connect_vibrate_type.Enabled = checkBox_connect_vibrate.Checked;
         }
 
-        private void checkBox_disconneсt_toast_CheckStateChanged(object sender, EventArgs e)
+        private void checkBox_disconnect_toast_CheckStateChanged(object sender, EventArgs e)
         {
-            textBox_disconneсt_toast_text.Enabled = checkBox_disconneсt_toast.Checked;
+            textBox_disconnect_toast_text.Enabled = checkBox_disconnect_toast.Checked;
         }
 
-        private void checkBox_conneсt_toast_CheckStateChanged(object sender, EventArgs e)
+        private void checkBox_connect_toast_CheckStateChanged(object sender, EventArgs e)
         {
-            textBox_conneсt_toast_text.Enabled = checkBox_conneсt_toast.Checked;
+            textBox_connect_toast_text.Enabled = checkBox_connect_toast.Checked;
         }
 
         #region Settings Set/Clear
@@ -250,15 +250,15 @@ namespace ControlLibrary
         {
             setValue = true;
 
-            textBox_disconneсt_toast_text.Text = "";
-            checkBox_disconneсt_toast.Checked = false;
-            comboBox_disconneсt_vibrate_type.SelectedIndex = 2;
-            checkBox_disconneсt_vibrate.Checked = false;
+            textBox_disconnect_toast_text.Text = "";
+            checkBox_disconnect_toast.Checked = false;
+            comboBox_disconnect_vibrate_type.SelectedIndex = 2;
+            checkBox_disconnect_vibrate.Checked = false;
 
-            textBox_conneсt_toast_text.Text = "";
-            checkBox_conneсt_toast.Checked = false;
-            comboBox_conneсt_vibrate_type.SelectedIndex = 2;
-            checkBox_conneсt_vibrate.Checked = false;
+            textBox_connect_toast_text.Text = "";
+            checkBox_connect_toast.Checked = false;
+            comboBox_connect_vibrate_type.SelectedIndex = 2;
+            checkBox_connect_vibrate.Checked = false;
 
             setValue = false;
         }

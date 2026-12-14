@@ -27,6 +27,8 @@ namespace ControlLibrary
             InitializeComponent();
             setValue = false;
             comboBox_scaleLinear_lineCap.SelectedIndex = 1;
+            checkBox_mirror.CheckedChanged += (s, e) => UpdateBgSizeHint();
+            radioButton_horizontal.CheckedChanged += (s, e) => UpdateBgSizeHint();
         }
 
         private void groupBox_Paint(object sender, PaintEventArgs e)
@@ -194,6 +196,95 @@ namespace ControlLibrary
             }
         }
 
+        #region Background
+        /// <summary>Выбрана ли картинка фона (шкала рисуется картинкой через IMG_LINE_PROGRESS)</summary>
+        public bool BackgroundSelected
+        {
+            get { return comboBox_background.SelectedIndex >= 0; }
+        }
+
+        /// <summary>С фоном зеркальное отображение и инверсия недоступны, цвет и окончание линии не используются,
+        /// а рядом с выбором фона появляется радиус закругления углов</summary>
+        private void UpdateBackgroundState()
+        {
+            bool noBackground = !BackgroundSelected;
+            // проверка на часах: зеркало и инверсия с фоном пока доступны
+            //checkBox_mirror.Enabled = noBackground;
+            //checkBox_inversion.Enabled = noBackground;
+            label07.Enabled = noBackground;
+            comboBox_scaleLinear_color.Enabled = noBackground;
+            label2.Enabled = noBackground;
+            comboBox_scaleLinear_lineCap.Enabled = noBackground;
+
+            label_cornerRadius.Visible = !noBackground;
+            numericUpDown_cornerRadius.Visible = !noBackground;
+            UpdateBgSizeHint();
+        }
+
+        /// <summary>Подсказка о размере картинки фона: видна только с фоном. При зеркальном отображении картинка
+        /// должна быть вдвое длиннее шкалы (ширина для горизонтальной, высота для вертикальной)</summary>
+        private void UpdateBgSizeHint()
+        {
+            bool show = BackgroundSelected;
+            if (show)
+            {
+                string text = Properties.Strings.LinearScale_BgSize_Hint;
+                if (checkBox_mirror.Checked)
+                    text = radioButton_vertical.Checked ? Properties.Strings.LinearScale_BgSize_Hint_Mirror_V :
+                        Properties.Strings.LinearScale_BgSize_Hint_Mirror_H;
+                if (label_bgSize.Text != text) label_bgSize.Text = text;
+            }
+            if (label_bgSize.Visible != show) label_bgSize.Visible = show;
+        }
+
+        public void SetBackground(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                comboBox_background.SelectedIndex = -1;
+                comboBox_background.Text = "";
+            }
+            else
+            {
+                comboBox_background.Text = value;
+                if (comboBox_background.SelectedIndex < 0) comboBox_background.Text = "";
+            }
+            UpdateBackgroundState();
+        }
+
+        /// <summary>Возвращает название выбранной картинки фона</summary>
+        public string GetBackground()
+        {
+            if (comboBox_background.SelectedIndex < 0) return "";
+            return comboBox_background.Text;
+        }
+
+        private void comboBox_background_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateBackgroundState();
+            if (ValueChanged != null && !setValue)
+            {
+                EventArgs eventArgs = new EventArgs();
+                ValueChanged(this, eventArgs);
+            }
+        }
+
+        private void comboBox_background_KeyDown(object sender, KeyEventArgs e)
+        {
+            if ((e.KeyCode == Keys.Delete) || (e.KeyCode == Keys.Back))
+            {
+                comboBox_background.Text = "";
+                comboBox_background.SelectedIndex = -1;
+                UpdateBackgroundState();
+                if (ValueChanged != null && !setValue)
+                {
+                    EventArgs eventArgs = new EventArgs();
+                    ValueChanged(this, eventArgs);
+                }
+            }
+        }
+        #endregion
+
         [Browsable(true)]
         [Description("Происходит при изменении выбора элемента")]
         public event ValueChangedHandler ValueChanged;
@@ -311,7 +402,7 @@ namespace ControlLibrary
         #region contextMenu
         private void contextMenuStrip_X_Opening(object sender, CancelEventArgs e)
         {
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_X.Items[0].Enabled = false;
             }
@@ -332,7 +423,7 @@ namespace ControlLibrary
 
         private void contextMenuStrip_Y_Opening(object sender, CancelEventArgs e)
         {
-            if ((MouseСoordinates.X < 0) || (MouseСoordinates.Y < 0))
+            if ((MouseCoordinates.X < 0) || (MouseCoordinates.Y < 0))
             {
                 contextMenuStrip_Y.Items[0].Enabled = false;
             }
@@ -364,7 +455,7 @@ namespace ControlLibrary
                     // Get the control that is displaying this context menu
                     Control sourceControl = owner.SourceControl;
                     NumericUpDown numericUpDown = sourceControl as NumericUpDown;
-                    numericUpDown.Value = MouseСoordinates.X;
+                    numericUpDown.Value = MouseCoordinates.X;
                 }
             }
         }
@@ -382,7 +473,7 @@ namespace ControlLibrary
                     // Get the control that is displaying this context menu
                     Control sourceControl = owner.SourceControl;
                     NumericUpDown numericUpDown = sourceControl as NumericUpDown;
-                    numericUpDown.Value = MouseСoordinates.Y;
+                    numericUpDown.Value = MouseCoordinates.Y;
                 }
             }
         }
@@ -438,23 +529,23 @@ namespace ControlLibrary
         #region numericUpDown
         private void numericUpDown_picturesX_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.X < 0) return;
+            if (MouseCoordinates.X < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.X;
+                numericUpDown.Value = MouseCoordinates.X;
             }
         }
 
         private void numericUpDown_picturesY_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.Y < 0) return;
+            if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.Y;
+                numericUpDown.Value = MouseCoordinates.Y;
             }
         }
 
@@ -474,8 +565,10 @@ namespace ControlLibrary
         public void ComboBoxAddItems(List<string> ListImages, List<string> _ListImagesFullName)
         {
             comboBox_scaleLinear_image_pointer.Items.Clear();
+            comboBox_background.Items.Clear();
 
             comboBox_scaleLinear_image_pointer.Items.AddRange(ListImages.ToArray());
+            comboBox_background.Items.AddRange(ListImages.ToArray());
 
             ListImagesFullName = _ListImagesFullName;
             comboBox_scaleLinear_lineCap.SelectedIndex = 1;
@@ -484,14 +577,17 @@ namespace ControlLibrary
             if (count == 0)
             {
                 comboBox_scaleLinear_image_pointer.DropDownHeight = 1;
+                comboBox_background.DropDownHeight = 1;
             }
             else if (count < 5)
             {
                 comboBox_scaleLinear_image_pointer.DropDownHeight = 35 * count + 1;
+                comboBox_background.DropDownHeight = 35 * count + 1;
             }
             else
             {
                 comboBox_scaleLinear_image_pointer.DropDownHeight = 106;
+                comboBox_background.DropDownHeight = 106;
             }
         }
 
@@ -514,6 +610,9 @@ namespace ControlLibrary
 
             checkBox_mirror.Checked = false;
             checkBox_inversion.Checked = false;
+
+            numericUpDown_cornerRadius.Value = 0;
+            SetBackground("");
 
             Alpha = false;
 
@@ -561,22 +660,22 @@ namespace ControlLibrary
         {
             if (radioButton_horizontal.Checked)
             {
-                if (MouseСoordinates.X < 0) return;
+                if (MouseCoordinates.X < 0) return;
                 NumericUpDown numericUpDown = sender as NumericUpDown;
                 if (e.X <= numericUpDown.Controls[1].Width + 1)
                 {
                     // Click is in text area
-                    numericUpDown.Value = MouseСoordinates.X - numericUpDown_scaleLinearX.Value;
+                    numericUpDown.Value = MouseCoordinates.X - numericUpDown_scaleLinearX.Value;
                 } 
             }
             else
             {
-                if (MouseСoordinates.Y < 0) return;
+                if (MouseCoordinates.Y < 0) return;
                 NumericUpDown numericUpDown = sender as NumericUpDown;
                 if (e.X <= numericUpDown.Controls[1].Width + 1)
                 {
                     // Click is in text area
-                    numericUpDown.Value = MouseСoordinates.Y - numericUpDown_scaleLinearY.Value;
+                    numericUpDown.Value = MouseCoordinates.Y - numericUpDown_scaleLinearY.Value;
                 }
             }
         }

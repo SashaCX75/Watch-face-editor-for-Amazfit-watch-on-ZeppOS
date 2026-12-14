@@ -217,22 +217,22 @@
   <data name="comboBox_AddSystem.Items8" xml:space="preserve">
     <value>Immagine</value>
   </data>
-  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items10" xml:space="preserve">
     <value>Immagine in alto</value>
   </data>
-  <data name="comboBox_AddSystem.Items10" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items11" xml:space="preserve">
     <value>Tasti</value>
   </data>
-  <data name="comboBox_AddSystem.Items12" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items13" xml:space="preserve">
     <value>Bussola</value>
   </data>
-  <data name="comboBox_AddSystem.Items13" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items14" xml:space="preserve">
     <value>Sveglia</value>
   </data>
-  <data name="comboBox_AddSystem.Items14" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items15" xml:space="preserve">
     <value>Temperatura corporea</value>
   </data>
-  <data name="comboBox_AddSystem.Items15" xml:space="preserve">
+  <data name="comboBox_AddSystem.Items16" xml:space="preserve">
     <value>Testo</value>
   </data>
   <data name="comboBox_AddAir.Items" xml:space="preserve">
@@ -481,27 +481,6 @@
   <data name="checkBox_CreateZPK.Text" xml:space="preserve">
     <value>Create file *.zpk</value>
   </data>
-  <data name="checkBox_Use_ARGB.Size" type="System.Drawing.Size, System.Drawing">
-    <value>190, 17</value>
-  </data>
-  <data name="checkBox_Use_ARGB.Text" xml:space="preserve">
-    <value>Converti immagini in formato ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Size" type="System.Drawing.Size, System.Drawing">
-    <value>163, 17</value>
-  </data>
-  <data name="radioButton_ARGB_forced.Text" xml:space="preserve">
-    <value>Forza l'uso del formato ARGB</value>
-  </data>
-  <data name="radioButton_ARGB_color.Size" type="System.Drawing.Size, System.Drawing">
-    <value>205, 17</value>
-  </data>
-  <data name="radioButton_ARGB_color.Text" xml:space="preserve">
-    <value>Solo con il numero di colori specificato</value>
-  </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Converti immagini senza perdita di qualità</value>
-  </data>
   <data name="button_SavePNG_button.Text" xml:space="preserve">
     <value>Salva anteprima dei pulsanti</value>
   </data>
@@ -533,10 +512,10 @@
     <value>569, 362</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Size" type="System.Drawing.Size, System.Drawing">
-    <value>417, 17</value>
+    <value>343, 17</value>
   </data>
   <data name="checkBox_AllWidgetsInGif.Text" xml:space="preserve">
-    <value>Visualizza tutti gli elementi delle zone modificabili durante il salvataggio di un file GIF</value>
+    <value>Mostra tutti gli elementi delle zone modificabili nel salvataggio GIF</value>
   </data>
   <data name="button_WatchSkin_PathGet.Text" xml:space="preserve">
     <value>Sfogliare</value>
@@ -607,98 +586,8 @@
   <data name="label356.Text" xml:space="preserve">
     <value>Lingua:</value>
   </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_DoNotning.Text" xml:space="preserve">
-    <value>Non toccare</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>118, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_GoToFile.Text" xml:space="preserve">
-    <value>Apri il file .zip creato</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 17</value>
-  </data>
-  <data name="radioButton_Settings_Pack_Dialog.Text" xml:space="preserve">
-    <value>Fammi scegliere</value>
-  </data>
-  <data name="groupBox7.Text" xml:space="preserve">
-    <value>Azione dopo la compattazione della watch face</value>
-  </data>
   <data name="button_PreviewStates_PathGet.Text" xml:space="preserve">
     <value>Sfogliare</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Size" type="System.Drawing.Size, System.Drawing">
-    <value>192, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download_Your_File.Text" xml:space="preserve">
-    <value>Carica il Preview.States selezionato</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_DoNotning.Text" xml:space="preserve">
-    <value>Non toccare</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>329, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Download.Text" xml:space="preserve">
-    <value>Carica il Preview.States dalla directory di progetto (se disponibile)</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 17</value>
-  </data>
-  <data name="radioButton_Settings_Open_Dialog.Text" xml:space="preserve">
-    <value>Fammi scegliere</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Azione dopo l'apertura di un progetto</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_DoNothing.Text" xml:space="preserve">
-    <value>Non toccare</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Size" type="System.Drawing.Size, System.Drawing">
-    <value>165, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Download.Text" xml:space="preserve">
-    <value>Carica il progetto scompattato</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 17</value>
-  </data>
-  <data name="radioButton_Settings_AfterUnpack_Dialog.Text" xml:space="preserve">
-    <value>Fammi scegliere</value>
-  </data>
-  <data name="groupBox5.Text" xml:space="preserve">
-    <value>Azione dopo la scompattazione del watch face</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>68, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Replace.Text" xml:space="preserve">
-    <value>Sostituire</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>95, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Save.Text" xml:space="preserve">
-    <value>Salva entrambi</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 17</value>
-  </data>
-  <data name="radioButton_Settings_Unpack_Dialog.Text" xml:space="preserve">
-    <value>Fammi scegliere</value>
-  </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Azione se il nome della watch face scompattata è già esistente</value>
   </data>
   <data name="label483.Size" type="System.Drawing.Size, System.Drawing">
     <value>253, 39</value>
@@ -2168,5 +2057,275 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="checkBox_SendSystemInfo.Text" xml:space="preserve">
     <value>Trasmettere informazioni sul sistema</value>
+  </data>
+  <data name="label_Settings_Unpack.Text" xml:space="preserve">
+    <value>Azione se il nome della watch face scompattata è già esistente</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items" xml:space="preserve">
+    <value>Fammi scegliere</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items1" xml:space="preserve">
+    <value>Salva entrambi</value>
+  </data>
+  <data name="comboBox_Settings_Unpack.Items2" xml:space="preserve">
+    <value>Sostituire</value>
+  </data>
+  <data name="label_Settings_Pack.Text" xml:space="preserve">
+    <value>Azione dopo la compattazione della watch face</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items" xml:space="preserve">
+    <value>Fammi scegliere</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items1" xml:space="preserve">
+    <value>Apri il file .zip creato</value>
+  </data>
+  <data name="comboBox_Settings_Pack.Items2" xml:space="preserve">
+    <value>Non toccare</value>
+  </data>
+  <data name="label_Settings_AfterUnpack.Text" xml:space="preserve">
+    <value>Azione dopo la scompattazione del watch face</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items" xml:space="preserve">
+    <value>Fammi scegliere</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items1" xml:space="preserve">
+    <value>Carica il progetto scompattato</value>
+  </data>
+  <data name="comboBox_Settings_AfterUnpack.Items2" xml:space="preserve">
+    <value>Non toccare</value>
+  </data>
+  <data name="label_Settings_Open.Text" xml:space="preserve">
+    <value>Azione dopo l'apertura di un progetto</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items" xml:space="preserve">
+    <value>Fammi scegliere</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items1" xml:space="preserve">
+    <value>Carica il Preview.States dalla directory di progetto (se disponibile)</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items2" xml:space="preserve">
+    <value>Non toccare</value>
+  </data>
+  <data name="comboBox_Settings_Open.Items3" xml:space="preserve">
+    <value>Carica il Preview.States selezionato</value>
+  </data>
+  <data name="checkBox_ZeppOsPlayerCapture.Text" xml:space="preserve">
+    <value>Abilita cattura schermo</value>
+  </data>
+  <data name="groupBox_simulator.Text" xml:space="preserve">
+    <value>Test nel simulatore (beta)</value>
+  </data>
+  <data name="label18.Text" xml:space="preserve">
+    <value>Fotogrammi da salvare</value>
+  </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>Coordinate della finestra</value>
+  </data>
+  <data name="label_token.Text" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="linkLabel_FilePost_API_key.Text" xml:space="preserve">
+    <value>Ottieni API key</value>
+  </data>
+  <data name="checkBox_GitHub_AskConfirmation.Text" xml:space="preserve">
+    <value>Chiedi conferma se i nomi dei file coincidono</value>
+  </data>
+  <data name="label_owner.Text" xml:space="preserve">
+    <value>Nome del proprietario</value>
+  </data>
+  <data name="button_SimulatorConnect.Text" xml:space="preserve">
+    <value>Connetti</value>
+  </data>
+  <data name="btnUploadToGitHub.Text" xml:space="preserve">
+    <value>Carica</value>
+  </data>
+  <data name="label19.Text" xml:space="preserve">
+    <value>ZeppPlayer – Un simulatore semplice e veloce. La maggior parte dei nuovi widget non funziona. È necessario estrarre l'archivio di ZeppPlayer e indicare il percorso del file ZeppPlayer.exe. Se il quadrante non compare nell'elenco a discesa, aggiorna la pagina.</value>
+  </data>
+  <data name="radioButtonDxgi.Text" xml:space="preserve">
+    <value>DXGI (più veloce)</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>Questa funzione è pensata per utenti esperti. Per usarla devono essere installate e configurate le seguenti utilità:</value>
+  </data>
+  <data name="radioButton_3days.Text" xml:space="preserve">
+    <value>3 giorni</value>
+  </data>
+  <data name="radioButton_1day_fp.Text" xml:space="preserve">
+    <value>1 giorno</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>Area di cattura</value>
+  </data>
+  <data name="groupBox_ZeppPlayer.Text" xml:space="preserve">
+    <value>Test in ZeppPlayer</value>
+  </data>
+  <data name="label_filePath.Text" xml:space="preserve">
+    <value>Percorso del file nel repository</value>
+  </data>
+  <data name="radioButton_1hour.Text" xml:space="preserve">
+    <value>1 ora</value>
+  </data>
+  <data name="button_CapturePauseGif.Text" xml:space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="linkLabel_ZeppOsPlayer.Text" xml:space="preserve">
+    <value>Scarica ZeppOS-Player</value>
+  </data>
+  <data name="button_ZeppPlayer_UpdateScreenPos.Text" xml:space="preserve">
+    <value>Aggiorna coordinate</value>
+  </data>
+  <data name="checkBox_ZeppPlayerCapture.Text" xml:space="preserve">
+    <value>Abilita cattura schermo</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>ATTENZIONE: è necessario registrarsi sul sito e ottenere una API key. Il tempo di conservazione dei file sul sito non è limitato. Puoi gestire i file caricati nella tua area personale sul sito.</value>
+  </data>
+  <data name="checkBox_SimulatorCapture.Text" xml:space="preserve">
+    <value>Abilita cattura schermo</value>
+  </data>
+  <data name="groupBox_ZeppOsPlayer.Text" xml:space="preserve">
+    <value>Test in ZeppOS-Player</value>
+  </data>
+  <data name="tabPage_Test.Text" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="button_ZeppOsPlayer_UpdateScreenPos.Text" xml:space="preserve">
+    <value>Aggiorna coordinate</value>
+  </data>
+  <data name="button_ZeppPlayerSend.Text" xml:space="preserve">
+    <value>Invia</value>
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>Spostamento area</value>
+  </data>
+  <data name="button_SimulatorSend.Text" xml:space="preserve">
+    <value>Invia</value>
+  </data>
+  <data name="checkBox_AddPreviewQR.Text" xml:space="preserve">
+    <value>Aggiungi anteprima</value>
+  </data>
+  <data name="linkLabel_ZeppPlayer.Text" xml:space="preserve">
+    <value>Scarica ZeppPlayer</value>
+  </data>
+  <data name="btnUploadToFilePost.Text" xml:space="preserve">
+    <value>Carica</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>ATTENZIONE: per creare il codice QR viene usato un sito di terze parti. Se il sito non è raggiungibile o non funziona, la funzione non sarà disponibile. Il codice QR è temporaneo e funzionerà solo per il periodo di tempo selezionato.</value>
+  </data>
+  <data name="comboBox_AddSystem.Items9" xml:space="preserve">
+    <value>Immagini</value>
+  </data>
+  <data name="btnUploadToLitterbox.Text" xml:space="preserve">
+    <value>Carica</value>
+  </data>
+  <data name="button_SimulatorDisconnect.Text" xml:space="preserve">
+    <value>Disconnetti</value>
+  </data>
+  <data name="button_CaptureStart.Text" xml:space="preserve">
+    <value>Avvia la cattura</value>
+  </data>
+  <data name="radioButton_12hours_fp.Text" xml:space="preserve">
+    <value>12 ore</value>
+  </data>
+  <data name="radioButton_unlimited_fp.Text" xml:space="preserve">
+    <value>Illimitato</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>Seleziona il modello dell'emulatore corrispondente al quadrante. L'emulatore non è un orologio reale: non tutti gli elementi funzionano correttamente.</value>
+  </data>
+  <data name="checkBox_DrawCursor.Text" xml:space="preserve">
+    <value>Mostra il cursore</value>
+  </data>
+  <data name="label_FilePost_info_uploads_month.Text" xml:space="preserve">
+    <value>Caricamenti nel mese: -</value>
+  </data>
+  <data name="radioButtonBitBlt.Text" xml:space="preserve">
+    <value>BitBlt (più stabile)</value>
+  </data>
+  <data name="groupBox_UploadToLitterbox.Text" xml:space="preserve">
+    <value>Carica sul sito</value>
+  </data>
+  <data name="button_UpdateScreenPos.Text" xml:space="preserve">
+    <value>Aggiorna coordinate</value>
+  </data>
+  <data name="radioButton_1day.Text" xml:space="preserve">
+    <value>1 giorno</value>
+  </data>
+  <data name="label22.Text" xml:space="preserve">
+    <value>ZeppOS-Player – Un simulatore semplice e veloce basato su ZeppPlayer. È necessario estrarre l'archivio di ZeppOS-Player e indicare il percorso del file ZeppOS-Player.exe.</value>
+  </data>
+  <data name="button_ZeppOsPlayerSend.Text" xml:space="preserve">
+    <value>Invia</value>
+  </data>
+  <data name="label12.Text" xml:space="preserve">
+    <value>Altezza:</value>
+  </data>
+  <data name="radioButton_3days_fp.Text" xml:space="preserve">
+    <value>3 giorni</value>
+  </data>
+  <data name="button_CaptureResumeGif.Text" xml:space="preserve">
+    <value>Riprendi</value>
+  </data>
+  <data name="button_CaptureSaveGif.Text" xml:space="preserve">
+    <value>Salva l'animazione in GIF</value>
+  </data>
+  <data name="button_saveQR.Text" xml:space="preserve">
+    <value>Salva il codice QR</value>
+  </data>
+  <data name="label_GitHub_Instructions.Text" xml:space="preserve">
+    <value>Istruzioni passo passo per configurare GitHub:
+1. Vai su GitHub e accedi al tuo account.
+2. In alto a destra fai clic sulla tua immagine del profilo e seleziona Settings (Impostazioni).
+3. Nel pannello a sinistra scorri fino in fondo e fai clic su Developer settings (Impostazioni sviluppatore).
+4. Vai alla sezione Personal access tokens → Fine-grained tokens. Fai clic su Generate new token.
+5. Inserisci il nome (Token name) e la scadenza (Expiration). Nel blocco Repository access seleziona Only select repositories e nell'elenco che compare scegli il repository in cui il programma caricherà i file. Nel blocco Permissions apri l'elenco a discesa Repository permissions. Trova la voce Contents (Contenuti) e cambia il livello di accesso in Read and write (Lettura e scrittura). In questo modo viene concesso automaticamente il permesso di aggiungere file. Fai clic su Generate token in fondo alla pagina.
+6. Apri il tuo repository sul sito di GitHub, nella barra delle schede in alto fai clic su Settings (Impostazioni, icona dell'ingranaggio) e seleziona Pages. Nella sezione Build and deployment assicurati che nell'elenco a discesa Source sia selezionato Deploy from a branch (Distribuisci da un ramo). Poco sotto, nel campo Branch, seleziona il ramo principale (di solito main o master) e fai clic sul pulsante Save (Salva).
+
+⚠️IMPORTANTE. Il token viene salvato nel file delle impostazioni dell'editor in forma crittografata e sarà accessibile solo all'utente corrente.
+⚠️ATTENZIONE. I file caricati su GitHub non sempre sono accessibili subito. A volte bisogna attendere qualche minuto.</value>
+  </data>
+  <data name="button_CaptureStop.Text" xml:space="preserve">
+    <value>Ferma la cattura</value>
+  </data>
+  <data name="label_GitHub_help.Text" xml:space="preserve">
+    <value>Istruzioni</value>
+  </data>
+  <data name="radioButton_12hours.Text" xml:space="preserve">
+    <value>12 ore</value>
+  </data>
+  <data name="label13.Text" xml:space="preserve">
+    <value>Larghezza:</value>
+  </data>
+  <data name="label_repoName.Text" xml:space="preserve">
+    <value>Nome del repository (pubblico)</value>
+  </data>
+  <data name="button_CaptureBreakGif.Text" xml:space="preserve">
+    <value>Interrompi e salva la GIF</value>
+  </data>
+  <data name="radioButton_1hour_fp.Text" xml:space="preserve">
+    <value>1 ora</value>
+  </data>
+  <data name="label_Palette_Dither.Text" xml:space="preserve">
+    <value>Formato delle immagini alla creazione del quadrante</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items" xml:space="preserve">
+    <value>Tavolozza, dithering di Riemersma</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items1" xml:space="preserve">
+    <value>Tavolozza senza dithering (poco adatta ai gradienti)</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items2" xml:space="preserve">
+    <value>Tavolozza, dithering di Floyd-Steinberg</value>
+  </data>
+  <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
+    <value>ARGB (senza perdita di qualità, file più grandi)</value>
+  </data>
+  <data name="label_CaptureWidth.Location" type="System.Drawing.Point, System.Drawing">
+    <value>205, 24</value>
+  </data>
+  <data name="numericUpDown_CaptureHeight.Location" type="System.Drawing.Point, System.Drawing">
+    <value>205, 43</value>
   </data>
 </root>

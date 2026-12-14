@@ -126,9 +126,6 @@
   <data name="Dialog_Title_Font_Add" xml:space="preserve">
     <value>Selectionner le fichier de police</value>
   </data>
-  <data name="Dialog_Title_Image" xml:space="preserve">
-    <value>Sélectionnez les fichiers d'image</value>
-  </data>
   <data name="Dialog_Title_New_Project" xml:space="preserve">
     <value>Créer un nouveau projet</value>
   </data>
@@ -312,6 +309,9 @@
   <data name="Message_BG_Not_Image" xml:space="preserve">
     <value>Vous devez définir l'image comme arrière-plan principal.</value>
   </data>
+  <data name="Message_CircleScaleBackground_Small" xml:space="preserve">
+    <value>Le diamètre de l'échelle ({0} px) est supérieur à la taille de l'arrière-plan ({1}x{2} px). Une partie de l'échelle ne sera pas remplie par l'image.</value>
+  </data>
   <data name="Message_ConfigurationError_Caption" xml:space="preserve">
     <value>Erreur de configuration</value>
   </data>
@@ -390,9 +390,6 @@
   <data name="Message_HR_Image_Count_Error" xml:space="preserve">
     <value>Le nombre d'images pour afficher la fréquence cardiaque doit être de 6.</value>
   </data>
-  <data name="Message_Image32bit" xml:space="preserve">
-    <value>L'image ne doit pas être monochrome et doit être au format 32 bits</value>
-  </data>
   <data name="Message_ImageCount_Error" xml:space="preserve">
     <value>Les images sélectionnées sont en dehors de la plage d'images disponibles.</value>
   </data>
@@ -420,6 +417,18 @@
   <data name="Message_LaunchSimulator_Text" xml:space="preserve">
     <value>Lancez le simulateur.</value>
   </data>
+  <data name="Message_LinearScaleBackground_Height" xml:space="preserve">
+    <value>La longueur de l'échelle ({0} px) est supérieure à la hauteur de l'image de fond ({1} px). Une partie de l'échelle ne sera pas recouverte par l'image.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
+    <value>En cas d'image miroir, l'image de fond doit couvrir les deux moitiés de l'échelle, il faut donc tenir compte du double de la longueur de l'échelle.</value>
+  </data>
+  <data name="Message_LinearScaleBackground_Width" xml:space="preserve">
+    <value>La longueur de l'échelle ({0} px) est supérieure à la largeur de l'image de fond ({1} px). Une partie de l'échelle ne sera pas remplie par l'image.</value>
+  </data>
+  <data name="Message_LinearScaleCornerRadius_Big" xml:space="preserve">
+    <value>Le rayon des coins de l'échelle ({0} px) est supérieur à la moitié de son épaisseur ({1} px). Lors de la création du cadran, ce rayon sera réduit à {2} px.</value>
+  </data>
   <data name="Message_LoadPreviewStates_Caption" xml:space="preserve">
     <value>Chargement des paramètres d'aperçu</value>
   </data>
@@ -434,6 +443,16 @@
   </data>
   <data name="Message_ModelConfig_ReadError" xml:space="preserve">
     <value>Erreur lors de la lecture de la configuration du modèle</value>
+  </data>
+  <data name="Message_NetworkError_Caption" xml:space="preserve">
+    <value>Aucune connexion au serveur</value>
+  </data>
+  <data name="Message_NetworkError_Reason" xml:space="preserve">
+    <value>Raison : {0}</value>
+  </data>
+  <data name="Message_NetworkError_Text" xml:space="preserve">
+    <value>Impossible de contacter le serveur {0}.
+Vérifiez votre connexion Internet et réessayez.</value>
   </data>
   <data name="Message_Old_OS" xml:space="preserve">
     <value>Ce widget n'est pas pris en charge par le modèle de montre sélectionné.</value>
@@ -458,9 +477,6 @@
   </data>
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
     <value>Voulez-vous enregistrer les modifications apportées au projet ?</value>
-  </data>
-  <data name="Message_Save_new_JSON" xml:space="preserve">
-    <value>Le projet en cours n'a pas encore été enregistré. Voulez-vous l'enregistrer?</value>
   </data>
   <data name="Message_SendInfo_Caption" xml:space="preserve">
     <value>Transfert d'informations techniques</value>
@@ -570,9 +586,6 @@
   <data name="Message_Wrong_ColorScheme" xml:space="preserve">
     <value>Une palette de couleurs inconnue est spécifiée pour le modèle :</value>
   </data>
-  <data name="Message_Wrong_Original_Image" xml:space="preserve">
-    <value>Format d'image d'origine non valide</value>
-  </data>
   <data name="Message_Wrong_Preview_Exists" xml:space="preserve">
     <value>Échec de la création de l'image d'aperçu. Peut-être qu'une telle image existe déjà.</value>
   </data>
@@ -596,6 +609,24 @@
   </data>
   <data name="Month_StrArray" xml:space="preserve">
     <value>Jan, Fév, Mar, Avr, Mai, Jun, Jul, Aug, Sep, Oct, Nov, Déc</value>
+  </data>
+  <data name="NetworkError_ConnectFailure" xml:space="preserve">
+    <value>Le serveur est indisponible ou la connexion à celui-ci est bloquée.</value>
+  </data>
+  <data name="NetworkError_ConnectionLost" xml:space="preserve">
+    <value>La connexion au serveur a été interrompue.</value>
+  </data>
+  <data name="NetworkError_NameResolution" xml:space="preserve">
+    <value>Impossible de trouver le serveur par son nom (pas d'accès Internet ou DNS non fonctionnel).</value>
+  </data>
+  <data name="NetworkError_NoNetwork" xml:space="preserve">
+    <value>L'ordinateur n'est pas connecté au réseau.</value>
+  </data>
+  <data name="NetworkError_SecureChannel" xml:space="preserve">
+    <value>Échec de l'établissement d'une connexion sécurisée (HTTPS).</value>
+  </data>
+  <data name="NetworkError_Timeout" xml:space="preserve">
+    <value>Le serveur n'a pas répondu dans le délai imparti.</value>
   </data>
   <data name="Tip_Background" xml:space="preserve">
     <value>Fond</value>

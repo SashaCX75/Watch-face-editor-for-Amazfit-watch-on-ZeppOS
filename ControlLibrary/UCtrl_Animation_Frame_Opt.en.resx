@@ -290,7 +290,7 @@
   <data name="label4.Text" xml:space="preserve">
     <value>Animation filenames must be in the format Prefix_X.
 Prefix - any word.
-Х – animation frame number starting from 0. Frame numbers are written without leading zeros.</value>
+X – animation frame number starting from 0. Frame numbers are written without leading zeros.</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>Select Animation</value>

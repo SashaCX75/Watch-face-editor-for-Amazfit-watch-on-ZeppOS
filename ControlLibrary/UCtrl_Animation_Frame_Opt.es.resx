@@ -287,7 +287,7 @@
   <data name="label4.Text" xml:space="preserve">
     <value>Los nombres de los archivos de animación deben tener el formato Prefix_X.
 Prefijo - cualquier palabra.
-Х: número de cuadro de animación a partir de 0. Los números de cuadro se escriben sin ceros a la izquierda.</value>
+X: número de cuadro de animación a partir de 0. Los números de cuadro se escriben sin ceros a la izquierda.</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>seleccionar animación</value>

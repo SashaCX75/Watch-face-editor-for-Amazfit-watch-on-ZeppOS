@@ -1017,6 +1017,10 @@ namespace Watch_Face_Editor
             {
                 updateWorldTime += Environment.NewLine + TabInString(7) + "updateTimeDifferenceGMT();";
             }
+            if (items.Contains("function updatePointersGMT()"))
+            {
+                updateWorldTime += Environment.NewLine + TabInString(7) + "updatePointersGMT();";
+            }
             if (updateWorldTime.Length > 5)
             {
                 items += Environment.NewLine + TabInString(6) + "//#region updateWorldTime";
@@ -1599,6 +1603,9 @@ namespace Watch_Face_Editor
                 firstPos = items.IndexOf("let screenType = hmSetting.getScreenType();");
                 lastPos = items.LastIndexOf("let screenType = hmSetting.getScreenType();");
             }
+
+            // круговые шкалы с фоном: Circle_Scale_Image_Progress_Options начинает параметры с src
+            items = Regex.Replace(items, @"hmUI\.widget\.ARC_PROGRESS, \{(\r?\n\s*src: ')", "hmUI.widget.IMG_ARC_PROGRESS, {$1");
         }
 
         /// <param name="element">Элемент для добавления в циферблат</param>
@@ -4007,12 +4014,12 @@ namespace Watch_Face_Editor
 
 
                             time_update += Environment.NewLine + TabInString(8) + "if (" + variablesName + ") " +
-                                    variablesName + ".setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                    CircleScaleLevelJS(TimeCircle.Hour, variablesName, tempProgressName, show_level, 8);
 
                             if (TimeCircle.Hour.mirror)
                             {
                                 time_update += Environment.NewLine + TabInString(8) + "if (" + variablesName + "_mirror) " +
-                                variablesName + "_mirror.setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                CircleScaleLevelJS(TimeCircle.Hour, variablesName + "_mirror", tempProgressName, show_level, 8, true);
                             }
 
                             time_update += Environment.NewLine + TabInString(7) + "};" + Environment.NewLine;
@@ -4063,12 +4070,12 @@ namespace Watch_Face_Editor
                                 else time_update += Environment.NewLine + TabInString(8) + tempProgressName + " = 100 - " + tempProgressName + " * 100;";
 
                                     time_update += Environment.NewLine + TabInString(8) + "if (" + variablesName + ") " +
-                                        variablesName + ".setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                        CircleScaleLevelJS(TimeCircle.Minute, variablesName, tempProgressName, show_level, 8);
 
                                 if (TimeCircle.Minute.mirror)
                                 {
                                     time_update += Environment.NewLine + TabInString(8) + "if (" + variablesName + "_mirror) " +
-                                    variablesName + "_mirror.setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                    CircleScaleLevelJS(TimeCircle.Minute, variablesName + "_mirror", tempProgressName, show_level, 8, true);
                                 }
 
                                 time_update += Environment.NewLine + TabInString(7) + "};" + Environment.NewLine;
@@ -4119,12 +4126,12 @@ namespace Watch_Face_Editor
                                 else time_update += Environment.NewLine + TabInString(8) + tempProgressName + " = 100 - " + tempProgressName + " * 100;";
 
                                     time_update += Environment.NewLine + TabInString(8) + "if (" + variablesName + ") " +
-                                        variablesName + ".setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                        CircleScaleLevelJS(TimeCircle.Minute, variablesName, tempProgressName, show_level, 8);
 
                                 if (TimeCircle.Minute.mirror)
                                 {
                                     time_update += Environment.NewLine + TabInString(8) + "if (" + variablesName + "_mirror) " +
-                                    variablesName + "_mirror.setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                    CircleScaleLevelJS(TimeCircle.Minute, variablesName + "_mirror", tempProgressName, show_level, 8, true);
                                 }
 
                                 time_update += Environment.NewLine + TabInString(7) + "};" + Environment.NewLine;
@@ -4204,12 +4211,12 @@ namespace Watch_Face_Editor
                                 else time_update += Environment.NewLine + TabInString(7) + "let " + tempProgressName + " = 100 - 100 * second/60;";
 
                                 time_update += Environment.NewLine + TabInString(7) + "if (" + variablesName + ") " +
-                                    variablesName + ".setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                    CircleScaleLevelJS(TimeCircle.Second, variablesName, tempProgressName, show_level, 7);
 
                                 if (TimeCircle.Second.mirror)
                                 {
                                     time_update += Environment.NewLine + TabInString(7) + "if (" + variablesName + "_mirror) " +
-                                    variablesName + "_mirror.setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                    CircleScaleLevelJS(TimeCircle.Second, variablesName + "_mirror", tempProgressName, show_level, 7, true);
                                 }
 
                                 time_update += Environment.NewLine;
@@ -4256,12 +4263,12 @@ namespace Watch_Face_Editor
 
                                 }
                                 time_update += Environment.NewLine + TabInString(7) + "if (" + variablesName + ") " +
-                                        variablesName + ".setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                        CircleScaleLevelJS(TimeCircle.Second, variablesName, tempProgressName, show_level, 7);
 
                                 if (TimeCircle.Second.mirror)
                                 {
                                     time_update += Environment.NewLine + TabInString(7) + "if (" + variablesName + "_mirror) " +
-                                    variablesName + "_mirror.setProperty(hmUI.prop.LEVEL, " + tempProgressName + " );";
+                                    CircleScaleLevelJS(TimeCircle.Second, variablesName + "_mirror", tempProgressName, show_level, 7, true);
                                 }
 
                                 time_update += Environment.NewLine;
@@ -4318,9 +4325,25 @@ namespace Watch_Face_Editor
                         hmUI_widget_IMG img_icon = WorldClock.Icon;
                         iconOptions = IMG_Options(img_icon, show_level);
                     }
+                    int hourPointerGMTPosition = 99;
+                    int minutePointerGMTPosition = 99;
+                    if (WorldClock.HourPointer != null && WorldClock.HourPointer.visible)
+                        hourPointerGMTPosition = WorldClock.HourPointer.position;
+                    if (WorldClock.MinutePointer != null && WorldClock.MinutePointer.visible)
+                        minutePointerGMTPosition = WorldClock.MinutePointer.position;
 
                     for (int index = 1; index <= 10; index++)
                     {
+                        // Hour pointer
+                        if (index == hourPointerGMTPosition)
+                            AddWorldClockPointerToJS(WorldClock.HourPointer, true, optionNameStart, show_level,
+                                ref variables, ref items, ref resume_call, ref pause_call);
+
+                        // Minute pointer
+                        if (index == minutePointerGMTPosition)
+                            AddWorldClockPointerToJS(WorldClock.MinutePointer, false, optionNameStart, show_level,
+                                ref variables, ref items, ref resume_call, ref pause_call);
+
                         // Time
                         if (index == timePosition && timeOptions.Length > 5)
                         {
@@ -4388,10 +4411,11 @@ namespace Watch_Face_Editor
                                     unitAmStr = unitAmStr.ToUpper();
                                     unitPmStr = unitPmStr.ToUpper();
                                 }
-                                items += Environment.NewLine + TabInString(8) + "if (!timeSensor.is24Hour) hour = hour % 12 || 12;";
+                                items += Environment.NewLine + TabInString(8) + "let hour_formated = hour;";
+                                items += Environment.NewLine + TabInString(8) + "if (!timeSensor.is24Hour) hour_formated = hour % 12 || 12;";
                                 if (WorldClock.Time.padding) 
-                                    items += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "hourStr = hour.toString().padStart(2, '0');";
-                                else items += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "hourStr = hour.toString();";
+                                    items += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "hourStr = hour_formated.toString().padStart(2, '0');";
+                                else items += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "hourStr = hour_formated.toString();";
                                 items += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "minuteStr = minute.toString().padStart(2, '0');";
                                 items += Environment.NewLine + TabInString(8) + timeStr + " = " + optionNameStart + "hourStr" + " + '" + 
                                     delimeter + "' + " + optionNameStart + "minuteStr;";
@@ -4446,8 +4470,8 @@ namespace Watch_Face_Editor
                                     }
 
                                     if (WorldClock.Time.padding)
-                                        insetrStr += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "hourStr = hour.toString().padStart(2, '0');";
-                                    else insetrStr += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "hourStr = hour.toString();";
+                                        insetrStr += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "hourStr = hour_formated.toString().padStart(2, '0');";
+                                    else insetrStr += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "hourStr = hour_formated.toString();";
                                     insetrStr += Environment.NewLine + TabInString(8) + "let " + optionNameStart + "minuteStr = minute.toString().padStart(2, '0');";
                                     insetrStr += Environment.NewLine + TabInString(8) + timeStr + " = " + optionNameStart + "hourStr" + " + '" +
                                         delimeter + "' + " + optionNameStart + "minuteStr;";
@@ -5358,6 +5382,9 @@ namespace Watch_Face_Editor
                     string optionsImagesMonth = "";
                     string monthFontOptions = "";
                     string[] Month_Array = null;
+                    int dayMonthNameFontPosition = 99;
+                    string dayMonthNameFontOptions = "";
+                    string[] Day_Month_Name_Array = null;
 
                     if (DateMonth.Pointer != null && DateMonth.Pointer.visible)
                     {
@@ -5387,6 +5414,14 @@ namespace Watch_Face_Editor
                         hmUI_widget_TEXT text = DateMonth.Month_Font;
                         monthFontOptions = TEXT_Options(text, show_level);
                         Month_Array = DateMonth.Month_Font.unit_string.Split(',');
+                    }
+
+                    if (DateMonth.Day_Month_Name_Font != null && DateMonth.Day_Month_Name_Font.visible)
+                    {
+                        dayMonthNameFontPosition = DateMonth.Day_Month_Name_Font.position;
+                        hmUI_widget_TEXT text = DateMonth.Day_Month_Name_Font;
+                        dayMonthNameFontOptions = TEXT_Options(text, show_level);
+                        Day_Month_Name_Array = (DateMonth.Day_Month_Name_Font.unit_string ?? "").Split(',');
                     }
 
                     if (DateMonth.Text_rotation != null && DateMonth.Text_rotation.visible)
@@ -5553,6 +5588,67 @@ namespace Watch_Face_Editor
 
                             time_update += Environment.NewLine + TabInString(7) + "};" + Environment.NewLine;
 
+                        }
+
+                        // Day_Month_Name_Font
+                        if (index == dayMonthNameFontPosition && dayMonthNameFontOptions.Length > 5 && Day_Month_Name_Array.Length == 12)
+                        {
+                            if (SelectedModel.versionOS >= 2 && DateMonth.Day_Month_Name_Font.font != null && DateMonth.Day_Month_Name_Font.font.Length > 3)
+                            {
+                                string cacheName = "// FontName: " + DateMonth.Day_Month_Name_Font.font + "; FontSize: " + DateMonth.Day_Month_Name_Font.text_size.ToString() + "; Cache: full";
+                                if (fonts_cache.IndexOf(cacheName) < 0)
+                                {
+                                    string fontCacheOptions = TEXT_Cache_Options(DateMonth.Day_Month_Name_Font, true);
+                                    if (fontCacheOptions.Length > 5)
+                                    {
+                                        fonts_cache += Environment.NewLine + TabInString(6) + cacheName + Environment.NewLine;
+                                        fonts_cache += TabInString(6) + "hmUI.createWidget(hmUI.widget.TEXT, {" + fontCacheOptions +
+                                            TabInString(6) + "});" + Environment.NewLine;
+                                    }
+                                }
+                            }
+
+                            string variableName = optionNameStart + "day_monthname_font";
+                            string arrayName = optionNameStart + "Day_Month_Name_Array";
+                            variables += TabInString(4) + "let " + variableName + " = ''" + Environment.NewLine;
+                            variables += TabInString(4) + "let " + arrayName + " = [";
+                            foreach (string str in Day_Month_Name_Array)
+                            {
+                                variables += "'" + str.Trim() + "', ";
+                            }
+                            variables += "];" + Environment.NewLine;
+
+                            if (items.IndexOf("if (!timeSensor) timeSensor = hmSensor.createSensor(hmSensor.id.TIME);") < 0)
+                                items += Environment.NewLine + TabInString(6) + "if (!timeSensor) timeSensor = hmSensor.createSensor(hmSensor.id.TIME);";
+                            if (items.IndexOf("timeSensor.addEventListener(timeSensor.event.DAYCHANGE, function() {") < 0)
+                            {
+                                items += Environment.NewLine + TabInString(6) + "timeSensor.addEventListener(timeSensor.event.DAYCHANGE, function() {";
+                                items += Environment.NewLine + TabInString(7) + "time_update(true);";
+                                items += Environment.NewLine + TabInString(6) + "});" + Environment.NewLine;
+                            }
+
+                            items += Environment.NewLine + TabInString(6) + variableName + " = hmUI.createWidget(hmUI.widget.TEXT, {" +
+                                    dayMonthNameFontOptions + TabInString(6) + "});" + Environment.NewLine;
+
+                            string delimeter = string.IsNullOrEmpty(DateMonth.Day_Month_Name_Font.separator) ? " " : DateMonth.Day_Month_Name_Font.separator;
+                            delimeter = delimeter.Replace("\\", "\\\\").Replace("'", "\\'");
+                            string DayStr = optionNameStart + "DayNameStr";
+                            string MonthNameStr = optionNameStart + "MonthNameStr";
+                            string DayMonthNameStr = optionNameStart + "DayMonthNameStr";
+
+                            time_update += Environment.NewLine + TabInString(7) + "console.log('day/month name font');";
+                            time_update += Environment.NewLine + TabInString(7) + "if (updateHour) {";
+                            time_update += Environment.NewLine + TabInString(8) + "let " + DayStr + " = timeSensor.day.toString();";
+                            if (DateMonth.Day_Month_Name_Font.padding)
+                                time_update += Environment.NewLine + TabInString(8) + DayStr + " = " + DayStr + ".padStart(2, '0');";
+                            time_update += Environment.NewLine + TabInString(8) + "let " + MonthNameStr + " = " + arrayName + "[timeSensor.month-1];";
+                            time_update += Environment.NewLine + TabInString(8) + "let " + DayMonthNameStr + " = " + DayStr + " + '" + delimeter + "' + " + MonthNameStr + ";";
+                            time_update += Environment.NewLine + TabInString(8) + "const dateFormat = hmSetting.getDateFormat();";
+                            time_update += Environment.NewLine + TabInString(8) + "if (dateFormat == 0 || dateFormat == 2) {";
+                            time_update += Environment.NewLine + TabInString(9) + DayMonthNameStr + " = " + MonthNameStr + " + '" + delimeter + "' + " + DayStr + ";";
+                            time_update += Environment.NewLine + TabInString(8) + "}";
+                            time_update += Environment.NewLine + TabInString(8) + variableName + ".setProperty(hmUI.prop.TEXT, " + DayMonthNameStr + " );";
+                            time_update += Environment.NewLine + TabInString(7) + "};" + Environment.NewLine;
                         }
 
                         // Text_Rotate
@@ -6615,8 +6711,8 @@ namespace Watch_Face_Editor
                         circle_scale = Steps.Circle_Scale;
 
                         circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "STEP", show_level);
-                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "STEP");
+                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "STEP");
                     }
                     if (Steps.Linear_Scale != null && Steps.Linear_Scale.visible)
                     {
@@ -6814,7 +6910,8 @@ namespace Watch_Face_Editor
 
                             items += circleScaleOptions;
 
-                            if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
+                            // screenType нужен только для scale_call, шкале с фоном (IMG_ARC_PROGRESS) не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src) && items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
 
                             items += Environment.NewLine + TabInString(6) +
@@ -6842,56 +6939,56 @@ namespace Watch_Face_Editor
 
                             //items += TabInString(6) + "};" + Environment.NewLine;
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales STEP');" + Environment.NewLine;
-                            if (items.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const step = hmSensor.createSensor(hmSensor.id.STEP);" + Environment.NewLine;
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales STEP');" + Environment.NewLine;
+                                if (items.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0)
+                                {
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const step = hmSensor.createSensor(hmSensor.id.STEP);" + Environment.NewLine;
+                                }
+                                AddListener(ref variables, ref items, "step", "valueStep", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
+
+                                if (scale_update_function.IndexOf("progressStep") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueStep = step.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetStep = step.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressStep = valueStep/targetStep;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressStep > 1) progressStep = 1;" + Environment.NewLine;
+                                }
+
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "step = 1 - progressStep;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "step = progressStep;" + Environment.NewLine;
+                                }
+
+                                string optionName = optionNameStart + "step_circle_scale";
+                                string optionNameMirror = "";
+                                if (circle_scale.mirror) optionNameMirror = optionNameStart + "step_circle_scale_mirror";
+                                string progress_name = "progress_cs_" + optionNameStart + "step";
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) + 
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) + 
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
-                            AddListener(ref variables, ref items, "step", "valueStep", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
-
-                            if (scale_update_function.IndexOf("progressStep") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueStep = step.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetStep = step.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressStep = valueStep/targetStep;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressStep > 1) progressStep = 1;" + Environment.NewLine;
-                            }
-
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "step = 1 - progressStep;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "step = progressStep;" + Environment.NewLine;
-                            }
-
-                            string optionName = optionNameStart + "step_circle_scale";
-                            string optionNameMirror = "";
-                            if (circle_scale.mirror) optionNameMirror = optionNameStart + "step_circle_scale_mirror";
-                            string progress_name = "progress_cs_" + optionNameStart + "step";
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) + 
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) + 
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-
-
-
-
                         }
 
                         // Linear_Scale
@@ -6910,7 +7007,8 @@ namespace Watch_Face_Editor
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
-                                optionNameStart + "step_linear_scale = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                optionNameStart + "step_linear_scale = " + Linear_Scale_Widget_JS(linear_scale, "STEP", show_level, 7) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "step_linear_scale", ref resume_call);
 
                             if (Steps.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                     "step_linear_scale.setAlpha(" + Steps.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -6924,7 +7022,8 @@ namespace Watch_Face_Editor
                                         "step_linear_scale_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 items += TabInString(7) + optionNameStart +
-                                    "step_linear_scale_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "step_linear_scale_mirror = " + Linear_Scale_Widget_JS(linear_scale, "STEP", show_level, 7, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "step_linear_scale_mirror", ref resume_call);
 
                                 if (Steps.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "step_linear_scale_mirror.setAlpha(" + Steps.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -6935,45 +7034,49 @@ namespace Watch_Face_Editor
                             items += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales STEP');" + Environment.NewLine;
-                            if (items.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const step = hmSensor.createSensor(hmSensor.id.STEP);" + Environment.NewLine;
-                            }
-                            AddListener(ref variables, ref items, "step", "valueStep", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales STEP');" + Environment.NewLine;
+                                if (items.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0)
+                                {
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const step = hmSensor.createSensor(hmSensor.id.STEP);" + Environment.NewLine;
+                                }
+                                AddListener(ref variables, ref items, "step", "valueStep", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
 
-                            if (scale_update_function.IndexOf("progressStep") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueStep = step.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetStep = step.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressStep = valueStep/targetStep;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressStep > 1) progressStep = 1;" + Environment.NewLine;
-                            }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "step = 1 - progressStep;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "step = progressStep;" + Environment.NewLine;
-                            }
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) + 
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "step", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) + 
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "step", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressStep") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueStep = step.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetStep = step.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressStep = valueStep/targetStep;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressStep > 1) progressStep = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "step = 1 - progressStep;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "step = progressStep;" + Environment.NewLine;
+                                }
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) + 
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "step", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) + 
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "step", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
 
 
@@ -7059,8 +7162,8 @@ namespace Watch_Face_Editor
                         circle_scale = Battery.Circle_Scale;
 
                         circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "BATTERY", show_level);
-                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "BATTERY");
+                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "BATTERY");
                     }
                     if (Battery.Linear_Scale != null && Battery.Linear_Scale.visible)
                     {
@@ -7188,7 +7291,8 @@ namespace Watch_Face_Editor
 
                             items += circleScaleOptions;
 
-                            if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
+                            // screenType нужен только для scale_call, шкале с фоном (IMG_ARC_PROGRESS) не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src) && items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
 
                             items += Environment.NewLine + TabInString(6) +
@@ -7212,73 +7316,76 @@ namespace Watch_Face_Editor
                             }
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales BATTERY');" + Environment.NewLine;
-                            if (items.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const battery = hmSensor.createSensor(hmSensor.id.BATTERY);" + Environment.NewLine;
-                                if (items.IndexOf("battery.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales BATTERY');" + Environment.NewLine;
+                                if (items.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0)
                                 {
-                                    items += TabInString(6) + "battery.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const battery = hmSensor.createSensor(hmSensor.id.BATTERY);" + Environment.NewLine;
+                                    if (items.IndexOf("battery.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "battery.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
+                                }
+
+                                if (scale_update_function.IndexOf("progressBattery") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueBattery = battery.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetBattery = 100;" + Environment.NewLine;
+                                    //scale_update_function += TabInString(8) + "let targetBattery = battery.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressBattery = valueBattery/targetBattery;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressBattery > 1) progressBattery = 1;" + Environment.NewLine;
+                                }
+
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "battery = 1 - progressBattery;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "battery = progressBattery;" + Environment.NewLine;
+                                }
+                                /*if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "battery");
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "battery");
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }*/
+
+                                string optionName = optionNameStart + "battery_circle_scale";
+                                string optionNameMirror = "";
+                                if (circle_scale.mirror) optionNameMirror = optionNameStart + "battery_circle_scale_mirror";
+                                string progress_name = "progress_cs_" + optionNameStart + "battery";
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
                             }
-
-                            if (scale_update_function.IndexOf("progressBattery") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueBattery = battery.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetBattery = 100;" + Environment.NewLine;
-                                //scale_update_function += TabInString(8) + "let targetBattery = battery.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressBattery = valueBattery/targetBattery;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressBattery > 1) progressBattery = 1;" + Environment.NewLine;
-                            }
-
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "battery = 1 - progressBattery;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "battery = progressBattery;" + Environment.NewLine;
-                            }
-                            /*if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "battery");
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "battery");
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }*/
-
-                            string optionName = optionNameStart + "battery_circle_scale";
-                            string optionNameMirror = "";
-                            if (circle_scale.mirror) optionNameMirror = optionNameStart + "battery_circle_scale_mirror";
-                            string progress_name = "progress_cs_" + optionNameStart + "battery";
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-
                         }
 
                         // Linear_Scale
@@ -7297,7 +7404,8 @@ namespace Watch_Face_Editor
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
-                                optionNameStart + "battery_linear_scale = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                optionNameStart + "battery_linear_scale = " + Linear_Scale_Widget_JS(linear_scale, "BATTERY", show_level, 7) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "battery_linear_scale", ref resume_call);
 
                             if (Battery.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                     "battery_linear_scale.setAlpha(" + Battery.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -7311,7 +7419,8 @@ namespace Watch_Face_Editor
                                         "battery_linear_scale_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 items += TabInString(7) + optionNameStart +
-                                    "battery_linear_scale_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "battery_linear_scale_mirror = " + Linear_Scale_Widget_JS(linear_scale, "BATTERY", show_level, 7, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "battery_linear_scale_mirror", ref resume_call);
 
                                 if (Battery.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "battery_linear_scale_mirror.setAlpha(" + Battery.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -7322,52 +7431,56 @@ namespace Watch_Face_Editor
                             items += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales BATTERY');" + Environment.NewLine;
-                            if (items.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const battery = hmSensor.createSensor(hmSensor.id.BATTERY);" + Environment.NewLine;
-                                if (items.IndexOf("battery.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales BATTERY');" + Environment.NewLine;
+                                if (items.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0)
                                 {
-                                    items += TabInString(6) + "battery.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const battery = hmSensor.createSensor(hmSensor.id.BATTERY);" + Environment.NewLine;
+                                    if (items.IndexOf("battery.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "battery.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressBattery") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueBattery = battery.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetBattery = 100;" + Environment.NewLine;
-                                //scale_update_function += TabInString(8) + "let targetBattery = battery.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressBattery = valueBattery/targetBattery;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressBattery > 1) progressBattery = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressBattery") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueBattery = battery.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetBattery = 100;" + Environment.NewLine;
+                                    //scale_update_function += TabInString(8) + "let targetBattery = battery.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressBattery = valueBattery/targetBattery;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressBattery > 1) progressBattery = 1;" + Environment.NewLine;
+                                }
 
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "battery = 1 - progressBattery;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "battery = progressBattery;" + Environment.NewLine;
-                            }
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "battery", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "battery", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "battery = 1 - progressBattery;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "battery = progressBattery;" + Environment.NewLine;
+                                }
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "battery", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "battery", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
 
 
@@ -7482,8 +7595,8 @@ namespace Watch_Face_Editor
                         circle_scale = Calories.Circle_Scale;
 
                         circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "CAL", show_level);
-                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "CAL");
+                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "CAL");
                     }
                     if (Calories.Linear_Scale != null && Calories.Linear_Scale.visible)
                     {
@@ -7677,7 +7790,8 @@ namespace Watch_Face_Editor
 
                             items += circleScaleOptions;
 
-                            if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
+                            // screenType нужен только для scale_call, шкале с фоном (IMG_ARC_PROGRESS) не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src) && items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
 
                             items += Environment.NewLine + TabInString(6) +
@@ -7701,72 +7815,75 @@ namespace Watch_Face_Editor
                             }
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales CALORIE');" + Environment.NewLine;
-                            if (items.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);" + Environment.NewLine;
-                                if (items.IndexOf("calorie.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales CALORIE');" + Environment.NewLine;
+                                if (items.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0)
                                 {
-                                    items += TabInString(6) + "calorie.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);" + Environment.NewLine;
+                                    if (items.IndexOf("calorie.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "calorie.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
+                                }
+
+                                if (scale_update_function.IndexOf("progressCalories") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueCalories = calorie.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetCalories = calorie.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressCalories = valueCalories/targetCalories;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressCalories > 1) progressCalories = 1;" + Environment.NewLine;
+                                }
+
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "calorie = 1 - progressCalories;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "calorie = progressCalories;" + Environment.NewLine;
+                                }
+                                /*if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "calorie");
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "calorie");
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }*/
+
+                                string optionName = optionNameStart + "calorie_circle_scale";
+                                string optionNameMirror = "";
+                                if (circle_scale.mirror) optionNameMirror = optionNameStart + "calorie_circle_scale_mirror";
+                                string progress_name = "progress_cs_" + optionNameStart + "calorie";
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
                             }
-
-                            if (scale_update_function.IndexOf("progressCalories") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueCalories = calorie.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetCalories = calorie.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressCalories = valueCalories/targetCalories;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressCalories > 1) progressCalories = 1;" + Environment.NewLine;
-                            }
-
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "calorie = 1 - progressCalories;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "calorie = progressCalories;" + Environment.NewLine;
-                            }
-                            /*if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "calorie");
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "calorie");
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }*/
-
-                            string optionName = optionNameStart + "calorie_circle_scale";
-                            string optionNameMirror = "";
-                            if (circle_scale.mirror) optionNameMirror = optionNameStart + "calorie_circle_scale_mirror";
-                            string progress_name = "progress_cs_" + optionNameStart + "calorie";
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-
                         }
 
                         // Linear_Scale
@@ -7785,7 +7902,8 @@ namespace Watch_Face_Editor
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
-                                optionNameStart + "calorie_linear_scale = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                optionNameStart + "calorie_linear_scale = " + Linear_Scale_Widget_JS(linear_scale, "CAL", show_level, 7) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "calorie_linear_scale", ref resume_call);
 
                             if (Calories.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                     "calorie_linear_scale.setAlpha(" + Calories.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -7799,7 +7917,8 @@ namespace Watch_Face_Editor
                                         "calorie_linear_scale_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 items += TabInString(7) + optionNameStart +
-                                    "calorie_linear_scale_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "calorie_linear_scale_mirror = " + Linear_Scale_Widget_JS(linear_scale, "CAL", show_level, 7, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "calorie_linear_scale_mirror", ref resume_call);
 
                                 if (Calories.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "calorie_linear_scale_mirror.setAlpha(" + Calories.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -7810,51 +7929,55 @@ namespace Watch_Face_Editor
                             items += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales CALORIE');" + Environment.NewLine;
-                            if (items.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);" + Environment.NewLine;
-                                if (items.IndexOf("calorie.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales CALORIE');" + Environment.NewLine;
+                                if (items.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0)
                                 {
-                                    items += TabInString(6) + "calorie.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);" + Environment.NewLine;
+                                    if (items.IndexOf("calorie.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "calorie.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressCalories") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueCalories = calorie.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetCalories = calorie.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressCalories = valueCalories/targetCalories;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressCalories > 1) progressCalories = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressCalories") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueCalories = calorie.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetCalories = calorie.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressCalories = valueCalories/targetCalories;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressCalories > 1) progressCalories = 1;" + Environment.NewLine;
+                                }
 
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "calorie = 1 - progressCalories;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "calorie = progressCalories;" + Environment.NewLine;
-                            }
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "calorie", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "calorie", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "calorie = 1 - progressCalories;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "calorie = progressCalories;" + Environment.NewLine;
+                                }
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "calorie", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "calorie", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
 
 
@@ -7942,8 +8065,8 @@ namespace Watch_Face_Editor
                         if (circle_scale.inversion)
                         {
                             circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "HEART", show_level);
-                            circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                            circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                            circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "HEART");
+                            circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "HEART");
                         }
                         else
                         {
@@ -7971,8 +8094,75 @@ namespace Watch_Face_Editor
                         iconOptions = IMG_Options(img_icon, show_level);
                     }
 
+                    // Максимальный/минимальный пульс за сегодня. Значение задаётся в text_update,
+                    // поэтому type закомментирован и используется только при чтении JS
+                    int heartMaxPosition = 99;
+                    int heartMaxFontPosition = 99;
+                    int heartMinPosition = 99;
+                    int heartMinFontPosition = 99;
+                    string heartMaxOptions = "";
+                    string heartMaxOptions_separator = "";
+                    string heartMaxFontOptions = "";
+                    string heartMinOptions = "";
+                    string heartMinOptions_separator = "";
+                    string heartMinFontOptions = "";
+                    if (Heart.Number_Max != null && Heart.Number_Max.visible)
+                    {
+                        heartMaxPosition = Heart.Number_Max.position;
+                        heartMaxOptions = IMG_NUMBER_Options(Heart.Number_Max, "HEART_MAX", show_level).
+                            Replace("type: hmUI.data_type.HEART_MAX,", "// type: hmUI.data_type.HEART_MAX,");
+                        heartMaxOptions_separator = IMG_Separator_Options(Heart.Number_Max, show_level);
+                    }
+                    if (Heart.Number_Max_Font != null && Heart.Number_Max_Font.visible)
+                    {
+                        heartMaxFontPosition = Heart.Number_Max_Font.position;
+                        heartMaxFontOptions = TEXT_Options(Heart.Number_Max_Font, show_level) +
+                            TabInString(7) + "// type: hmUI.data_type.HEART_MAX," + Environment.NewLine;
+                    }
+                    if (Heart.Number_Min != null && Heart.Number_Min.visible)
+                    {
+                        heartMinPosition = Heart.Number_Min.position;
+                        heartMinOptions = IMG_NUMBER_Options(Heart.Number_Min, "HEART_MIN", show_level).
+                            Replace("type: hmUI.data_type.HEART_MIN,", "// type: hmUI.data_type.HEART_MIN,");
+                        heartMinOptions_separator = IMG_Separator_Options(Heart.Number_Min, show_level);
+                    }
+                    if (Heart.Number_Min_Font != null && Heart.Number_Min_Font.visible)
+                    {
+                        heartMinFontPosition = Heart.Number_Min_Font.position;
+                        heartMinFontOptions = TEXT_Options(Heart.Number_Min_Font, show_level) +
+                            TabInString(7) + "// type: hmUI.data_type.HEART_MIN," + Environment.NewLine;
+                    }
+
                     for (int index = 1; index <= 20; index++)
                     {
+                        // Number_Max
+                        if (index == heartMaxPosition && heartMaxOptions.Length > 5)
+                        {
+                            AddHeartMaxMinNumberJS(Heart.Number_Max, "max", heartMaxOptions, heartMaxOptions_separator,
+                                optionNameStart, ref variables, ref items, ref text_update);
+                        }
+
+                        // Number_Max_Font
+                        if (index == heartMaxFontPosition && heartMaxFontOptions.Length > 5)
+                        {
+                            AddHeartMaxMinFontJS(Heart.Number_Max_Font, "max", heartMaxFontOptions,
+                                optionNameStart, ref variables, ref items, ref text_update, ref fonts_cache);
+                        }
+
+                        // Number_Min
+                        if (index == heartMinPosition && heartMinOptions.Length > 5)
+                        {
+                            AddHeartMaxMinNumberJS(Heart.Number_Min, "min", heartMinOptions, heartMinOptions_separator,
+                                optionNameStart, ref variables, ref items, ref text_update);
+                        }
+
+                        // Number_Min_Font
+                        if (index == heartMinFontPosition && heartMinFontOptions.Length > 5)
+                        {
+                            AddHeartMaxMinFontJS(Heart.Number_Min_Font, "min", heartMinFontOptions,
+                                optionNameStart, ref variables, ref items, ref text_update, ref fonts_cache);
+                        }
+
                         // Images
                         if (index == imagesPosition && imagesOptions.Length > 5)
                         {
@@ -8201,7 +8391,8 @@ namespace Watch_Face_Editor
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
-                                optionNameStart + "heart_rate_linear_scale = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                optionNameStart + "heart_rate_linear_scale = " + Linear_Scale_Widget_JS(linear_scale, "HEART", show_level, 7) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "heart_rate_linear_scale", ref resume_call);
 
                             if (Heart.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                     "heart_rate_linear_scale.setAlpha(" + Heart.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -8215,7 +8406,8 @@ namespace Watch_Face_Editor
                                         "heart_rate_linear_scale_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 items += TabInString(7) + optionNameStart +
-                                    "heart_rate_linear_scale_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "heart_rate_linear_scale_mirror = " + Linear_Scale_Widget_JS(linear_scale, "HEART", show_level, 7, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "heart_rate_linear_scale_mirror", ref resume_call);
 
                                 if (Heart.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "heart_rate_linear_scale_mirror.setAlpha(" + Heart.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -8226,55 +8418,59 @@ namespace Watch_Face_Editor
                             items += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales HEART');" + Environment.NewLine;
-                            if (items.IndexOf("const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);" + Environment.NewLine;
-                                if (items.IndexOf("heart_rate.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales HEART');" + Environment.NewLine;
+                                if (items.IndexOf("const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);") < 0)
                                 {
-                                    items += TabInString(6) + "heart_rate.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);" + Environment.NewLine;
+                                    if (items.IndexOf("heart_rate.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "heart_rate.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
                             
-                            if (scale_update_function.IndexOf("progressHeartRate") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                //scale_update_function += TabInString(8) + "const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueHeartRate = heart_rate.last;" + Environment.NewLine;
-                                //scale_update_function += TabInString(8) + "let valueHeartRate = heart_rate.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetHeartRate = 184;" + Environment.NewLine;
-                                //scale_update_function += TabInString(8) + "let targetHeartRate = heart_rate.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressHeartRate = (valueHeartRate - 30)/(targetHeartRate - 30);" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressHeartRate < 0) progressHeartRate = 0;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressHeartRate > 1) progressHeartRate = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressHeartRate") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    //scale_update_function += TabInString(8) + "const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueHeartRate = heart_rate.last;" + Environment.NewLine;
+                                    //scale_update_function += TabInString(8) + "let valueHeartRate = heart_rate.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetHeartRate = 184;" + Environment.NewLine;
+                                    //scale_update_function += TabInString(8) + "let targetHeartRate = heart_rate.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressHeartRate = (valueHeartRate - 30)/(targetHeartRate - 30);" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressHeartRate < 0) progressHeartRate = 0;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressHeartRate > 1) progressHeartRate = 1;" + Environment.NewLine;
+                                }
                             
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "heart_rate = 1 - progressHeartRate;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "heart_rate = progressHeartRate;" + Environment.NewLine;
-                            }
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "heart_rate", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "heart_rate", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "heart_rate = 1 - progressHeartRate;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "heart_rate = progressHeartRate;" + Environment.NewLine;
+                                }
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "heart_rate", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "heart_rate", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
 
 
@@ -8369,8 +8565,8 @@ namespace Watch_Face_Editor
                         circle_scale = PAI.Circle_Scale;
 
                         circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "PAI_WEEKLY", show_level);
-                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "PAI_WEEKLY");
+                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "PAI_WEEKLY");
                     }
                     if (PAI.Linear_Scale != null && PAI.Linear_Scale.visible)
                     {
@@ -8547,7 +8743,8 @@ namespace Watch_Face_Editor
 
                             items += circleScaleOptions;
 
-                            if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
+                            // screenType нужен только для scale_call, шкале с фоном (IMG_ARC_PROGRESS) не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src) && items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
 
                             items += Environment.NewLine + TabInString(6) +
@@ -8571,57 +8768,61 @@ namespace Watch_Face_Editor
                             }
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales PAI');" + Environment.NewLine;
-                            if (items.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const pai = hmSensor.createSensor(hmSensor.id.PAI);" + Environment.NewLine;
-                                if (items.IndexOf("calorie.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales PAI');" + Environment.NewLine;
+                                if (items.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0)
                                 {
-                                    items += TabInString(6) + "pai.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const pai = hmSensor.createSensor(hmSensor.id.PAI);" + Environment.NewLine;
+                                    if (items.IndexOf("calorie.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "pai.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressPAI") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valuePAI = pai.totalpai;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetPAI = 100;" + Environment.NewLine;
-                                //scale_update_function += TabInString(8) + "let targetPAI = pai.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressPAI = valuePAI/targetPAI;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressPAI > 1) progressPAI = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressPAI") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valuePAI = pai.totalpai;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetPAI = 100;" + Environment.NewLine;
+                                    //scale_update_function += TabInString(8) + "let targetPAI = pai.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressPAI = valuePAI/targetPAI;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressPAI > 1) progressPAI = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "pai = 1 - progressPAI;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "pai = progressPAI;" + Environment.NewLine;
-                            }
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "pai = 1 - progressPAI;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "pai = progressPAI;" + Environment.NewLine;
+                                }
 
-                            string optionName = optionNameStart + "pai_circle_scale";
-                            string optionNameMirror = "";
-                            if (circle_scale.mirror) optionNameMirror = optionNameStart + "pai_circle_scale_mirror";
-                            string progress_name = "progress_cs_" + optionNameStart + "pai";
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                string optionName = optionNameStart + "pai_circle_scale";
+                                string optionNameMirror = "";
+                                if (circle_scale.mirror) optionNameMirror = optionNameStart + "pai_circle_scale_mirror";
+                                string progress_name = "progress_cs_" + optionNameStart + "pai";
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
                         }
 
@@ -8641,7 +8842,8 @@ namespace Watch_Face_Editor
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
-                                optionNameStart + "pai_linear_scale = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                optionNameStart + "pai_linear_scale = " + Linear_Scale_Widget_JS(linear_scale, "PAI_WEEKLY", show_level, 7) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "pai_linear_scale", ref resume_call);
 
                             if (PAI.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                     "pai_linear_scale.setAlpha(" + PAI.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -8655,7 +8857,8 @@ namespace Watch_Face_Editor
                                         "pai_linear_scale_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 items += TabInString(7) + optionNameStart +
-                                    "pai_linear_scale_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "pai_linear_scale_mirror = " + Linear_Scale_Widget_JS(linear_scale, "PAI_WEEKLY", show_level, 7, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "pai_linear_scale_mirror", ref resume_call);
 
                                 if (PAI.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "pai_linear_scale_mirror.setAlpha(" + PAI.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -8666,52 +8869,56 @@ namespace Watch_Face_Editor
                             items += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales PAI');" + Environment.NewLine;
-                            if (items.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const pai = hmSensor.createSensor(hmSensor.id.PAI);" + Environment.NewLine;
-                                if (items.IndexOf("calorie.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales PAI');" + Environment.NewLine;
+                                if (items.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0)
                                 {
-                                    items += TabInString(6) + "pai.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const pai = hmSensor.createSensor(hmSensor.id.PAI);" + Environment.NewLine;
+                                    if (items.IndexOf("calorie.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "pai.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressPAI") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valuePAI = pai.totalpai;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetPAI = 100;" + Environment.NewLine;
-                                //scale_update_function += TabInString(8) + "let targetPAI = pai.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressPAI = valuePAI/targetPAI;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressPAI > 1) progressPAI = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressPAI") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valuePAI = pai.totalpai;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetPAI = 100;" + Environment.NewLine;
+                                    //scale_update_function += TabInString(8) + "let targetPAI = pai.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressPAI = valuePAI/targetPAI;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressPAI > 1) progressPAI = 1;" + Environment.NewLine;
+                                }
 
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "pai = 1 - progressPAI;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "pai = progressPAI;" + Environment.NewLine;
-                            }
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "pai", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "pai", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "pai = 1 - progressPAI;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "pai = progressPAI;" + Environment.NewLine;
+                                }
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "pai", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "pai", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
 
 
@@ -9292,8 +9499,8 @@ namespace Watch_Face_Editor
                         circle_scale = Stand.Circle_Scale;
 
                         circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "STAND", show_level);
-                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "STAND");
+                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "STAND");
                     }
                     if (Stand.Linear_Scale != null && Stand.Linear_Scale.visible)
                     {
@@ -9493,7 +9700,8 @@ namespace Watch_Face_Editor
 
                             items += circleScaleOptions;
 
-                            if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
+                            // screenType нужен только для scale_call, шкале с фоном (IMG_ARC_PROGRESS) не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src) && items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
 
                             items += Environment.NewLine + TabInString(6) +
@@ -9516,53 +9724,56 @@ namespace Watch_Face_Editor
                                         "stand_circle_scale_mirror.setAlpha(" + Stand.Circle_Scale.alpha.ToString() + ");" + Environment.NewLine;
                             }
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales STAND');" + Environment.NewLine;
-                            if (items.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const stand = hmSensor.createSensor(hmSensor.id.STAND);" + Environment.NewLine;
-                            }
-                            AddListener(ref variables, ref items, "stand", "valueStand", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales STAND');" + Environment.NewLine;
+                                if (items.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0)
+                                {
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const stand = hmSensor.createSensor(hmSensor.id.STAND);" + Environment.NewLine;
+                                }
+                                AddListener(ref variables, ref items, "stand", "valueStand", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
 
-                            if (scale_update_function.IndexOf("progressStand") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueStand = stand.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetStand = stand.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressStand = valueStand/targetStand;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressStand > 1) progressStand = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressStand") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueStand = stand.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetStand = stand.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressStand = valueStand/targetStand;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressStand > 1) progressStand = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "stand = 1 - progressStand;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "stand = progressStand;" + Environment.NewLine;
-                            }
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "stand = 1 - progressStand;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "stand = progressStand;" + Environment.NewLine;
+                                }
 
-                            string optionName = optionNameStart + "stand_circle_scale";
-                            string optionNameMirror = "";
-                            if (circle_scale.mirror) optionNameMirror = optionNameStart + "stand_circle_scale_mirror";
-                            string progress_name = "progress_cs_" + optionNameStart + "stand";
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                string optionName = optionNameStart + "stand_circle_scale";
+                                string optionNameMirror = "";
+                                if (circle_scale.mirror) optionNameMirror = optionNameStart + "stand_circle_scale_mirror";
+                                string progress_name = "progress_cs_" + optionNameStart + "stand";
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-
                         }
 
                         // Linear_Scale
@@ -9581,7 +9792,8 @@ namespace Watch_Face_Editor
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
-                                optionNameStart + "stand_linear_scale = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                optionNameStart + "stand_linear_scale = " + Linear_Scale_Widget_JS(linear_scale, "STAND", show_level, 7) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "stand_linear_scale", ref resume_call);
 
                             if (Stand.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                     "stand_linear_scale.setAlpha(" + Stand.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -9595,7 +9807,8 @@ namespace Watch_Face_Editor
                                         "stand_linear_scale_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 items += TabInString(7) + optionNameStart +
-                                    "stand_linear_scale_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "stand_linear_scale_mirror = " + Linear_Scale_Widget_JS(linear_scale, "STAND", show_level, 7, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "stand_linear_scale_mirror", ref resume_call);
 
                                 if (Stand.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "stand_linear_scale_mirror.setAlpha(" + Stand.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -9606,45 +9819,49 @@ namespace Watch_Face_Editor
                             items += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales STAND');" + Environment.NewLine;
-                            if (items.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0 )
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const stand = hmSensor.createSensor(hmSensor.id.STAND);" + Environment.NewLine;
-                            }
-                            AddListener(ref variables, ref items, "stand", "valueStand", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales STAND');" + Environment.NewLine;
+                                if (items.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0 )
+                                {
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const stand = hmSensor.createSensor(hmSensor.id.STAND);" + Environment.NewLine;
+                                }
+                                AddListener(ref variables, ref items, "stand", "valueStand", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
 
-                            if (scale_update_function.IndexOf("progressStand") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueStand = stand.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetStand = stand.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressStand = valueStand/targetStand;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressStand > 1) progressStand = 1;" + Environment.NewLine;
-                            }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "stand = 1 - progressStand;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "stand = progressStand;" + Environment.NewLine;
-                            }
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "stand", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "stand", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressStand") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueStand = stand.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetStand = stand.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressStand = valueStand/targetStand;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressStand > 1) progressStand = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "stand = 1 - progressStand;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "stand = progressStand;" + Environment.NewLine;
+                                }
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "stand", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "stand", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
 
                         }
@@ -9727,8 +9944,8 @@ namespace Watch_Face_Editor
                         circle_scale = Activity.Circle_Scale;
 
                         circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "ACTIVITY", show_level);
-                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "ACTIVITY");
+                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "ACTIVITY");
                     }
                     if (Activity.Linear_Scale != null && Activity.Linear_Scale.visible)
                     {
@@ -9893,7 +10110,8 @@ namespace Watch_Face_Editor
 
                             items += circleScaleOptions;
 
-                            if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
+                            // screenType нужен только для scale_call, шкале с фоном (IMG_ARC_PROGRESS) не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src) && items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
 
                             items += Environment.NewLine + TabInString(6) +
@@ -9916,58 +10134,61 @@ namespace Watch_Face_Editor
                                         "activity_circle_scale_mirror.setAlpha(" + Activity.Circle_Scale.alpha.ToString() + ");" + Environment.NewLine;
                             }
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales ACTIVITY');" + Environment.NewLine;
-                            if (items.IndexOf("const activity = hmSensor.createSensor(hmSensor.id.ACTIVITY);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const activity = hmSensor.createSensor(hmSensor.id.ACTIVITY);" + Environment.NewLine;
-                                if (items.IndexOf("activity.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales ACTIVITY');" + Environment.NewLine;
+                                if (items.IndexOf("const activity = hmSensor.createSensor(hmSensor.id.ACTIVITY);") < 0)
                                 {
-                                    items += TabInString(6) + "activity.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const activity = hmSensor.createSensor(hmSensor.id.ACTIVITY);" + Environment.NewLine;
+                                    if (items.IndexOf("activity.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "activity.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
+                                }
+
+                                if (scale_update_function.IndexOf("progressActivity") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueActivity = activity.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetActivity = activity.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressActivity = valueActivity/targetActivity;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressActivity > 1) progressActivity = 1;" + Environment.NewLine;
+                                }
+
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "activity = 1 - progressActivity;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "activity = progressActivity;" + Environment.NewLine;
+                                }
+
+                                string optionName = optionNameStart + "activity_circle_scale";
+                                string optionNameMirror = "";
+                                if (circle_scale.mirror) optionNameMirror = optionNameStart + "activity_circle_scale_mirror";
+                                string progress_name = "progress_cs_" + optionNameStart + "activity";
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
                             }
-
-                            if (scale_update_function.IndexOf("progressActivity") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueActivity = activity.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetActivity = activity.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressActivity = valueActivity/targetActivity;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressActivity > 1) progressActivity = 1;" + Environment.NewLine;
-                            }
-
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "activity = 1 - progressActivity;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "activity = progressActivity;" + Environment.NewLine;
-                            }
-
-                            string optionName = optionNameStart + "activity_circle_scale";
-                            string optionNameMirror = "";
-                            if (circle_scale.mirror) optionNameMirror = optionNameStart + "activity_circle_scale_mirror";
-                            string progress_name = "progress_cs_" + optionNameStart + "activity";
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-
                         }
 
                         // Linear_Scale
@@ -9986,7 +10207,8 @@ namespace Watch_Face_Editor
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
-                                optionNameStart + "activity_linear_scale = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                optionNameStart + "activity_linear_scale = " + Linear_Scale_Widget_JS(linear_scale, "ACTIVITY", show_level, 7) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "activity_linear_scale", ref resume_call);
 
                             if (Activity.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                     "activity_linear_scale.setAlpha(" + Activity.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -10000,7 +10222,8 @@ namespace Watch_Face_Editor
                                         "activity_linear_scale_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 items += TabInString(7) + optionNameStart +
-                                    "activity_linear_scale_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "activity_linear_scale_mirror = " + Linear_Scale_Widget_JS(linear_scale, "ACTIVITY", show_level, 7, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "activity_linear_scale_mirror", ref resume_call);
 
                                 if (Activity.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "activity_linear_scale_mirror.setAlpha(" + Activity.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -10011,50 +10234,54 @@ namespace Watch_Face_Editor
                             items += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales ACTIVITY');" + Environment.NewLine;
-                            if (items.IndexOf("const activity = hmSensor.createSensor(hmSensor.id.ACTIVITY);") < 0 )
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const activity = hmSensor.createSensor(hmSensor.id.ACTIVITY);" + Environment.NewLine;
-                                if (items.IndexOf("activity.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales ACTIVITY');" + Environment.NewLine;
+                                if (items.IndexOf("const activity = hmSensor.createSensor(hmSensor.id.ACTIVITY);") < 0 )
                                 {
-                                    items += TabInString(6) + "activity.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    items += TabInString(7) + "scale_call();" + Environment.NewLine;
-                                    items += TabInString(6) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const activity = hmSensor.createSensor(hmSensor.id.ACTIVITY);" + Environment.NewLine;
+                                    if (items.IndexOf("activity.addEventListener") < 0)
+                                    {
+                                        items += TabInString(6) + "activity.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        items += TabInString(7) + "scale_call();" + Environment.NewLine;
+                                        items += TabInString(6) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressActivity") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueActivity = activity.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetActivity = activity.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressActivity = valueActivity/targetActivity;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressActivity > 1) progressActivity = 1;" + Environment.NewLine;
-                            }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "activity = 1 - progressActivity;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "activity = progressActivity;" + Environment.NewLine;
-                            }
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "activity", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "activity", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressActivity") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueActivity = activity.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetActivity = activity.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressActivity = valueActivity/targetActivity;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressActivity > 1) progressActivity = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "activity = 1 - progressActivity;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "activity = progressActivity;" + Environment.NewLine;
+                                }
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "activity", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "activity", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
 
 
@@ -10453,8 +10680,8 @@ namespace Watch_Face_Editor
                         circle_scale = FatBurning.Circle_Scale;
 
                         circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "FAT_BURNING", show_level);
-                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                        circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "FAT_BURNING");
+                        circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "FAT_BURNING");
                     }
                     if (FatBurning.Linear_Scale != null && FatBurning.Linear_Scale.visible)
                     {
@@ -10652,7 +10879,8 @@ namespace Watch_Face_Editor
 
                             items += circleScaleOptions;
 
-                            if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
+                            // screenType нужен только для scale_call, шкале с фоном (IMG_ARC_PROGRESS) не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src) && items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
 
                             items += Environment.NewLine + TabInString(6) +
@@ -10675,53 +10903,56 @@ namespace Watch_Face_Editor
                                         "fat_burning_circle_scale_mirror.setAlpha(" + FatBurning.Circle_Scale.alpha.ToString() + ");" + Environment.NewLine;
                             }
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales FAT_BURNING');" + Environment.NewLine;
-                            if (items.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);" + Environment.NewLine;
-                            }
-                            AddListener(ref variables, ref items, "fat_burning", "valueFatBurning", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales FAT_BURNING');" + Environment.NewLine;
+                                if (items.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0)
+                                {
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);" + Environment.NewLine;
+                                }
+                                AddListener(ref variables, ref items, "fat_burning", "valueFatBurning", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
 
-                            if (scale_update_function.IndexOf("progressFatBurning") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueFatBurning = fat_burning.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetFatBurning = fat_burning.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressFatBurning = valueFatBurning/targetFatBurning;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressFatBurning > 1) progressFatBurning = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressFatBurning") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueFatBurning = fat_burning.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetFatBurning = fat_burning.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressFatBurning = valueFatBurning/targetFatBurning;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressFatBurning > 1) progressFatBurning = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "fat_burning = 1 - progressFatBurning;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "fat_burning = progressFatBurning;" + Environment.NewLine;
-                            }
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "fat_burning = 1 - progressFatBurning;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "fat_burning = progressFatBurning;" + Environment.NewLine;
+                                }
 
-                            string optionName = optionNameStart + "fat_burning_circle_scale";
-                            string optionNameMirror = "";
-                            if (circle_scale.mirror) optionNameMirror = optionNameStart + "fat_burning_circle_scale_mirror";
-                            string progress_name = "progress_cs_" + optionNameStart + "fat_burning";
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                string optionName = optionNameStart + "fat_burning_circle_scale";
+                                string optionNameMirror = "";
+                                if (circle_scale.mirror) optionNameMirror = optionNameStart + "fat_burning_circle_scale_mirror";
+                                string progress_name = "progress_cs_" + optionNameStart + "fat_burning";
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-
                         }
 
                         // Linear_Scale
@@ -10740,7 +10971,8 @@ namespace Watch_Face_Editor
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
-                                optionNameStart + "fat_burning_linear_scale = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                optionNameStart + "fat_burning_linear_scale = " + Linear_Scale_Widget_JS(linear_scale, "FAT_BURNING", show_level, 7) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "fat_burning_linear_scale", ref resume_call);
 
                             if (FatBurning.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                     "fat_burning_linear_scale.setAlpha(" + FatBurning.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -10754,7 +10986,8 @@ namespace Watch_Face_Editor
                                         "fat_burning_linear_scale_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 items += TabInString(7) + optionNameStart +
-                                    "fat_burning_linear_scale_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "fat_burning_linear_scale_mirror = " + Linear_Scale_Widget_JS(linear_scale, "FAT_BURNING", show_level, 7, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, optionNameStart + "fat_burning_linear_scale_mirror", ref resume_call);
 
                                 if (FatBurning.Linear_Scale.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "fat_burning_linear_scale_mirror.setAlpha(" + FatBurning.Linear_Scale.alpha.ToString() + ");" + Environment.NewLine;
@@ -10765,45 +10998,49 @@ namespace Watch_Face_Editor
                             items += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales FAT_BURNING');" + Environment.NewLine;
-                            if (items.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);" + Environment.NewLine;
-                            }
-                            AddListener(ref variables, ref items, "fat_burning", "valueFatBurning", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update scales FAT_BURNING');" + Environment.NewLine;
+                                if (items.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0)
+                                {
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);" + Environment.NewLine;
+                                }
+                                AddListener(ref variables, ref items, "fat_burning", "valueFatBurning", "scale_call();", ref resume_call, ref pause_call, optionNameStart);
 
-                            if (scale_update_function.IndexOf("progressFatBurning") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueFatBurning = fat_burning.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetFatBurning = fat_burning.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressFatBurning = valueFatBurning/targetFatBurning;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressFatBurning > 1) progressFatBurning = 1;" + Environment.NewLine;
-                            }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "fat_burning = 1 - progressFatBurning;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "fat_burning = progressFatBurning;" + Environment.NewLine;
-                            }
-                            if (optionNameStart == "normal_")
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "fat_burning", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "fat_burning", show_level);
-                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressFatBurning") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueFatBurning = fat_burning.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetFatBurning = fat_burning.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressFatBurning = valueFatBurning/targetFatBurning;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressFatBurning > 1) progressFatBurning = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "fat_burning = 1 - progressFatBurning;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "fat_burning = progressFatBurning;" + Environment.NewLine;
+                                }
+                                if (optionNameStart == "normal_")
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "fat_burning", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "fat_burning", show_level);
+                                    scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                }
                             }
 
 
@@ -11290,9 +11527,9 @@ namespace Watch_Face_Editor
                         imagesPosition = Weather.Images.position;
 
                         if (Weather.Group_Current != null && Weather.Group_Current.position < Weather.Images.position) imagesPosition += 4;
-                        if (Weather.Group_Min != null && Weather.Group_Current.position < Weather.Images.position) imagesPosition += 4;
-                        if (Weather.Group_Max != null && Weather.Group_Current.position < Weather.Images.position) imagesPosition += 4;
-                        if (Weather.Group_Max_Min != null && Weather.Group_Current.position < Weather.Images.position) imagesPosition += 4;
+                        if (Weather.Group_Min != null && Weather.Group_Min.position < Weather.Images.position) imagesPosition += 4;
+                        if (Weather.Group_Max != null && Weather.Group_Max.position < Weather.Images.position) imagesPosition += 4;
+                        if (Weather.Group_Max_Min != null && Weather.Group_Max_Min.position < Weather.Images.position) imagesPosition += 4;
 
                         hmUI_widget_IMG_LEVEL img_images = Weather.Images;
                         imagesOptions = IMG_IMAGES_Options(img_images, "WEATHER_CURRENT", show_level);
@@ -11471,9 +11708,9 @@ namespace Watch_Face_Editor
                         cityNamePosition = Weather.City_Name.position;
 
                         if (Weather.Group_Current != null && Weather.Group_Current.position < Weather.City_Name.position) cityNamePosition += 4;
-                        if (Weather.Group_Min != null && Weather.Group_Current.position < Weather.City_Name.position) cityNamePosition += 4;
-                        if (Weather.Group_Max != null && Weather.Group_Current.position < Weather.City_Name.position) cityNamePosition += 4;
-                        if (Weather.Group_Max_Min != null && Weather.Group_Current.position < Weather.City_Name.position) cityNamePosition += 4;
+                        if (Weather.Group_Min != null && Weather.Group_Min.position < Weather.City_Name.position) cityNamePosition += 4;
+                        if (Weather.Group_Max != null && Weather.Group_Max.position < Weather.City_Name.position) cityNamePosition += 4;
+                        if (Weather.Group_Max_Min != null && Weather.Group_Max_Min.position < Weather.City_Name.position) cityNamePosition += 4;
 
                         hmUI_widget_TEXT text = Weather.City_Name;
                         cityNameOptions = TEXT_Options(text, show_level, false);
@@ -11484,9 +11721,9 @@ namespace Watch_Face_Editor
                         iconPosition = Weather.Icon.position;
 
                         if (Weather.Group_Current != null && Weather.Group_Current.position < Weather.Icon.position) iconPosition += 4;
-                        if (Weather.Group_Min != null && Weather.Group_Current.position < Weather.Icon.position) iconPosition += 4;
-                        if (Weather.Group_Max != null && Weather.Group_Current.position < Weather.Icon.position) iconPosition += 4;
-                        if (Weather.Group_Max_Min != null && Weather.Group_Current.position < Weather.Icon.position) iconPosition += 4;
+                        if (Weather.Group_Min != null && Weather.Group_Min.position < Weather.Icon.position) iconPosition += 4;
+                        if (Weather.Group_Max != null && Weather.Group_Max.position < Weather.Icon.position) iconPosition += 4;
+                        if (Weather.Group_Max_Min != null && Weather.Group_Max_Min.position < Weather.Icon.position) iconPosition += 4;
 
                         hmUI_widget_IMG img_icon = Weather.Icon;
                         iconOptions = IMG_Options(img_icon, show_level);
@@ -11730,13 +11967,13 @@ namespace Watch_Face_Editor
                                     hmUI_widget_IMG_NUMBER img_number = group.Number;
                                     img_number.imperial_unit = Weather.Group_Max.Number.unit;
                                     img_number.unit = Weather.Group_Max.Number.imperial_unit;
-                                    numberMaxOptions_separator = IMG_NUMBER_Options(img_number, "WEATHER_HIGH", show_level, 1);
+                                    numberMaxOptions = IMG_NUMBER_Options(img_number, "WEATHER_HIGH", show_level, 1);
 
                                     //items += Environment.NewLine + TabInString(6) + "//start of ignored block";
                                     items += Environment.NewLine + TabInString(6) + "//#region temperatureUnit";
                                     items += Environment.NewLine + TabInString(6) + "if (temperatureUnit == 1) {";
                                     items += Environment.NewLine + TabInString(7) + optionNameStart + "temperature_high_text_img.setProperty(hmUI.prop.MORE, {";
-                                    items += numberMaxOptions_separator + TabInString(7) + "});";
+                                    items += numberMaxOptions + TabInString(7) + "});";
                                     items += Environment.NewLine + TabInString(6) + "};";
                                     items += Environment.NewLine + TabInString(6) + "//#endregion" + Environment.NewLine;
                                     //items += Environment.NewLine + TabInString(6) + "//end of ignored block" + Environment.NewLine;
@@ -11804,7 +12041,7 @@ namespace Watch_Face_Editor
                                     "temperature_max_min_separator_img = ''" + Environment.NewLine;
                                 items += Environment.NewLine + TabInString(6) +
                                     optionNameStart + "temperature_max_min_separator_img = hmUI.createWidget(hmUI.widget.IMG, {" +
-                                        numberOptions_separator + TabInString(6) + "});" + Environment.NewLine;
+                                        numberMaxMinOptions_separator + TabInString(6) + "});" + Environment.NewLine;
 
                                 if (Weather.Group_Max_Min.Number.icon_alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                         "temperature_max_min_separator_img.setAlpha(" + Weather.Group_Max_Min.Number.icon_alpha.ToString() + ");" + Environment.NewLine;
@@ -11840,7 +12077,7 @@ namespace Watch_Face_Editor
                         // Number_Min_Max_Font
                         if (index == numberMaxMinFontPosition && numberMaxMinFontOptions.Length > 5)
                         {
-                            if (Weather.Group_Max_Min.Number_Font.font != null && Weather.Group_Max_Min.Number_Font.font.Length > 3)
+                            if (SelectedModel.versionOS >= 2 && Weather.Group_Max_Min.Number_Font.font != null && Weather.Group_Max_Min.Number_Font.font.Length > 3)
                             {
                                 string cacheName = "// FontName: " + Weather.Group_Max_Min.Number_Font.font + "; FontSize: " + 
                                     Weather.Group_Max_Min.Number_Font.text_size.ToString();
@@ -12927,7 +13164,7 @@ namespace Watch_Face_Editor
                         hmUI_widget_TEXT text = Wind.Number_Font;
                         numberFontOptions = TEXT_FONT_Options(text, "WIND", show_level);
                     }
-                    if (Wind.Wind_Speed != null && Wind.Wind_Speed.visible && SelectedModel.versionOS > 4)
+                    if (Wind.Wind_Speed != null && Wind.Wind_Speed.visible && SelectedModel.versionOS >= 4)
                     {
                         windSpeedPosition = Wind.Wind_Speed.position;
                         hmUI_widget_IMG_NUMBER img_number = Wind.Wind_Speed;
@@ -12935,7 +13172,7 @@ namespace Watch_Face_Editor
 
                         windSpeedOptions_separator = IMG_Separator_Options(img_number, show_level);
                     }
-                    if (Wind.Wind_Speed_Font != null && Wind.Wind_Speed_Font.visible && SelectedModel.versionOS > 4)
+                    if (Wind.Wind_Speed_Font != null && Wind.Wind_Speed_Font.visible && SelectedModel.versionOS >= 4)
                     {
                         windSpeedFontPosition = Wind.Wind_Speed_Font.position;
                         hmUI_widget_TEXT text = Wind.Wind_Speed_Font;
@@ -13428,6 +13665,30 @@ namespace Watch_Face_Editor
 
                         if (Image.Icon.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) + optionNameStart +
                                 "image_img.setAlpha(" + Image.Icon.alpha.ToString() + ");" + Environment.NewLine;
+                    }
+                    break;
+                #endregion
+
+                #region ElementImages
+                case "ElementImages":
+                    ElementImages Images = (ElementImages)element;
+                    if (!Images.visible || Images.Images == null) return;
+
+                    // номер в имени = номер строки в списке, чтобы при чтении сохранить порядок
+                    for (int imageNumber = 1; imageNumber <= Images.Images.Count; imageNumber++)
+                    {
+                        hmUI_widget_IMG imageWidget = Images.Images[imageNumber - 1];
+                        if (imageWidget == null || !imageWidget.visible) continue;
+                        string imageOptions = IMG_Options(imageWidget, show_level);
+                        if (imageOptions.Length <= 5) continue;
+
+                        string imageName = optionNameStart + "widget_img_" + imageNumber.ToString();
+                        variables += TabInString(4) + "let " + imageName + " = ''" + Environment.NewLine;
+                        items += Environment.NewLine + TabInString(6) + imageName +
+                            " = hmUI.createWidget(hmUI.widget.IMG, {" + imageOptions + TabInString(6) + "});" + Environment.NewLine;
+
+                        if (imageWidget.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) +
+                                imageName + ".setAlpha(" + imageWidget.alpha.ToString() + ");" + Environment.NewLine;
                     }
                     break;
                 #endregion
@@ -15991,12 +16252,12 @@ namespace Watch_Face_Editor
                     {
                         button_switchBG.click_func = "switchBackground();";
                         string optionsSwitchBG = Buttons_Options(button_switchBG, show_level);
-                        string optionsСommentedSwitchBG = SwitchBackground_Сommented_Options(switchBG);
+                        string optionsCommentedSwitchBG = SwitchBackground_Commented_Options(switchBG);
                         if (optionsSwitchBG.Length > 5)
                         {
                             string name = "Button_Switch_BG";
                             items += Environment.NewLine + TabInString(6) + "// " + name + " = hmUI.createWidget(hmUI.widget.SwitchBackground, {" +
-                                optionsСommentedSwitchBG +TabInString(6) + "// });" + Environment.NewLine;
+                                optionsCommentedSwitchBG +TabInString(6) + "// });" + Environment.NewLine;
 
                             variables += TabInString(4) + "let " + name + " = ''" + Environment.NewLine;
                             items += Environment.NewLine + TabInString(6) + name +
@@ -16018,12 +16279,12 @@ namespace Watch_Face_Editor
                     {
                         button_switchBG_Color.click_func = "switchBG_Color();";
                         string optionsSwitchBG = Buttons_Options(button_switchBG_Color, show_level);
-                        string optionsСommentedSwitchBG = SwitchBG_Color_Сommented_Options(switchBG_Color);
+                        string optionsCommentedSwitchBG = SwitchBG_Color_Commented_Options(switchBG_Color);
                         if (optionsSwitchBG.Length > 5)
                         {
                             string name = "Button_Switch_BG_Color";
                             items += Environment.NewLine + TabInString(6) + "// " + name + " = hmUI.createWidget(hmUI.widget.SwitchBG_Color, {" +
-                                optionsСommentedSwitchBG + TabInString(6) + "// });" + Environment.NewLine;
+                                optionsCommentedSwitchBG + TabInString(6) + "// });" + Environment.NewLine;
 
                             variables += TabInString(4) + "let " + name + " = ''" + Environment.NewLine;
                             items += Environment.NewLine + TabInString(6) + name +
@@ -16192,7 +16453,7 @@ namespace Watch_Face_Editor
                     int posX = images.X /*+ offetX*/;
                     int posY = images.Y /*+ offetY*/;
 
-                    string imagesOptions = IMG_IMAGES_Сommented_Options(images, "forecast_image", show_level);
+                    string imagesOptions = IMG_IMAGES_Commented_Options(images, "forecast_image", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.IMG_LEVEL_Options, {" +
                                     imagesOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -16261,7 +16522,7 @@ namespace Watch_Face_Editor
                     int posX = dow_images.X /*+ offetX*/;
                     int posY = dow_images.Y /*+ offetY*/;
 
-                    string imagesOptions = IMG_IMAGES_Сommented_Options(dow_images, "forecast_date_week_img", show_level);
+                    string imagesOptions = IMG_IMAGES_Commented_Options(dow_images, "forecast_date_week_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.IMG_LEVEL_Options, {" +
                                     imagesOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -16326,7 +16587,7 @@ namespace Watch_Face_Editor
                     int posX = text.x /*+ offetX*/;
                     int posY = text.y /*+ offetY*/;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_date_week_img", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_date_week_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -16414,6 +16675,10 @@ namespace Watch_Face_Editor
                 }
 
                 // Graph
+                // параметры графика в комментарии: сам график создается и рисуется в вырезаемых при разборе блоках
+                if (weatherFewDays.Diagram != null && weatherFewDays.Diagram.visible && index == weatherFewDays.Diagram.position)
+                    items += Weather_Diagram_Options(weatherFewDays.Diagram, optionNameStart);
+
                 if (weatherFewDays.Diagram != null && weatherFewDays.Diagram.visible && index == weatherFewDays.Diagram.position && 
                     (weatherFewDays.Diagram.Use_average_diagram || weatherFewDays.Diagram.Use_max_diagram || weatherFewDays.Diagram.Use_min_diagram) &&
                     /*optionNameStart == "normal_" &&*/ SelectedModel.versionOS >= 3)
@@ -16647,7 +16912,7 @@ namespace Watch_Face_Editor
                     int posY = img_number.imageY /*+ offetY*/;
                     if (useMaxGraphOffset) posX += weatherFewDays.Diagram.Max_offsetX;
 
-                    string imgNumberOptions = IMG_NUMBER_Сommented_Options(img_number, "forecast_high_text_img", show_level);
+                    string imgNumberOptions = IMG_NUMBER_Commented_Options(img_number, "forecast_high_text_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_IMG_Options, {" +
                                     imgNumberOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -16800,7 +17065,7 @@ namespace Watch_Face_Editor
                     int posY = text.y /*+ offetY*/;
                     if (useMaxGraphOffset) posX += weatherFewDays.Diagram.Max_offsetX;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_high_text_font", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_high_text_font", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -16917,7 +17182,7 @@ namespace Watch_Face_Editor
                     int posY = img_number.imageY /*+ offetY*/;
                     if (useAverageGraphOffset) posX += weatherFewDays.Diagram.Average_offsetX;
 
-                    string imgNumberOptions = IMG_NUMBER_Сommented_Options(img_number, "forecast_average_text_img", show_level);
+                    string imgNumberOptions = IMG_NUMBER_Commented_Options(img_number, "forecast_average_text_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_IMG_Options, {" +
                                     imgNumberOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17070,7 +17335,7 @@ namespace Watch_Face_Editor
                     int posY = text.y /*+ offetY*/;
                     if (useAverageGraphOffset) posX += weatherFewDays.Diagram.Average_offsetX;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_average_text_font", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_average_text_font", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17187,7 +17452,7 @@ namespace Watch_Face_Editor
                     int posY = img_number.imageY /*+ offetY*/;
                     if (useMinGraphOffset) posX += weatherFewDays.Diagram.Min_offsetX;
 
-                    string imgNumberOptions = IMG_NUMBER_Сommented_Options(img_number, "forecast_low_text_img", show_level);
+                    string imgNumberOptions = IMG_NUMBER_Commented_Options(img_number, "forecast_low_text_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_IMG_Options, {" +
                                     imgNumberOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17340,7 +17605,7 @@ namespace Watch_Face_Editor
                     int posY = text.y /*+ offetY*/;
                     if (useMinGraphOffset) posX += weatherFewDays.Diagram.Min_offsetX;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_low_text_font", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_low_text_font", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17456,7 +17721,7 @@ namespace Watch_Face_Editor
                     int posX = img_number.imageX /*+ offetX*/;
                     int posY = img_number.imageY /*+ offetY*/;
 
-                    string imgNumberOptions = IMG_NUMBER_Сommented_Options(img_number, "forecast_high_low_text_img", show_level);
+                    string imgNumberOptions = IMG_NUMBER_Commented_Options(img_number, "forecast_high_low_text_img", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_IMG_Options, {" +
                                     imgNumberOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17618,7 +17883,7 @@ namespace Watch_Face_Editor
                     int posX = text.x /*+ offetX*/;
                     int posY = text.y /*+ offetY*/;
 
-                    string textOptions = TEXT_Сommented_Options(text, "forecast_high_low_text_font", show_level);
+                    string textOptions = TEXT_Commented_Options(text, "forecast_high_low_text_font", show_level);
                     items += Environment.NewLine + TabInString(6) + "// " + variableName + " = " + groupName + ".createWidget(hmUI.widget.TEXT_Options, {" +
                                     textOptions + TabInString(6) + "// });" + Environment.NewLine;
 
@@ -17713,7 +17978,7 @@ namespace Watch_Face_Editor
                 // Icon
                 if (weatherFewDays.Icon != null && weatherFewDays.Icon.visible && index == weatherFewDays.Icon.position && weatherFewDays.Icon.src != null && weatherFewDays.Icon.src.Length > 0)
                 {
-                    string iconOptions = IMG_Сommented_Options(weatherFewDays.Icon, show_level);
+                    string iconOptions = IMG_Commented_Options(weatherFewDays.Icon, show_level);
                     items += Environment.NewLine + Environment.NewLine + TabInString(6) + "// " + optionNameStart + "forecast_icon_img = hmUI.createWidget(hmUI.widget.IMG_Options, {" +
                                     iconOptions + TabInString(6) + "// });";
 
@@ -17745,6 +18010,38 @@ namespace Watch_Face_Editor
                 }
                 weather_few_days = weather_few_days_start + weather_few_days; 
             }
+        }
+
+        /// <summary>Закомментированный блок с параметрами графика погоды. Нужен только для обратного чтения JS
+        /// (Object_Weather_Diagram): сам график создается и рисуется в блоках, которые при разборе вырезаются</summary>
+        private string Weather_Diagram_Options(Weather_Diagram diagram, string optionNameStart)
+        {
+            string options = Environment.NewLine + TabInString(6) + "// " + optionNameStart +
+                "forecast_graph = hmUI.createWidget(hmUI.widget.Weather_Diagram, {" + Environment.NewLine;
+            options += TabInString(7) + "// y: " + diagram.Y.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// height: " + diagram.Height.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// full_screen: " + diagram.GraphFullScreen.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// position_on_graph: " + diagram.PositionOnGraph.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// use_max: " + diagram.Use_max_diagram.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_offsetX: " + diagram.Max_offsetX.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_color: " + diagram.Max_color + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_point_type: " + diagram.Max_pointType.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_point_size: " + diagram.Max_pointSize.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// max_line_width: " + diagram.Max_lineWidth.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// use_average: " + diagram.Use_average_diagram.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_offsetX: " + diagram.Average_offsetX.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_color: " + diagram.Average_color + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_point_type: " + diagram.Average_pointType.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_point_size: " + diagram.Average_pointSize.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// average_line_width: " + diagram.Average_lineWidth.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// use_min: " + diagram.Use_min_diagram.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_offsetX: " + diagram.Min_offsetX.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_color: " + diagram.Min_color + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_point_type: " + diagram.Min_pointType.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_point_size: " + diagram.Min_pointSize.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// min_line_width: " + diagram.Min_lineWidth.ToString() + "," + Environment.NewLine;
+            options += TabInString(6) + "// });" + Environment.NewLine;
+            return options;
         }
 
         private void AddWeatherFewDays_Options(FewDays fewDays, /*hmUI_widget_IMG icon,*/ ref string variables, ref string items, string optionNameStart, string show_level)
@@ -18001,7 +18298,7 @@ namespace Watch_Face_Editor
                 {
                     chartSleepPosition = elementSleep.SleepChartSettings.position;
                     SleepChartSettings sleep_chart = elementSleep.SleepChartSettings;
-                    chartSleepOptions = SleepChart_Сommented_Options(sleep_chart, show_level);
+                    chartSleepOptions = SleepChart_Commented_Options(sleep_chart, show_level);
                 }
 
                 if (elementSleep.SleepChartSettings.useHRChart)
@@ -19128,50 +19425,54 @@ namespace Watch_Face_Editor
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale STEP');" + Environment.NewLine;
-                            if (outItems.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0 &&
-                                items.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const step = hmSensor.createSensor(hmSensor.id.STEP);" + Environment.NewLine;
-                                if (items.IndexOf("step.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale STEP');" + Environment.NewLine;
+                                if (outItems.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0 &&
+                                    items.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0)
                                 {
-                                    outItems += TabInString(8) + "step.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const step = hmSensor.createSensor(hmSensor.id.STEP);" + Environment.NewLine;
+                                    if (items.IndexOf("step.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "step.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressStep") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueStep = step.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetStep = step.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressStep = valueStep/targetStep;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressStep > 1) progressStep = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressStep") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueStep = step.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetStep = step.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressStep = valueStep/targetStep;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressStep > 1) progressStep = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "step = 1 - progressStep;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "step = progressStep;" + Environment.NewLine;
-                            }
-                            //scale_update_function += Environment.NewLine + TabInString(8) +
-                            //        "if (" + variableName + ") {" + Environment.NewLine;
-                            //scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "step", 0);
-                            //scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "step = 1 - progressStep;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "step = progressStep;" + Environment.NewLine;
+                                }
+                                //scale_update_function += Environment.NewLine + TabInString(8) +
+                                //        "if (" + variableName + ") {" + Environment.NewLine;
+                                //scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "step", 0);
+                                //scale_update_function += TabInString(8) + "};" + Environment.NewLine;
 
-                            string progress_name = "progress_cs_" + optionNameStart + "step";
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror, 
-                                progress_name, show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                string progress_name = "progress_cs_" + optionNameStart + "step";
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror, 
+                                    progress_name, show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                            }
                         }
 
                         // Linear_Scale
@@ -19191,7 +19492,8 @@ namespace Watch_Face_Editor
                             else outItems += Environment.NewLine + TabInString(8) + "if (screenType == hmSetting.screen_type.WATCHFACE || screenType == hmSetting.screen_type.AOD) {";
 
                             outItems += Environment.NewLine + TabInString(9) +
-                                variableName + " = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                variableName + " = " + Linear_Scale_Widget_JS(linear_scale, "STEP", show_level, 9) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, variableName, ref resume_call);
 
                             if (linear_scale.mirror)
                             {
@@ -19202,7 +19504,8 @@ namespace Watch_Face_Editor
                                         "_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 outItems += TabInString(9) + variableName +
-                                    "_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "_mirror = " + Linear_Scale_Widget_JS(linear_scale, "STEP", show_level, 9, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, variableName + "_mirror", ref resume_call);
                             }
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
@@ -19210,42 +19513,46 @@ namespace Watch_Face_Editor
                             outItems += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale STEP');" + Environment.NewLine;
-                            if (outItems.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0 &&
-                                items.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const step = hmSensor.createSensor(hmSensor.id.STEP);" + Environment.NewLine;
-                                if (items.IndexOf("step.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale STEP');" + Environment.NewLine;
+                                if (outItems.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0 &&
+                                    items.IndexOf("const step = hmSensor.createSensor(hmSensor.id.STEP);") < 0)
                                 {
-                                    outItems += TabInString(8) + "step.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const step = hmSensor.createSensor(hmSensor.id.STEP);" + Environment.NewLine;
+                                    if (items.IndexOf("step.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "step.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressStep") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueStep = step.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetStep = step.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressStep = valueStep/targetStep;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressStep > 1) progressStep = 1;" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressStep") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueStep = step.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetStep = step.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressStep = valueStep/targetStep;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressStep > 1) progressStep = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "step = 1 - progressStep;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "step = progressStep;" + Environment.NewLine;
+                                }
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "step", show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                             }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "step = 1 - progressStep;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "step = progressStep;" + Environment.NewLine;
-                            }
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "step", show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
 
 
 
@@ -19397,47 +19704,50 @@ namespace Watch_Face_Editor
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale BATTERY');" + Environment.NewLine;
-                            if (outItems.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0 &
-                                items.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const battery = hmSensor.createSensor(hmSensor.id.BATTERY);" + Environment.NewLine;
-                                if (items.IndexOf("battery.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale BATTERY');" + Environment.NewLine;
+                                if (outItems.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0 &
+                                    items.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0)
                                 {
-                                    outItems += TabInString(8) + "battery.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const battery = hmSensor.createSensor(hmSensor.id.BATTERY);" + Environment.NewLine;
+                                    if (items.IndexOf("battery.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "battery.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressBattery") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueBattery = battery.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetBattery = 100;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressBattery = valueBattery/targetBattery;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressBattery > 1) progressBattery = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressBattery") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueBattery = battery.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetBattery = 100;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressBattery = valueBattery/targetBattery;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressBattery > 1) progressBattery = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "battery = 1 - progressBattery;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "battery = progressBattery;" + Environment.NewLine;
-                            }
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "battery = 1 - progressBattery;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "battery = progressBattery;" + Environment.NewLine;
+                                }
 
-                            string progress_name = "progress_cs_" + optionNameStart + "battery";
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
-                                progress_name, show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-
+                                string progress_name = "progress_cs_" + optionNameStart + "battery";
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
+                                    progress_name, show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                            }
                         }
 
                         // Linear_Scale
@@ -19460,7 +19770,8 @@ namespace Watch_Face_Editor
                             else outItems += Environment.NewLine + TabInString(8) + "if (screenType == hmSetting.screen_type.WATCHFACE || screenType == hmSetting.screen_type.AOD) {";
 
                             outItems += Environment.NewLine + TabInString(9) +
-                                variableName + " = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                variableName + " = " + Linear_Scale_Widget_JS(linear_scale, "BATTERY", show_level, 9) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, variableName, ref resume_call);
 
                             if (linear_scale.mirror)
                             {
@@ -19471,7 +19782,8 @@ namespace Watch_Face_Editor
                                         "_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 outItems += TabInString(9) + variableName +
-                                    "_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "_mirror = " + Linear_Scale_Widget_JS(linear_scale, "BATTERY", show_level, 9, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, variableName + "_mirror", ref resume_call);
                             }
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
@@ -19479,42 +19791,46 @@ namespace Watch_Face_Editor
                             outItems += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale BATTERY');" + Environment.NewLine;
-                            if (outItems.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0 &&
-                                items.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const battery = hmSensor.createSensor(hmSensor.id.BATTERY);" + Environment.NewLine;
-                                if (items.IndexOf("battery.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale BATTERY');" + Environment.NewLine;
+                                if (outItems.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0 &&
+                                    items.IndexOf("const battery = hmSensor.createSensor(hmSensor.id.BATTERY);") < 0)
                                 {
-                                    outItems += TabInString(8) + "battery.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const battery = hmSensor.createSensor(hmSensor.id.BATTERY);" + Environment.NewLine;
+                                    if (items.IndexOf("battery.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "battery.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressBattery") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueBattery= battery.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetBattery = 100;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressBattery = valueBattery/targetBattery;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressBattery > 1) progressBattery = 1;" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressBattery") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueBattery= battery.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetBattery = 100;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressBattery = valueBattery/targetBattery;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressBattery > 1) progressBattery = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "battery = 1 - progressBattery;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "battery = progressBattery;" + Environment.NewLine;
+                                }
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "battery", show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                             }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "battery = 1 - progressBattery;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "battery = progressBattery;" + Environment.NewLine;
-                            }
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "battery", show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
 
 
 
@@ -19689,47 +20005,50 @@ namespace Watch_Face_Editor
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale CALORIE');" + Environment.NewLine;
-                            if (outItems.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0 &&
-                                items.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);" + Environment.NewLine;
-                                if (items.IndexOf("calorie.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale CALORIE');" + Environment.NewLine;
+                                if (outItems.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0 &&
+                                    items.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0)
                                 {
-                                    outItems += TabInString(8) + "calorie.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);" + Environment.NewLine;
+                                    if (items.IndexOf("calorie.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "calorie.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressCalories") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueCalories = calorie.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetCalories = calorie.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressCalories = valueCalories/targetCalories;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressCalories > 1) progressCalories = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressCalories") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueCalories = calorie.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetCalories = calorie.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressCalories = valueCalories/targetCalories;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressCalories > 1) progressCalories = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "calorie = 1 - progressCalories;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "calorie = progressCalories;" + Environment.NewLine;
-                            }
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "calorie = 1 - progressCalories;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "calorie = progressCalories;" + Environment.NewLine;
+                                }
 
-                            string progress_name = "progress_cs_" + optionNameStart + "calorie";
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
-                                progress_name, show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-
+                                string progress_name = "progress_cs_" + optionNameStart + "calorie";
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
+                                    progress_name, show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                            }
                         }
 
                         // Linear_Scale
@@ -19749,7 +20068,8 @@ namespace Watch_Face_Editor
                             else outItems += Environment.NewLine + TabInString(8) + "if (screenType == hmSetting.screen_type.WATCHFACE || screenType == hmSetting.screen_type.AOD) {";
 
                             outItems += Environment.NewLine + TabInString(9) +
-                                variableName + " = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                variableName + " = " + Linear_Scale_Widget_JS(linear_scale, "CAL", show_level, 9) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, variableName, ref resume_call);
 
                             if (linear_scale.mirror)
                             {
@@ -19760,7 +20080,8 @@ namespace Watch_Face_Editor
                                         "_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 outItems += TabInString(9) + variableName +
-                                    "_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "_mirror = " + Linear_Scale_Widget_JS(linear_scale, "CAL", show_level, 9, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, variableName + "_mirror", ref resume_call);
                             }
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
@@ -19768,42 +20089,46 @@ namespace Watch_Face_Editor
                             outItems += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale CALORIE');" + Environment.NewLine;
-                            if (outItems.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0 &&
-                                items.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);" + Environment.NewLine;
-                                if (items.IndexOf("calorie.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale CALORIE');" + Environment.NewLine;
+                                if (outItems.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0 &&
+                                    items.IndexOf("const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);") < 0)
                                 {
-                                    outItems += TabInString(8) + "calorie.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const calorie = hmSensor.createSensor(hmSensor.id.CALORIE);" + Environment.NewLine;
+                                    if (items.IndexOf("calorie.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "calorie.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressCalories") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueCalories = calorie.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetCalories = calorie.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressCalories = valueCalories/targetCalories;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressCalories > 1) progressCalories = 1;" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressCalories") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueCalories = calorie.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetCalories = calorie.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressCalories = valueCalories/targetCalories;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressCalories > 1) progressCalories = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "calorie = 1 - progressCalories;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "calorie = progressCalories;" + Environment.NewLine;
+                                }
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "calorie", show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                             }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "calorie = 1 - progressCalories;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "calorie = progressCalories;" + Environment.NewLine;
-                            }
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "calorie", show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
 
 
 
@@ -19862,8 +20187,8 @@ namespace Watch_Face_Editor
                         if (circle_scale.inversion)
                         {
                             circleScaleOptions = Circle_Scale_Options(circle_scale, optionNameStart, "HEART", show_level, 2);
-                            circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level);
-                            circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level);
+                            circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, "HEART");
+                            circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, "HEART");
                         }
                         else
                         {
@@ -20048,7 +20373,8 @@ namespace Watch_Face_Editor
                             else outItems += Environment.NewLine + TabInString(8) + "if (screenType == hmSetting.screen_type.WATCHFACE || screenType == hmSetting.screen_type.AOD) {";
 
                             outItems += Environment.NewLine + TabInString(9) +
-                                variableName + " = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                variableName + " = " + Linear_Scale_Widget_JS(linear_scale, "HEART", show_level, 9) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, variableName, ref resume_call);
 
                             if (linear_scale.mirror)
                             {
@@ -20059,7 +20385,8 @@ namespace Watch_Face_Editor
                                         "_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 outItems += TabInString(9) + variableName +
-                                    "_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "_mirror = " + Linear_Scale_Widget_JS(linear_scale, "HEART", show_level, 9, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, variableName + "_mirror", ref resume_call);
                             }
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
@@ -20067,46 +20394,50 @@ namespace Watch_Face_Editor
                             outItems += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale HEART');" + Environment.NewLine;
-                            if (outItems.IndexOf("const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);") < 0 &&
-                                items.IndexOf("const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);" + Environment.NewLine;
-                                if (items.IndexOf("heart_rate.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale HEART');" + Environment.NewLine;
+                                if (outItems.IndexOf("const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);") < 0 &&
+                                    items.IndexOf("const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);") < 0)
                                 {
-                                    outItems += TabInString(8) + "heart_rate.addEventListener(hmSensor.event.LAST, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const heart_rate = hmSensor.createSensor(hmSensor.id.HEART);" + Environment.NewLine;
+                                    if (items.IndexOf("heart_rate.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "heart_rate.addEventListener(hmSensor.event.LAST, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressHeartRate") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueHeartRate = heart_rate.last;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetHeartRate = 184;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressHeartRate = (valueHeartRate - 30)/(targetHeartRate - 30);" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressHeartRate < 0) progressHeartRate = 0;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressHeartRate > 1) progressHeartRate = 1;" + Environment.NewLine;
-                            }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "heart_rate = 1 - progressHeartRate;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "heart_rate = progressHeartRate;" + Environment.NewLine;
-                            }
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "heart_rate", show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressHeartRate") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueHeartRate = heart_rate.last;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetHeartRate = 184;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressHeartRate = (valueHeartRate - 30)/(targetHeartRate - 30);" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressHeartRate < 0) progressHeartRate = 0;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressHeartRate > 1) progressHeartRate = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "heart_rate = 1 - progressHeartRate;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "heart_rate = progressHeartRate;" + Environment.NewLine;
+                                }
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "heart_rate", show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
 
-                            pause_call += TabInString(8) +
-                                "if (heart_rate) heart_rate.removeEventListener(heart_rate.event.LAST, function () {});" + Environment.NewLine;
+                                pause_call += TabInString(8) +
+                                    "if (heart_rate) heart_rate.removeEventListener(heart_rate.event.LAST, function () {});" + Environment.NewLine;
+                            }
                         }
 
                         // Icon
@@ -20279,47 +20610,50 @@ namespace Watch_Face_Editor
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale PAI');" + Environment.NewLine;
-                            if (outItems.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0 &&
-                                items.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const pai = hmSensor.createSensor(hmSensor.id.PAI);" + Environment.NewLine;
-                                if (items.IndexOf("pai.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale PAI');" + Environment.NewLine;
+                                if (outItems.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0 &&
+                                    items.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0)
                                 {
-                                    outItems += TabInString(8) + "pai.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const pai = hmSensor.createSensor(hmSensor.id.PAI);" + Environment.NewLine;
+                                    if (items.IndexOf("pai.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "pai.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressPAI") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valuePAI = pai.totalpai;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetPAI = 100;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressPAI = valuePAI/targetPAI;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressPAI > 1) progressPAI = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressPAI") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valuePAI = pai.totalpai;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetPAI = 100;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressPAI = valuePAI/targetPAI;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressPAI > 1) progressPAI = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "pai = 1 - progressPAI;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "pai = progressPAI;" + Environment.NewLine;
-                            }
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "pai = 1 - progressPAI;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "pai = progressPAI;" + Environment.NewLine;
+                                }
 
-                            string progress_name = "progress_cs_" + optionNameStart + "pai";
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
-                                progress_name, show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-
+                                string progress_name = "progress_cs_" + optionNameStart + "pai";
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
+                                    progress_name, show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                            }
                         }
 
                         // Linear_Scale
@@ -20339,7 +20673,8 @@ namespace Watch_Face_Editor
                             else outItems += Environment.NewLine + TabInString(8) + "if (screenType == hmSetting.screen_type.WATCHFACE || screenType == hmSetting.screen_type.AOD) {";
 
                             outItems += Environment.NewLine + TabInString(9) +
-                                variableName + " = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                variableName + " = " + Linear_Scale_Widget_JS(linear_scale, "PAI_WEEKLY", show_level, 9) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, variableName, ref resume_call);
 
                             if (linear_scale.mirror)
                             {
@@ -20350,7 +20685,8 @@ namespace Watch_Face_Editor
                                         "_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 outItems += TabInString(9) + variableName +
-                                    "_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "_mirror = " + Linear_Scale_Widget_JS(linear_scale, "PAI_WEEKLY", show_level, 9, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, variableName + "_mirror", ref resume_call);
                             }
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
@@ -20358,42 +20694,46 @@ namespace Watch_Face_Editor
                             outItems += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale PAI');" + Environment.NewLine;
-                            if (outItems.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0 &
-                                items.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const pai = hmSensor.createSensor(hmSensor.id.PAI);" + Environment.NewLine;
-                                if (items.IndexOf("pai.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale PAI');" + Environment.NewLine;
+                                if (outItems.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0 &
+                                    items.IndexOf("const pai = hmSensor.createSensor(hmSensor.id.PAI);") < 0)
                                 {
-                                    outItems += TabInString(8) + "pai.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const pai = hmSensor.createSensor(hmSensor.id.PAI);" + Environment.NewLine;
+                                    if (items.IndexOf("pai.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "pai.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressPAI") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valuePAI = pai.totalpai;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetPAI = 100;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressPAI = valuePAI/targetPAI;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressPAI > 1) progressPAI = 1;" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressPAI") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valuePAI = pai.totalpai;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetPAI = 100;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressPAI = valuePAI/targetPAI;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressPAI > 1) progressPAI = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "pai = 1 - progressPAI;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "pai = progressPAI;" + Environment.NewLine;
+                                }
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "pai", show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                             }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "pai = 1 - progressPAI;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "pai = progressPAI;" + Environment.NewLine;
-                            }
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "pai", show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
 
 
 
@@ -20599,47 +20939,50 @@ namespace Watch_Face_Editor
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale STAND');" + Environment.NewLine;
-                            if (outItems.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0 &&
-                                items.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const stand = hmSensor.createSensor(hmSensor.id.STAND);" + Environment.NewLine;
-                                if (items.IndexOf("stand.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale STAND');" + Environment.NewLine;
+                                if (outItems.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0 &&
+                                    items.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0)
                                 {
-                                    outItems += TabInString(8) + "stand.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const stand = hmSensor.createSensor(hmSensor.id.STAND);" + Environment.NewLine;
+                                    if (items.IndexOf("stand.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "stand.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressStand") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueStand = stand.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetStand = stand.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressStand = valueStand/targetStand;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressStand > 1) progressStand = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressStand") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueStand = stand.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetStand = stand.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressStand = valueStand/targetStand;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressStand > 1) progressStand = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "stand = 1 - progressStand;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "stand = progressStand;" + Environment.NewLine;
-                            }
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "stand = 1 - progressStand;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "stand = progressStand;" + Environment.NewLine;
+                                }
 
-                            string progress_name = "progress_cs_" + optionNameStart + "stand";
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
-                                progress_name, show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-
+                                string progress_name = "progress_cs_" + optionNameStart + "stand";
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
+                                    progress_name, show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                            }
                         }
 
                         // Linear_Scale
@@ -20659,7 +21002,8 @@ namespace Watch_Face_Editor
                             else outItems += Environment.NewLine + TabInString(8) + "if (screenType == hmSetting.screen_type.WATCHFACE || screenType == hmSetting.screen_type.AOD) {";
 
                             outItems += Environment.NewLine + TabInString(9) +
-                                variableName + " = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                variableName + " = " + Linear_Scale_Widget_JS(linear_scale, "STAND", show_level, 9) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, variableName, ref resume_call);
 
                             if (linear_scale.mirror)
                             {
@@ -20670,7 +21014,8 @@ namespace Watch_Face_Editor
                                         "_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 outItems += TabInString(9) + variableName +
-                                    "_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "_mirror = " + Linear_Scale_Widget_JS(linear_scale, "STAND", show_level, 9, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, variableName + "_mirror", ref resume_call);
                             }
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
@@ -20678,42 +21023,46 @@ namespace Watch_Face_Editor
                             outItems += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale STAND');" + Environment.NewLine;
-                            if (outItems.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0 &&
-                                items.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const stand = hmSensor.createSensor(hmSensor.id.STAND);" + Environment.NewLine;
-                                if (items.IndexOf("stand.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale STAND');" + Environment.NewLine;
+                                if (outItems.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0 &&
+                                    items.IndexOf("const stand = hmSensor.createSensor(hmSensor.id.STAND);") < 0)
                                 {
-                                    outItems += TabInString(8) + "stand.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const stand = hmSensor.createSensor(hmSensor.id.STAND);" + Environment.NewLine;
+                                    if (items.IndexOf("stand.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "stand.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressStand") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueStand = stand.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetStand = stand.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressStand = valueStand/targetStand;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressStand > 1) progressStand = 1;" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressStand") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueStand = stand.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetStand = stand.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressStand = valueStand/targetStand;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressStand > 1) progressStand = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "stand = 1 - progressStand;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "stand = progressStand;" + Environment.NewLine;
+                                }
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "stand", show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                             }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "stand = 1 - progressStand;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "stand = progressStand;" + Environment.NewLine;
-                            }
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "stand", show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
 
 
 
@@ -21013,47 +21362,50 @@ namespace Watch_Face_Editor
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale FAT_BURNING');" + Environment.NewLine;
-                            if (outItems.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0 &&
-                                items.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0)
+                            // шкале с фоном (IMG_ARC_PROGRESS) значение задаёт type, scale_call ей не нужен
+                            if (string.IsNullOrEmpty(circle_scale.src))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);" + Environment.NewLine;
-                                if (items.IndexOf("fat_burning.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable circle_scale FAT_BURNING');" + Environment.NewLine;
+                                if (outItems.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0 &&
+                                    items.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0)
                                 {
-                                    outItems += TabInString(8) + "fat_burning.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);" + Environment.NewLine;
+                                    if (items.IndexOf("fat_burning.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "fat_burning.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressFatBurning") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueFatBurning = fat_burning.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetFatBurning = fat_burning.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressFatBurning = valueFatBurning/targetFatBurning;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressFatBurning > 1) progressFatBurning = 1;" + Environment.NewLine;
-                            }
+                                if (scale_update_function.IndexOf("progressFatBurning") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueFatBurning = fat_burning.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetFatBurning = fat_burning.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressFatBurning = valueFatBurning/targetFatBurning;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressFatBurning > 1) progressFatBurning = 1;" + Environment.NewLine;
+                                }
 
-                            if (circle_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "fat_burning = 1 - progressFatBurning;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
-                                "fat_burning = progressFatBurning;" + Environment.NewLine;
-                            }
+                                if (circle_scale.inversion)
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "fat_burning = 1 - progressFatBurning;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_cs_" + optionNameStart +
+                                    "fat_burning = progressFatBurning;" + Environment.NewLine;
+                                }
 
-                            string progress_name = "progress_cs_" + optionNameStart + "fat_burning";
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
-                                progress_name, show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
-
+                                string progress_name = "progress_cs_" + optionNameStart + "fat_burning";
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, variableName, optionNameMirror,
+                                    progress_name, show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
+                            }
                         }
 
                         // Linear_Scale
@@ -21073,7 +21425,8 @@ namespace Watch_Face_Editor
                             else outItems += Environment.NewLine + TabInString(8) + "if (screenType == hmSetting.screen_type.WATCHFACE || screenType == hmSetting.screen_type.AOD) {";
 
                             outItems += Environment.NewLine + TabInString(9) +
-                                variableName + " = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                variableName + " = " + Linear_Scale_Widget_JS(linear_scale, "FAT_BURNING", show_level, 9) + ";" + Environment.NewLine;
+                            Linear_Scale_Image_Refresh_JS(linear_scale, variableName, ref resume_call);
 
                             if (linear_scale.mirror)
                             {
@@ -21084,7 +21437,8 @@ namespace Watch_Face_Editor
                                         "_pointer_img_mirror = ''" + Environment.NewLine;
 
                                 outItems += TabInString(9) + variableName +
-                                    "_mirror = hmUI.createWidget(hmUI.widget.FILL_RECT);" + Environment.NewLine;
+                                    "_mirror = " + Linear_Scale_Widget_JS(linear_scale, "FAT_BURNING", show_level, 9, true) + ";" + Environment.NewLine;
+                                Linear_Scale_Image_Refresh_JS(linear_scale, variableName + "_mirror", ref resume_call);
                             }
 
                             outItems += TabInString(8) + "};" + Environment.NewLine;
@@ -21092,42 +21446,46 @@ namespace Watch_Face_Editor
                             outItems += linearScaleOptions;
 
 
-                            scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale FAT_BURNING');" + Environment.NewLine;
-                            if (outItems.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0 &&
-                                items.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0)
+                            // шкале с фоном (IMG_LINE_PROGRESS) значение задаёт type, scale_call нужен только указателю
+                            if (Linear_Scale_Need_Update(linear_scale))
                             {
-                                items += TabInString(6) + Environment.NewLine;
-                                items += TabInString(6) + "const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);" + Environment.NewLine;
-                                if (items.IndexOf("fat_burning.addEventListener") < 0)
+                                scale_update_function += Environment.NewLine + TabInString(8) + "console.log('update editable linear_scale FAT_BURNING');" + Environment.NewLine;
+                                if (outItems.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0 &&
+                                    items.IndexOf("const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);") < 0)
                                 {
-                                    outItems += TabInString(8) + "fat_burning.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
-                                    outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
-                                    outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    items += TabInString(6) + Environment.NewLine;
+                                    items += TabInString(6) + "const fat_burning = hmSensor.createSensor(hmSensor.id.FAT_BURRING);" + Environment.NewLine;
+                                    if (items.IndexOf("fat_burning.addEventListener") < 0)
+                                    {
+                                        outItems += TabInString(8) + "fat_burning.addEventListener(hmSensor.event.CHANGE, function() {" + Environment.NewLine;
+                                        outItems += TabInString(9) + "scale_call();" + Environment.NewLine;
+                                        outItems += TabInString(8) + "});" + Environment.NewLine;
+                                    }
                                 }
-                            }
 
-                            if (scale_update_function.IndexOf("progressFatBurning") < 0)
-                            {
-                                scale_update_function += TabInString(8) + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let valueFatBurning = fat_burning.current;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let targetFatBurning = fat_burning.target;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "let progressFatBurning = valueFatBurning/targetFatBurning;" + Environment.NewLine;
-                                scale_update_function += TabInString(8) + "if (progressFatBurning > 1) progressFatBurning = 1;" + Environment.NewLine;
+                                if (scale_update_function.IndexOf("progressFatBurning") < 0)
+                                {
+                                    scale_update_function += TabInString(8) + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let valueFatBurning = fat_burning.current;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let targetFatBurning = fat_burning.target;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "let progressFatBurning = valueFatBurning/targetFatBurning;" + Environment.NewLine;
+                                    scale_update_function += TabInString(8) + "if (progressFatBurning > 1) progressFatBurning = 1;" + Environment.NewLine;
+                                }
+                                if (linear_scale.inversion && string.IsNullOrEmpty(linear_scale.src))
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "fat_burning = 1 - progressFatBurning;" + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
+                                    "fat_burning = progressFatBurning;" + Environment.NewLine;
+                                }
+                                scale_update_function += Environment.NewLine + TabInString(8) +
+                                        "if (" + variableName + ") {" + Environment.NewLine;
+                                scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "fat_burning", show_level);
+                                scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                             }
-                            if (linear_scale.inversion)
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "fat_burning = 1 - progressFatBurning;" + Environment.NewLine;
-                            }
-                            else
-                            {
-                                scale_update_function += TabInString(8) + "let progress_ls_" + optionNameStart +
-                                "fat_burning = progressFatBurning;" + Environment.NewLine;
-                            }
-                            scale_update_function += Environment.NewLine + TabInString(8) +
-                                    "if (" + variableName + ") {" + Environment.NewLine;
-                            scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "fat_burning", show_level);
-                            scale_update_function += TabInString(8) + "};" + Environment.NewLine;
 
 
 
@@ -21856,8 +22214,17 @@ namespace Watch_Face_Editor
             {
                 options += TabInString(7 + tabOffset) + "x: " + img.x.ToString() + "," + Environment.NewLine;
                 options += TabInString(7 + tabOffset) + "y: " + img.y.ToString() + "," + Environment.NewLine;
-                if (img.w != null) options += TabInString(7 + tabOffset) + "w: " + img.w.ToString() + "," + Environment.NewLine;
-                if (img.h != null) options += TabInString(7 + tabOffset) + "h: " + img.h.ToString() + "," + Environment.NewLine;
+                // размер и масштабирование только если заданы и ширина, и высота
+                if (img.w > 0 && img.h > 0)
+                {
+                    options += TabInString(7 + tabOffset) + "w: " + img.w.ToString() + "," + Environment.NewLine;
+                    options += TabInString(7 + tabOffset) + "h: " + img.h.ToString() + "," + Environment.NewLine;
+                    if (img.auto_scale == true)
+                    {
+                        options += TabInString(7 + tabOffset) + "auto_scale: true," + Environment.NewLine;
+                        options += TabInString(7 + tabOffset) + "auto_scale_obj_fit: false," + Environment.NewLine;
+                    }
+                }
                 options += TabInString(7 + tabOffset) + "src: '" + img.src + ".png'," + Environment.NewLine;
 
                 if (img.alpha != 255 && SelectedModel.versionOS >= 2.1)
@@ -21874,7 +22241,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string IMG_Сommented_Options(hmUI_widget_IMG img, string show_level, int tabOffset = 0)
+        private string IMG_Commented_Options(hmUI_widget_IMG img, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
             if (img == null) return options;
@@ -21883,8 +22250,17 @@ namespace Watch_Face_Editor
             {
                 options += TabInString(7 + tabOffset) + "// x: " + img.x.ToString() + "," + Environment.NewLine;
                 options += TabInString(7 + tabOffset) + "// y: " + img.y.ToString() + "," + Environment.NewLine;
-                if (img.w != null) options += TabInString(7 + tabOffset) + "// w: " + img.w.ToString() + "," + Environment.NewLine;
-                if (img.h != null) options += TabInString(7 + tabOffset) + "// h: " + img.h.ToString() + "," + Environment.NewLine;
+                // размер и масштабирование только если заданы и ширина, и высота
+                if (img.w > 0 && img.h > 0)
+                {
+                    options += TabInString(7 + tabOffset) + "// w: " + img.w.ToString() + "," + Environment.NewLine;
+                    options += TabInString(7 + tabOffset) + "// h: " + img.h.ToString() + "," + Environment.NewLine;
+                    if (img.auto_scale == true)
+                    {
+                        options += TabInString(7 + tabOffset) + "// auto_scale: true," + Environment.NewLine;
+                        options += TabInString(7 + tabOffset) + "// auto_scale_obj_fit: false," + Environment.NewLine;
+                    }
+                }
                 options += TabInString(7 + tabOffset) + "// src: '" + img.src + ".png'," + Environment.NewLine;
 
                 if (img.alpha != 255 && SelectedModel.versionOS >= 2.1)
@@ -21900,7 +22276,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string IMG_IMAGES_Сommented_Options(hmUI_widget_IMG_LEVEL img_level, string type, string show_level, int tabOffset = 0)
+        private string IMG_IMAGES_Commented_Options(hmUI_widget_IMG_LEVEL img_level, string type, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
             if (img_level == null) return options;
@@ -22101,7 +22477,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string IMG_NUMBER_Сommented_Options(hmUI_widget_IMG_NUMBER img_number, string type, string show_level, int tabOffset = 0)
+        private string IMG_NUMBER_Commented_Options(hmUI_widget_IMG_NUMBER img_number, string type, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
             if (img_number == null) return options;
@@ -23136,6 +23512,11 @@ namespace Watch_Face_Editor
             options += TabInString(7 + tabOffset) + "// mirror: " + circle_scale.mirror.ToString() + "," + Environment.NewLine;
             options += TabInString(7 + tabOffset) + "// inversion: " + circle_scale.inversion.ToString() + "," + Environment.NewLine;
             options += TabInString(7 + tabOffset) + "// alpha: " + circle_scale.alpha.ToString() + "," + Environment.NewLine;
+            if (!string.IsNullOrEmpty(circle_scale.src))
+            {
+                options += TabInString(7 + tabOffset) + "// src: '" + circle_scale.src + ".png'," + Environment.NewLine;
+                options += TabInString(7 + tabOffset) + "// arc_type: " + circle_scale.arc_type.ToString() + "," + Environment.NewLine;
+            }
             options += TabInString(7 + tabOffset) + "// type: hmUI.data_type." + type.ToUpper() + "," + Environment.NewLine; 
             options += TabInString(7 + tabOffset) + "// show_level: hmUI.show_level." + show_level + "," + Environment.NewLine;
             options += TabInString(6 + tabOffset) + "// });" + Environment.NewLine;
@@ -23144,6 +23525,8 @@ namespace Watch_Face_Editor
 
         private string Circle_Scale_Progress_Options(Circle_Scale circle_scale, bool mirror, string show_level, string type = "", int tabOffset = 0, bool systemStyle = false)
         {
+            if (!string.IsNullOrEmpty(circle_scale.src))
+                return Circle_Scale_Image_Progress_Options(circle_scale, mirror, show_level, type, tabOffset, systemStyle);
             int radius = circle_scale.radius - circle_scale.line_width/2;
             if (radius < 1) return "";
             int end_angle = circle_scale.end_angle;
@@ -23186,6 +23569,54 @@ namespace Watch_Face_Editor
             return options;
         }
 
+        /// <summary>Код установки уровня круговой шкалы. IMG_ARC_PROGRESS (шкала с фоном) через hmUI.prop.LEVEL
+        /// уровень не меняет, поэтому для неё весь набор параметров передаётся через hmUI.prop.MORE</summary>
+        /// <param name="tab">Отступ строки, в которой стоит вызов setProperty</param>
+        private string CircleScaleLevelJS(Circle_Scale circle_scale, string widgetName, string levelName, string show_level, int tab, bool mirror = false)
+        {
+            if (string.IsNullOrEmpty(circle_scale.src))
+                return widgetName + ".setProperty(hmUI.prop.LEVEL, " + levelName + " );";
+            string options = Circle_Scale_Progress_Options(circle_scale, mirror, show_level, "", tab - 6);
+            return widgetName + ".setProperty(hmUI.prop.MORE, {" + options +
+                TabInString(tab + 1) + "level: " + levelName + "," + Environment.NewLine + TabInString(tab) + "});";
+        }
+
+        /// <summary>Параметры IMG_ARC_PROGRESS: сектор или дуга, вырезанные из картинки фона (src).
+        /// src идёт первой строкой: по ней JsonToJS меняет ARC_PROGRESS на IMG_ARC_PROGRESS.
+        /// Значение виджет берёт из системных данных (type), level не рассчитывается.
+        /// Инверсия с фоном не используется. Зеркальная шкала (mirror) идёт от того же начального угла в обратную сторону.</summary>
+        private string Circle_Scale_Image_Progress_Options(Circle_Scale circle_scale, bool mirror, string show_level, string type, int tabOffset, bool systemStyle)
+        {
+            int outerRadius = circle_scale.radius;
+            bool sector = circle_scale.arc_type == 0;
+            // у дуги (LINE) radius — внутренний край, внешний край = radius + line_width;
+            // у сектора (FILL) radius — радиус сектора
+            int radius = sector ? outerRadius : outerRadius - circle_scale.line_width;
+            if (radius < 1) return "";
+            int start_angle = circle_scale.start_angle;
+            int end_angle = circle_scale.end_angle;
+            if (mirror) end_angle = start_angle - (circle_scale.end_angle - circle_scale.start_angle);
+            string options = Environment.NewLine;
+            options += TabInString(7 + tabOffset) + "src: '" + circle_scale.src + ".png'," + Environment.NewLine;
+            options += TabInString(7 + tabOffset) + "center_x: " + circle_scale.center_x.ToString() + "," + Environment.NewLine;
+            options += TabInString(7 + tabOffset) + "center_y: " + circle_scale.center_y.ToString() + "," + Environment.NewLine;
+            // у IMG_ARC_PROGRESS ноль угла на 90° дальше по часовой стрелке, чем у шкалы в редакторе
+            options += TabInString(7 + tabOffset) + "start_angle: " + (start_angle - 90).ToString() + "," + Environment.NewLine;
+            options += TabInString(7 + tabOffset) + "end_angle: " + (end_angle - 90).ToString() + "," + Environment.NewLine;
+            options += TabInString(7 + tabOffset) + "radius: " + radius.ToString() + "," + Environment.NewLine;
+            if (!sector) options += TabInString(7 + tabOffset) + "line_width: " + circle_scale.line_width.ToString() + "," + Environment.NewLine;
+            // hmUI.arc_type: 0 - FILL (сектор), 1 - LINE (дуга)
+            options += TabInString(7 + tabOffset) + "arc_type: " + (sector ? "0" : "1") + "," + Environment.NewLine;
+            // смещение левого верхнего угла картинки от центра дуги (pos_y прошивка берёт из pos_x):
+            // минус внешний радиус — картинка ложится по центру шкалы
+            options += TabInString(7 + tabOffset) + "pos_x: " + (-outerRadius).ToString() + "," + Environment.NewLine;
+            if (type.Length > 0) options += TabInString(7 + tabOffset) + "type: hmUI.data_type." + type + "," + Environment.NewLine;
+            if (systemStyle) options += TabInString(7 + tabOffset) + "// mirror: " + circle_scale.mirror.ToString() + "," + Environment.NewLine;
+            options += TabInString(7 + tabOffset) + "show_level: hmUI.show_level." + show_level + "," + Environment.NewLine;
+
+            return options;
+        }
+
         private string Linear_Scale_Options(Linear_Scale linear_scale, string optionNameStart, string type, 
             string typeCaption, string show_level, int tabOffset = 0)
         {
@@ -23214,11 +23645,120 @@ namespace Watch_Face_Editor
             options += TabInString(7 + tabOffset) + "// mirror: " + linear_scale.mirror.ToString() + "," + Environment.NewLine;
             options += TabInString(7 + tabOffset) + "// inversion: " + linear_scale.inversion.ToString() + "," + Environment.NewLine;
             options += TabInString(7 + tabOffset) + "// alpha: " + linear_scale.alpha.ToString() + "," + Environment.NewLine;
+            if (!string.IsNullOrEmpty(linear_scale.src))
+            {
+                options += TabInString(7 + tabOffset) + "// src: '" + linear_scale.src + ".png'," + Environment.NewLine;
+                options += TabInString(7 + tabOffset) + "// corner_radius: " + linear_scale.corner_radius.ToString() + "," + Environment.NewLine;
+            }
             options += TabInString(7 + tabOffset) + "// type: hmUI.data_type." + type.ToUpper() + "," + Environment.NewLine;
             options += TabInString(7 + tabOffset) + "// show_level: hmUI.show_level." + show_level + "," + Environment.NewLine;
             options += TabInString(6 + tabOffset) + "// });" + Environment.NewLine;
 
             return options;
+        }
+
+        /// <summary>Создание виджета линейной шкалы: без фона — FILL_RECT (размер задаёт scale_call),
+        /// с фоном — IMG_LINE_PROGRESS, который сам берёт значение из системных данных (type)</summary>
+        /// <param name="tab">Отступ строки, в которой создаётся виджет</param>
+        /// <param name="mirror">Зеркальная шкала (откладывается от начала в обратную сторону)</param>
+        private string Linear_Scale_Widget_JS(Linear_Scale linear_scale, string type, string show_level, int tab, bool mirror = false)
+        {
+            if (string.IsNullOrEmpty(linear_scale.src)) return "hmUI.createWidget(hmUI.widget.FILL_RECT)";
+            return "hmUI.createWidget(hmUI.widget.IMG_LINE_PROGRESS, {" +
+                Linear_Scale_Image_Progress_Options(linear_scale, type, show_level, tab + 1, mirror) + TabInString(tab) + "})";
+        }
+
+        /// <summary>Параметры IMG_LINE_PROGRESS: открываемая по значению часть картинки фона (src).
+        /// Направление роста задаёт знак длины, как и у обычной шкалы:
+        /// горизонтальная при положительной длине растёт вправо, вертикальная — вниз.
+        /// Зеркальная шкала откладывается от начала в обратную сторону. Инверсия (проверка на часах)
+        /// меняет сторону, от которой заполняется шкала (inverse), — уменьшения шкалы при росте значения, как у обычной инверсии, нет</summary>
+        private string Linear_Scale_Image_Progress_Options(Linear_Scale linear_scale, string type, string show_level, int tab, bool mirror = false)
+        {
+            int x = linear_scale.start_x;
+            int y = linear_scale.start_y;
+            int lenght = mirror ? -linear_scale.lenght : linear_scale.lenght;
+            int w, h;
+            bool inverse;
+            if (linear_scale.vertical)
+            {
+                if (lenght < 0) y += lenght;
+                w = linear_scale.line_width;
+                h = Math.Abs(lenght);
+                // IMG_LINE_PROGRESS по вертикали растёт снизу вверх, inverse — сверху вниз
+                inverse = lenght >= 0;
+            }
+            else
+            {
+                if (lenght < 0) x += lenght;
+                w = Math.Abs(lenght);
+                h = linear_scale.line_width;
+                // по горизонтали растёт слева направо, inverse — справа налево
+                inverse = lenght < 0;
+            }
+            if (linear_scale.inversion) inverse = !inverse;
+
+            // открываемая область картинки (start/end) задаётся всегда: так виджет работает стабильнее.
+            // Без зеркала это вся шкала от левого верхнего угла картинки.
+            // С зеркалом одна картинка (длиной в две шкалы) накрывает обе половины: левая/верхняя половина
+            // открывает начало картинки, правая/нижняя — её вторую часть, смещённую на длину шкалы
+            string areaOptions = "";
+            {
+                int offset = linear_scale.mirror && lenght > 0 ? Math.Abs(lenght) : 0;
+                int start_x = linear_scale.vertical ? 0 : offset;
+                int start_y = linear_scale.vertical ? offset : 0;
+                areaOptions += TabInString(tab) + "start_x: " + start_x.ToString() + "," + Environment.NewLine;
+                areaOptions += TabInString(tab) + "start_y: " + start_y.ToString() + "," + Environment.NewLine;
+                areaOptions += TabInString(tab) + "end_x: " + (start_x + w).ToString() + "," + Environment.NewLine;
+                areaOptions += TabInString(tab) + "end_y: " + (start_y + h).ToString() + "," + Environment.NewLine;
+                // у половины со смещённой областью картинки виджет вдвое длиннее
+                // и начинается на длину шкалы раньше (левее или выше)
+                if (offset > 0)
+                {
+                    if (linear_scale.vertical)
+                    {
+                        y -= offset;
+                        h *= 2;
+                    }
+                    else
+                    {
+                        x -= offset;
+                        w *= 2;
+                    }
+                }
+            }
+
+            string options = Environment.NewLine;
+            options += TabInString(tab) + "src: '" + linear_scale.src + ".png'," + Environment.NewLine;
+            options += TabInString(tab) + "x: " + x.ToString() + "," + Environment.NewLine;
+            options += TabInString(tab) + "y: " + y.ToString() + "," + Environment.NewLine;
+            options += TabInString(tab) + "w: " + w.ToString() + "," + Environment.NewLine;
+            options += TabInString(tab) + "h: " + h.ToString() + "," + Environment.NewLine;
+            options += areaOptions;
+            // радиус углов не больше половины толщины шкалы
+            int corner_radius = Math.Min(linear_scale.corner_radius, linear_scale.line_width / 2);
+            if (corner_radius > 0)
+                options += TabInString(tab) + "corner_radius: " + corner_radius.ToString() + "," + Environment.NewLine;
+            if (linear_scale.vertical) options += TabInString(tab) + "vertical: true," + Environment.NewLine;
+            if (inverse) options += TabInString(tab) + "inverse: true," + Environment.NewLine;
+            if (type.Length > 0) options += TabInString(tab) + "type: hmUI.data_type." + type + "," + Environment.NewLine;
+            options += TabInString(tab) + "show_level: hmUI.show_level." + show_level + "," + Environment.NewLine;
+            return options;
+        }
+
+        /// <summary>IMG_LINE_PROGRESS при возобновлении циферблата получает данные, но сам картинку не пересчитывает.
+        /// Вызов hmUI.prop.LEVEL число не использует, а запускает пересчёт по уже полученным данным</summary>
+        private void Linear_Scale_Image_Refresh_JS(Linear_Scale linear_scale, string widgetName, ref string resume_call)
+        {
+            if (string.IsNullOrEmpty(linear_scale.src)) return;
+            string line = "if (" + widgetName + ") " + widgetName + ".setProperty(hmUI.prop.LEVEL, 0);";
+            if (resume_call.IndexOf(line) < 0) resume_call += TabInString(8) + line + Environment.NewLine;
+        }
+
+        /// <summary>scale_call нужен линейной шкале без фона (размер FILL_RECT) или с указателем (его положение)</summary>
+        private bool Linear_Scale_Need_Update(Linear_Scale linear_scale)
+        {
+            return string.IsNullOrEmpty(linear_scale.src) || (linear_scale.pointer != null && linear_scale.pointer.Length > 0);
         }
 
         private string Circle_Scale_WidgetDelegate_Options(Circle_Scale circle_scale, string optionNameStart, string type, int tabOffset = 0)
@@ -23337,6 +23877,8 @@ namespace Watch_Face_Editor
 
         private string Circle_Scale_Progress_WidgetDelegate_Options(Circle_Scale circle_scale, string optionName, string optionNameMirror, string level, string show_level, string type = "", int tabOffset = 0)
         {
+            // шкала с фоном (IMG_ARC_PROGRESS) получает значение из системных данных (type)
+            if (!string.IsNullOrEmpty(circle_scale.src)) return "";
             string circleScaleProgressOptions = Circle_Scale_Progress_Options(circle_scale, false, show_level, type, 4);
             string circleScaleProgressMirrorOptions = Circle_Scale_Progress_Options(circle_scale, true, show_level, type, 4);
             string options = Environment.NewLine;
@@ -23438,16 +23980,20 @@ namespace Watch_Face_Editor
                 options += TabInString(9) + "};" + Environment.NewLine;
             }
 
-            options += TabInString(9) + Environment.NewLine;
-            options += TabInString(9) + optionNameStart + type + "_linear_scale.setProperty(hmUI.prop.MORE, {" + Environment.NewLine;
-            options += TabInString(10) + "x: start_x_" + optionNameStart + type + "_draw," + Environment.NewLine;
-            options += TabInString(10) + "y: start_y_" + optionNameStart + type + "_draw," + Environment.NewLine;
-            options += TabInString(10) + "w: lenght_ls_" + optionNameStart + type + "_draw," + Environment.NewLine;
-            options += TabInString(10) + "h: line_width_ls_" + optionNameStart + type + "_draw," + Environment.NewLine;
-            if(linear_scale.line_cap == "Rounded") 
-                options += TabInString(10) + "radius: " + (linear_scale.line_width/2).ToString() + "," + Environment.NewLine;
-            options += TabInString(10) + "color: color_ls_" + optionNameStart + type + "," + Environment.NewLine;
-            options += TabInString(9) + "});" + Environment.NewLine;
+            // шкала с фоном (IMG_LINE_PROGRESS) заполняется сама по type, здесь двигается только указатель
+            if (string.IsNullOrEmpty(linear_scale.src))
+            {
+                options += TabInString(9) + Environment.NewLine;
+                options += TabInString(9) + optionNameStart + type + "_linear_scale.setProperty(hmUI.prop.MORE, {" + Environment.NewLine;
+                options += TabInString(10) + "x: start_x_" + optionNameStart + type + "_draw," + Environment.NewLine;
+                options += TabInString(10) + "y: start_y_" + optionNameStart + type + "_draw," + Environment.NewLine;
+                options += TabInString(10) + "w: lenght_ls_" + optionNameStart + type + "_draw," + Environment.NewLine;
+                options += TabInString(10) + "h: line_width_ls_" + optionNameStart + type + "_draw," + Environment.NewLine;
+                if(linear_scale.line_cap == "Rounded")
+                    options += TabInString(10) + "radius: " + (linear_scale.line_width/2).ToString() + "," + Environment.NewLine;
+                options += TabInString(10) + "color: color_ls_" + optionNameStart + type + "," + Environment.NewLine;
+                options += TabInString(9) + "});" + Environment.NewLine;
+            }
 
 
             if (linear_scale.pointer != null && linear_scale.pointer.Length > 0)
@@ -23575,16 +24121,20 @@ namespace Watch_Face_Editor
                     options += TabInString(9) + "};" + Environment.NewLine;
                 }
 
-                options += TabInString(9) + Environment.NewLine;
-                options += TabInString(9) + optionNameStart + type + "_linear_scale_mirror.setProperty(hmUI.prop.MORE, {" + Environment.NewLine;
-                options += TabInString(10) + "x: start_x_" + optionNameStart + type + "_draw_mirror," + Environment.NewLine;
-                options += TabInString(10) + "y: start_y_" + optionNameStart + type + "_draw_mirror," + Environment.NewLine;
-                options += TabInString(10) + "w: lenght_ls_" + optionNameStart + type + "_draw_mirror," + Environment.NewLine;
-                options += TabInString(10) + "h: line_width_ls_" + optionNameStart + type + "_draw_mirror," + Environment.NewLine;
-                if (linear_scale.line_cap == "Rounded")
-                    options += TabInString(10) + "radius: " + (linear_scale.line_width / 2).ToString() + "," + Environment.NewLine;
-                options += TabInString(10) + "color: color_ls_" + optionNameStart + type + "," + Environment.NewLine;
-                options += TabInString(9) + "});" + Environment.NewLine;
+                // зеркальная шкала с фоном (IMG_LINE_PROGRESS) заполняется сама по type
+                if (string.IsNullOrEmpty(linear_scale.src))
+                {
+                    options += TabInString(9) + Environment.NewLine;
+                    options += TabInString(9) + optionNameStart + type + "_linear_scale_mirror.setProperty(hmUI.prop.MORE, {" + Environment.NewLine;
+                    options += TabInString(10) + "x: start_x_" + optionNameStart + type + "_draw_mirror," + Environment.NewLine;
+                    options += TabInString(10) + "y: start_y_" + optionNameStart + type + "_draw_mirror," + Environment.NewLine;
+                    options += TabInString(10) + "w: lenght_ls_" + optionNameStart + type + "_draw_mirror," + Environment.NewLine;
+                    options += TabInString(10) + "h: line_width_ls_" + optionNameStart + type + "_draw_mirror," + Environment.NewLine;
+                    if (linear_scale.line_cap == "Rounded")
+                        options += TabInString(10) + "radius: " + (linear_scale.line_width / 2).ToString() + "," + Environment.NewLine;
+                    options += TabInString(10) + "color: color_ls_" + optionNameStart + type + "," + Environment.NewLine;
+                    options += TabInString(9) + "});" + Environment.NewLine;
+                }
 
 
                 if (linear_scale.pointer != null && linear_scale.pointer.Length > 0)
@@ -24438,7 +24988,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string SwitchBackground_Сommented_Options(ElementSwitchBackground switchBG)
+        private string SwitchBackground_Commented_Options(ElementSwitchBackground switchBG)
         {
             string options = Environment.NewLine;
             if (switchBG == null || switchBG.Button == null || 
@@ -24474,7 +25024,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string SwitchBG_Color_Сommented_Options(ElementSwitchBG_Color switchBG_Color)
+        private string SwitchBG_Color_Commented_Options(ElementSwitchBG_Color switchBG_Color)
         {
             string options = Environment.NewLine;
             if (switchBG_Color == null || switchBG_Color.Button == null ||
@@ -24583,6 +25133,7 @@ namespace Watch_Face_Editor
             if (text.unit_type > 0) options += TabInString(7 + tabOffset) + "// unit_type: " + text.unit_type.ToString() + "," + Environment.NewLine;
             if (text.unit_end > 0) options += TabInString(7 + tabOffset) + "// unit_end: " + text.unit_end.ToString() + "," + Environment.NewLine;
             if (text.unit_string.Length > 0) options += TabInString(7 + tabOffset) + "// unit_string: " + text.unit_string + "," + Environment.NewLine;
+            if (!string.IsNullOrEmpty(text.separator)) options += TabInString(7 + tabOffset) + "// separator: '" + text.separator + "'," + Environment.NewLine;
 
 #if DEBUG
             options += TabInString(7 + tabOffset) + "text: 'Test String'," + Environment.NewLine;
@@ -24597,7 +25148,7 @@ namespace Watch_Face_Editor
             return options;
         }
 
-        private string TEXT_Сommented_Options(hmUI_widget_TEXT text, string type, string show_level, int tabOffset = 0)
+        private string TEXT_Commented_Options(hmUI_widget_TEXT text, string type, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
             if (text == null) return options;
@@ -24639,6 +25190,7 @@ namespace Watch_Face_Editor
             if (text.unit_type > 0) options += TabInString(7 + tabOffset) + "// unit_type: " + text.unit_type.ToString() + "," + Environment.NewLine;
             if (text.unit_end > 0) options += TabInString(7 + tabOffset) + "// unit_end: " + text.unit_end.ToString() + "," + Environment.NewLine;
             if (text.unit_string.Length > 0) options += TabInString(7 + tabOffset) + "// unit_string: " + text.unit_string + "," + Environment.NewLine;
+            if (!string.IsNullOrEmpty(text.separator)) options += TabInString(7 + tabOffset) + "// separator: '" + text.separator + "'," + Environment.NewLine;
 
 #if DEBUG
             options += TabInString(7 + tabOffset) + "// text: 'Text'," + Environment.NewLine;
@@ -24814,7 +25366,7 @@ namespace Watch_Face_Editor
         }
 
 
-        private string SleepChart_Сommented_Options(SleepChartSettings sleep_chart, string show_level, int tabOffset = 0)
+        private string SleepChart_Commented_Options(SleepChartSettings sleep_chart, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
 
@@ -25372,13 +25924,13 @@ namespace Watch_Face_Editor
             {
                 if (disconnectAlert.BluetoothOff.vibrate)
                 {
-                    options += TabInString(7 + tabOffset) + "// disconneсnt_vibrate_type: " +
-                                disconnectAlert.BluetoothOff.vibrateType.ToString() + "," + Environment.NewLine; 
+                    options += TabInString(7 + tabOffset) + "// disconnect_vibrate_type: " +
+                                disconnectAlert.BluetoothOff.vibrateType.ToString() + "," + Environment.NewLine;
                 }
                 if (disconnectAlert.BluetoothOff.toastShow)
                 {
                     string toastText = disconnectAlert.BluetoothOff.toastText.Replace(Environment.NewLine, "\\r\\n");
-                    options += TabInString(7 + tabOffset) + "// disconneсnt_toast_text: " +
+                    options += TabInString(7 + tabOffset) + "// disconnect_toast_text: " +
                                 toastText + "," + Environment.NewLine;  
                 }
             }
@@ -25386,13 +25938,13 @@ namespace Watch_Face_Editor
             {
                 if (disconnectAlert.BluetoothOn.vibrate)
                 {
-                    options += TabInString(7 + tabOffset) + "// conneсnt_vibrate_type: " +
-                               disconnectAlert.BluetoothOn.vibrateType.ToString() + "," + Environment.NewLine; 
+                    options += TabInString(7 + tabOffset) + "// connect_vibrate_type: " +
+                               disconnectAlert.BluetoothOn.vibrateType.ToString() + "," + Environment.NewLine;
                 }
                 if (disconnectAlert.BluetoothOn.toastShow)
                 {
                     string toastText = disconnectAlert.BluetoothOn.toastText.Replace(Environment.NewLine, "\\r\\n");
-                    options += TabInString(7 + tabOffset) + "// conneсnt_toast_text: " +
+                    options += TabInString(7 + tabOffset) + "// connect_toast_text: " +
                               toastText + "," + Environment.NewLine; 
                 }
             }
@@ -25450,6 +26002,124 @@ namespace Watch_Face_Editor
             string returnStr = "";
             returnStr = new String(' ', count * 2);
             return returnStr;
+        }
+
+        /// <summary>Добавляем часовую или минутную стрелку мирового времени</summary>
+        /// <param name="pointer">Параметры стрелки</param>
+        /// <param name="isHour">true - часовая стрелка, false - минутная</param>
+        private void AddWorldClockPointerToJS(hmUI_widget_IMG_POINTER pointer, bool isHour, string optionNameStart, string show_level,
+            ref string variables, ref string items, ref string resume_call, ref string pause_call)
+        {
+            if (pointer == null || !pointer.visible) return;
+            string pointerOptions = TIME_PRO_POINTER_Options(pointer, show_level);
+            if (pointerOptions.Length <= 5) return;
+
+            string typeName = isHour ? "hour" : "minute";
+            string readOptions = CUSTOM_POINTER_OptionsRead(pointer, optionNameStart,
+                isHour ? "WORLD_CLOCK_HOUR" : "WORLD_CLOCK_MINUTE", show_level);
+            string coverOptions = IMG_Pointer_Cover_Options(pointer, show_level);
+            string widgetName = optionNameStart + "gmt_" + typeName + "_pointer_img";
+
+            variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
+            if (variables.IndexOf("let worldClockIndex = 0") < 0)
+                variables += TabInString(4) + "let worldClockIndex = 0" + Environment.NewLine;
+
+            if (items.IndexOf("const deviceInfo = hmSetting.getDeviceInfo();") < 0)
+                items += Environment.NewLine + TabInString(6) + "const deviceInfo = hmSetting.getDeviceInfo();";
+
+            if (items.IndexOf("worldClock = hmSensor.createSensor(hmSensor.id.WORLD_CLOCK);") < 0)
+            {
+                items += TabInString(6) + Environment.NewLine;
+                items += TabInString(6) + "if (!worldClock) {" + Environment.NewLine;
+                items += TabInString(7) + "worldClock = hmSensor.createSensor(hmSensor.id.WORLD_CLOCK);" + Environment.NewLine;
+                items += TabInString(7) + "worldClock.init();" + Environment.NewLine;
+                items += TabInString(6) + "};" + Environment.NewLine;
+            }
+
+            items += readOptions + Environment.NewLine;
+            items += Environment.NewLine + TabInString(6) + widgetName + " = hmUI.createWidget(hmUI.widget.IMG, {" +
+                pointerOptions + TabInString(6) + "});" + Environment.NewLine;
+
+            if (coverOptions.Length > 5)
+            {
+                string coverName = optionNameStart + "gmt_" + typeName + "_cover_pointer_img";
+                variables += TabInString(4) + "let " + coverName + " = ''" + Environment.NewLine;
+                items += Environment.NewLine + TabInString(6) + coverName + " = hmUI.createWidget(hmUI.widget.IMG, {" +
+                    coverOptions + TabInString(6) + "});" + Environment.NewLine;
+            }
+
+            // поворот стрелки по времени выбранного города
+            string fullAngleName = optionNameStart + "gmt_fullAngle_" + typeName;
+            string angleName = optionNameStart + "gmt_angle_" + typeName;
+            string angleCode = Environment.NewLine + TabInString(8) + "let " + fullAngleName + " = " +
+                (pointer.end_angle - pointer.start_angle).ToString() + ";";
+            if (isHour)
+                angleCode += Environment.NewLine + TabInString(8) + "let " + angleName + " = " + pointer.start_angle.ToString() +
+                    " + " + fullAngleName + "*(hour % 12)/12 + (" + fullAngleName + "/12)*minute/60;";
+            else
+                angleCode += Environment.NewLine + TabInString(8) + "let " + angleName + " = " + pointer.start_angle.ToString() +
+                    " + " + fullAngleName + "*minute/60;";
+            angleCode += Environment.NewLine + TabInString(8) + "if (" + widgetName + ") " + widgetName +
+                ".setProperty(hmUI.prop.ANGLE, " + angleName + ");";
+
+            string endMarker = Environment.NewLine + TabInString(7) + "} // end updatePointersGMT";
+            int functionPos = items.IndexOf("function updatePointersGMT() {");
+            if (functionPos < 0)
+            {
+                items += Environment.NewLine + TabInString(6) + "//#region updatePointersGMT";
+                items += Environment.NewLine + TabInString(6) + "function updatePointersGMT() {";
+                items += Environment.NewLine + TabInString(7) + "console.log('updatePointersGMT()');";
+                items += Environment.NewLine + TabInString(7) + "let count = worldClock.getWorldClockCount();";
+                items += Environment.NewLine + TabInString(7) + "if (count > 0) {";
+                items += Environment.NewLine + TabInString(8) + "if (worldClockIndex >= count) worldClockIndex = count-1;";
+                items += Environment.NewLine + TabInString(8) + "let worldData = worldClock.getWorldClockInfo(worldClockIndex);";
+                items += Environment.NewLine + TabInString(8) + "let hour = worldData.hour;";
+                items += Environment.NewLine + TabInString(8) + "let minute = worldData.minute;";
+                items += angleCode;
+                items += endMarker;
+                items += Environment.NewLine + TabInString(6) + "};";
+                items += Environment.NewLine + TabInString(6) + "//#endregion" + Environment.NewLine;
+            }
+            else
+            {
+                int endPos = items.IndexOf(endMarker, functionPos);
+                if (endPos > 0) items = items.Insert(endPos, angleCode);
+            }
+
+            AddWorldClockTimerJS(ref variables, ref resume_call, ref pause_call);
+        }
+
+        /// <summary>Добавляем таймер обновления мирового времени (если его еще нет)</summary>
+        private void AddWorldClockTimerJS(ref string variables, ref string resume_call, ref string pause_call)
+        {
+            if (resume_call.IndexOf("updateWorldTime(") >= 0) return;
+
+            string timerName = "worldClockTimer";
+            if (!variables.Contains("let " + timerName + ";"))
+            {
+                variables += TabInString(4) + "let " + timerName + ";" + Environment.NewLine;
+                variables += TabInString(4) + "let worldClockTimerCount = 0;" + Environment.NewLine;
+            }
+            if (!resume_call.Contains(timerName + " = timer.createTimer"))
+            {
+                resume_call += TabInString(8) + "if (worldClock.getWorldClockCount()) updateWorldTime(true);" + Environment.NewLine;
+                resume_call += TabInString(8) + "if (!" + timerName + ") {" + Environment.NewLine;
+                resume_call += TabInString(9) + timerName + " = timer.createTimer(500, 1000, (function (option) {" + Environment.NewLine;
+                resume_call += TabInString(10) + "if (worldClockTimerCount == 0 && worldClock.getWorldClockCount() > 0) {" + Environment.NewLine;
+                resume_call += TabInString(11) + "updateWorldTime();" + Environment.NewLine;
+                resume_call += TabInString(10) + "} else {" + Environment.NewLine;
+                resume_call += TabInString(11) + "worldClock.uninit();" + Environment.NewLine;
+                resume_call += TabInString(11) + "worldClock.init();" + Environment.NewLine;
+                resume_call += TabInString(11) + "updateWorldTime(true);" + Environment.NewLine;
+                resume_call += TabInString(10) + "}" + Environment.NewLine;
+                resume_call += TabInString(9) + "}));  // end timer " + Environment.NewLine;
+                resume_call += TabInString(8) + "};  // end timer check" + Environment.NewLine;
+
+                pause_call += TabInString(8) + "if (" + timerName + ") {" + Environment.NewLine;
+                pause_call += TabInString(9) + "timer.stopTimer(" + timerName + ");" + Environment.NewLine;
+                pause_call += TabInString(9) + timerName + " = undefined;" + Environment.NewLine;
+                pause_call += TabInString(8) + "}" + Environment.NewLine;
+            }
         }
 
         /// <summary>Распознаем текст и преобразуем JS в Json</summary>
@@ -25873,6 +26543,21 @@ namespace Watch_Face_Editor
                                         heart.Number.iconPosX = img.x;
                                         heart.Number.iconPosY = img.y;
                                         heart.Number.icon_alpha = img.alpha;
+                                    }
+                                }
+
+                                if (objectName.EndsWith("heart_rate_max_separator_img") || objectName.EndsWith("heart_rate_min_separator_img"))
+                                {
+                                    ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
+                                    hmUI_widget_IMG_NUMBER heartNumber = null;
+                                    if (heart != null)
+                                        heartNumber = objectName.EndsWith("heart_rate_max_separator_img") ? heart.Number_Max : heart.Number_Min;
+                                    if (heartNumber != null)
+                                    {
+                                        heartNumber.icon = img.src;
+                                        heartNumber.iconPosX = img.x;
+                                        heartNumber.iconPosY = img.y;
+                                        heartNumber.icon_alpha = img.alpha;
                                     }
                                 }
 
@@ -26302,10 +26987,15 @@ namespace Watch_Face_Editor
                                         if (worldClock.ButtonNext != null) offset++;
                                         if (worldClock.ButtonPrev != null) offset++;
                                         //if (worldClock.Icon != null) offset++;
+                                        if (worldClock.HourPointer != null) offset++;
+                                        if (worldClock.MinutePointer != null) offset++;
 
                                         worldClock.Icon = new hmUI_widget_IMG();
                                         worldClock.Icon.src = img.src;
                                         worldClock.Icon.x = img.x;
+                                        worldClock.Icon.w = img.w;
+                                        worldClock.Icon.h = img.h;
+                                        worldClock.Icon.auto_scale = img.auto_scale;
                                         worldClock.Icon.y = img.y;
                                         worldClock.Icon.alpha = img.alpha;
                                         worldClock.Icon.visible = true;
@@ -26332,6 +27022,9 @@ namespace Watch_Face_Editor
                                         year.Icon = new hmUI_widget_IMG();
                                         year.Icon.src = img.src;
                                         year.Icon.x = img.x;
+                                        year.Icon.w = img.w;
+                                        year.Icon.h = img.h;
+                                        year.Icon.auto_scale = img.auto_scale;
                                         year.Icon.y = img.y;
                                         year.Icon.alpha = img.alpha;
                                         year.Icon.visible = true;
@@ -26367,6 +27060,9 @@ namespace Watch_Face_Editor
                                         steps.Icon = new hmUI_widget_IMG();
                                         steps.Icon.src = img.src;
                                         steps.Icon.x = img.x;
+                                        steps.Icon.w = img.w;
+                                        steps.Icon.h = img.h;
+                                        steps.Icon.auto_scale = img.auto_scale;
                                         steps.Icon.y = img.y;
                                         steps.Icon.alpha = img.alpha;
                                         steps.Icon.visible = true;
@@ -26398,6 +27094,9 @@ namespace Watch_Face_Editor
                                         battery.Icon = new hmUI_widget_IMG();
                                         battery.Icon.src = img.src;
                                         battery.Icon.x = img.x;
+                                        battery.Icon.w = img.w;
+                                        battery.Icon.h = img.h;
+                                        battery.Icon.auto_scale = img.auto_scale;
                                         battery.Icon.y = img.y;
                                         battery.Icon.alpha = img.alpha;
                                         battery.Icon.visible = true;
@@ -26433,6 +27132,9 @@ namespace Watch_Face_Editor
                                         calorie.Icon = new hmUI_widget_IMG();
                                         calorie.Icon.src = img.src;
                                         calorie.Icon.x = img.x;
+                                        calorie.Icon.w = img.w;
+                                        calorie.Icon.h = img.h;
+                                        calorie.Icon.auto_scale = img.auto_scale;
                                         calorie.Icon.y = img.y;
                                         calorie.Icon.alpha = img.alpha;
                                         calorie.Icon.visible = true;
@@ -26460,10 +27162,17 @@ namespace Watch_Face_Editor
                                         if (heart.Pointer != null) offset++;
                                         if (heart.Circle_Scale != null) offset++;
                                         if (heart.Linear_Scale != null) offset++;
+                                        if (heart.Number_Max != null) offset++;
+                                        if (heart.Number_Max_Font != null) offset++;
+                                        if (heart.Number_Min != null) offset++;
+                                        if (heart.Number_Min_Font != null) offset++;
 
                                         heart.Icon = new hmUI_widget_IMG();
                                         heart.Icon.src = img.src;
                                         heart.Icon.x = img.x;
+                                        heart.Icon.w = img.w;
+                                        heart.Icon.h = img.h;
+                                        heart.Icon.auto_scale = img.auto_scale;
                                         heart.Icon.y = img.y;
                                         heart.Icon.alpha = img.alpha;
                                         heart.Icon.visible = true;
@@ -26497,6 +27206,9 @@ namespace Watch_Face_Editor
                                         pai.Icon = new hmUI_widget_IMG();
                                         pai.Icon.src = img.src;
                                         pai.Icon.x = img.x;
+                                        pai.Icon.w = img.w;
+                                        pai.Icon.h = img.h;
+                                        pai.Icon.auto_scale = img.auto_scale;
                                         pai.Icon.y = img.y;
                                         pai.Icon.alpha = img.alpha;
                                         pai.Icon.visible = true;
@@ -26523,6 +27235,9 @@ namespace Watch_Face_Editor
                                         distance.Icon = new hmUI_widget_IMG();
                                         distance.Icon.src = img.src;
                                         distance.Icon.x = img.x;
+                                        distance.Icon.w = img.w;
+                                        distance.Icon.h = img.h;
+                                        distance.Icon.auto_scale = img.auto_scale;
                                         distance.Icon.y = img.y;
                                         distance.Icon.alpha = img.alpha;
                                         distance.Icon.visible = true;
@@ -26558,6 +27273,9 @@ namespace Watch_Face_Editor
                                         stand.Icon = new hmUI_widget_IMG();
                                         stand.Icon.src = img.src;
                                         stand.Icon.x = img.x;
+                                        stand.Icon.w = img.w;
+                                        stand.Icon.h = img.h;
+                                        stand.Icon.auto_scale = img.auto_scale;
                                         stand.Icon.y = img.y;
                                         stand.Icon.alpha = img.alpha;
                                         stand.Icon.visible = true;
@@ -26589,6 +27307,9 @@ namespace Watch_Face_Editor
                                         activity.Icon = new hmUI_widget_IMG();
                                         activity.Icon.src = img.src;
                                         activity.Icon.x = img.x;
+                                        activity.Icon.w = img.w;
+                                        activity.Icon.h = img.h;
+                                        activity.Icon.auto_scale = img.auto_scale;
                                         activity.Icon.y = img.y;
                                         activity.Icon.alpha = img.alpha;
                                         activity.Icon.visible = true;
@@ -26615,6 +27336,9 @@ namespace Watch_Face_Editor
                                         spo2.Icon = new hmUI_widget_IMG();
                                         spo2.Icon.src = img.src;
                                         spo2.Icon.x = img.x;
+                                        spo2.Icon.w = img.w;
+                                        spo2.Icon.h = img.h;
+                                        spo2.Icon.auto_scale = img.auto_scale;
                                         spo2.Icon.y = img.y;
                                         spo2.Icon.alpha = img.alpha;
                                         spo2.Icon.visible = true;
@@ -26642,6 +27366,9 @@ namespace Watch_Face_Editor
                                         stress.Icon = new hmUI_widget_IMG();
                                         stress.Icon.src = img.src;
                                         stress.Icon.x = img.x;
+                                        stress.Icon.w = img.w;
+                                        stress.Icon.h = img.h;
+                                        stress.Icon.auto_scale = img.auto_scale;
                                         stress.Icon.y = img.y;
                                         stress.Icon.alpha = img.alpha;
                                         stress.Icon.visible = true;
@@ -26677,6 +27404,9 @@ namespace Watch_Face_Editor
                                         fat_burning.Icon = new hmUI_widget_IMG();
                                         fat_burning.Icon.src = img.src;
                                         fat_burning.Icon.x = img.x;
+                                        fat_burning.Icon.w = img.w;
+                                        fat_burning.Icon.h = img.h;
+                                        fat_burning.Icon.auto_scale = img.auto_scale;
                                         fat_burning.Icon.y = img.y;
                                         fat_burning.Icon.alpha = img.alpha;
                                         fat_burning.Icon.visible = true;
@@ -26707,6 +27437,9 @@ namespace Watch_Face_Editor
                                         weather.Icon = new hmUI_widget_IMG();
                                         weather.Icon.src = img.src;
                                         weather.Icon.x = img.x;
+                                        weather.Icon.w = img.w;
+                                        weather.Icon.h = img.h;
+                                        weather.Icon.auto_scale = img.auto_scale;
                                         weather.Icon.y = img.y;
                                         weather.Icon.alpha = img.alpha;
                                         weather.Icon.visible = true;
@@ -26742,6 +27475,9 @@ namespace Watch_Face_Editor
                                         wfd_icon.Icon = new hmUI_widget_IMG();
                                         wfd_icon.Icon.src = img.src;
                                         wfd_icon.Icon.x = img.x;
+                                        wfd_icon.Icon.w = img.w;
+                                        wfd_icon.Icon.h = img.h;
+                                        wfd_icon.Icon.auto_scale = img.auto_scale;
                                         wfd_icon.Icon.y = img.y;
                                         wfd_icon.Icon.alpha = img.alpha;
                                         wfd_icon.Icon.visible = true;
@@ -26775,6 +27511,9 @@ namespace Watch_Face_Editor
                                         uv_index.Icon = new hmUI_widget_IMG();
                                         uv_index.Icon.src = img.src;
                                         uv_index.Icon.x = img.x;
+                                        uv_index.Icon.w = img.w;
+                                        uv_index.Icon.h = img.h;
+                                        uv_index.Icon.auto_scale = img.auto_scale;
                                         uv_index.Icon.y = img.y;
                                         uv_index.Icon.alpha = img.alpha;
                                         uv_index.Icon.visible = true;
@@ -26802,6 +27541,9 @@ namespace Watch_Face_Editor
                                         humidity.Icon = new hmUI_widget_IMG();
                                         humidity.Icon.src = img.src;
                                         humidity.Icon.x = img.x;
+                                        humidity.Icon.w = img.w;
+                                        humidity.Icon.h = img.h;
+                                        humidity.Icon.auto_scale = img.auto_scale;
                                         humidity.Icon.y = img.y;
                                         humidity.Icon.alpha = img.alpha;
                                         humidity.Icon.visible = true;
@@ -26832,6 +27574,9 @@ namespace Watch_Face_Editor
                                         altimeter.Icon = new hmUI_widget_IMG();
                                         altimeter.Icon.src = img.src;
                                         altimeter.Icon.x = img.x;
+                                        altimeter.Icon.w = img.w;
+                                        altimeter.Icon.h = img.h;
+                                        altimeter.Icon.auto_scale = img.auto_scale;
                                         altimeter.Icon.y = img.y;
                                         altimeter.Icon.alpha = img.alpha;
                                         altimeter.Icon.visible = true;
@@ -26866,6 +27611,9 @@ namespace Watch_Face_Editor
                                         sunrise.Icon = new hmUI_widget_IMG();
                                         sunrise.Icon.src = img.src;
                                         sunrise.Icon.x = img.x;
+                                        sunrise.Icon.w = img.w;
+                                        sunrise.Icon.h = img.h;
+                                        sunrise.Icon.auto_scale = img.auto_scale;
                                         sunrise.Icon.y = img.y;
                                         sunrise.Icon.alpha = img.alpha;
                                         sunrise.Icon.visible = true;
@@ -26895,6 +27643,9 @@ namespace Watch_Face_Editor
                                         moon.Icon = new hmUI_widget_IMG();
                                         moon.Icon.src = img.src;
                                         moon.Icon.x = img.x;
+                                        moon.Icon.w = img.w;
+                                        moon.Icon.h = img.h;
+                                        moon.Icon.auto_scale = img.auto_scale;
                                         moon.Icon.y = img.y;
                                         moon.Icon.alpha = img.alpha;
                                         moon.Icon.visible = true;
@@ -26925,6 +27676,9 @@ namespace Watch_Face_Editor
                                         wind.Icon = new hmUI_widget_IMG();
                                         wind.Icon.src = img.src;
                                         wind.Icon.x = img.x;
+                                        wind.Icon.w = img.w;
+                                        wind.Icon.h = img.h;
+                                        wind.Icon.auto_scale = img.auto_scale;
                                         wind.Icon.y = img.y;
                                         wind.Icon.alpha = img.alpha;
                                         wind.Icon.visible = true;
@@ -26953,6 +27707,9 @@ namespace Watch_Face_Editor
                                         compass.Icon = new hmUI_widget_IMG();
                                         compass.Icon.src = img.src;
                                         compass.Icon.x = img.x;
+                                        compass.Icon.w = img.w;
+                                        compass.Icon.h = img.h;
+                                        compass.Icon.auto_scale = img.auto_scale;
                                         compass.Icon.y = img.y;
                                         compass.Icon.alpha = img.alpha;
                                         compass.Icon.visible = true;
@@ -26979,6 +27736,9 @@ namespace Watch_Face_Editor
                                         alarm_clock.Icon = new hmUI_widget_IMG();
                                         alarm_clock.Icon.src = img.src;
                                         alarm_clock.Icon.x = img.x;
+                                        alarm_clock.Icon.w = img.w;
+                                        alarm_clock.Icon.h = img.h;
+                                        alarm_clock.Icon.auto_scale = img.auto_scale;
                                         alarm_clock.Icon.y = img.y;
                                         alarm_clock.Icon.alpha = img.alpha;
                                         alarm_clock.Icon.visible = true;
@@ -27007,6 +27767,9 @@ namespace Watch_Face_Editor
                                         training_load.Icon = new hmUI_widget_IMG();
                                         training_load.Icon.src = img.src;
                                         training_load.Icon.x = img.x;
+                                        training_load.Icon.w = img.w;
+                                        training_load.Icon.h = img.h;
+                                        training_load.Icon.auto_scale = img.auto_scale;
                                         training_load.Icon.y = img.y;
                                         training_load.Icon.alpha = img.alpha;
                                         training_load.Icon.visible = true;
@@ -27035,6 +27798,9 @@ namespace Watch_Face_Editor
                                         vo2max.Icon = new hmUI_widget_IMG();
                                         vo2max.Icon.src = img.src;
                                         vo2max.Icon.x = img.x;
+                                        vo2max.Icon.w = img.w;
+                                        vo2max.Icon.h = img.h;
+                                        vo2max.Icon.auto_scale = img.auto_scale;
                                         vo2max.Icon.y = img.y;
                                         vo2max.Icon.alpha = img.alpha;
                                         vo2max.Icon.visible = true;
@@ -27063,6 +27829,9 @@ namespace Watch_Face_Editor
                                         aqi.Icon = new hmUI_widget_IMG();
                                         aqi.Icon.src = img.src;
                                         aqi.Icon.x = img.x;
+                                        aqi.Icon.w = img.w;
+                                        aqi.Icon.h = img.h;
+                                        aqi.Icon.auto_scale = img.auto_scale;
                                         aqi.Icon.y = img.y;
                                         aqi.Icon.alpha = img.alpha;
                                         aqi.Icon.visible = true;
@@ -27087,6 +27856,9 @@ namespace Watch_Face_Editor
                                         body_temp.Icon = new hmUI_widget_IMG();
                                         body_temp.Icon.src = img.src;
                                         body_temp.Icon.x = img.x;
+                                        body_temp.Icon.w = img.w;
+                                        body_temp.Icon.h = img.h;
+                                        body_temp.Icon.auto_scale = img.auto_scale;
                                         body_temp.Icon.y = img.y;
                                         body_temp.Icon.alpha = img.alpha;
                                         body_temp.Icon.visible = true;
@@ -27111,6 +27883,9 @@ namespace Watch_Face_Editor
                                         floor.Icon = new hmUI_widget_IMG();
                                         floor.Icon.src = img.src;
                                         floor.Icon.x = img.x;
+                                        floor.Icon.w = img.w;
+                                        floor.Icon.h = img.h;
+                                        floor.Icon.auto_scale = img.auto_scale;
                                         floor.Icon.y = img.y;
                                         floor.Icon.alpha = img.alpha;
                                         floor.Icon.visible = true;
@@ -27139,6 +27914,9 @@ namespace Watch_Face_Editor
                                         readiness.Icon = new hmUI_widget_IMG();
                                         readiness.Icon.src = img.src;
                                         readiness.Icon.x = img.x;
+                                        readiness.Icon.w = img.w;
+                                        readiness.Icon.h = img.h;
+                                        readiness.Icon.auto_scale = img.auto_scale;
                                         readiness.Icon.y = img.y;
                                         readiness.Icon.alpha = img.alpha;
                                         readiness.Icon.visible = true;
@@ -27168,6 +27946,9 @@ namespace Watch_Face_Editor
                                         hrv.Icon = new hmUI_widget_IMG();
                                         hrv.Icon.src = img.src;
                                         hrv.Icon.x = img.x;
+                                        hrv.Icon.w = img.w;
+                                        hrv.Icon.h = img.h;
+                                        hrv.Icon.auto_scale = img.auto_scale;
                                         hrv.Icon.y = img.y;
                                         hrv.Icon.alpha = img.alpha;
                                         hrv.Icon.visible = true;
@@ -27196,6 +27977,9 @@ namespace Watch_Face_Editor
                                         bio_charge.Icon = new hmUI_widget_IMG();
                                         bio_charge.Icon.src = img.src;
                                         bio_charge.Icon.x = img.x;
+                                        bio_charge.Icon.w = img.w;
+                                        bio_charge.Icon.h = img.h;
+                                        bio_charge.Icon.auto_scale = img.auto_scale;
                                         bio_charge.Icon.y = img.y;
                                         bio_charge.Icon.alpha = img.alpha;
                                         bio_charge.Icon.visible = true;
@@ -27229,6 +28013,9 @@ namespace Watch_Face_Editor
                                         sleep.Icon = new hmUI_widget_IMG();
                                         sleep.Icon.src = img.src;
                                         sleep.Icon.x = img.x;
+                                        sleep.Icon.w = img.w;
+                                        sleep.Icon.h = img.h;
+                                        sleep.Icon.auto_scale = img.auto_scale;
                                         sleep.Icon.y = img.y;
                                         sleep.Icon.alpha = img.alpha;
                                         sleep.Icon.visible = true;
@@ -27236,6 +28023,40 @@ namespace Watch_Face_Editor
                                     }
                                 }
 
+                            }
+
+                            if (objectName.Contains("widget_img_") && elementsList != null)
+                            {
+                                ElementImages images = (ElementImages)elementsList.Find(e => e.GetType().Name == "ElementImages");
+                                if (images == null)
+                                {
+                                    images = new ElementImages();
+                                    elementsList.Add(images);
+                                }
+                                if (images.Images == null) images.Images = new List<hmUI_widget_IMG>();
+
+                                int imageNumber = -1;
+                                int numberPos = objectName.LastIndexOf('_');
+                                if (numberPos >= 0 && numberPos < objectName.Length - 1)
+                                    int.TryParse(objectName.Substring(numberPos + 1), out imageNumber);
+
+                                hmUI_widget_IMG image_widget = new hmUI_widget_IMG();
+                                image_widget.src = img.src;
+                                image_widget.x = img.x;
+                                image_widget.w = img.w;
+                                image_widget.h = img.h;
+                                image_widget.auto_scale = img.auto_scale;
+                                image_widget.y = img.y;
+                                image_widget.alpha = img.alpha;
+                                image_widget.visible = true;
+
+                                // скрытые изображения в JS не попадают: на их место ставим пустые невидимые
+                                while (imageNumber > images.Images.Count + 1)
+                                    images.Images.Add(new hmUI_widget_IMG() { visible = false });
+                                if (imageNumber >= 1 && imageNumber <= images.Images.Count &&
+                                    !images.Images[imageNumber - 1].visible && images.Images[imageNumber - 1].src == null)
+                                    images.Images[imageNumber - 1] = image_widget;
+                                else images.Images.Add(image_widget);
                             }
 
                             if (objectName.EndsWith("image_img"))
@@ -27252,6 +28073,9 @@ namespace Watch_Face_Editor
                                     image.Icon = new hmUI_widget_IMG();
                                     image.Icon.src = img.src;
                                     image.Icon.x = img.x;
+                                    image.Icon.w = img.w;
+                                    image.Icon.h = img.h;
+                                    image.Icon.auto_scale = img.auto_scale;
                                     image.Icon.y = img.y;
                                     image.Icon.alpha = img.alpha;
                                     image.Icon.position = 1;
@@ -27267,6 +28091,9 @@ namespace Watch_Face_Editor
                                     editablePointers.cover = new hmUI_widget_IMG();
                                     editablePointers.cover.src = img.src;
                                     editablePointers.cover.x = img.x;
+                                    editablePointers.cover.w = img.w;
+                                    editablePointers.cover.h = img.h;
+                                    editablePointers.cover.auto_scale = img.auto_scale;
                                     editablePointers.cover.y = img.y;
                                     editablePointers.cover.visible = true;
                                     editablePointers.cover.position = -1;
@@ -27283,6 +28110,9 @@ namespace Watch_Face_Editor
                                     topImage.Icon = new hmUI_widget_IMG();
                                     topImage.Icon.src = img.src;
                                     topImage.Icon.x = img.x;
+                                    topImage.Icon.w = img.w;
+                                    topImage.Icon.h = img.h;
+                                    topImage.Icon.auto_scale = img.auto_scale;
                                     topImage.Icon.y = img.y;
                                     topImage.Icon.alpha = img.alpha;
                                     if (img.show_level == "ONLY_NORMAL | ONLY_AOD") topImage.showInAOD = true;
@@ -27953,7 +28783,9 @@ namespace Watch_Face_Editor
 
                         #region ARC_PROGRESS
                         case "ARC_PROGRESS":
-                            Circle_Scale arcProgress = Object_ARC_PROGRESS(parametrs);
+                        case "IMG_ARC_PROGRESS":
+                            Circle_Scale arcProgress = objectType == "IMG_ARC_PROGRESS" ?
+                                Object_IMG_ARC_PROGRESS(parametrs) : Object_ARC_PROGRESS(parametrs);
                             elementsList = null;
                             if (arcProgress.show_level == "ONLY_NORMAL" || objectName.StartsWith("normal"))
                             {
@@ -29378,7 +30210,7 @@ namespace Watch_Face_Editor
 
                         #region FewDays
                         case "FewDays":
-                            FewDays fewDays = Object_FewDays(parametrs);
+                        case "Weather_Diagram":
                             elementsList = null;
                             if (objectName.StartsWith("normal_") || objectName.StartsWith("// normal"))
                             {
@@ -29763,6 +30595,9 @@ namespace Watch_Face_Editor
                                     battery.Icon = new hmUI_widget_IMG();
                                     battery.Icon.src = img.src;
                                     battery.Icon.x = img.x;
+                                    battery.Icon.w = img.w;
+                                    battery.Icon.h = img.h;
+                                    battery.Icon.auto_scale = img.auto_scale;
                                     battery.Icon.y = img.y;
                                     battery.Icon.visible = true;
                                     battery.Icon.position = offset;
@@ -29783,6 +30618,9 @@ namespace Watch_Face_Editor
 
                                         battery.Icon.src = img.src;
                                         battery.Icon.x = img.x;
+                                        battery.Icon.w = img.w;
+                                        battery.Icon.h = img.h;
+                                        battery.Icon.auto_scale = img.auto_scale;
                                         battery.Icon.y = img.y;
                                         battery.Icon.visible = true;
                                         battery.Icon.position = offset;
@@ -29821,6 +30659,9 @@ namespace Watch_Face_Editor
                                     steps.Icon = new hmUI_widget_IMG();
                                     steps.Icon.src = img.src;
                                     steps.Icon.x = img.x;
+                                    steps.Icon.w = img.w;
+                                    steps.Icon.h = img.h;
+                                    steps.Icon.auto_scale = img.auto_scale;
                                     steps.Icon.y = img.y;
                                     steps.Icon.visible = true;
                                     steps.Icon.position = offset;
@@ -29841,6 +30682,9 @@ namespace Watch_Face_Editor
 
                                         steps.Icon.src = img.src;
                                         steps.Icon.x = img.x;
+                                        steps.Icon.w = img.w;
+                                        steps.Icon.h = img.h;
+                                        steps.Icon.auto_scale = img.auto_scale;
                                         steps.Icon.y = img.y;
                                         steps.Icon.visible = true;
                                         steps.Icon.position = offset;
@@ -29879,6 +30723,9 @@ namespace Watch_Face_Editor
                                     calorie.Icon = new hmUI_widget_IMG();
                                     calorie.Icon.src = img.src;
                                     calorie.Icon.x = img.x;
+                                    calorie.Icon.w = img.w;
+                                    calorie.Icon.h = img.h;
+                                    calorie.Icon.auto_scale = img.auto_scale;
                                     calorie.Icon.y = img.y;
                                     calorie.Icon.visible = true;
                                     calorie.Icon.position = offset;
@@ -29899,6 +30746,9 @@ namespace Watch_Face_Editor
 
                                         calorie.Icon.src = img.src;
                                         calorie.Icon.x = img.x;
+                                        calorie.Icon.w = img.w;
+                                        calorie.Icon.h = img.h;
+                                        calorie.Icon.auto_scale = img.auto_scale;
                                         calorie.Icon.y = img.y;
                                         calorie.Icon.visible = true;
                                         calorie.Icon.position = offset;
@@ -29927,12 +30777,19 @@ namespace Watch_Face_Editor
                                 if (heart.Pointer != null) offset++;
                                 if (heart.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
 
                                 if (heart.Icon == null)
                                 {
                                     heart.Icon = new hmUI_widget_IMG();
                                     heart.Icon.src = img.src;
                                     heart.Icon.x = img.x;
+                                    heart.Icon.w = img.w;
+                                    heart.Icon.h = img.h;
+                                    heart.Icon.auto_scale = img.auto_scale;
                                     heart.Icon.y = img.y;
                                     heart.Icon.visible = true;
                                     heart.Icon.position = offset;
@@ -29953,6 +30810,9 @@ namespace Watch_Face_Editor
 
                                         heart.Icon.src = img.src;
                                         heart.Icon.x = img.x;
+                                        heart.Icon.w = img.w;
+                                        heart.Icon.h = img.h;
+                                        heart.Icon.auto_scale = img.auto_scale;
                                         heart.Icon.y = img.y;
                                         heart.Icon.visible = true;
                                         heart.Icon.position = offset;
@@ -29988,6 +30848,9 @@ namespace Watch_Face_Editor
                                     pai.Icon = new hmUI_widget_IMG();
                                     pai.Icon.src = img.src;
                                     pai.Icon.x = img.x;
+                                    pai.Icon.w = img.w;
+                                    pai.Icon.h = img.h;
+                                    pai.Icon.auto_scale = img.auto_scale;
                                     pai.Icon.y = img.y;
                                     pai.Icon.visible = true;
                                     pai.Icon.position = offset;
@@ -30008,6 +30871,9 @@ namespace Watch_Face_Editor
 
                                         pai.Icon.src = img.src;
                                         pai.Icon.x = img.x;
+                                        pai.Icon.w = img.w;
+                                        pai.Icon.h = img.h;
+                                        pai.Icon.auto_scale = img.auto_scale;
                                         pai.Icon.y = img.y;
                                         pai.Icon.visible = true;
                                         pai.Icon.position = offset;
@@ -30037,6 +30903,9 @@ namespace Watch_Face_Editor
                                     distance.Icon = new hmUI_widget_IMG();
                                     distance.Icon.src = img.src;
                                     distance.Icon.x = img.x;
+                                    distance.Icon.w = img.w;
+                                    distance.Icon.h = img.h;
+                                    distance.Icon.auto_scale = img.auto_scale;
                                     distance.Icon.y = img.y;
                                     distance.Icon.visible = true;
                                     distance.Icon.position = offset;
@@ -30057,6 +30926,9 @@ namespace Watch_Face_Editor
 
                                         distance.Icon.src = img.src;
                                         distance.Icon.x = img.x;
+                                        distance.Icon.w = img.w;
+                                        distance.Icon.h = img.h;
+                                        distance.Icon.auto_scale = img.auto_scale;
                                         distance.Icon.y = img.y;
                                         distance.Icon.visible = true;
                                         distance.Icon.position = offset;
@@ -30096,6 +30968,9 @@ namespace Watch_Face_Editor
                                     stand.Icon = new hmUI_widget_IMG();
                                     stand.Icon.src = img.src;
                                     stand.Icon.x = img.x;
+                                    stand.Icon.w = img.w;
+                                    stand.Icon.h = img.h;
+                                    stand.Icon.auto_scale = img.auto_scale;
                                     stand.Icon.y = img.y;
                                     stand.Icon.visible = true;
                                     stand.Icon.position = offset;
@@ -30116,6 +30991,9 @@ namespace Watch_Face_Editor
 
                                         stand.Icon.src = img.src;
                                         stand.Icon.x = img.x;
+                                        stand.Icon.w = img.w;
+                                        stand.Icon.h = img.h;
+                                        stand.Icon.auto_scale = img.auto_scale;
                                         stand.Icon.y = img.y;
                                         stand.Icon.visible = true;
                                         stand.Icon.position = offset;
@@ -30146,6 +31024,9 @@ namespace Watch_Face_Editor
                                     stress.Icon = new hmUI_widget_IMG();
                                     stress.Icon.src = img.src;
                                     stress.Icon.x = img.x;
+                                    stress.Icon.w = img.w;
+                                    stress.Icon.h = img.h;
+                                    stress.Icon.auto_scale = img.auto_scale;
                                     stress.Icon.y = img.y;
                                     stress.Icon.visible = true;
                                     stress.Icon.position = offset;
@@ -30166,6 +31047,9 @@ namespace Watch_Face_Editor
 
                                         stress.Icon.src = img.src;
                                         stress.Icon.x = img.x;
+                                        stress.Icon.w = img.w;
+                                        stress.Icon.h = img.h;
+                                        stress.Icon.auto_scale = img.auto_scale;
                                         stress.Icon.y = img.y;
                                         stress.Icon.visible = true;
                                         stress.Icon.position = offset;
@@ -30204,6 +31088,9 @@ namespace Watch_Face_Editor
                                     fat_burning.Icon = new hmUI_widget_IMG();
                                     fat_burning.Icon.src = img.src;
                                     fat_burning.Icon.x = img.x;
+                                    fat_burning.Icon.w = img.w;
+                                    fat_burning.Icon.h = img.h;
+                                    fat_burning.Icon.auto_scale = img.auto_scale;
                                     fat_burning.Icon.y = img.y;
                                     fat_burning.Icon.visible = true;
                                     fat_burning.Icon.position = offset;
@@ -30224,6 +31111,9 @@ namespace Watch_Face_Editor
 
                                         fat_burning.Icon.src = img.src;
                                         fat_burning.Icon.x = img.x;
+                                        fat_burning.Icon.w = img.w;
+                                        fat_burning.Icon.h = img.h;
+                                        fat_burning.Icon.auto_scale = img.auto_scale;
                                         fat_burning.Icon.y = img.y;
                                         fat_burning.Icon.visible = true;
                                         fat_burning.Icon.position = offset;
@@ -30248,6 +31138,9 @@ namespace Watch_Face_Editor
                                     spo2.Icon = new hmUI_widget_IMG();
                                     spo2.Icon.src = img.src;
                                     spo2.Icon.x = img.x;
+                                    spo2.Icon.w = img.w;
+                                    spo2.Icon.h = img.h;
+                                    spo2.Icon.auto_scale = img.auto_scale;
                                     spo2.Icon.y = img.y;
                                     spo2.Icon.visible = true;
                                     spo2.Icon.position = offset;
@@ -30268,6 +31161,9 @@ namespace Watch_Face_Editor
 
                                         spo2.Icon.src = img.src;
                                         spo2.Icon.x = img.x;
+                                        spo2.Icon.w = img.w;
+                                        spo2.Icon.h = img.h;
+                                        spo2.Icon.auto_scale = img.auto_scale;
                                         spo2.Icon.y = img.y;
                                         spo2.Icon.visible = true;
                                         spo2.Icon.position = offset;
@@ -30309,6 +31205,9 @@ namespace Watch_Face_Editor
                                     weather.Icon = new hmUI_widget_IMG();
                                     weather.Icon.src = img.src;
                                     weather.Icon.x = img.x;
+                                    weather.Icon.w = img.w;
+                                    weather.Icon.h = img.h;
+                                    weather.Icon.auto_scale = img.auto_scale;
                                     weather.Icon.y = img.y;
                                     weather.Icon.visible = true;
                                     weather.Icon.position = offset;
@@ -30329,6 +31228,9 @@ namespace Watch_Face_Editor
 
                                         weather.Icon.src = img.src;
                                         weather.Icon.x = img.x;
+                                        weather.Icon.w = img.w;
+                                        weather.Icon.h = img.h;
+                                        weather.Icon.auto_scale = img.auto_scale;
                                         weather.Icon.y = img.y;
                                         weather.Icon.visible = true;
                                         weather.Icon.position = offset;
@@ -30350,6 +31252,9 @@ namespace Watch_Face_Editor
 
                                         weather.Icon.src = img.src;
                                         weather.Icon.x = img.x;
+                                        weather.Icon.w = img.w;
+                                        weather.Icon.h = img.h;
+                                        weather.Icon.auto_scale = img.auto_scale;
                                         weather.Icon.y = img.y;
                                         weather.Icon.visible = true;
                                         weather.Icon.position = offset;
@@ -30371,6 +31276,9 @@ namespace Watch_Face_Editor
 
                                         weather.Icon.src = img.src;
                                         weather.Icon.x = img.x;
+                                        weather.Icon.w = img.w;
+                                        weather.Icon.h = img.h;
+                                        weather.Icon.auto_scale = img.auto_scale;
                                         weather.Icon.y = img.y;
                                         weather.Icon.visible = true;
                                         weather.Icon.position = offset;
@@ -30401,6 +31309,9 @@ namespace Watch_Face_Editor
                                     uv_index.Icon = new hmUI_widget_IMG();
                                     uv_index.Icon.src = img.src;
                                     uv_index.Icon.x = img.x;
+                                    uv_index.Icon.w = img.w;
+                                    uv_index.Icon.h = img.h;
+                                    uv_index.Icon.auto_scale = img.auto_scale;
                                     uv_index.Icon.y = img.y;
                                     uv_index.Icon.visible = true;
                                     uv_index.Icon.position = offset;
@@ -30421,6 +31332,9 @@ namespace Watch_Face_Editor
 
                                         uv_index.Icon.src = img.src;
                                         uv_index.Icon.x = img.x;
+                                        uv_index.Icon.w = img.w;
+                                        uv_index.Icon.h = img.h;
+                                        uv_index.Icon.auto_scale = img.auto_scale;
                                         uv_index.Icon.y = img.y;
                                         uv_index.Icon.visible = true;
                                         uv_index.Icon.position = offset;
@@ -30451,6 +31365,9 @@ namespace Watch_Face_Editor
                                     humidity.Icon = new hmUI_widget_IMG();
                                     humidity.Icon.src = img.src;
                                     humidity.Icon.x = img.x;
+                                    humidity.Icon.w = img.w;
+                                    humidity.Icon.h = img.h;
+                                    humidity.Icon.auto_scale = img.auto_scale;
                                     humidity.Icon.y = img.y;
                                     humidity.Icon.visible = true;
                                     humidity.Icon.position = offset;
@@ -30471,6 +31388,9 @@ namespace Watch_Face_Editor
 
                                         humidity.Icon.src = img.src;
                                         humidity.Icon.x = img.x;
+                                        humidity.Icon.w = img.w;
+                                        humidity.Icon.h = img.h;
+                                        humidity.Icon.auto_scale = img.auto_scale;
                                         humidity.Icon.y = img.y;
                                         humidity.Icon.visible = true;
                                         humidity.Icon.position = offset;
@@ -30502,6 +31422,9 @@ namespace Watch_Face_Editor
                                     altimeter.Icon = new hmUI_widget_IMG();
                                     altimeter.Icon.src = img.src;
                                     altimeter.Icon.x = img.x;
+                                    altimeter.Icon.w = img.w;
+                                    altimeter.Icon.h = img.h;
+                                    altimeter.Icon.auto_scale = img.auto_scale;
                                     altimeter.Icon.y = img.y;
                                     altimeter.Icon.visible = true;
                                     altimeter.Icon.position = offset;
@@ -30522,6 +31445,9 @@ namespace Watch_Face_Editor
 
                                         altimeter.Icon.src = img.src;
                                         altimeter.Icon.x = img.x;
+                                        altimeter.Icon.w = img.w;
+                                        altimeter.Icon.h = img.h;
+                                        altimeter.Icon.auto_scale = img.auto_scale;
                                         altimeter.Icon.y = img.y;
                                         altimeter.Icon.visible = true;
                                         altimeter.Icon.position = offset;
@@ -30559,6 +31485,9 @@ namespace Watch_Face_Editor
                                     sunrise.Icon = new hmUI_widget_IMG();
                                     sunrise.Icon.src = img.src;
                                     sunrise.Icon.x = img.x;
+                                    sunrise.Icon.w = img.w;
+                                    sunrise.Icon.h = img.h;
+                                    sunrise.Icon.auto_scale = img.auto_scale;
                                     sunrise.Icon.y = img.y;
                                     sunrise.Icon.visible = true;
                                     sunrise.Icon.position = offset;
@@ -30579,6 +31508,9 @@ namespace Watch_Face_Editor
 
                                         sunrise.Icon.src = img.src;
                                         sunrise.Icon.x = img.x;
+                                        sunrise.Icon.w = img.w;
+                                        sunrise.Icon.h = img.h;
+                                        sunrise.Icon.auto_scale = img.auto_scale;
                                         sunrise.Icon.y = img.y;
                                         sunrise.Icon.visible = true;
                                         sunrise.Icon.position = offset;
@@ -30600,6 +31532,9 @@ namespace Watch_Face_Editor
 
                                         sunrise.Icon.src = img.src;
                                         sunrise.Icon.x = img.x;
+                                        sunrise.Icon.w = img.w;
+                                        sunrise.Icon.h = img.h;
+                                        sunrise.Icon.auto_scale = img.auto_scale;
                                         sunrise.Icon.y = img.y;
                                         sunrise.Icon.visible = true;
                                         sunrise.Icon.position = offset;
@@ -30621,6 +31556,9 @@ namespace Watch_Face_Editor
 
                                         sunrise.Icon.src = img.src;
                                         sunrise.Icon.x = img.x;
+                                        sunrise.Icon.w = img.w;
+                                        sunrise.Icon.h = img.h;
+                                        sunrise.Icon.auto_scale = img.auto_scale;
                                         sunrise.Icon.y = img.y;
                                         sunrise.Icon.visible = true;
                                         sunrise.Icon.position = offset;
@@ -30652,6 +31590,9 @@ namespace Watch_Face_Editor
                                     wind.Icon = new hmUI_widget_IMG();
                                     wind.Icon.src = img.src;
                                     wind.Icon.x = img.x;
+                                    wind.Icon.w = img.w;
+                                    wind.Icon.h = img.h;
+                                    wind.Icon.auto_scale = img.auto_scale;
                                     wind.Icon.y = img.y;
                                     wind.Icon.visible = true;
                                     wind.Icon.position = offset;
@@ -30672,6 +31613,9 @@ namespace Watch_Face_Editor
 
                                         wind.Icon.src = img.src;
                                         wind.Icon.x = img.x;
+                                        wind.Icon.w = img.w;
+                                        wind.Icon.h = img.h;
+                                        wind.Icon.auto_scale = img.auto_scale;
                                         wind.Icon.y = img.y;
                                         wind.Icon.visible = true;
                                         wind.Icon.position = offset;
@@ -30703,6 +31647,9 @@ namespace Watch_Face_Editor
                                     compass.Icon = new hmUI_widget_IMG();
                                     compass.Icon.src = img.src;
                                     compass.Icon.x = img.x;
+                                    compass.Icon.w = img.w;
+                                    compass.Icon.h = img.h;
+                                    compass.Icon.auto_scale = img.auto_scale;
                                     compass.Icon.y = img.y;
                                     compass.Icon.visible = true;
                                     compass.Icon.position = offset;
@@ -30723,6 +31670,9 @@ namespace Watch_Face_Editor
 
                                         compass.Icon.src = img.src;
                                         compass.Icon.x = img.x;
+                                        compass.Icon.w = img.w;
+                                        compass.Icon.h = img.h;
+                                        compass.Icon.auto_scale = img.auto_scale;
                                         compass.Icon.y = img.y;
                                         compass.Icon.visible = true;
                                         compass.Icon.position = offset;
@@ -30965,6 +31915,7 @@ namespace Watch_Face_Editor
                                         int offsetNumber = 1;
                                         if (dateMonth.Number_Font != null) offsetNumber++;
                                         if (dateMonth.Month_Font != null) offsetNumber++;
+                                        if (dateMonth.Day_Month_Name_Font != null) offsetNumber++;
                                         if (dateMonth.Pointer != null) offsetNumber++;
                                         if (dateMonth.Images != null) offsetNumber++;
                                         if (dateMonth.Text_rotation != null) offsetNumber++;
@@ -31019,6 +31970,7 @@ namespace Watch_Face_Editor
                                         if (dateMonth.Number != null) offsetNumber++;
                                         if (dateMonth.Number_Font != null) offsetNumber++;
                                         if (dateMonth.Month_Font != null) offsetNumber++;
+                                        if (dateMonth.Day_Month_Name_Font != null) offsetNumber++;
                                         if (dateMonth.Text_rotation != null) offsetNumber++;
                                         if (dateMonth.Text_circle != null) offsetNumber++;
 
@@ -31078,6 +32030,7 @@ namespace Watch_Face_Editor
                                 if (dateMonth.Number != null) offsetPointer++;
                                 if (dateMonth.Number_Font != null) offsetPointer++;
                                 if (dateMonth.Month_Font != null) offsetPointer++;
+                                if (dateMonth.Day_Month_Name_Font != null) offsetPointer++;
                                 if (dateMonth.Images != null) offsetPointer++;
                                 if (dateMonth.Text_rotation != null) offsetPointer++;
                                 if (dateMonth.Text_circle != null) offsetPointer++;
@@ -31267,6 +32220,10 @@ namespace Watch_Face_Editor
                                 if (heart.Pointer != null) offset++;
                                 if (heart.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Images = new hmUI_widget_IMG_LEVEL();
@@ -32172,6 +33129,10 @@ namespace Watch_Face_Editor
                                 if (heart.Pointer != null) offset++;
                                 if (heart.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Segments = new hmUI_widget_IMG_PROGRESS();
@@ -32914,6 +33875,10 @@ namespace Watch_Face_Editor
                                 if (heart.Pointer != null) offset++;
                                 if (heart.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Number = new hmUI_widget_IMG_NUMBER();
@@ -32932,6 +33897,38 @@ namespace Watch_Face_Editor
                                 heart.Number.alpha = imgNumber.alpha;
                                 heart.Number.visible = true;
                                 heart.Number.position = offset;
+                            }
+                        }
+
+                        if (imgNumber.type == "HEART_MAX" || imgNumber.type == "HEART_MIN")
+                        {
+                            ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
+                            if (heart == null)
+                            {
+                                elementsList.Add(new ElementHeart());
+                                heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
+                            }
+                            if (heart != null)
+                            {
+                                hmUI_widget_IMG_NUMBER heartNumber = new hmUI_widget_IMG_NUMBER();
+                                heartNumber.img_First = imgNumber.img_First;
+                                heartNumber.imageX = imgNumber.imageX;
+                                heartNumber.imageY = imgNumber.imageY;
+                                heartNumber.space = imgNumber.space;
+                                heartNumber.angle = imgNumber.angle;
+                                heartNumber.zero = imgNumber.zero;
+                                heartNumber.unit = imgNumber.unit;
+                                heartNumber.imperial_unit = imgNumber.imperial_unit;
+                                heartNumber.negative_image = imgNumber.negative_image;
+                                heartNumber.invalid_image = imgNumber.invalid_image;
+                                heartNumber.dot_image = imgNumber.dot_image;
+                                heartNumber.align = imgNumber.align;
+                                heartNumber.alpha = imgNumber.alpha;
+                                heartNumber.visible = true;
+                                heartNumber.position = ElementHeartOffset(heart);
+
+                                if (imgNumber.type == "HEART_MAX") heart.Number_Max = heartNumber;
+                                else heart.Number_Min = heartNumber;
                             }
                         }
 
@@ -34977,6 +35974,7 @@ namespace Watch_Face_Editor
                                 if (month.Number != null) offset++;
                                 if (month.Number_Font != null) offset++;
                                 if (month.Month_Font != null) offset++;
+                                if (month.Day_Month_Name_Font != null) offset++;
                                 //if (month.Text_rotation != null) offset++;
                                 if (month.Text_circle != null) offset++;
                                 if (month.Pointer != null) offset++;
@@ -35279,6 +36277,10 @@ namespace Watch_Face_Editor
                                 if (heart.Pointer != null) offset++;
                                 if (heart.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Text_rotation = new hmUI_widget_IMG_NUMBER();
@@ -36191,6 +37193,7 @@ namespace Watch_Face_Editor
                                 if (month.Number != null) offset++;
                                 if (month.Number_Font != null) offset++;
                                 if (month.Month_Font != null) offset++;
+                                if (month.Day_Month_Name_Font != null) offset++;
                                 if (month.Text_rotation != null) offset++;
                                 //if (month.Text_circle != null) offset++;
                                 if (month.Pointer != null) offset++;
@@ -36507,6 +37510,10 @@ namespace Watch_Face_Editor
                                 if (heart.Pointer != null) offset++;
                                 if (heart.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                heart.Text_circle = new Text_Circle();
@@ -37397,6 +38404,10 @@ namespace Watch_Face_Editor
                                 //if (steps.Pointer != null) offset++;
                                 if (heart.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Pointer = new hmUI_widget_IMG_POINTER();
@@ -38140,6 +39151,50 @@ namespace Watch_Face_Editor
                             }
                         }
 
+                        if (customPointer.type == "WORLD_CLOCK_HOUR" || customPointer.type == "WORLD_CLOCK_MINUTE")
+                        {
+                            ElementWorldClock worldClock = (ElementWorldClock)elementsList.Find(e => e.GetType().Name == "ElementWorldClock");
+                            if (worldClock == null)
+                            {
+                                elementsList.Add(new ElementWorldClock());
+                                worldClock = (ElementWorldClock)elementsList.Find(e => e.GetType().Name == "ElementWorldClock");
+                            }
+                            if (worldClock != null)
+                            {
+                                bool isHour = customPointer.type == "WORLD_CLOCK_HOUR";
+                                int offset = 1;
+                                if (worldClock.Time != null) offset++;
+                                if (worldClock.TimeZone != null) offset++;
+                                if (worldClock.CityName != null) offset++;
+                                if (worldClock.TimeDifference != null) offset++;
+                                if (worldClock.ButtonNext != null) offset++;
+                                if (worldClock.ButtonPrev != null) offset++;
+                                if (worldClock.Icon != null) offset++;
+                                if (!isHour && worldClock.HourPointer != null) offset++;
+                                if (isHour && worldClock.MinutePointer != null) offset++;
+
+                                hmUI_widget_IMG_POINTER worldClockPointer = new hmUI_widget_IMG_POINTER();
+                                worldClockPointer.src = customPointer.src;
+                                worldClockPointer.center_x = customPointer.center_x;
+                                worldClockPointer.center_y = customPointer.center_y;
+                                worldClockPointer.pos_x = customPointer.pos_x;
+                                worldClockPointer.pos_y = customPointer.pos_y;
+                                worldClockPointer.start_angle = customPointer.start_angle;
+                                worldClockPointer.end_angle = customPointer.end_angle;
+                                worldClockPointer.cover_path = customPointer.cover_path;
+                                worldClockPointer.cover_x = customPointer.cover_x;
+                                worldClockPointer.cover_y = customPointer.cover_y;
+                                worldClockPointer.scale = customPointer.scale;
+                                worldClockPointer.scale_x = customPointer.scale_x;
+                                worldClockPointer.scale_y = customPointer.scale_y;
+                                worldClockPointer.visible = true;
+                                worldClockPointer.position = offset;
+
+                                if (isHour) worldClock.HourPointer = worldClockPointer;
+                                else worldClock.MinutePointer = worldClockPointer;
+                            }
+                        }
+
                         break;
                     #endregion
 
@@ -38173,6 +39228,8 @@ namespace Watch_Face_Editor
                                 time_circle_hour.Hour.line_cap = circle_Scale.line_cap;
                                 time_circle_hour.Hour.mirror = circle_Scale.mirror;
                                 time_circle_hour.Hour.inversion = circle_Scale.inversion;
+                                time_circle_hour.Hour.src = circle_Scale.src;
+                                time_circle_hour.Hour.arc_type = circle_Scale.arc_type;
                                 time_circle_hour.Hour.alpha = circle_Scale.alpha;
                                 time_circle_hour.Hour.visible = true;
                                 time_circle_hour.Hour.position = offset;
@@ -38205,6 +39262,8 @@ namespace Watch_Face_Editor
                                 time_circle_minute.Minute.line_cap = circle_Scale.line_cap;
                                 time_circle_minute.Minute.mirror = circle_Scale.mirror;
                                 time_circle_minute.Minute.inversion = circle_Scale.inversion;
+                                time_circle_minute.Minute.src = circle_Scale.src;
+                                time_circle_minute.Minute.arc_type = circle_Scale.arc_type;
                                 time_circle_minute.Minute.alpha = circle_Scale.alpha;
                                 time_circle_minute.Minute.visible = true;
                                 time_circle_minute.Minute.position = offset;
@@ -38237,6 +39296,8 @@ namespace Watch_Face_Editor
                                 time_circle_second.Second.line_cap = circle_Scale.line_cap;
                                 time_circle_second.Second.mirror = circle_Scale.mirror;
                                 time_circle_second.Second.inversion = circle_Scale.inversion;
+                                time_circle_second.Second.src = circle_Scale.src;
+                                time_circle_second.Second.arc_type = circle_Scale.arc_type;
                                 time_circle_second.Second.alpha = circle_Scale.alpha;
                                 time_circle_second.Second.visible = true;
                                 time_circle_second.Second.position = offset;
@@ -38280,6 +39341,8 @@ namespace Watch_Face_Editor
                                 steps.Circle_Scale.line_cap = circle_Scale.line_cap;
                                 steps.Circle_Scale.mirror = circle_Scale.mirror;
                                 steps.Circle_Scale.inversion = circle_Scale.inversion;
+                                steps.Circle_Scale.src = circle_Scale.src;
+                                steps.Circle_Scale.arc_type = circle_Scale.arc_type;
                                 steps.Circle_Scale.alpha = circle_Scale.alpha;
                                 steps.Circle_Scale.visible = true;
                                 steps.Circle_Scale.position = offset;
@@ -38319,6 +39382,8 @@ namespace Watch_Face_Editor
                                 battery.Circle_Scale.line_cap = circle_Scale.line_cap;
                                 battery.Circle_Scale.mirror = circle_Scale.mirror;
                                 battery.Circle_Scale.inversion = circle_Scale.inversion;
+                                battery.Circle_Scale.src = circle_Scale.src;
+                                battery.Circle_Scale.arc_type = circle_Scale.arc_type;
                                 battery.Circle_Scale.alpha = circle_Scale.alpha;
                                 battery.Circle_Scale.visible = true;
                                 battery.Circle_Scale.position = offset;
@@ -38362,6 +39427,8 @@ namespace Watch_Face_Editor
                                 calorie.Circle_Scale.line_cap = circle_Scale.line_cap;
                                 calorie.Circle_Scale.mirror = circle_Scale.mirror;
                                 calorie.Circle_Scale.inversion = circle_Scale.inversion;
+                                calorie.Circle_Scale.src = circle_Scale.src;
+                                calorie.Circle_Scale.arc_type = circle_Scale.arc_type;
                                 calorie.Circle_Scale.alpha = circle_Scale.alpha;
                                 calorie.Circle_Scale.visible = true;
                                 calorie.Circle_Scale.position = offset;
@@ -38388,6 +39455,10 @@ namespace Watch_Face_Editor
                                 if (heart.Pointer != null) offset++;
                                 //if (steps.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Circle_Scale = new Circle_Scale();
@@ -38401,6 +39472,8 @@ namespace Watch_Face_Editor
                                 heart.Circle_Scale.line_cap = circle_Scale.line_cap;
                                 heart.Circle_Scale.mirror = circle_Scale.mirror;
                                 heart.Circle_Scale.inversion = circle_Scale.inversion;
+                                heart.Circle_Scale.src = circle_Scale.src;
+                                heart.Circle_Scale.arc_type = circle_Scale.arc_type;
                                 heart.Circle_Scale.alpha = circle_Scale.alpha;
                                 heart.Circle_Scale.visible = true;
                                 heart.Circle_Scale.position = offset;
@@ -38441,6 +39514,8 @@ namespace Watch_Face_Editor
                                 pai.Circle_Scale.line_cap = circle_Scale.line_cap;
                                 pai.Circle_Scale.mirror = circle_Scale.mirror;
                                 pai.Circle_Scale.inversion = circle_Scale.inversion;
+                                pai.Circle_Scale.src = circle_Scale.src;
+                                pai.Circle_Scale.arc_type = circle_Scale.arc_type;
                                 pai.Circle_Scale.alpha = circle_Scale.alpha;
                                 pai.Circle_Scale.visible = true;
                                 pai.Circle_Scale.position = offset;
@@ -38484,6 +39559,8 @@ namespace Watch_Face_Editor
                                 stand.Circle_Scale.line_cap = circle_Scale.line_cap;
                                 stand.Circle_Scale.mirror = circle_Scale.mirror;
                                 stand.Circle_Scale.inversion = circle_Scale.inversion;
+                                stand.Circle_Scale.src = circle_Scale.src;
+                                stand.Circle_Scale.arc_type = circle_Scale.arc_type;
                                 stand.Circle_Scale.alpha = circle_Scale.alpha;
                                 stand.Circle_Scale.visible = true;
                                 stand.Circle_Scale.position = offset;
@@ -38523,6 +39600,8 @@ namespace Watch_Face_Editor
                                 activity.Circle_Scale.line_cap = circle_Scale.line_cap;
                                 activity.Circle_Scale.mirror = circle_Scale.mirror;
                                 activity.Circle_Scale.inversion = circle_Scale.inversion;
+                                activity.Circle_Scale.src = circle_Scale.src;
+                                activity.Circle_Scale.arc_type = circle_Scale.arc_type;
                                 activity.Circle_Scale.alpha = circle_Scale.alpha;
                                 activity.Circle_Scale.visible = true;
                                 activity.Circle_Scale.position = offset;
@@ -38566,6 +39645,8 @@ namespace Watch_Face_Editor
                                 fat_burning.Circle_Scale.line_cap = circle_Scale.line_cap;
                                 fat_burning.Circle_Scale.mirror = circle_Scale.mirror;
                                 fat_burning.Circle_Scale.inversion = circle_Scale.inversion;
+                                fat_burning.Circle_Scale.src = circle_Scale.src;
+                                fat_burning.Circle_Scale.arc_type = circle_Scale.arc_type;
                                 fat_burning.Circle_Scale.alpha = circle_Scale.alpha;
                                 fat_burning.Circle_Scale.visible = true;
                                 fat_burning.Circle_Scale.position = offset;
@@ -38616,6 +39697,8 @@ namespace Watch_Face_Editor
                                 steps.Linear_Scale.inversion = linear_Scale.inversion;
                                 steps.Linear_Scale.alpha = linear_Scale.alpha;
                                 steps.Linear_Scale.vertical = linear_Scale.vertical;
+                                steps.Linear_Scale.src = linear_Scale.src;
+                                steps.Linear_Scale.corner_radius = linear_Scale.corner_radius;
                                 steps.Linear_Scale.pointer = linear_Scale.pointer;
                                 steps.Linear_Scale.visible = true;
                                 steps.Linear_Scale.position = offset;
@@ -38655,6 +39738,8 @@ namespace Watch_Face_Editor
                                 battery.Linear_Scale.inversion = linear_Scale.inversion;
                                 battery.Linear_Scale.alpha = linear_Scale.alpha;
                                 battery.Linear_Scale.vertical = linear_Scale.vertical;
+                                battery.Linear_Scale.src = linear_Scale.src;
+                                battery.Linear_Scale.corner_radius = linear_Scale.corner_radius;
                                 battery.Linear_Scale.pointer = linear_Scale.pointer;
                                 battery.Linear_Scale.visible = true;
                                 battery.Linear_Scale.position = offset;
@@ -38698,6 +39783,8 @@ namespace Watch_Face_Editor
                                 calorie.Linear_Scale.inversion = linear_Scale.inversion;
                                 calorie.Linear_Scale.alpha = linear_Scale.alpha;
                                 calorie.Linear_Scale.vertical = linear_Scale.vertical;
+                                calorie.Linear_Scale.src = linear_Scale.src;
+                                calorie.Linear_Scale.corner_radius = linear_Scale.corner_radius;
                                 calorie.Linear_Scale.pointer = linear_Scale.pointer;
                                 calorie.Linear_Scale.visible = true;
                                 calorie.Linear_Scale.position = offset;
@@ -38725,6 +39812,10 @@ namespace Watch_Face_Editor
                                 if (heart.Circle_Scale != null) offset++;
                                 //if (steps.Linear_Scale != null) offset++;
                                 if (heart.Icon != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
 
                                 heart.Linear_Scale = new Linear_Scale();
                                 heart.Linear_Scale.start_x = linear_Scale.start_x;
@@ -38737,6 +39828,8 @@ namespace Watch_Face_Editor
                                 heart.Linear_Scale.inversion = linear_Scale.inversion;
                                 heart.Linear_Scale.alpha = linear_Scale.alpha;
                                 heart.Linear_Scale.vertical = linear_Scale.vertical;
+                                heart.Linear_Scale.src = linear_Scale.src;
+                                heart.Linear_Scale.corner_radius = linear_Scale.corner_radius;
                                 heart.Linear_Scale.pointer = linear_Scale.pointer;
                                 heart.Linear_Scale.visible = true;
                                 heart.Linear_Scale.position = offset;
@@ -38777,6 +39870,8 @@ namespace Watch_Face_Editor
                                 pai.Linear_Scale.inversion = linear_Scale.inversion;
                                 pai.Linear_Scale.alpha = linear_Scale.alpha;
                                 pai.Linear_Scale.vertical = linear_Scale.vertical;
+                                pai.Linear_Scale.src = linear_Scale.src;
+                                pai.Linear_Scale.corner_radius = linear_Scale.corner_radius;
                                 pai.Linear_Scale.pointer = linear_Scale.pointer;
                                 pai.Linear_Scale.visible = true;
                                 pai.Linear_Scale.position = offset;
@@ -38820,6 +39915,8 @@ namespace Watch_Face_Editor
                                 stand.Linear_Scale.inversion = linear_Scale.inversion;
                                 stand.Linear_Scale.alpha = linear_Scale.alpha;
                                 stand.Linear_Scale.vertical = linear_Scale.vertical;
+                                stand.Linear_Scale.src = linear_Scale.src;
+                                stand.Linear_Scale.corner_radius = linear_Scale.corner_radius;
                                 stand.Linear_Scale.pointer = linear_Scale.pointer;
                                 stand.Linear_Scale.visible = true;
                                 stand.Linear_Scale.position = offset;
@@ -38859,6 +39956,8 @@ namespace Watch_Face_Editor
                                 activity.Linear_Scale.inversion = linear_Scale.inversion;
                                 activity.Linear_Scale.alpha = linear_Scale.alpha;
                                 activity.Linear_Scale.vertical = linear_Scale.vertical;
+                                activity.Linear_Scale.src = linear_Scale.src;
+                                activity.Linear_Scale.corner_radius = linear_Scale.corner_radius;
                                 activity.Linear_Scale.pointer = linear_Scale.pointer;
                                 activity.Linear_Scale.visible = true;
                                 activity.Linear_Scale.position = offset;
@@ -38902,6 +40001,8 @@ namespace Watch_Face_Editor
                                 fat_burning.Linear_Scale.inversion = linear_Scale.inversion;
                                 fat_burning.Linear_Scale.alpha = linear_Scale.alpha;
                                 fat_burning.Linear_Scale.vertical = linear_Scale.vertical;
+                                fat_burning.Linear_Scale.src = linear_Scale.src;
+                                fat_burning.Linear_Scale.corner_radius = linear_Scale.corner_radius;
                                 fat_burning.Linear_Scale.pointer = linear_Scale.pointer;
                                 fat_burning.Linear_Scale.visible = true;
                                 fat_burning.Linear_Scale.position = offset;
@@ -38913,7 +40014,9 @@ namespace Watch_Face_Editor
 
                     #region ARC_PROGRESS
                     case "ARC_PROGRESS":
-                        Circle_Scale arcProgress = Object_ARC_PROGRESS(parametrs);
+                    case "IMG_ARC_PROGRESS":
+                        Circle_Scale arcProgress = objectType == "IMG_ARC_PROGRESS" ?
+                            Object_IMG_ARC_PROGRESS(parametrs) : Object_ARC_PROGRESS(parametrs);
 
                         if (objectName.EndsWith("_2"))
                         {
@@ -38937,6 +40040,10 @@ namespace Watch_Face_Editor
                                     if (heart.Pointer != null) offset++;
                                     //if (steps.Circle_Scale != null) offset++;
                                     if (heart.Linear_Scale != null) offset++;
+                                    if (heart.Number_Max != null) offset++;
+                                    if (heart.Number_Max_Font != null) offset++;
+                                    if (heart.Number_Min != null) offset++;
+                                    if (heart.Number_Min_Font != null) offset++;
                                     if (heart.Icon != null) offset++;
 
                                     heart.Circle_Scale = new Circle_Scale();
@@ -38950,6 +40057,8 @@ namespace Watch_Face_Editor
                                     heart.Circle_Scale.line_cap = arcProgress.line_cap;
                                     heart.Circle_Scale.mirror = arcProgress.mirror;
                                     heart.Circle_Scale.inversion = arcProgress.inversion;
+                                    heart.Circle_Scale.src = arcProgress.src;
+                                    heart.Circle_Scale.arc_type = arcProgress.arc_type;
                                     heart.Circle_Scale.alpha = arcProgress.alpha;
                                     heart.Circle_Scale.visible = true;
                                     heart.Circle_Scale.position = offset;
@@ -38987,6 +40096,8 @@ namespace Watch_Face_Editor
                                 training_load.Circle_Scale.line_cap = arcProgress.line_cap;
                                 training_load.Circle_Scale.mirror = arcProgress.mirror;
                                 training_load.Circle_Scale.inversion = arcProgress.inversion;
+                                training_load.Circle_Scale.src = arcProgress.src;
+                                training_load.Circle_Scale.arc_type = arcProgress.arc_type;
                                 training_load.Circle_Scale.alpha = arcProgress.alpha;
                                 training_load.Circle_Scale.visible = true;
                                 training_load.Circle_Scale.position = offset;
@@ -39023,6 +40134,8 @@ namespace Watch_Face_Editor
                                 vo2max.Circle_Scale.line_cap = arcProgress.line_cap;
                                 vo2max.Circle_Scale.mirror = arcProgress.mirror;
                                 vo2max.Circle_Scale.inversion = arcProgress.inversion;
+                                vo2max.Circle_Scale.src = arcProgress.src;
+                                vo2max.Circle_Scale.arc_type = arcProgress.arc_type;
                                 vo2max.Circle_Scale.alpha = arcProgress.alpha;
                                 vo2max.Circle_Scale.visible = true;
                                 vo2max.Circle_Scale.position = offset;
@@ -39059,6 +40172,8 @@ namespace Watch_Face_Editor
                                 aqi.Circle_Scale.line_cap = arcProgress.line_cap;
                                 aqi.Circle_Scale.mirror = arcProgress.mirror;
                                 aqi.Circle_Scale.inversion = arcProgress.inversion;
+                                aqi.Circle_Scale.src = arcProgress.src;
+                                aqi.Circle_Scale.arc_type = arcProgress.arc_type;
                                 aqi.Circle_Scale.alpha = arcProgress.alpha;
                                 aqi.Circle_Scale.visible = true;
                                 aqi.Circle_Scale.position = offset;
@@ -39095,6 +40210,8 @@ namespace Watch_Face_Editor
                                 readiness.Circle_Scale.line_cap = arcProgress.line_cap;
                                 readiness.Circle_Scale.mirror = arcProgress.mirror;
                                 readiness.Circle_Scale.inversion = arcProgress.inversion;
+                                readiness.Circle_Scale.src = arcProgress.src;
+                                readiness.Circle_Scale.arc_type = arcProgress.arc_type;
                                 readiness.Circle_Scale.alpha = arcProgress.alpha;
                                 readiness.Circle_Scale.visible = true;
                                 readiness.Circle_Scale.position = offset;
@@ -39131,6 +40248,8 @@ namespace Watch_Face_Editor
                                 hrv.Circle_Scale.line_cap = arcProgress.line_cap;
                                 hrv.Circle_Scale.mirror = arcProgress.mirror;
                                 hrv.Circle_Scale.inversion = arcProgress.inversion;
+                                hrv.Circle_Scale.src = arcProgress.src;
+                                hrv.Circle_Scale.arc_type = arcProgress.arc_type;
                                 hrv.Circle_Scale.alpha = arcProgress.alpha;
                                 hrv.Circle_Scale.visible = true;
                                 hrv.Circle_Scale.position = offset;
@@ -39167,6 +40286,8 @@ namespace Watch_Face_Editor
                                 bio_charge.Circle_Scale.line_cap = arcProgress.line_cap;
                                 bio_charge.Circle_Scale.mirror = arcProgress.mirror;
                                 bio_charge.Circle_Scale.inversion = arcProgress.inversion;
+                                bio_charge.Circle_Scale.src = arcProgress.src;
+                                bio_charge.Circle_Scale.arc_type = arcProgress.arc_type;
                                 bio_charge.Circle_Scale.alpha = arcProgress.alpha;
                                 bio_charge.Circle_Scale.visible = true;
                                 bio_charge.Circle_Scale.position = offset;
@@ -39244,6 +40365,58 @@ namespace Watch_Face_Editor
                     case "TEXT":
                         hmUI_widget_TEXT text = Object_TEXT(parametrs);
 
+                        if (text.type == "HEART_MAX" || text.type == "HEART_MIN")
+                        {
+                            ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
+                            if (heart == null)
+                            {
+                                elementsList.Add(new ElementHeart());
+                                heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
+                            }
+                            if (heart != null)
+                            {
+                                hmUI_widget_TEXT heartFont = new hmUI_widget_TEXT();
+                                heartFont.x = text.x;
+                                heartFont.y = text.y;
+                                heartFont.w = text.w;
+                                heartFont.h = text.h;
+
+                                heartFont.text_size = text.text_size;
+                                heartFont.char_space = text.char_space;
+                                heartFont.line_space = text.line_space;
+                                heartFont.alpha = text.alpha;
+
+                                heartFont.font = text.font;
+                                heartFont.color = text.color;
+                                heartFont.color_2 = text.color_2;
+                                heartFont.use_color_2 = text.use_color_2;
+
+                                heartFont.align_h = text.align_h;
+                                heartFont.align_v = text.align_v;
+                                heartFont.text_style = text.text_style;
+
+                                heartFont.padding = text.padding;
+                                heartFont.unit_type = text.unit_type;
+                                heartFont.unit_string = text.unit_string;
+                                heartFont.unit_end = text.unit_end;
+
+                                if (text.use_text_circle)
+                                {
+                                    heartFont.use_text_circle = text.use_text_circle;
+                                    heartFont.radius = text.radius;
+                                    heartFont.start_angle = text.start_angle;
+                                    heartFont.end_angle = text.end_angle;
+                                    heartFont.mode = text.mode;
+                                }
+
+                                heartFont.visible = true;
+                                heartFont.position = ElementHeartOffset(heart);
+
+                                if (text.type == "HEART_MAX") heart.Number_Max_Font = heartFont;
+                                else heart.Number_Min_Font = heartFont;
+                            }
+                        }
+
                         if (objectName.EndsWith("time_gmt_text"))
                         {
                             ElementWorldClock worldClock = (ElementWorldClock)elementsList.Find(e => e.GetType().Name == "ElementWorldClock");
@@ -39262,6 +40435,8 @@ namespace Watch_Face_Editor
                                 if (worldClock.ButtonNext != null) offset++;
                                 if (worldClock.ButtonPrev != null) offset++;
                                 if (worldClock.Icon != null) offset++;
+                                if (worldClock.HourPointer != null) offset++;
+                                if (worldClock.MinutePointer != null) offset++;
 
                                 worldClock.Time = new hmUI_widget_TEXT();
                                 worldClock.Time.x = text.x;
@@ -39320,6 +40495,8 @@ namespace Watch_Face_Editor
                                 if (worldClock.ButtonNext != null) offset++;
                                 if (worldClock.ButtonPrev != null) offset++;
                                 if (worldClock.Icon != null) offset++;
+                                if (worldClock.HourPointer != null) offset++;
+                                if (worldClock.MinutePointer != null) offset++;
 
                                 worldClock.TimeZone = new hmUI_widget_TEXT();
                                 worldClock.TimeZone.x = text.x;
@@ -39378,6 +40555,8 @@ namespace Watch_Face_Editor
                                 if (worldClock.ButtonNext != null) offset++;
                                 if (worldClock.ButtonPrev != null) offset++;
                                 if (worldClock.Icon != null) offset++;
+                                if (worldClock.HourPointer != null) offset++;
+                                if (worldClock.MinutePointer != null) offset++;
 
                                 worldClock.CityName = new hmUI_widget_TEXT();
                                 worldClock.CityName.x = text.x;
@@ -39436,6 +40615,8 @@ namespace Watch_Face_Editor
                                 if (worldClock.ButtonNext != null) offset++;
                                 if (worldClock.ButtonPrev != null) offset++;
                                 if (worldClock.Icon != null) offset++;
+                                if (worldClock.HourPointer != null) offset++;
+                                if (worldClock.MinutePointer != null) offset++;
 
                                 worldClock.TimeDifference = new hmUI_widget_TEXT();
                                 worldClock.TimeDifference.x = text.x;
@@ -39789,6 +40970,7 @@ namespace Watch_Face_Editor
                                 if (dateMonth.Number != null) offset++;
                                 //if (dateMonth.Number_Font != null) offset++;
                                 if (dateMonth.Month_Font != null) offset++;
+                                if (dateMonth.Day_Month_Name_Font != null) offset++;
                                 if (dateMonth.Pointer != null) offset++;
                                 if (dateMonth.Text_circle != null) offset++;
                                 if (dateMonth.Text_rotation != null) offset++;
@@ -39847,6 +41029,7 @@ namespace Watch_Face_Editor
                                 if (dateMonth.Number != null) offset++;
                                 if (dateMonth.Number_Font != null) offset++;
                                 //if (dateMonth.Month_Font != null) offset++;
+                                if (dateMonth.Day_Month_Name_Font != null) offset++;
                                 if (dateMonth.Pointer != null) offset++;
                                 if (dateMonth.Text_circle != null) offset++;
                                 if (dateMonth.Text_rotation != null) offset++;
@@ -39887,6 +41070,66 @@ namespace Watch_Face_Editor
 
                                 dateMonth.Month_Font.visible = true;
                                 dateMonth.Month_Font.position = offset;
+                            }
+                        }
+
+                        if (objectName.EndsWith("day_monthname_font"))
+                        {
+                            ElementDateMonth dateMonth = (ElementDateMonth)elementsList.Find(e => e.GetType().Name == "ElementDateMonth");
+                            if (dateMonth == null)
+                            {
+                                elementsList.Add(new ElementDateMonth());
+                                dateMonth = (ElementDateMonth)elementsList.Find(e => e.GetType().Name == "ElementDateMonth");
+                            }
+                            if (dateMonth != null)
+                            {
+                                int offset = 1;
+                                if (dateMonth.Images != null) offset++;
+                                if (dateMonth.Number != null) offset++;
+                                if (dateMonth.Number_Font != null) offset++;
+                                if (dateMonth.Month_Font != null) offset++;
+                                //if (dateMonth.Day_Month_Name_Font != null) offset++;
+                                if (dateMonth.Pointer != null) offset++;
+                                if (dateMonth.Text_circle != null) offset++;
+                                if (dateMonth.Text_rotation != null) offset++;
+
+                                dateMonth.Day_Month_Name_Font = new hmUI_widget_TEXT();
+                                dateMonth.Day_Month_Name_Font.x = text.x;
+                                dateMonth.Day_Month_Name_Font.y = text.y;
+                                dateMonth.Day_Month_Name_Font.w = text.w;
+                                dateMonth.Day_Month_Name_Font.h = text.h;
+
+                                dateMonth.Day_Month_Name_Font.text_size = text.text_size;
+                                dateMonth.Day_Month_Name_Font.char_space = text.char_space;
+                                dateMonth.Day_Month_Name_Font.line_space = text.line_space;
+                                dateMonth.Day_Month_Name_Font.alpha = text.alpha;
+
+                                dateMonth.Day_Month_Name_Font.font = text.font;
+                                dateMonth.Day_Month_Name_Font.color = text.color;
+                                dateMonth.Day_Month_Name_Font.color_2 = text.color_2;
+                                dateMonth.Day_Month_Name_Font.use_color_2 = text.use_color_2;
+
+                                dateMonth.Day_Month_Name_Font.align_h = text.align_h;
+                                dateMonth.Day_Month_Name_Font.align_v = text.align_v;
+                                dateMonth.Day_Month_Name_Font.text_style = text.text_style;
+
+                                dateMonth.Day_Month_Name_Font.padding = text.padding;
+                                dateMonth.Day_Month_Name_Font.unit_type = text.unit_type;
+                                dateMonth.Day_Month_Name_Font.unit_string = text.unit_string;
+                                dateMonth.Day_Month_Name_Font.separator = text.separator;
+                                dateMonth.Day_Month_Name_Font.unit_end = text.unit_end;
+
+                                if (text.use_text_circle)
+                                {
+                                    dateMonth.Day_Month_Name_Font.use_text_circle = text.use_text_circle;
+                                    dateMonth.Day_Month_Name_Font.radius = text.radius;
+                                    dateMonth.Day_Month_Name_Font.start_angle = text.start_angle;
+                                    dateMonth.Day_Month_Name_Font.end_angle = text.end_angle;
+                                    dateMonth.Day_Month_Name_Font.mode = text.mode;
+                                }
+
+                                dateMonth.Day_Month_Name_Font.visible = true;
+                                dateMonth.Day_Month_Name_Font.position = offset;
                             }
                         }
 
@@ -41571,6 +42814,10 @@ namespace Watch_Face_Editor
                                 if (heart.Pointer != null) offset++;
                                 if (heart.Circle_Scale != null) offset++;
                                 if (heart.Linear_Scale != null) offset++;
+                                if (heart.Number_Max != null) offset++;
+                                if (heart.Number_Max_Font != null) offset++;
+                                if (heart.Number_Min != null) offset++;
+                                if (heart.Number_Min_Font != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Number_Font = new hmUI_widget_TEXT();
@@ -43979,6 +45226,40 @@ namespace Watch_Face_Editor
                         break;
                     #endregion
 
+                    #region Weather_Diagram
+                    case "Weather_Diagram":
+                        Weather_Diagram diagram = Object_Weather_Diagram(parametrs);
+
+                        Element_Weather_FewDays weatherFewDaysDiagram = (Element_Weather_FewDays)elementsList.Find(e => e.GetType().Name == "Element_Weather_FewDays");
+                        if (weatherFewDaysDiagram == null)
+                        {
+                            elementsList.Add(new Element_Weather_FewDays());
+                            weatherFewDaysDiagram = (Element_Weather_FewDays)elementsList.Find(e => e.GetType().Name == "Element_Weather_FewDays");
+                        }
+                        if (weatherFewDaysDiagram != null)
+                        {
+                            int offset = 1;
+                            if (weatherFewDaysDiagram.Images != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Max != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Font_Max != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Min != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Font_Min != null) offset++;
+                            if (weatherFewDaysDiagram.Number_MaxMin != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Font_MaxMin != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Average != null) offset++;
+                            if (weatherFewDaysDiagram.Number_Font_Average != null) offset++;
+                            if (weatherFewDaysDiagram.DayOfWeek_Images != null) offset++;
+                            if (weatherFewDaysDiagram.DayOfWeek_Font != null) offset++;
+                            if (weatherFewDaysDiagram.Icon != null) offset++;
+
+                            diagram.visible = true;
+                            diagram.position = offset;
+                            weatherFewDaysDiagram.Diagram = diagram;
+                        }
+
+                        break;
+                    #endregion
+
                     #region BUTTON
                     case "BUTTON":
                         if (objectName == "GMT_Button_NextSity")
@@ -44001,6 +45282,8 @@ namespace Watch_Face_Editor
                                 //if (worldClock.ButtonNext != null) offset++;
                                 if (worldClock.ButtonPrev != null) offset++;
                                 if (worldClock.Icon != null) offset++;
+                                if (worldClock.HourPointer != null) offset++;
+                                if (worldClock.MinutePointer != null) offset++;
 
                                 worldClock.ButtonNext = new Button();
                                 worldClock.ButtonNext.x = button.x;
@@ -44042,6 +45325,8 @@ namespace Watch_Face_Editor
                                 if (worldClock.ButtonNext != null) offset++;
                                 //if (worldClock.ButtonPrev != null) offset++;
                                 if (worldClock.Icon != null) offset++;
+                                if (worldClock.HourPointer != null) offset++;
+                                if (worldClock.MinutePointer != null) offset++;
 
                                 worldClock.ButtonPrev = new Button();
                                 worldClock.ButtonPrev.x = button.x;
@@ -44553,6 +45838,7 @@ namespace Watch_Face_Editor
                 if (parametrs.ContainsKey("// y") && Int32.TryParse(parametrs["// y"], out value)) img.y = value;
                 if (parametrs.ContainsKey("// h") && Int32.TryParse(parametrs["// h"], out value)) img.h = value;
                 if (parametrs.ContainsKey("// w") && Int32.TryParse(parametrs["// w"], out value)) img.w = value;
+                if (parametrs.ContainsKey("// auto_scale") && StringToBool(parametrs["// auto_scale"])) img.auto_scale = true;
                 if (parametrs.ContainsKey("// alpha") && Int32.TryParse(parametrs["// alpha"], out value)) img.alpha = value;
 
                 if (parametrs.ContainsKey("// show_level"))
@@ -44574,6 +45860,7 @@ namespace Watch_Face_Editor
                 if (parametrs.ContainsKey("y") && Int32.TryParse(parametrs["y"], out value)) img.y = value;
                 if (parametrs.ContainsKey("h") && Int32.TryParse(parametrs["h"], out value)) img.h = value;
                 if (parametrs.ContainsKey("w") && Int32.TryParse(parametrs["w"], out value)) img.w = value;
+                if (parametrs.ContainsKey("auto_scale") && StringToBool(parametrs["auto_scale"])) img.auto_scale = true;
                 if (parametrs.ContainsKey("// alpha") && Int32.TryParse(parametrs["// alpha"], out value)) img.alpha = value;
 
                 if (parametrs.ContainsKey("show_level"))
@@ -46382,6 +47669,10 @@ namespace Watch_Face_Editor
 
             if (parametrs.ContainsKey("// mirror")) element_Circle_Scale.mirror = StringToBool(parametrs["// mirror"]);
             if (parametrs.ContainsKey("// inversion")) element_Circle_Scale.inversion = StringToBool(parametrs["// inversion"]);
+            if (parametrs.ContainsKey("// src") && parametrs["// src"].Length > 0)
+                element_Circle_Scale.src = Path.GetFileNameWithoutExtension(parametrs["// src"].Replace("'", "").Replace("\"", ""));
+            if (parametrs.ContainsKey("// arc_type") && Int32.TryParse(parametrs["// arc_type"], out value))
+                element_Circle_Scale.arc_type = value == 0 ? 0 : 1;
 
             if (parametrs.ContainsKey("// type"))
             {
@@ -46427,6 +47718,10 @@ namespace Watch_Face_Editor
             if (parametrs.ContainsKey("// mirror")) element_Linear_Scale.mirror = StringToBool(parametrs["// mirror"]);
             if (parametrs.ContainsKey("// inversion")) element_Linear_Scale.inversion = StringToBool(parametrs["// inversion"]);
             if (parametrs.ContainsKey("// vertical")) element_Linear_Scale.vertical = StringToBool(parametrs["// vertical"]);
+            if (parametrs.ContainsKey("// src") && parametrs["// src"].Length > 0)
+                element_Linear_Scale.src = Path.GetFileNameWithoutExtension(parametrs["// src"].Replace("'", "").Replace("\"", ""));
+            if (parametrs.ContainsKey("// corner_radius") && Int32.TryParse(parametrs["// corner_radius"], out value))
+                element_Linear_Scale.corner_radius = value;
 
             if (parametrs.ContainsKey("// pointer") && parametrs["// pointer"].Length > 0)
             {
@@ -46508,6 +47803,50 @@ namespace Watch_Face_Editor
 
             return element_Circle_Scale;
         }
+        /// <summary>IMG_ARC_PROGRESS (круговая шкала с фоном). У дуги radius — внутренний край,
+        /// а в редакторе радиус шкалы — внешний край, поэтому к радиусу дуги прибавляется толщина линии</summary>
+        private Circle_Scale Object_IMG_ARC_PROGRESS(Dictionary<string, string> parametrs)
+        {
+            Circle_Scale element_Circle_Scale = new Circle_Scale();
+            int value;
+
+            if (parametrs.ContainsKey("center_x") && Int32.TryParse(parametrs["center_x"], out value))
+                element_Circle_Scale.center_x = value;
+            if (parametrs.ContainsKey("center_y") && Int32.TryParse(parametrs["center_y"], out value))
+                element_Circle_Scale.center_y = value;
+
+            if (parametrs.ContainsKey("start_angle") && Int32.TryParse(parametrs["start_angle"], out value))
+                element_Circle_Scale.start_angle = value + 90; // в JS углы повёрнуты на 90° против часовой
+            if (parametrs.ContainsKey("end_angle") && Int32.TryParse(parametrs["end_angle"], out value))
+                element_Circle_Scale.end_angle = value + 90;
+
+            if (parametrs.ContainsKey("arc_type") && Int32.TryParse(parametrs["arc_type"], out value))
+                element_Circle_Scale.arc_type = value == 0 ? 0 : 1;
+            if (parametrs.ContainsKey("line_width") && Int32.TryParse(parametrs["line_width"], out value))
+                element_Circle_Scale.line_width = value;
+            if (parametrs.ContainsKey("radius") && Int32.TryParse(parametrs["radius"], out value))
+            {
+                element_Circle_Scale.radius = value;
+                if (element_Circle_Scale.arc_type == 1) element_Circle_Scale.radius += element_Circle_Scale.line_width;
+            }
+
+            if (parametrs.ContainsKey("src") && parametrs["src"].Length > 0)
+                element_Circle_Scale.src = Path.GetFileNameWithoutExtension(parametrs["src"].Replace("'", "").Replace("\"", ""));
+
+            if (parametrs.ContainsKey("// mirror")) element_Circle_Scale.mirror = StringToBool(parametrs["// mirror"]);
+
+            if (parametrs.ContainsKey("type"))
+                element_Circle_Scale.type = parametrs["type"].Replace("hmUI.data_type.", "");
+
+            if (parametrs.ContainsKey("show_level"))
+                element_Circle_Scale.show_level = parametrs["show_level"].Replace("hmUI.show_level.", "");
+
+            element_Circle_Scale.visible = true;
+            element_Circle_Scale.position = 1;
+
+            return element_Circle_Scale;
+        }
+
         private hmUI_widget_IMG_STATUS Object_IMG_STATUS(Dictionary<string, string> parametrs)
         {
             hmUI_widget_IMG_STATUS img_status = new hmUI_widget_IMG_STATUS();
@@ -46627,6 +47966,12 @@ namespace Watch_Face_Editor
             if (parametrs.ContainsKey("unit_type") && Int32.TryParse(parametrs["unit_type"], out value)) text.unit_type = value;
             if (parametrs.ContainsKey("// unit_end") && Int32.TryParse(parametrs["// unit_end"], out value)) text.unit_end = value;
             if (parametrs.ContainsKey("// unit_string")) text.unit_string = parametrs["// unit_string"];
+            if (parametrs.ContainsKey("// separator"))
+            {
+                string separator = parametrs["// separator"];
+                if (separator.Length >= 2 && separator.StartsWith("'") && separator.EndsWith("'")) separator = separator.Substring(1, separator.Length - 2);
+                text.separator = separator;
+            }
 
             if (parametrs.ContainsKey("// use_text_circle")) text.use_text_circle = StringToBool(parametrs["// use_text_circle"]);
             if (text.use_text_circle)
@@ -46646,6 +47991,12 @@ namespace Watch_Face_Editor
                 text.type = typeName;
             }
 
+            if (parametrs.ContainsKey("// type"))
+            {
+                string typeName = parametrs["// type"].Replace("hmUI.data_type.", "");
+                text.type = typeName;
+            }
+
             if (parametrs.ContainsKey("show_level"))
             {
                 paramName = parametrs["show_level"].Replace("hmUI.show_level.", "");
@@ -46655,6 +48006,27 @@ namespace Watch_Face_Editor
             text.position = 1;
 
             return text;
+        }
+
+        /// <summary>Позиция для очередного параметра пульса при чтении JS (1 + количество уже прочитанных параметров)</summary>
+        private int ElementHeartOffset(ElementHeart heart)
+        {
+            int offset = 1;
+            if (heart.Images != null) offset++;
+            if (heart.Segments != null) offset++;
+            if (heart.Number != null) offset++;
+            if (heart.Number_Font != null) offset++;
+            if (heart.Text_rotation != null) offset++;
+            if (heart.Text_circle != null) offset++;
+            if (heart.Pointer != null) offset++;
+            if (heart.Circle_Scale != null) offset++;
+            if (heart.Linear_Scale != null) offset++;
+            if (heart.Icon != null) offset++;
+            if (heart.Number_Max != null) offset++;
+            if (heart.Number_Max_Font != null) offset++;
+            if (heart.Number_Min != null) offset++;
+            if (heart.Number_Min_Font != null) offset++;
+            return offset;
         }
 
         private hmUI_widget_TEXT Object_TEXT_Options(Dictionary<string, string> parametrs)
@@ -46703,6 +48075,12 @@ namespace Watch_Face_Editor
             if (parametrs.ContainsKey("// unit_type") && Int32.TryParse(parametrs["// unit_type"], out value)) text.unit_type = value;
             if (parametrs.ContainsKey("// unit_end") && Int32.TryParse(parametrs["// unit_end"], out value)) text.unit_end = value;
             if (parametrs.ContainsKey("// unit_string")) text.unit_string = parametrs["// unit_string"];
+            if (parametrs.ContainsKey("// separator"))
+            {
+                string separator = parametrs["// separator"];
+                if (separator.Length >= 2 && separator.StartsWith("'") && separator.EndsWith("'")) separator = separator.Substring(1, separator.Length - 2);
+                text.separator = separator;
+            }
 
             if (parametrs.ContainsKey("// type"))
             {
@@ -46881,34 +48259,51 @@ namespace Watch_Face_Editor
             return anim_rotate;
         }
 
+        /// <summary>Значение параметра по новому имени, а если его нет — по старому (для циферблатов, собранных до переименования)</summary>
+        /// <returns>Значение или null, если нет ни того, ни другого</returns>
+        private static string ParametrNewOrOld(Dictionary<string, string> parametrs, string newKey, string oldKey)
+        {
+            string value;
+            if (parametrs.TryGetValue(newKey, out value)) return value;
+            if (parametrs.TryGetValue(oldKey, out value)) return value;
+            return null;
+        }
+
         private DisconnectAlert Object_DisconnectAlert(Dictionary<string, string> parametrs)
         {
             DisconnectAlert disconnectAlert = new DisconnectAlert();
             int value;
 
-            if (parametrs.ContainsKey("// disconneсnt_vibrate_type") && Int32.TryParse(parametrs["// disconneсnt_vibrate_type"], out value))
+            // раньше маркеры писались с опечаткой и кириллической «с» (\u0441): "disconne\u0441nt_..." и "conne\u0441nt_...".
+            // Циферблаты, собранные до исправления, тоже должны распаковываться, поэтому проверяется и старый вариант
+            string disconnectVibrate = ParametrNewOrOld(parametrs, "// disconnect_vibrate_type", "// disconne\u0441nt_vibrate_type");
+            string disconnectToast = ParametrNewOrOld(parametrs, "// disconnect_toast_text", "// disconne\u0441nt_toast_text");
+            string connectVibrate = ParametrNewOrOld(parametrs, "// connect_vibrate_type", "// conne\u0441nt_vibrate_type");
+            string connectToast = ParametrNewOrOld(parametrs, "// connect_toast_text", "// conne\u0441nt_toast_text");
+
+            if (disconnectVibrate != null && Int32.TryParse(disconnectVibrate, out value))
             {
                 if (disconnectAlert.BluetoothOff == null) disconnectAlert.BluetoothOff = new BluetoothStateAlert();
                 disconnectAlert.BluetoothOff.vibrateType = value;
                 disconnectAlert.BluetoothOff.vibrate = true;
             }
-            if (parametrs.ContainsKey("// disconneсnt_toast_text") && parametrs["// disconneсnt_toast_text"].Length > 0)
+            if (disconnectToast != null && disconnectToast.Length > 0)
             {
                 if (disconnectAlert.BluetoothOff == null) disconnectAlert.BluetoothOff = new BluetoothStateAlert();
-                disconnectAlert.BluetoothOff.toastText = parametrs["// disconneсnt_toast_text"].Replace("\\r\\n", Environment.NewLine);
+                disconnectAlert.BluetoothOff.toastText = disconnectToast.Replace("\\r\\n", Environment.NewLine);
                 disconnectAlert.BluetoothOff.toastShow = true;
             }
 
-            if (parametrs.ContainsKey("// conneсnt_vibrate_type") && Int32.TryParse(parametrs["// conneсnt_vibrate_type"], out value))
+            if (connectVibrate != null && Int32.TryParse(connectVibrate, out value))
             {
                 if (disconnectAlert.BluetoothOn == null) disconnectAlert.BluetoothOn = new BluetoothStateAlert();
                 disconnectAlert.BluetoothOn.vibrateType = value;
                 disconnectAlert.BluetoothOn.vibrate = true;
             }
-            if (parametrs.ContainsKey("// conneсnt_toast_text") && parametrs["// conneсnt_toast_text"].Length > 0)
+            if (connectToast != null && connectToast.Length > 0)
             {
                 if (disconnectAlert.BluetoothOn == null) disconnectAlert.BluetoothOn = new BluetoothStateAlert();
-                disconnectAlert.BluetoothOn.toastText = parametrs["// conneсnt_toast_text"].Replace("\\r\\n", Environment.NewLine);
+                disconnectAlert.BluetoothOn.toastText = connectToast.Replace("\\r\\n", Environment.NewLine);
                 disconnectAlert.BluetoothOn.toastShow = true;
             }
 
@@ -47106,6 +48501,37 @@ namespace Watch_Face_Editor
             return switchBG_Color;
         }
 
+        /// <summary>Параметры графика погоды из закомментированного блока (Weather_Diagram_Options)</summary>
+        private Weather_Diagram Object_Weather_Diagram(Dictionary<string, string> parametrs)
+        {
+            Weather_Diagram diagram = new Weather_Diagram();
+            int value;
+            if (parametrs.ContainsKey("// y") && Int32.TryParse(parametrs["// y"], out value)) diagram.Y = value;
+            if (parametrs.ContainsKey("// height") && Int32.TryParse(parametrs["// height"], out value)) diagram.Height = value;
+            if (parametrs.ContainsKey("// full_screen")) diagram.GraphFullScreen = StringToBool(parametrs["// full_screen"]);
+            if (parametrs.ContainsKey("// position_on_graph")) diagram.PositionOnGraph = StringToBool(parametrs["// position_on_graph"]);
+            if (parametrs.ContainsKey("// use_max")) diagram.Use_max_diagram = StringToBool(parametrs["// use_max"]);
+            if (parametrs.ContainsKey("// max_offsetX") && Int32.TryParse(parametrs["// max_offsetX"], out value)) diagram.Max_offsetX = value;
+            if (parametrs.ContainsKey("// max_color") && parametrs["// max_color"].Length > 3) diagram.Max_color = parametrs["// max_color"];
+            if (parametrs.ContainsKey("// max_point_type") && Int32.TryParse(parametrs["// max_point_type"], out value)) diagram.Max_pointType = value;
+            if (parametrs.ContainsKey("// max_point_size") && Int32.TryParse(parametrs["// max_point_size"], out value)) diagram.Max_pointSize = value;
+            if (parametrs.ContainsKey("// max_line_width") && Int32.TryParse(parametrs["// max_line_width"], out value)) diagram.Max_lineWidth = value;
+            if (parametrs.ContainsKey("// use_average")) diagram.Use_average_diagram = StringToBool(parametrs["// use_average"]);
+            if (parametrs.ContainsKey("// average_offsetX") && Int32.TryParse(parametrs["// average_offsetX"], out value)) diagram.Average_offsetX = value;
+            if (parametrs.ContainsKey("// average_color") && parametrs["// average_color"].Length > 3) diagram.Average_color = parametrs["// average_color"];
+            if (parametrs.ContainsKey("// average_point_type") && Int32.TryParse(parametrs["// average_point_type"], out value)) diagram.Average_pointType = value;
+            if (parametrs.ContainsKey("// average_point_size") && Int32.TryParse(parametrs["// average_point_size"], out value)) diagram.Average_pointSize = value;
+            if (parametrs.ContainsKey("// average_line_width") && Int32.TryParse(parametrs["// average_line_width"], out value)) diagram.Average_lineWidth = value;
+            if (parametrs.ContainsKey("// use_min")) diagram.Use_min_diagram = StringToBool(parametrs["// use_min"]);
+            if (parametrs.ContainsKey("// min_offsetX") && Int32.TryParse(parametrs["// min_offsetX"], out value)) diagram.Min_offsetX = value;
+            if (parametrs.ContainsKey("// min_color") && parametrs["// min_color"].Length > 3) diagram.Min_color = parametrs["// min_color"];
+            if (parametrs.ContainsKey("// min_point_type") && Int32.TryParse(parametrs["// min_point_type"], out value)) diagram.Min_pointType = value;
+            if (parametrs.ContainsKey("// min_point_size") && Int32.TryParse(parametrs["// min_point_size"], out value)) diagram.Min_pointSize = value;
+            if (parametrs.ContainsKey("// min_line_width") && Int32.TryParse(parametrs["// min_line_width"], out value)) diagram.Min_lineWidth = value;
+
+            return diagram;
+        }
+
         private FewDays Object_FewDays(Dictionary<string, string> parametrs)
         {
             FewDays fewDays = new FewDays();
@@ -47151,7 +48577,108 @@ namespace Watch_Face_Editor
             return returnValue;
         }
 
-        private void AddListener(ref string variables, ref string items, string sensorName, string valueName, string newFunction, 
+        /// <summary>Вычисляем в text_update максимальный и минимальный пульс за сегодня
+        /// (переменные max_heart и min_heart, undefined если данных нет)</summary>
+        private void AddHeartMaxMinSensorJS(ref string text_update)
+        {
+            if (text_update.IndexOf("let heartArr = ") < 0)
+            {
+                text_update += Environment.NewLine + TabInString(7) + "console.log('update text HEART max/min');" + Environment.NewLine;
+                text_update += TabInString(7) + "let heartArr = hmSensor.createSensor(hmSensor.id.HEART).today;" + Environment.NewLine;
+                // минуты без измерения могут храниться как 0 или 255, их не учитываем
+                text_update += TabInString(7) + "let heartArrValid = heartArr ? heartArr.filter(v => v > 0 && v < 255) : [];" + Environment.NewLine;
+                text_update += TabInString(7) + "let max_heart = heartArrValid.length > 0 ? Math.max(...heartArrValid) : undefined;" + Environment.NewLine;
+                text_update += TabInString(7) + "let min_heart = heartArrValid.length > 0 ? Math.min(...heartArrValid) : undefined;" + Environment.NewLine;
+            }
+        }
+
+        /// <summary>Добавляем код для максимального/минимального пульса за сегодня (картинками)</summary>
+        /// <param name="maxMin">"max" или "min"</param>
+        private void AddHeartMaxMinNumberJS(hmUI_widget_IMG_NUMBER img_number, string maxMin, string numberOptions,
+            string numberOptions_separator, string optionNameStart, ref string variables, ref string items, ref string text_update)
+        {
+            string widgetName = optionNameStart + "heart_rate_" + maxMin + "_text_img";
+            variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
+            items += Environment.NewLine + TabInString(6) +
+                widgetName + " = hmUI.createWidget(hmUI.widget.TEXT_IMG, {" + numberOptions + TabInString(6) + "});" + Environment.NewLine;
+
+            if (img_number.alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) +
+                    widgetName + ".setAlpha(" + img_number.alpha.ToString() + ");" + Environment.NewLine;
+
+            if (numberOptions_separator.Length > 5)
+            {
+                string separatorName = optionNameStart + "heart_rate_" + maxMin + "_separator_img";
+                variables += TabInString(4) + "let " + separatorName + " = ''" + Environment.NewLine;
+                items += Environment.NewLine + TabInString(6) +
+                    separatorName + " = hmUI.createWidget(hmUI.widget.IMG, {" + numberOptions_separator + TabInString(6) + "});" + Environment.NewLine;
+
+                if (img_number.icon_alpha != 255 && SelectedModel.versionOS >= 2.1) items += Environment.NewLine + TabInString(6) +
+                        separatorName + ".setAlpha(" + img_number.icon_alpha.ToString() + ");" + Environment.NewLine;
+            }
+
+            AddHeartMaxMinSensorJS(ref text_update);
+
+            string valueName = maxMin + "_heart";
+            string textName = widgetName + "_value";
+            string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
+            // нет данных: символ '-' TEXT_IMG рисует картинкой negative_image (изображение ошибки)
+            string errorText = img_number.negative_image != null && img_number.negative_image.Length > 0 ? "'-'" : "''";
+            text_update += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
+            text_update += TabInString(8) + "let " + textName + " = " + errorText + ";" + Environment.NewLine;
+            text_update += TabInString(8) + "if (" + valueName + " != undefined) " + textName + " = String(" + valueName + ")";
+            if (img_number.zero) text_update += ".padStart(3, '0')";
+            text_update += ";" + Environment.NewLine;
+            text_update += TabInString(8) + widgetName + ".setProperty(hmUI.prop.TEXT, " + textName + ");" + Environment.NewLine;
+            text_update += TabInString(7) + "};" + Environment.NewLine;
+        }
+
+        /// <summary>Добавляем код для максимального/минимального пульса за сегодня (шрифтом)</summary>
+        /// <param name="maxMin">"max" или "min"</param>
+        private void AddHeartMaxMinFontJS(hmUI_widget_TEXT text, string maxMin, string fontOptions, string optionNameStart,
+            ref string variables, ref string items, ref string text_update, ref string fonts_cache)
+        {
+            if (SelectedModel.versionOS >= 2 && text.font != null && text.font.Length > 3)
+            {
+                string cacheName = "// FontName: " + text.font + "; FontSize: " + text.text_size.ToString();
+                if (text.unit_type > 0)
+                    cacheName = "// FontName: " + text.font + "; FontSize: " + text.text_size.ToString() + "; Cache: full";
+                if (fonts_cache.IndexOf(cacheName) < 0)
+                {
+                    bool fullCache = text.unit_type > 0;
+                    string fontCacheOptions = TEXT_Cache_Options(text, fullCache);
+                    if (fontCacheOptions.Length > 5)
+                    {
+                        fonts_cache += Environment.NewLine + TabInString(6) + cacheName + Environment.NewLine;
+                        fonts_cache += TabInString(6) + "hmUI.createWidget(hmUI.widget.TEXT, {" + fontCacheOptions +
+                            TabInString(6) + "});" + Environment.NewLine;
+                    }
+                }
+            }
+
+            string widgetName = optionNameStart + "heart_rate_" + maxMin + "_text_font";
+            variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
+            items += Environment.NewLine + TabInString(6) +
+                widgetName + " = hmUI.createWidget(hmUI.widget.TEXT, {" + fontOptions + TabInString(6) + "});" + Environment.NewLine;
+
+            AddHeartMaxMinSensorJS(ref text_update);
+
+            string valueName = maxMin + "_heart";
+            string textName = widgetName + "_value";
+            string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
+            text_update += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
+            text_update += TabInString(8) + "let " + textName + " = '--';" + Environment.NewLine;
+            text_update += TabInString(8) + "if (" + valueName + " != undefined) {" + Environment.NewLine;
+            text_update += TabInString(9) + textName + " = String(" + valueName + ")";
+            if (text.padding) text_update += ".padStart(3, '0')";
+            text_update += ";" + Environment.NewLine;
+            if (text.unit_type == 1) text_update += TabInString(9) + textName + " += 'bpm';" + Environment.NewLine;
+            if (text.unit_type == 2) text_update += TabInString(9) + textName + " += 'BPM';" + Environment.NewLine;
+            text_update += TabInString(8) + "};" + Environment.NewLine;
+            text_update += TabInString(8) + widgetName + ".setProperty(hmUI.prop.TEXT, " + textName + ");" + Environment.NewLine;
+            text_update += TabInString(7) + "};" + Environment.NewLine;
+        }
+
+        private void AddListener(ref string variables, ref string items, string sensorName, string valueName, string newFunction,
             ref string resume_call, ref string pause_call, string optionNameStart)
         {
             if (valueName == "hour" || valueName == "minute" || valueName == "second" || valueName == "format_hour" ||

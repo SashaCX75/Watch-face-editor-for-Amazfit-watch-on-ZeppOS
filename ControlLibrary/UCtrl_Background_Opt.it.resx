@@ -157,4 +157,7 @@
   <data name="label_EditableBackground_Hint.Text" xml:space="preserve">
     <value>Verrà utilizzato lo sfondo modificabile dalla schermata principale</value>
   </data>
+  <data name="button_EditInformation.Text" xml:space="preserve">
+    <value>Modifica informazioni</value>
+  </data>
 </root>

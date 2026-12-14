@@ -197,23 +197,23 @@ namespace ControlLibrary
         #region numericUpDown
         private void numericUpDown_picturesX_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.X < 0) return;
+            if (MouseCoordinates.X < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.X;
+                numericUpDown.Value = MouseCoordinates.X;
             }
         }
 
         private void numericUpDown_picturesY_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseСoordinates.Y < 0) return;
+            if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                numericUpDown.Value = MouseСoordinates.Y;
+                numericUpDown.Value = MouseCoordinates.Y;
             }
         }
 

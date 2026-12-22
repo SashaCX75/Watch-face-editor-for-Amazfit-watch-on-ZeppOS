@@ -4279,7 +4279,8 @@ namespace Watch_Face_Editor
                         progress, valueImgIndex, valueSegmentIndex, BBorder, showProgressArea,
                         showCentrHend, "ElementHeart", false,
                         activityElementHeart.Number_Max, activityElementHeart.Number_Max_Font, heartMax,
-                        activityElementHeart.Number_Min, activityElementHeart.Number_Min_Font, heartMin);
+                        activityElementHeart.Number_Min, activityElementHeart.Number_Min_Font, heartMin,
+                        activityElementHeart.Chart_Today, HeartRateTodaySample(WatchFacePreviewSet.Activity.HeartRate, heartMin, heartMax));
 
 
                     break;
@@ -6229,7 +6230,8 @@ namespace Watch_Face_Editor
             int valueImgIndex, int valueSegmentIndex, bool BBorder, bool showProgressArea, bool showCentrHend, string elementName,
             bool ActivityGoal_Calories = false,
             hmUI_widget_IMG_NUMBER numberMax = null, hmUI_widget_TEXT numberMax_font = null, int valueMax = 0,
-            hmUI_widget_IMG_NUMBER numberMin = null, hmUI_widget_TEXT numberMin_font = null, int valueMin = 0)
+            hmUI_widget_IMG_NUMBER numberMin = null, hmUI_widget_TEXT numberMin_font = null, int valueMin = 0,
+            PolylineChartSettings chart = null, float[] chartValues = null)
         {
             if (progress < 0) progress = 0;
             if (progress > 1) progress = 1;
@@ -6281,6 +6283,8 @@ namespace Watch_Face_Editor
 
             for (int index = 1; index <= 25; index++)
             {
+                if (chart != null && index == chart.position && chart.visible) DrawPolylineChart(gPanel, chart, chartValues);
+
                 if (images != null && images.img_First != null && images.img_First.Length > 0 &&
                     index == images.position && images.visible)
                 {
@@ -10852,6 +10856,133 @@ namespace Watch_Face_Editor
             }
 
             gPanel.SmoothingMode = oldSmoothing;
+        }
+
+        /// <summary>Рисует график полилинией (виджет GRADKIENT_POLYLINE)</summary>
+        /// <param name="gPanel">Поверхность для рисования</param>
+        /// <param name="chart">Настройки графика</param>
+        /// <param name="values">Данные графика. По ширине занимают весь график, по высоте растягиваются от минимума до максимума.
+        /// Точки рассчитываются так же, как в JS (heartChartLines) для полных суток</param>
+        private void DrawPolylineChart(Graphics gPanel, PolylineChartSettings chart, float[] values)
+        {
+            if (chart == null) return;
+
+            if (chart.Background != null && chart.Background.Length > 0)
+            {
+                int imageIndex = ListImages.IndexOf(chart.Background);
+                if (imageIndex >= 0 && imageIndex < ListImagesFullName.Count)
+                {
+                    using (Bitmap background = OpenFileStream(ListImagesFullName[imageIndex]))
+                    {
+                        if (background != null) gPanel.DrawImage(background, chart.X, chart.Y);
+                    }
+                }
+            }
+
+            if (values == null || values.Length < 2 || chart.Width <= 0 || chart.Height <= 0) return;
+
+            // заливка и сглаживание доступны с ZeppOS 2.1
+            bool extendedView = chart.Extended_view && SelectedModel.versionOS >= 2.1;
+            float min = values.Min();
+            float range = Math.Max(values.Max() - min, 10); // чтобы ровный график не растягивался на всю высоту
+            if (extendedView && chart.Curve_style) values = AverageValues(values, chart.Smoothing);
+
+            int lineWidth = Math.Max(chart.Line_width, 1);
+            float left = chart.X + lineWidth / 2f;
+            float top = chart.Y + lineWidth / 2f;
+            float width = Math.Max(chart.Width - lineWidth, 0);
+            float height = Math.Max(chart.Height - lineWidth, 0);
+
+            PointF[] points = new PointF[values.Length];
+            for (int i = 0; i < values.Length; i++)
+            {
+                float level = (values[i] - min) / range;
+                points[i] = new PointF(left + width * i / (values.Length - 1), top + height * (1 - level));
+            }
+
+            Rectangle area = new Rectangle(chart.X, chart.Y, chart.Width, chart.Height);
+            GraphicsState state = gPanel.Save();
+            try
+            {
+                gPanel.SetClip(area, CombineMode.Intersect);
+                gPanel.SmoothingMode = SmoothingMode.AntiAlias;
+
+                using (GraphicsPath line = new GraphicsPath())
+                {
+                    if (extendedView && chart.Curve_style) line.AddCurve(points);
+                    else line.AddLines(points);
+
+                    if (extendedView)
+                    {
+                        // начало заливки (Color_from) вверху графика, конец (Color_to) внизу
+                        Color colorStart = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_from_alpha, 255)), StringToColor(chart.Color_from));
+                        Color colorEnd = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_to_alpha, 255)), StringToColor(chart.Color_to));
+
+                        using (GraphicsPath fill = (GraphicsPath)line.Clone())
+                        using (LinearGradientBrush brush = new LinearGradientBrush(area, colorStart, colorEnd, LinearGradientMode.Vertical))
+                        {
+                            brush.WrapMode = WrapMode.TileFlipXY; // без полосы другого цвета на границе
+                            fill.AddLine(points[points.Length - 1].X, area.Bottom, points[0].X, area.Bottom);
+                            fill.CloseFigure();
+                            gPanel.FillPath(brush, fill);
+                        }
+                    }
+
+                    using (Pen pen = new Pen(StringToColor(chart.Line_color), lineWidth))
+                    {
+                        pen.StartCap = LineCap.Round;
+                        pen.EndCap = LineCap.Round;
+                        pen.LineJoin = LineJoin.Round;
+                        gPanel.DrawPath(pen, line);
+                    }
+                }
+            }
+            finally
+            {
+                gPanel.Restore(state);
+            }
+        }
+
+        /// <summary>Заменяет каждые count значений подряд их средним. При count = 1 данные не меняются</summary>
+        private static float[] AverageValues(float[] values, int count)
+        {
+            if (count <= 1 || values.Length <= count) return values;
+
+            float[] result = new float[(values.Length + count - 1) / count];
+            for (int i = 0; i < result.Length; i++)
+            {
+                result[i] = (float)Math.Floor(values.Skip(i * count).Take(count).Average() + 0.5f); // как Math.round в JS
+            }
+            return result;
+        }
+
+        /// <summary>Пример пульса за сутки для предпросмотра, одно значение в минуту. Генератор с зерном от пульса,
+        /// чтобы график не менялся при каждой перерисовке</summary>
+        /// <param name="heartRate">Текущий пульс, последнее значение графика</param>
+        /// <param name="min">Минимальный пульс за сегодня</param>
+        /// <param name="max">Максимальный пульс за сегодня</param>
+        private static float[] HeartRateTodaySample(int heartRate, int min, int max)
+        {
+            float current = max > min ? (float)(heartRate - min) / (max - min) : 0.5f;
+            // час и уровень пульса от 0 (минимум) до 1 (максимум): сон, утро, день, тренировка, вечер
+            float[] hours = { 0, 2, 5, 7, 8.5f, 10, 12.5f, 14, 17, 18, 18.75f, 19.5f, 21.5f, 24 };
+            float[] levels = { 0.30f, 0.14f, 0.08f, 0.28f, 0.55f, 0.36f, 0.50f, 0.38f, 0.45f, 0.90f, 0.95f, 0.55f, 0.42f, current };
+
+            Random random = new Random(heartRate);
+            float[] values = new float[24 * 60];
+            int part = 0;
+            double wave = 0; // колебания пульса, соседние значения связаны между собой
+            for (int i = 0; i < values.Length; i++)
+            {
+                float hour = i / 60f;
+                while (hour > hours[part + 1]) part++;
+                double t = (hour - hours[part]) / (hours[part + 1] - hours[part]);
+                double level = levels[part] + (levels[part + 1] - levels[part]) * (1 - Math.Cos(t * Math.PI)) / 2;
+                wave = wave * 0.9 + (random.NextDouble() - 0.5) * 0.045;
+                level += wave + (random.NextDouble() - 0.5) * 0.02;
+                values[i] = (float)Math.Round(min + Math.Max(0, Math.Min(level, 1)) * (max - min));
+            }
+            return values;
         }
 
         /// <summary>Рисует прямоугольник с закруглёнными углами.</summary>

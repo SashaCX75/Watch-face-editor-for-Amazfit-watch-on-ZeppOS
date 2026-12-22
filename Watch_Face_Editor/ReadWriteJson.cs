@@ -42,6 +42,7 @@ namespace Watch_Face_Editor
             string weather_few_days = "";
             string weather_few_days_end = "";
             string sleep_function = "";
+            string chart_function = "";
             string onDigitalCrown = "";
             if (Watch_Face == null) return;
 
@@ -330,7 +331,7 @@ namespace Watch_Face_Editor
                     {
                         AddElementToJS(element, "ONLY_NORMAL", ref variables, ref items, ref scale_update_function,
                             ref resume_call, ref pause_call, ref time_update, ref text_update, ref fonts_cache, 
-                            ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function);
+                            ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function, ref chart_function);
                     }
                 }
             }
@@ -367,7 +368,7 @@ namespace Watch_Face_Editor
                     {
                         AddElementToJS(element, "ONLY_AOD", ref variables, ref items, ref scale_update_function,
                             ref resume_call, ref pause_call, ref time_update, ref text_update, ref fonts_cache, 
-                            ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function);
+                            ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function, ref chart_function);
                     }
                 }
             }
@@ -893,7 +894,7 @@ namespace Watch_Face_Editor
                 items += TabInString(6) + "console.log('Watch_Face.Shortcuts');" + Environment.NewLine;
                 AddElementToJS(Watch_Face.Shortcuts, "ONLY_NORMAL", ref variables, ref items, ref scale_update_function,
                     ref resume_call, ref pause_call, ref time_update, ref text_update, ref fonts_cache, 
-                    ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function);
+                    ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function, ref chart_function);
             }
 
             // кнопки морового времени
@@ -1037,7 +1038,7 @@ namespace Watch_Face_Editor
                 items += Environment.NewLine + TabInString(6) + "console.log('Watch_Face.Buttons');";
                 AddElementToJS(Watch_Face.Buttons, "ONLY_NORMAL", ref variables, ref items, ref scale_update_function,
                     ref resume_call, ref pause_call, ref time_update, ref text_update, ref fonts_cache, 
-                    ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function);
+                    ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function, ref chart_function);
             }
 
             // кнопка переключения фонового изображения
@@ -1047,7 +1048,7 @@ namespace Watch_Face_Editor
                 items += Environment.NewLine + TabInString(6) + "console.log('Watch_Face.SwitchBackground');";
                 AddElementToJS(Watch_Face.SwitchBackground, "ONLY_NORMAL", ref variables, ref items, ref scale_update_function,
                     ref resume_call, ref pause_call, ref time_update, ref text_update, ref fonts_cache,
-                    ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function);
+                    ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function, ref chart_function);
 
                 bool useInAOD = false;
                 if (Watch_Face.SwitchBackground.use_in_AOD && Watch_Face.ScreenAOD != null &&
@@ -1139,7 +1140,7 @@ namespace Watch_Face_Editor
                 items += Environment.NewLine + TabInString(6) + "console.log('Watch_Face.SwitchBG_Color');";
                 AddElementToJS(Watch_Face.SwitchBG_Color, "ONLY_NORMAL", ref variables, ref items, ref scale_update_function,
                     ref resume_call, ref pause_call, ref time_update, ref text_update, ref fonts_cache,
-                    ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function);
+                    ref compass_update, ref compass_error, ref weather_few_days, ref weather_few_days_end, ref sleep_function, ref chart_function);
 
                 bool useInAOD = false;
                 if (Watch_Face.SwitchBG_Color.use_in_AOD && Watch_Face.ScreenAOD != null &&
@@ -1562,8 +1563,21 @@ namespace Watch_Face_Editor
                 //items += Environment.NewLine + TabInString(6) + "//end of ignored block";
             }
 
+            if (chart_function.Length > 5)
+            {
+                if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
+                    items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
+
+                items += Environment.NewLine + TabInString(6) + "//#region chart_update";
+                items += Environment.NewLine + TabInString(6) + "function chart_update() {";
+                items += Environment.NewLine + TabInString(7) + "console.log('chart_update()');";
+                items += Environment.NewLine + chart_function;
+                items += Environment.NewLine + TabInString(6) + "};" + Environment.NewLine;
+                items += Environment.NewLine + TabInString(6) + "//#endregion";
+            }
+
             if (scale_update_function.Length > 5 || resume_call.Length > 0 || pause_call.Length > 0 || time_update.Length > 5 || 
-                text_update.Length > 5 || sleep_function.Length > 5)
+                text_update.Length > 5 || sleep_function.Length > 5 || chart_function.Length > 5)
             {
                 if (scale_update_function.Length > 5)
                 {
@@ -1580,6 +1594,7 @@ namespace Watch_Face_Editor
                 if (time_update.Length > 5) items += Environment.NewLine + TabInString(8) + "time_update(true, true);";
                 if (text_update.Length > 5) items += Environment.NewLine + TabInString(8) + "text_update();";
                 if (sleep_function.Length > 5) items += Environment.NewLine + TabInString(8) + "sleep_update();";
+                if (chart_function.Length > 5) items += Environment.NewLine + TabInString(8) + "chart_update();";
                 if (resume_call.Length > 0) items += Environment.NewLine + resume_call;
                 items += Environment.NewLine + TabInString(7) + "}),";
                 if (pause_call.Length > 0)
@@ -1621,7 +1636,7 @@ namespace Watch_Face_Editor
         private void AddElementToJS(Object element, string show_level, ref string variables, ref string items, ref string scale_update_function, 
             ref string resume_call, ref string pause_call, ref string time_update, ref string text_update, ref string fonts_cache, 
             ref string compass_update, ref string compass_error, ref string weather_few_days, ref string weather_few_days_end,
-            ref string sleep_function)
+            ref string sleep_function, ref string chart_function)
         {
             string optionNameStart = "normal_";
             if (show_level == "ONLY_AOD") optionNameStart = "idle_";
@@ -8135,6 +8150,12 @@ namespace Watch_Face_Editor
 
                     for (int index = 1; index <= 20; index++)
                     {
+                        // Chart_Today
+                        if (Heart.Chart_Today != null && Heart.Chart_Today.visible && index == Heart.Chart_Today.position)
+                        {
+                            AddHeartChartTodayJS(Heart.Chart_Today, show_level, optionNameStart, ref variables, ref items, ref chart_function);
+                        }
+
                         // Number_Max
                         if (index == heartMaxPosition && heartMaxOptions.Length > 5)
                         {
@@ -25370,6 +25391,25 @@ namespace Watch_Face_Editor
         }
 
 
+        /// <summary>Параметры графика полилинией. Расширенные настройки передаются в addLine,
+        /// поэтому здесь они закомментированы и используются только при чтении JS</summary>
+        /// <param name="extendedView">Данные рассчитываются в JS, поэтому type тоже закомментирован</param>
+        private string PolylineChart_Options(PolylineChartSettings chart, string type, string show_level, bool extendedView)
+        {
+            string options = Chart_Options(chart.X, chart.Y, chart.Width, chart.Height, chart.Line_width, chart.Line_color,
+                type, show_level, 0, extendedView);
+
+            options += TabInString(7) + "// extended_view: " + chart.Extended_view.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// color_from: " + chart.Color_from + "," + Environment.NewLine;
+            options += TabInString(7) + "// color_from_alpha: " + chart.Color_from_alpha.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// color_to: " + chart.Color_to + "," + Environment.NewLine;
+            options += TabInString(7) + "// color_to_alpha: " + chart.Color_to_alpha.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// curve_style: " + chart.Curve_style.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// smoothing: " + chart.Smoothing.ToString() + "," + Environment.NewLine;
+
+            return options;
+        }
+
         private string SleepChart_Commented_Options(SleepChartSettings sleep_chart, string show_level, int tabOffset = 0)
         {
             string options = Environment.NewLine;
@@ -27170,6 +27210,7 @@ namespace Watch_Face_Editor
                                         if (heart.Number_Max_Font != null) offset++;
                                         if (heart.Number_Min != null) offset++;
                                         if (heart.Number_Min_Font != null) offset++;
+                                        if (heart.Chart_Today != null) offset++;
 
                                         heart.Icon = new hmUI_widget_IMG();
                                         heart.Icon.src = img.src;
@@ -28176,6 +28217,25 @@ namespace Watch_Face_Editor
                                     wfd_background.FewDays.Background = img.src;
                                 }
                             }*/
+
+                            if (objectName.EndsWith("heart_rate_chart_today_bg_img"))
+                            {
+                                ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
+                                if (heart == null)
+                                {
+                                    heart = new ElementHeart();
+                                    elementsList.Add(heart);
+                                }
+                                if (heart.Chart_Today == null)
+                                {
+                                    int offset = ElementHeartOffset(heart);
+                                    heart.Chart_Today = new PolylineChartSettings();
+                                    heart.Chart_Today.position = offset;
+                                }
+                                heart.Chart_Today.Background = img.src;
+                                heart.Chart_Today.X = img.x;
+                                heart.Chart_Today.Y = img.y;
+                            }
 
                             if (objectName.EndsWith("sleep_chart_bg_img"))
                             {
@@ -30785,6 +30845,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
 
                                 if (heart.Icon == null)
                                 {
@@ -32228,6 +32289,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Images = new hmUI_widget_IMG_LEVEL();
@@ -33137,6 +33199,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Segments = new hmUI_widget_IMG_PROGRESS();
@@ -33883,6 +33946,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Number = new hmUI_widget_IMG_NUMBER();
@@ -36285,6 +36349,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Text_rotation = new hmUI_widget_IMG_NUMBER();
@@ -37518,6 +37583,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                heart.Text_circle = new Text_Circle();
@@ -38412,6 +38478,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Pointer = new hmUI_widget_IMG_POINTER();
@@ -39463,6 +39530,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Circle_Scale = new Circle_Scale();
@@ -39820,6 +39888,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
 
                                 heart.Linear_Scale = new Linear_Scale();
                                 heart.Linear_Scale.start_x = linear_Scale.start_x;
@@ -40048,6 +40117,7 @@ namespace Watch_Face_Editor
                                     if (heart.Number_Max_Font != null) offset++;
                                     if (heart.Number_Min != null) offset++;
                                     if (heart.Number_Min_Font != null) offset++;
+                                    if (heart.Chart_Today != null) offset++;
                                     if (heart.Icon != null) offset++;
 
                                     heart.Circle_Scale = new Circle_Scale();
@@ -42822,6 +42892,7 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
                                 heart.Number_Font = new hmUI_widget_TEXT();
@@ -45058,6 +45129,26 @@ namespace Watch_Face_Editor
                                 sleep.SleepChartSettings.visible = true;
                                 sleep.SleepChartSettings.useHRChart = true;
                             }
+                        }
+
+                        if (polyline.type == "HEART")
+                        {
+                            ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
+                            if (heart == null)
+                            {
+                                heart = new ElementHeart();
+                                elementsList.Add(heart);
+                            }
+                            PolylineChartSettings chart = Object_PolylineChart(parametrs);
+                            if (heart.Chart_Today != null)
+                            {
+                                // фон графика создается раньше самого графика
+                                chart.position = heart.Chart_Today.position;
+                                chart.Background = heart.Chart_Today.Background;
+                            }
+                            else chart.position = ElementHeartOffset(heart);
+                            chart.visible = true;
+                            heart.Chart_Today = chart;
                         }
                         break;
                     #endregion
@@ -48036,6 +48127,7 @@ namespace Watch_Face_Editor
             if (heart.Number_Max_Font != null) offset++;
             if (heart.Number_Min != null) offset++;
             if (heart.Number_Min_Font != null) offset++;
+            if (heart.Chart_Today != null) offset++;
             return offset;
         }
 
@@ -48143,6 +48235,28 @@ namespace Watch_Face_Editor
             polyline.position = 1;
 
             return polyline;
+        }
+
+        private PolylineChartSettings Object_PolylineChart(Dictionary<string, string> parametrs)
+        {
+            PolylineChartSettings chart = new PolylineChartSettings();
+            int value;
+            if (parametrs.ContainsKey("x") && Int32.TryParse(parametrs["x"], out value)) chart.X = value;
+            if (parametrs.ContainsKey("y") && Int32.TryParse(parametrs["y"], out value)) chart.Y = value;
+            if (parametrs.ContainsKey("w") && Int32.TryParse(parametrs["w"], out value)) chart.Width = value;
+            if (parametrs.ContainsKey("h") && Int32.TryParse(parametrs["h"], out value)) chart.Height = value;
+            if (parametrs.ContainsKey("line_width") && Int32.TryParse(parametrs["line_width"], out value)) chart.Line_width = value;
+            if (parametrs.ContainsKey("line_color")) chart.Line_color = parametrs["line_color"].Replace("'", "");
+
+            if (parametrs.ContainsKey("// extended_view")) chart.Extended_view = StringToBool(parametrs["// extended_view"]);
+            if (parametrs.ContainsKey("// color_from")) chart.Color_from = parametrs["// color_from"].Replace("'", "");
+            if (parametrs.ContainsKey("// color_from_alpha") && Int32.TryParse(parametrs["// color_from_alpha"], out value)) chart.Color_from_alpha = value;
+            if (parametrs.ContainsKey("// color_to")) chart.Color_to = parametrs["// color_to"].Replace("'", "");
+            if (parametrs.ContainsKey("// color_to_alpha") && Int32.TryParse(parametrs["// color_to_alpha"], out value)) chart.Color_to_alpha = value;
+            if (parametrs.ContainsKey("// curve_style")) chart.Curve_style = StringToBool(parametrs["// curve_style"]);
+            if (parametrs.ContainsKey("// smoothing") && Int32.TryParse(parametrs["// smoothing"], out value)) chart.Smoothing = value;
+
+            return chart;
         }
 
         private SleepChartSettings Object_SLEEP_CHART(Dictionary<string, string> parametrs)
@@ -48586,6 +48700,133 @@ namespace Watch_Face_Editor
             if (str == "!0") returnValue = true;
             if (str == "true") returnValue = true;
             return returnValue;
+        }
+
+        /// <summary>Добавляем код для графика пульса за сегодня. Простой график строит сама прошивка по data_type.HEART,
+        /// для расширенного вида данные рассчитываются в chart_update</summary>
+        private void AddHeartChartTodayJS(PolylineChartSettings chart, string show_level, string optionNameStart,
+            ref string variables, ref string items, ref string chart_function)
+        {
+            string widgetName = optionNameStart + "heart_rate_chart_today";
+            // заливка и сглаживание доступны с ZeppOS 2.1
+            bool extendedView = chart.Extended_view && SelectedModel.versionOS >= 2.1;
+
+            if (chart.Background != null && chart.Background.Length > 0)
+            {
+                hmUI_widget_IMG chart_bg = new hmUI_widget_IMG();
+                chart_bg.x = chart.X;
+                chart_bg.y = chart.Y;
+                chart_bg.src = chart.Background;
+                variables += TabInString(4) + "let " + widgetName + "_bg_img = ''" + Environment.NewLine;
+                items += Environment.NewLine + TabInString(6) + widgetName + "_bg_img = hmUI.createWidget(hmUI.widget.IMG, {" +
+                    IMG_Options(chart_bg, show_level) + TabInString(6) + "});" + Environment.NewLine;
+            }
+
+            variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
+            items += Environment.NewLine + TabInString(6) + widgetName + " = hmUI.createWidget(hmUI.widget.GRADKIENT_POLYLINE, {" +
+                PolylineChart_Options(chart, "HEART", show_level, extendedView) + TabInString(6) + "});" + Environment.NewLine;
+
+            if (!extendedView) return;
+
+            AddHeartChartLinesJS(ref chart_function);
+            if (chart_function.IndexOf("let heartArr = ") < 0)
+            {
+                chart_function += Environment.NewLine + TabInString(7) + "console.log('update chart HEART');" + Environment.NewLine;
+                chart_function += TabInString(7) + "let heartArr = hmSensor.createSensor(hmSensor.id.HEART).today;" + Environment.NewLine;
+                // интервал между записями может отличаться, поэтому они распределяются от 0:00 до текущего времени
+                chart_function += TabInString(7) + "let chartTime = hmSensor.createSensor(hmSensor.id.TIME);" + Environment.NewLine;
+                chart_function += TabInString(7) + "let currentMinutes = chartTime.hour * 60 + chartTime.minute;" + Environment.NewLine;
+                // для проверки: число записей, время при одной записи в минуту, текущее время и средний интервал между записями
+                chart_function += TabInString(7) + "let heartArrCount = heartArr ? heartArr.length : 0;" + Environment.NewLine;
+                chart_function += TabInString(7) + "console.log('heartArr count: ' + heartArrCount + ', time: ' + " +
+                    "String(Math.floor(heartArrCount / 60)).padStart(2, '0') + ':' + String(heartArrCount % 60).padStart(2, '0') + " +
+                    "', current time: ' + String(chartTime.hour).padStart(2, '0') + ':' + String(chartTime.minute).padStart(2, '0') + " +
+                    "', interval: ' + (heartArrCount > 0 ? (currentMinutes / heartArrCount).toFixed(2) : '-') + ' min');" + Environment.NewLine;
+            }
+
+            int step = chart.Curve_style ? Math.Max(chart.Smoothing, 1) : 1;
+            string linesName = widgetName + "_lines";
+            string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
+            chart_function += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
+            chart_function += TabInString(8) + "let " + linesName + " = heartChartLines(heartArr || [], currentMinutes, " + step.ToString() + ", " +
+                chart.Width.ToString() + ", " + chart.Height.ToString() + ", " + chart.Line_width.ToString() + ");" + Environment.NewLine;
+            chart_function += TabInString(8) + widgetName + ".clear();" + Environment.NewLine;
+            chart_function += TabInString(8) + "for (let i = 0; i < " + linesName + ".length; i++) {" + Environment.NewLine;
+            chart_function += TabInString(9) + widgetName + ".addLine({" + Environment.NewLine;
+            chart_function += TabInString(10) + "data: " + linesName + "[i]," + Environment.NewLine;
+            chart_function += TabInString(10) + "count: " + linesName + "[i].length," + Environment.NewLine;
+            chart_function += TabInString(10) + "color_from: " + ColorWithAlpha(chart.Color_from, chart.Color_from_alpha) + "," + Environment.NewLine;
+            chart_function += TabInString(10) + "color_to: " + ColorWithAlpha(chart.Color_to, chart.Color_to_alpha) + "," + Environment.NewLine;
+            chart_function += TabInString(10) + "curve_style: " + chart.Curve_style.ToString().ToLower() + "," + Environment.NewLine;
+            chart_function += TabInString(9) + "});" + Environment.NewLine;
+            chart_function += TabInString(8) + "};" + Environment.NewLine;
+            chart_function += TabInString(7) + "};" + Environment.NewLine;
+        }
+
+        /// <summary>Добавляем в chart_update функцию heartChartLines, которая считает точки графика пульса.
+        /// Ширина графика - полные сутки, данные равномерно распределяются от 0:00 до текущего времени. Там где долго нет замеров
+        /// линия прерывается, интервал замеров на часах может быть до 30 минут, поэтому такие промежутки соединяются</summary>
+        private void AddHeartChartLinesJS(ref string chart_function)
+        {
+            if (chart_function.IndexOf("function heartChartLines(") >= 0) return;
+
+            string[] function =
+            {
+                "// values: heart rate from 0:00 to [minutes] (current time), chart width is 24 hours",
+                "// every [step] values are replaced by their average, the line is broken where there are no measurements",
+                "function heartChartLines(values, minutes, step, width, height, lineWidth) {",
+                "\tlet points = [];",
+                "\tlet min = 220;",
+                "\tlet max = 30;",
+                "\tfor (let i = 0; i < values.length; i += step) {",
+                "\t\tlet sum = 0;",
+                "\t\tlet valid = 0;",
+                "\t\tfor (let j = i; j < i + step && j < values.length; j++) {",
+                "\t\t\tlet value = values[j];",
+                "\t\t\tif (value >= 30 && value <= 220) {",
+                "\t\t\t\tsum += value;",
+                "\t\t\t\tvalid++;",
+                "\t\t\t\tif (value < min) min = value;",
+                "\t\t\t\tif (value > max) max = value;",
+                "\t\t\t};",
+                "\t\t};",
+                "\t\tif (valid > 0) points.push({index: i / step, value: Math.round(sum / valid)});",
+                "\t};",
+                "",
+                "\tlet span = Math.max(max - min, 10);",
+                "\tlet w = Math.max(width - lineWidth, 0);",
+                "\tlet h = Math.max(height - lineWidth, 0);",
+                "\tlet pointMinutes = minutes / Math.max(Math.ceil(values.length / step) - 1, 1); // time between points",
+                "\tlet lines = [];",
+                "\tlet line = [];",
+                "\tfor (let i = 0; i < points.length; i++) {",
+                "\t\tif (i > 0 && (points[i].index - points[i - 1].index - 1) * pointMinutes > 30) {",
+                "\t\t\tif (line.length > 1) lines.push(line);",
+                "\t\t\tline = [];",
+                "\t\t};",
+                "\t\tline.push({",
+                "\t\t\tx: Math.round(lineWidth / 2 + points[i].index * pointMinutes * w / (24 * 60 - 1)),",
+                "\t\t\ty: Math.round(lineWidth / 2 + h - (points[i].value - min) * h / span)",
+                "\t\t});",
+                "\t};",
+                "\tif (line.length > 1) lines.push(line);",
+                "\treturn lines;",
+                "};",
+            };
+
+            foreach (string line in function)
+            {
+                string code = line.TrimStart('\t');
+                chart_function += code.Length > 0 ? TabInString(7 + line.Length - code.Length) + code + Environment.NewLine : Environment.NewLine;
+            }
+        }
+
+        /// <summary>Цвет для JS вместе с прозрачностью (0xAARRGGBB)</summary>
+        private string ColorWithAlpha(string color, int alpha)
+        {
+            Color value = StringToColor(color);
+            alpha = Math.Max(0, Math.Min(alpha, 255));
+            return "0x" + alpha.ToString("X2") + value.R.ToString("X2") + value.G.ToString("X2") + value.B.ToString("X2");
         }
 
         /// <summary>Вычисляем в text_update максимальный и минимальный пульс за сегодня

@@ -411,6 +411,7 @@ namespace Watch_Face_Editor
                     Scale_TEXT(elementHeart.Number_Max_Font, scale);
                     Scale_IMG_NUMBER(elementHeart.Number_Min, scale);
                     Scale_TEXT(elementHeart.Number_Min_Font, scale);
+                    Scale_PolylineChart(elementHeart.Chart_Today, scale);
                     break;
                 case "ElementPAI":
                     ElementPAI elementPAI = (ElementPAI)elements;
@@ -914,6 +915,17 @@ namespace Watch_Face_Editor
             chart.Height = (int)Math.Round(chart.Height * scale, MidpointRounding.AwayFromZero);
             chart.Radius = (int)Math.Round(chart.Radius * scale, MidpointRounding.AwayFromZero);
             chart.HR_lineWidth = (int)Math.Round(chart.HR_lineWidth * scale, MidpointRounding.AwayFromZero);
+        }
+
+        private void Scale_PolylineChart(PolylineChartSettings chart, float scale)
+        {
+            if (chart == null) return;
+            chart.X = (int)Math.Round(chart.X * scale, MidpointRounding.AwayFromZero);
+            chart.Y = (int)Math.Round(chart.Y * scale, MidpointRounding.AwayFromZero);
+            chart.Width = (int)Math.Round(chart.Width * scale, MidpointRounding.AwayFromZero);
+            chart.Height = (int)Math.Round(chart.Height * scale, MidpointRounding.AwayFromZero);
+            chart.Line_width = (int)Math.Round(chart.Line_width * scale, MidpointRounding.AwayFromZero);
+            if (chart.Line_width < 1) chart.Line_width = 1;
         }
     }
 }

@@ -58,6 +58,9 @@ namespace ControlLibrary
             this.panel_Circle_Scale = new System.Windows.Forms.Panel();
             this.button_Circle_Scale = new System.Windows.Forms.Button();
             this.checkBox_Circle_Scale = new System.Windows.Forms.CheckBox();
+            this.panel_Chart_Today = new System.Windows.Forms.Panel();
+            this.button_Chart_Today = new System.Windows.Forms.Button();
+            this.checkBox_Chart_Today = new System.Windows.Forms.CheckBox();
             this.panel_Icon = new System.Windows.Forms.Panel();
             this.button_Icon = new System.Windows.Forms.Button();
             this.checkBox_Icon = new System.Windows.Forms.CheckBox();
@@ -89,6 +92,7 @@ namespace ControlLibrary
             this.panel_Number.SuspendLayout();
             this.panel_Pointer.SuspendLayout();
             this.panel_Circle_Scale.SuspendLayout();
+            this.panel_Chart_Today.SuspendLayout();
             this.panel_Icon.SuspendLayout();
             this.panel_Number_Max.SuspendLayout();
             this.panel_Number_Max_Font.SuspendLayout();
@@ -114,11 +118,12 @@ namespace ControlLibrary
             this.tableLayoutPanel1.Controls.Add(this.panel_Number, 0, 2);
             this.tableLayoutPanel1.Controls.Add(this.panel_Pointer, 0, 10);
             this.tableLayoutPanel1.Controls.Add(this.panel_Circle_Scale, 0, 11);
-            this.tableLayoutPanel1.Controls.Add(this.panel_Icon, 0, 13);
+            this.tableLayoutPanel1.Controls.Add(this.panel_Icon, 0, 14);
             this.tableLayoutPanel1.Controls.Add(this.panel_Number_Max, 0, 4);
             this.tableLayoutPanel1.Controls.Add(this.panel_Number_Max_Font, 0, 5);
             this.tableLayoutPanel1.Controls.Add(this.panel_Number_Min, 0, 6);
             this.tableLayoutPanel1.Controls.Add(this.panel_Number_Min_Font, 0, 7);
+            this.tableLayoutPanel1.Controls.Add(this.panel_Chart_Today, 0, 13);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.DragDrop += new System.Windows.Forms.DragEventHandler(this.tableLayoutPanel1_DragDrop);
             this.tableLayoutPanel1.DragOver += new System.Windows.Forms.DragEventHandler(this.tableLayoutPanel1_DragOver);
@@ -417,6 +422,39 @@ namespace ControlLibrary
             this.checkBox_Circle_Scale.UseVisualStyleBackColor = true;
             this.checkBox_Circle_Scale.CheckedChanged += new System.EventHandler(this.checkBox_Elements_CheckedChanged);
             // 
+            // panel_Chart_Today
+            // 
+            resources.ApplyResources(this.panel_Chart_Today, "panel_Chart_Today");
+            this.panel_Chart_Today.BackColor = System.Drawing.SystemColors.Control;
+            this.panel_Chart_Today.Controls.Add(this.button_Chart_Today);
+            this.panel_Chart_Today.Controls.Add(this.checkBox_Chart_Today);
+            this.panel_Chart_Today.Name = "panel_Chart_Today";
+            this.panel_Chart_Today.Click += new System.EventHandler(this.panel_Chart_Today_Click);
+            this.panel_Chart_Today.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Control_MouseDown);
+            this.panel_Chart_Today.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
+            this.panel_Chart_Today.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
+            // 
+            // button_Chart_Today
+            // 
+            resources.ApplyResources(this.button_Chart_Today, "button_Chart_Today");
+            this.button_Chart_Today.FlatAppearance.BorderSize = 0;
+            this.button_Chart_Today.FlatAppearance.MouseDownBackColor = System.Drawing.SystemColors.Control;
+            this.button_Chart_Today.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.Control;
+            this.button_Chart_Today.Image = global::ControlLibrary.Properties.Resources.chart2line;
+            this.button_Chart_Today.Name = "button_Chart_Today";
+            this.button_Chart_Today.UseVisualStyleBackColor = true;
+            this.button_Chart_Today.Click += new System.EventHandler(this.panel_Chart_Today_Click);
+            this.button_Chart_Today.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Control_MouseDown);
+            this.button_Chart_Today.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
+            this.button_Chart_Today.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
+            // 
+            // checkBox_Chart_Today
+            // 
+            resources.ApplyResources(this.checkBox_Chart_Today, "checkBox_Chart_Today");
+            this.checkBox_Chart_Today.Name = "checkBox_Chart_Today";
+            this.checkBox_Chart_Today.UseVisualStyleBackColor = true;
+            this.checkBox_Chart_Today.CheckedChanged += new System.EventHandler(this.checkBox_Elements_CheckedChanged);
+            // 
             // panel_Icon
             // 
             resources.ApplyResources(this.panel_Icon, "panel_Icon");
@@ -666,6 +704,8 @@ namespace ControlLibrary
             this.panel_Pointer.PerformLayout();
             this.panel_Circle_Scale.ResumeLayout(false);
             this.panel_Circle_Scale.PerformLayout();
+            this.panel_Chart_Today.ResumeLayout(false);
+            this.panel_Chart_Today.PerformLayout();
             this.panel_Icon.ResumeLayout(false);
             this.panel_Icon.PerformLayout();
             this.panel_Number_Max.ResumeLayout(false);
@@ -712,6 +752,9 @@ namespace ControlLibrary
         private System.Windows.Forms.Panel panel_Circle_Scale;
         private System.Windows.Forms.Button button_Circle_Scale;
         public System.Windows.Forms.CheckBox checkBox_Circle_Scale;
+        private System.Windows.Forms.Panel panel_Chart_Today;
+        private System.Windows.Forms.Button button_Chart_Today;
+        public System.Windows.Forms.CheckBox checkBox_Chart_Today;
         private System.Windows.Forms.Panel panel_Icon;
         private System.Windows.Forms.Button button_Icon;
         public System.Windows.Forms.CheckBox checkBox_Icon;

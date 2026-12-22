@@ -191,6 +191,9 @@
   <data name="button_Circle_Scale.Text" xml:space="preserve">
     <value>Кругова шкала</value>
   </data>
+  <data name="button_Chart_Today.Text" xml:space="preserve">
+    <value>Графік (сьогодні)</value>
+  </data>
   <data name="button_Icon.Text" xml:space="preserve">
     <value>Іконка</value>
   </data>

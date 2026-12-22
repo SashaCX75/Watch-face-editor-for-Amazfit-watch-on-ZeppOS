@@ -22,6 +22,7 @@ namespace ControlLibrary
         bool highlight_pointer = false;
         bool highlight_circle_scale = false;
         bool highlight_linear_scale = false;
+        bool highlight_chart_today = false;
         bool highlight_icon = false;
         bool highlight_number_max = false;
         bool highlight_number_max_font = false;
@@ -131,6 +132,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -259,6 +261,19 @@ namespace ControlLibrary
                 button_Linear_Scale.FlatAppearance.MouseDownBackColor = SystemColors.Control;
             }
 
+            if (highlight_chart_today)
+            {
+                panel_Chart_Today.BackColor = SystemColors.ActiveCaption;
+                button_Chart_Today.FlatAppearance.MouseOverBackColor = SystemColors.ActiveCaption;
+                button_Chart_Today.FlatAppearance.MouseDownBackColor = SystemColors.ActiveCaption;
+            }
+            else
+            {
+                panel_Chart_Today.BackColor = SystemColors.Control;
+                button_Chart_Today.FlatAppearance.MouseOverBackColor = SystemColors.Control;
+                button_Chart_Today.FlatAppearance.MouseDownBackColor = SystemColors.Control;
+            }
+
             if (highlight_icon)
             {
                 panel_Icon.BackColor = SystemColors.ActiveCaption;
@@ -338,6 +353,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -366,6 +382,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -394,6 +411,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -422,6 +440,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -450,6 +469,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -478,6 +498,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -506,6 +527,7 @@ namespace ControlLibrary
             highlight_pointer = true;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -534,6 +556,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = true;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -562,6 +585,36 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = true;
+            highlight_chart_today = false;
+            highlight_icon = false;
+            highlight_number_max = false;
+            highlight_number_max_font = false;
+            highlight_number_min = false;
+            highlight_number_min_font = false;
+
+            SelectElement();
+
+            if (SelectChanged != null)
+            {
+                EventArgs eventArgs = new EventArgs();
+                SelectChanged(this, eventArgs);
+            }
+        }
+
+        private void panel_Chart_Today_Click(object sender, EventArgs e)
+        {
+            selectedElement = "Chart_Today";
+
+            highlight_images = false;
+            highlight_segments = false;
+            highlight_number = false;
+            highlight_number_font = false;
+            highlight_text_rotation = false;
+            highlight_text_circle = false;
+            highlight_pointer = false;
+            highlight_circle_scale = false;
+            highlight_linear_scale = false;
+            highlight_chart_today = true;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -590,6 +643,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = true;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -618,6 +672,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = true;
             highlight_number_max_font = false;
@@ -646,6 +701,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = true;
@@ -674,6 +730,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -702,6 +759,7 @@ namespace ControlLibrary
             highlight_pointer = false;
             highlight_circle_scale = false;
             highlight_linear_scale = false;
+            highlight_chart_today = false;
             highlight_icon = false;
             highlight_number_max = false;
             highlight_number_max_font = false;
@@ -847,9 +905,9 @@ namespace ControlLibrary
 
             pictureBox_Del.Location = new Point(button_ElementName.Width - pictureBox_Del.Width - 4, 2);
 
-            if (tableLayoutPanel1.Height > 435)
+            if (tableLayoutPanel1.Height > 470)
             {
-                float currentDPI = tableLayoutPanel1.Height / 351f;
+                float currentDPI = tableLayoutPanel1.Height / 376f;
                 button_ElementName.Image = (Image)(new Bitmap(button_ElementName.Image,
                     new Size((int)(16 * currentDPI), (int)(16 * currentDPI))));
 
@@ -976,6 +1034,9 @@ namespace ControlLibrary
                 case "Linear_Scale":
                     checkBox_Linear_Scale.Checked = status;
                     break;
+                case "Chart_Today":
+                    checkBox_Chart_Today.Checked = status;
+                    break;
                 case "Icon":
                     checkBox_Icon.Checked = status;
                     break;
@@ -1033,6 +1094,9 @@ namespace ControlLibrary
                             break;
                         case "Linear_Scale":
                             panel = panel_Linear_Scale;
+                            break;
+                        case "Chart_Today":
+                            panel = panel_Chart_Today;
                             break;
                         case "Icon":
                             panel = panel_Icon;
@@ -1118,6 +1182,9 @@ namespace ControlLibrary
                     case "panel_Linear_Scale":
                         elementOptions.Add("Linear_Scale", count - i);
                         break;
+                    case "panel_Chart_Today":
+                        elementOptions.Add("Chart_Today", count - i);
+                        break;
                     case "panel_Icon":
                         elementOptions.Add("Icon", count - i);
                         break;
@@ -1145,6 +1212,7 @@ namespace ControlLibrary
             Dictionary<int, string> elementOptions = new Dictionary<int, string>();
             int index = 1;
             elementOptions.Add(index++, "Icon");
+            elementOptions.Add(index++, "Chart_Today");
             elementOptions.Add(index++, "Linear_Scale");
             elementOptions.Add(index++, "Circle_Scale");
             elementOptions.Add(index++, "Pointer");
@@ -1169,6 +1237,7 @@ namespace ControlLibrary
             checkBox_Pointer.Checked = false;
             checkBox_Circle_Scale.Checked = false;
             checkBox_Linear_Scale.Checked = false;
+            checkBox_Chart_Today.Checked = false;
             checkBox_Icon.Checked = false;
             checkBox_Number_Max.Checked = false;
             checkBox_Number_Max_Font.Checked = false;

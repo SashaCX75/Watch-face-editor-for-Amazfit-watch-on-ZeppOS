@@ -658,6 +658,12 @@
     <Compile Include="Elements\UCtrl_Sleep_Elm.Designer.cs">
       <DependentUpon>UCtrl_Sleep_Elm.cs</DependentUpon>
     </Compile>
+    <Compile Include="UCtrl_PolylineChart_Opt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UCtrl_PolylineChart_Opt.Designer.cs">
+      <DependentUpon>UCtrl_PolylineChart_Opt.cs</DependentUpon>
+    </Compile>
     <Compile Include="UCtrl_SleepChart_Opt.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -3251,6 +3257,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Elements\UCtrl_Stress_Elm.resx">
       <DependentUpon>UCtrl_Stress_Elm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UCtrl_PolylineChart_Opt.en.resx">
+      <DependentUpon>UCtrl_PolylineChart_Opt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UCtrl_PolylineChart_Opt.resx">
+      <DependentUpon>UCtrl_PolylineChart_Opt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UCtrl_PolylineChart_Opt.uk.resx">
+      <DependentUpon>UCtrl_PolylineChart_Opt.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UCtrl_SleepChart_Opt.cs.resx">
       <DependentUpon>UCtrl_SleepChart_Opt.cs</DependentUpon>

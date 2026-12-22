@@ -1464,6 +1464,69 @@ namespace Watch_Face_Editor
 
     }
 
+    /// <summary>Настройки графика полилинией (виджет hmUI.widget.GRADKIENT_POLYLINE)</summary>
+    public class PolylineChartSettings : ICloneable
+    {
+        /// <summary>Позиция в наборе элементов</summary>
+        public int position = -1;
+
+        /// <summary>Видимость элемента</summary>
+        public bool visible = false;
+
+        /// <summary>X координата</summary>
+        public int X { get; set; }
+
+        /// <summary>Y координата</summary>
+        public int Y { get; set; }
+
+        /// <summary>Ширина графика</summary>
+        public int Width { get; set; } = 300;
+
+        /// <summary>Высота графика</summary>
+        public int Height { get; set; } = 80;
+
+        /// <summary>Задний фон</summary>
+        public string Background { get; set; }
+
+        /// <summary>Цвет линии графика</summary>
+        public string Line_color { get; set; } = "0xFFE60039";
+
+        /// <summary>Толщина линии графика</summary>
+        public int Line_width { get; set; } = 3;
+
+        /// <summary>Использовать расширенный вид графика (заливка и сглаживание)</summary>
+        public bool Extended_view { get; set; } = false;
+
+        /// <summary>Начальный (верхний) цвет градиентной заливки (color_from в addLine)</summary>
+        public string Color_from { get; set; } = "0xFFE60039";
+
+        /// <summary>Прозрачность начального цвета заливки</summary>
+        public int Color_from_alpha { get; set; } = 55;
+
+        /// <summary>Конечный (нижний) цвет градиентной заливки (color_to в addLine)</summary>
+        public string Color_to { get; set; } = "0xFF000000";
+
+        /// <summary>Прозрачность конечного цвета заливки</summary>
+        public int Color_to_alpha { get; set; } = 255;
+
+        /// <summary>Использовать сглаживание графика (curve_style в addLine и усреднение данных)</summary>
+        public bool Curve_style { get; set; } = false;
+
+        /// <summary>Величина сглаживания: количество усредняемых точек от 1 (оригинальный график) до 10. Действует при включенном Curve_style</summary>
+        public int Smoothing { get; set; } = 5;
+
+        /// <summary>Тип данных графика</summary>
+        public string type { get; set; }
+
+        /// <summary>Основной экран или AOD (для распаковки)</summary>
+        public string show_level = "";
+
+        public object Clone()
+        {
+            return this.MemberwiseClone();
+        }
+    }
+
     /// <summary>Стандартный график полилинией</summary>
     public class hmUI_widget_GRADKIENT_POLYLINE // только как всеременный объект при распаковке.
     {

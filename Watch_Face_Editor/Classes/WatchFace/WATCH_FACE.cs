@@ -4573,6 +4573,9 @@ namespace Watch_Face_Editor
         /// <summary>Минимальный пульс за сегодня (шрифтом)</summary>
         public hmUI_widget_TEXT Number_Min_Font { get; set; }
 
+        /// <summary>График пульса за сегодня</summary>
+        public PolylineChartSettings Chart_Today { get; set; }
+
         private static hmUI_widget_IMG_NUMBER CloneNumber(hmUI_widget_IMG_NUMBER source)
         {
             if (source == null) return null;
@@ -4930,6 +4933,7 @@ namespace Watch_Face_Editor
                 Number_Max_Font = CloneText(this.Number_Max_Font),
                 Number_Min = CloneNumber(this.Number_Min),
                 Number_Min_Font = CloneText(this.Number_Min_Font),
+                Chart_Today = (PolylineChartSettings)this.Chart_Today?.Clone(),
             };
         }
     }

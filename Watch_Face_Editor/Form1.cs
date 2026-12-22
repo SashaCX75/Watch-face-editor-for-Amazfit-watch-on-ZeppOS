@@ -577,6 +577,7 @@ namespace Watch_Face_Editor
             uCtrl_Weather_FewDays_Opt.AutoSize = true;
             uCtrl_TemperatureGraph_Opt.AutoSize = true;
             uCtrl_SleepChart_Opt.AutoSize = true;
+            uCtrl_PolylineChart_Opt.AutoSize = true;
             uCtrl_Text_Widgets_Opt.AutoSize = true;
             uCtrl_Image_Widgets_Opt.AutoSize = true;
             uCtrl_JS_script_Opt.AutoSize = true;
@@ -2225,6 +2226,9 @@ namespace Watch_Face_Editor
                 case "SleepChart":
                     uCtrl_SleepChart_Opt.Visible = true;
                     break;
+                case "PolylineChart":
+                    uCtrl_PolylineChart_Opt.Visible = true;
+                    break;
                 case "TextWidgets":
                     uCtrl_Text_Widgets_Opt.Visible = true;
                     break;
@@ -2274,6 +2278,7 @@ namespace Watch_Face_Editor
             uCtrl_Weather_FewDays_Opt.Visible = false;
             uCtrl_TemperatureGraph_Opt.Visible = false;
             uCtrl_SleepChart_Opt.Visible = false;
+            uCtrl_PolylineChart_Opt.Visible = false;
             uCtrl_Text_Widgets_Opt.Visible = false;
             uCtrl_Image_Widgets_Opt.Visible = false;
             uCtrl_JS_script_Opt.Visible = false;
@@ -3513,6 +3518,7 @@ namespace Watch_Face_Editor
             uCtrl_Image_Widgets_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_Weather_FewDays_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_SleepChart_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
+            uCtrl_PolylineChart_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_Shortcut_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_EditableElements_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
             uCtrl_EditableTimePointer_Opt.ComboBoxAddItems(ListImages, ListImagesFullName);
@@ -8016,6 +8022,11 @@ namespace Watch_Face_Editor
                                 {
                                     uCtrl_Heart_Elm.checkBox_Number_Min_Font.Checked = Heart.Number_Min_Font.visible;
                                     elementOptions.Add(Heart.Number_Min_Font.position, "Number_Min_Font");
+                                }
+                                if (Heart.Chart_Today != null)
+                                {
+                                    uCtrl_Heart_Elm.checkBox_Chart_Today.Checked = Heart.Chart_Today.visible;
+                                    elementOptions.Add(Heart.Chart_Today.position, "Chart_Today");
                                 }
 
                                 uCtrl_Heart_Elm.SetOptionsPosition(elementOptions);
@@ -16452,6 +16463,16 @@ namespace Watch_Face_Editor
                         }
                         else HideAllElemenrOptions();
                         break;
+                    case "Chart_Today":
+                        if (uCtrl_Heart_Elm.checkBox_Chart_Today.Checked)
+                        {
+                            // заливка и сглаживание доступны с ZeppOS 2.1
+                            bool extendedView = SelectedModel.versionOS >= 2.1;
+                            Read_PolylineChart_Options(heart.Chart_Today, extendedView, extendedView);
+                            ShowElemenOptions("PolylineChart");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
                 }
 
             }
@@ -21300,6 +21321,14 @@ namespace Watch_Face_Editor
             FormText();
         }
 
+        /// <summary>Создает график полилинией</summary>
+        private PolylineChartSettings NewPolylineChart()
+        {
+            PolylineChartSettings chart = new PolylineChartSettings();
+            if (LastColor.last_color != null) chart.Line_color = ColorToString((Color)LastColor.last_color);
+            return chart;
+        }
+
         private void uCtrl_Heart_Elm_OptionsMoved(object sender, EventArgs eventArgs, Dictionary<string, int> elementOptions)
         {
             if (!PreviewView) return;
@@ -21345,6 +21374,7 @@ namespace Watch_Face_Editor
                 if (heart.Number_Max_Font == null) heart.Number_Max_Font = new hmUI_widget_TEXT();
                 if (heart.Number_Min == null) heart.Number_Min = new hmUI_widget_IMG_NUMBER();
                 if (heart.Number_Min_Font == null) heart.Number_Min_Font = new hmUI_widget_TEXT();
+                if (heart.Chart_Today == null) heart.Chart_Today = NewPolylineChart();
 
                 if (elementOptions.ContainsKey("Images")) heart.Images.position = elementOptions["Images"];
                 if (elementOptions.ContainsKey("Segments")) heart.Segments.position = elementOptions["Segments"];
@@ -21360,6 +21390,7 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Number_Max_Font")) heart.Number_Max_Font.position = elementOptions["Number_Max_Font"];
                 if (elementOptions.ContainsKey("Number_Min")) heart.Number_Min.position = elementOptions["Number_Min"];
                 if (elementOptions.ContainsKey("Number_Min_Font")) heart.Number_Min_Font.position = elementOptions["Number_Min_Font"];
+                if (elementOptions.ContainsKey("Chart_Today")) heart.Chart_Today.position = elementOptions["Chart_Today"];
 
             }
 
@@ -24802,6 +24833,7 @@ namespace Watch_Face_Editor
                     heart.Number_Min_Font = new hmUI_widget_TEXT();
                     if (LastColor.last_color != null) heart.Number_Min_Font.color = ColorToString((Color)LastColor.last_color);
                 }
+                if (heart.Chart_Today == null) heart.Chart_Today = NewPolylineChart();
 
                 Dictionary<string, int> elementOptions = uCtrl_Heart_Elm.GetOptionsPosition();
                 if (elementOptions.ContainsKey("Images")) heart.Images.position = elementOptions["Images"];
@@ -24818,6 +24850,7 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Number_Max_Font")) heart.Number_Max_Font.position = elementOptions["Number_Max_Font"];
                 if (elementOptions.ContainsKey("Number_Min")) heart.Number_Min.position = elementOptions["Number_Min"];
                 if (elementOptions.ContainsKey("Number_Min_Font")) heart.Number_Min_Font.position = elementOptions["Number_Min_Font"];
+                if (elementOptions.ContainsKey("Chart_Today")) heart.Chart_Today.position = elementOptions["Chart_Today"];
 
                 CheckBox checkBox = (CheckBox)sender;
                 string name = checkBox.Name;
@@ -24834,6 +24867,9 @@ namespace Watch_Face_Editor
                         break;
                     case "checkBox_Number_Min_Font":
                         heart.Number_Min_Font.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Chart_Today":
+                        heart.Chart_Today.visible = checkBox.Checked;
                         break;
                     case "checkBox_Images":
                         heart.Images.visible = checkBox.Checked;

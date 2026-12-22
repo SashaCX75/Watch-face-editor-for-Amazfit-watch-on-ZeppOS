@@ -191,6 +191,9 @@
   <data name="button_Circle_Scale.Text" xml:space="preserve">
     <value>Circle progress</value>
   </data>
+  <data name="button_Chart_Today.Text" xml:space="preserve">
+    <value>Chart (today)</value>
+  </data>
   <data name="button_Icon.Text" xml:space="preserve">
     <value>Icon</value>
   </data>

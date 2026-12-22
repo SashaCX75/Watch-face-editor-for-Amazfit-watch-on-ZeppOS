@@ -19249,4 +19249,37 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;comboBox_Palette_Dither.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
+  <data name="&gt;&gt;uCtrl_PolylineChart_Opt.Type" xml:space="preserve">
+    <value>ControlLibrary.UCtrl_PolylineChart_Opt, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="uCtrl_PolylineChart_Opt.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="uCtrl_PolylineChart_Opt.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="uCtrl_PolylineChart_Opt.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="uCtrl_PolylineChart_Opt.TabIndex" type="System.Int32, mscorlib">
+    <value>51</value>
+  </data>
+  <data name="&gt;&gt;uCtrl_PolylineChart_Opt.Parent" xml:space="preserve">
+    <value>panel_ElementsOpt</value>
+  </data>
+  <data name="uCtrl_PolylineChart_Opt.Size" type="System.Drawing.Size, System.Drawing">
+    <value>258, 393</value>
+  </data>
+  <data name="&gt;&gt;uCtrl_PolylineChart_Opt.ZOrder" xml:space="preserve">
+    <value>33</value>
+  </data>
+  <data name="uCtrl_PolylineChart_Opt.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="uCtrl_PolylineChart_Opt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="&gt;&gt;uCtrl_PolylineChart_Opt.Name" xml:space="preserve">
+    <value>uCtrl_PolylineChart_Opt</value>
+  </data>
 </root>

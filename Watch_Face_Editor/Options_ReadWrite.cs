@@ -2915,6 +2915,48 @@ namespace Watch_Face_Editor
         }
 
 
+        /// <summary>Читаем настройки графика полилинией</summary>
+        /// <param name="extendedView">Показывать настройки расширенного вида (заливка и сглаживание)</param>
+        /// <param name="curveStyle">Показывать настройки сглаживания</param>
+        private void Read_PolylineChart_Options(PolylineChartSettings chartSettings, bool extendedView, bool curveStyle)
+        {
+            PreviewView = false;
+
+            uCtrl_PolylineChart_Opt.SettingsClear(ProgramSettings.CustomColors);
+            uCtrl_PolylineChart_Opt.Visible = true;
+            uCtrl_PolylineChart_Opt.ExtendedView = extendedView;
+            uCtrl_PolylineChart_Opt.CurveStyle = curveStyle;
+
+            uCtrl_PolylineChart_Opt._ChartSettings = chartSettings;
+
+            if (chartSettings == null)
+            {
+                PreviewView = true;
+                return;
+            }
+
+            if (chartSettings.Background != null) uCtrl_PolylineChart_Opt.SetBackground(chartSettings.Background);
+            uCtrl_PolylineChart_Opt.numericUpDown_posX.Value = chartSettings.X;
+            uCtrl_PolylineChart_Opt.numericUpDown_posY.Value = chartSettings.Y;
+            uCtrl_PolylineChart_Opt.numericUpDown_width.Value = chartSettings.Width;
+            uCtrl_PolylineChart_Opt.numericUpDown_height.Value = chartSettings.Height;
+
+            uCtrl_PolylineChart_Opt.SetLineColour(StringToColor(chartSettings.Line_color));
+            uCtrl_PolylineChart_Opt.numericUpDown_lineWidth.Value = chartSettings.Line_width;
+
+            // расширенный вид
+            uCtrl_PolylineChart_Opt.checkBox_extended_view.Checked = chartSettings.Extended_view;
+            uCtrl_PolylineChart_Opt.SetFillStartColour(StringToColor(chartSettings.Color_from));
+            uCtrl_PolylineChart_Opt.numericUpDown_from_alpha.Value = chartSettings.Color_from_alpha;
+            uCtrl_PolylineChart_Opt.SetFillEndColour(StringToColor(chartSettings.Color_to));
+            uCtrl_PolylineChart_Opt.numericUpDown_to_alpha.Value = chartSettings.Color_to_alpha;
+            uCtrl_PolylineChart_Opt.checkBox_curve_style.Checked = chartSettings.Curve_style;
+            uCtrl_PolylineChart_Opt.numericUpDown_smoothing.Value = chartSettings.Smoothing;
+
+            PreviewView = true;
+        }
+
+
         /// <summary>Меняем настройки фона</summary>
         private void userCtrl_Background_Options_ValueChanged(object sender, EventArgs eventArgs)
         {
@@ -4851,6 +4893,37 @@ namespace Watch_Face_Editor
             chart.useHRChart = uCtrl_SleepChart_Opt.checkBox_use_chartHR.Checked;
             chart.HR_color = ColorToString(uCtrl_SleepChart_Opt.GetHRColour());
             chart.HR_lineWidth = (int)uCtrl_SleepChart_Opt.numericUpDown_hr_lineWidth.Value;
+
+            JSON_Modified = true;
+            PreviewImage();
+            FormText();
+        }
+
+        private void uCtrl_PolylineChart_Opt_ValueChanged(object sender, EventArgs eventArgs)
+        {
+            if (!PreviewView) return;
+            if (Watch_Face == null) return;
+
+            PolylineChartSettings chart = (PolylineChartSettings)uCtrl_PolylineChart_Opt._ChartSettings;
+            if (chart == null) return;
+
+            chart.X = (int)uCtrl_PolylineChart_Opt.numericUpDown_posX.Value;
+            chart.Y = (int)uCtrl_PolylineChart_Opt.numericUpDown_posY.Value;
+            chart.Width = (int)uCtrl_PolylineChart_Opt.numericUpDown_width.Value;
+            chart.Height = (int)uCtrl_PolylineChart_Opt.numericUpDown_height.Value;
+            chart.Background = uCtrl_PolylineChart_Opt.GetBackground();
+
+            chart.Line_color = ColorToString(uCtrl_PolylineChart_Opt.GetLineColour());
+            chart.Line_width = (int)uCtrl_PolylineChart_Opt.numericUpDown_lineWidth.Value;
+
+            // расширенный вид
+            chart.Extended_view = uCtrl_PolylineChart_Opt.checkBox_extended_view.Checked;
+            chart.Color_from = ColorToString(uCtrl_PolylineChart_Opt.GetFillStartColour());
+            chart.Color_from_alpha = (int)uCtrl_PolylineChart_Opt.numericUpDown_from_alpha.Value;
+            chart.Color_to = ColorToString(uCtrl_PolylineChart_Opt.GetFillEndColour());
+            chart.Color_to_alpha = (int)uCtrl_PolylineChart_Opt.numericUpDown_to_alpha.Value;
+            chart.Curve_style = uCtrl_PolylineChart_Opt.checkBox_curve_style.Checked;
+            chart.Smoothing = (int)uCtrl_PolylineChart_Opt.numericUpDown_smoothing.Value;
 
             JSON_Modified = true;
             PreviewImage();

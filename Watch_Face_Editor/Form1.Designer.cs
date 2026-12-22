@@ -202,6 +202,7 @@ namespace Watch_Face_Editor
             this.uCtrl_Image_Widgets_Opt = new ControlLibrary.UCtrl_Image_Widgets_Opt();
             this.uCtrl_Text_Widgets_Opt = new ControlLibrary.UCtrl_Text_Widgets_Opt();
             this.uCtrl_SleepChart_Opt = new ControlLibrary.UCtrl_SleepChart_Opt();
+            this.uCtrl_PolylineChart_Opt = new ControlLibrary.UCtrl_PolylineChart_Opt();
             this.uCtrl_Switch_BG_Color_Opt = new ControlLibrary.UCtrl_Switch_BG_Color_Opt();
             this.uCtrl_Switch_Background_Opt = new ControlLibrary.UCtrl_Switch_Background_Opt();
             this.uCtrl_TemperatureGraph_Opt = new ControlLibrary.UCtrl_TemperatureGraph_Opt();
@@ -2261,6 +2262,7 @@ namespace Watch_Face_Editor
             this.panel_ElementsOpt.Controls.Add(this.uCtrl_EditableBackground_Opt);
             this.panel_ElementsOpt.Controls.Add(this.userCtrl_Background_Options);
             this.panel_ElementsOpt.Controls.Add(this.uCtrl_EditableElements_Opt);
+            this.panel_ElementsOpt.Controls.Add(this.uCtrl_PolylineChart_Opt);
             this.panel_ElementsOpt.Name = "panel_ElementsOpt";
             // 
             // uCtrl_Image_Widgets_Opt
@@ -2300,6 +2302,15 @@ namespace Watch_Face_Editor
             this.uCtrl_SleepChart_Opt.Name = "uCtrl_SleepChart_Opt";
             this.uCtrl_SleepChart_Opt.ValueChanged += new ControlLibrary.UCtrl_SleepChart_Opt.ValueChangedHandler(this.uCtrl_SleepChart_Opt_ValueChanged);
             this.uCtrl_SleepChart_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_SleepChart_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);
+            // 
+            // uCtrl_PolylineChart_Opt
+            // 
+            resources.ApplyResources(this.uCtrl_PolylineChart_Opt, "uCtrl_PolylineChart_Opt");
+            this.uCtrl_PolylineChart_Opt.CurveStyle = true;
+            this.uCtrl_PolylineChart_Opt.ExtendedView = true;
+            this.uCtrl_PolylineChart_Opt.Name = "uCtrl_PolylineChart_Opt";
+            this.uCtrl_PolylineChart_Opt.ValueChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.ValueChangedHandler(this.uCtrl_PolylineChart_Opt_ValueChanged);
+            this.uCtrl_PolylineChart_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);
             // 
             // uCtrl_Switch_BG_Color_Opt
             // 
@@ -5271,6 +5282,7 @@ namespace Watch_Face_Editor
         private System.Windows.Forms.Panel panel_UC_Sleep;
         private ControlLibrary.UCtrl_Sleep_Elm uCtrl_Sleep_Elm;
         private ControlLibrary.UCtrl_SleepChart_Opt uCtrl_SleepChart_Opt;
+        private ControlLibrary.UCtrl_PolylineChart_Opt uCtrl_PolylineChart_Opt;
         private System.Windows.Forms.Panel panel_UC_TextWidgets;
         private ControlLibrary.UCtrl_TextWidgets_Elm uCtrl_TextWidgets_Elm;
         private ControlLibrary.UCtrl_Text_Widgets_Opt uCtrl_Text_Widgets_Opt;

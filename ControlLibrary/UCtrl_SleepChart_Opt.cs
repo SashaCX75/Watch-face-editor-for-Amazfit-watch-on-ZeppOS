@@ -539,11 +539,10 @@ namespace ControlLibrary
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                if ((MouseCoordinates.X - numericUpDown_posX.Value) > 0)
-                {
-                    numericUpDown.Value = MouseCoordinates.X - numericUpDown_posX.Value;
-                }
-                else numericUpDown.Value = 1;
+                decimal size = MouseCoordinates.X - numericUpDown_posX.Value;
+                if (size > numericUpDown.Maximum) size = numericUpDown.Maximum;
+                if (size < numericUpDown.Minimum) size = numericUpDown.Minimum;
+                numericUpDown.Value = size;
             }
         }
 
@@ -554,11 +553,10 @@ namespace ControlLibrary
             if (e.X <= numericUpDown.Controls[1].Width + 1)
             {
                 // Click is in text area
-                if ((MouseCoordinates.Y - numericUpDown_posY.Value) > 0)
-                {
-                    numericUpDown.Value = MouseCoordinates.Y - numericUpDown_posY.Value;
-                }
-                else numericUpDown.Value = 1;
+                decimal size = MouseCoordinates.Y - numericUpDown_posY.Value;
+                if (size > numericUpDown.Maximum) size = numericUpDown.Maximum;
+                if (size < numericUpDown.Minimum) size = numericUpDown.Minimum;
+                numericUpDown.Value = size;
             }
         }
 

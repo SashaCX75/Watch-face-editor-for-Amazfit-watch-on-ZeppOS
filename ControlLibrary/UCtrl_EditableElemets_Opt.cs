@@ -2078,21 +2078,6 @@ namespace ControlLibrary
 
         private void numericUpDown_height_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (MouseCoordinates.X < 0) return;
-            NumericUpDown numericUpDown = sender as NumericUpDown;
-            if (e.X <= numericUpDown.Controls[1].Width + 1)
-            {
-                // Click is in text area
-                if ((MouseCoordinates.X - numericUpDown_zone_X.Value) > 0)
-                {
-                    numericUpDown.Value = MouseCoordinates.X - numericUpDown_zone_X.Value;
-                }
-                else numericUpDown.Value = 1;
-            }
-        }
-
-        private void numericUpDown_width_MouseDoubleClick(object sender, MouseEventArgs e)
-        {
             if (MouseCoordinates.Y < 0) return;
             NumericUpDown numericUpDown = sender as NumericUpDown;
             if (e.X <= numericUpDown.Controls[1].Width + 1)
@@ -2101,6 +2086,21 @@ namespace ControlLibrary
                 if ((MouseCoordinates.Y - numericUpDown_zone_Y.Value) > 0)
                 {
                     numericUpDown.Value = MouseCoordinates.Y - numericUpDown_zone_Y.Value;
+                }
+                else numericUpDown.Value = 1;
+            }
+        }
+
+        private void numericUpDown_width_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            if (MouseCoordinates.X < 0) return;
+            NumericUpDown numericUpDown = sender as NumericUpDown;
+            if (e.X <= numericUpDown.Controls[1].Width + 1)
+            {
+                // Click is in text area
+                if ((MouseCoordinates.X - numericUpDown_zone_X.Value) > 0)
+                {
+                    numericUpDown.Value = MouseCoordinates.X - numericUpDown_zone_X.Value;
                 }
                 else numericUpDown.Value = 1;
             }

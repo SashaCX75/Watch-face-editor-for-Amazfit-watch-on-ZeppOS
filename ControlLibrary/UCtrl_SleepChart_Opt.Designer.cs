@@ -174,6 +174,7 @@
             // numericUpDown_posX
             // 
             resources.ApplyResources(this.numericUpDown_posX, "numericUpDown_posX");
+            this.numericUpDown_posX.ContextMenuStrip = this.contextMenuStrip_X;
             this.numericUpDown_posX.Maximum = new decimal(new int[] {
             999,
             0,
@@ -192,6 +193,7 @@
             // numericUpDown_posY
             // 
             resources.ApplyResources(this.numericUpDown_posY, "numericUpDown_posY");
+            this.numericUpDown_posY.ContextMenuStrip = this.contextMenuStrip_Y;
             this.numericUpDown_posY.Maximum = new decimal(new int[] {
             999,
             0,

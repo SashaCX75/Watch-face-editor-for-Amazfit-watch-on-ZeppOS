@@ -22433,9 +22433,13 @@ namespace Watch_Face_Editor
                 if (img_number.imperial_unit != null && img_number.imperial_unit.Length > 0)
                 {
                     string unit = "'" + img_number.imperial_unit + ".png'";
-                    options += TabInString(7 + tabOffset) + "imperial_unit_sc: " + unit + "," + Environment.NewLine;
-                    options += TabInString(7 + tabOffset) + "imperial_unit_tc: " + unit + "," + Environment.NewLine;
-                    options += TabInString(7 + tabOffset) + "imperial_unit_en: " + unit + "," + Environment.NewLine;
+                    // для температуры погоды imperial_unit записываем закомментированным
+                    bool weatherTemperature = type == "WEATHER_CURRENT" || type == "WEATHER_LOW" ||
+                        type == "WEATHER_HIGH" || type == "WEATHER_HIGH_LOW";
+                    string comment = weatherTemperature ? "// " : "";
+                    options += TabInString(7 + tabOffset) + comment + "imperial_unit_sc: " + unit + "," + Environment.NewLine;
+                    options += TabInString(7 + tabOffset) + comment + "imperial_unit_tc: " + unit + "," + Environment.NewLine;
+                    options += TabInString(7 + tabOffset) + comment + "imperial_unit_en: " + unit + "," + Environment.NewLine;
                 }
 
                 if (img_number.negative_image != null && img_number.negative_image.Length > 0)
@@ -45046,7 +45050,7 @@ namespace Watch_Face_Editor
                                     sleep.SleepChartSettings.Y = polyline.y;
                                 }
                                 sleep.SleepChartSettings.HR_lineWidth = polyline.line_width;
-                                sleep.SleepChartSettings.HR_color = polyline.line_color;
+                                if (polyline.line_color != null) sleep.SleepChartSettings.HR_color = polyline.line_color;
 
                                 if (sleep.SleepChartSettings.Width == 0) sleep.SleepChartSettings.Width = polyline.w;
                                 if (sleep.SleepChartSettings.Height == 0) sleep.SleepChartSettings.Height = polyline.h;
@@ -47378,9 +47382,15 @@ namespace Watch_Face_Editor
                     imgName = Path.GetFileNameWithoutExtension(imgName);
                     imgNumber.unit = imgName;
                 }
+                // imperial_unit может быть как обычным, так и закомментированным (температура погоды)
+                string imperialUnitKey = null;
                 if (parametrs.ContainsKey("imperial_unit_en") && parametrs["imperial_unit_en"].Length > 0)
+                    imperialUnitKey = "imperial_unit_en";
+                else if (parametrs.ContainsKey("// imperial_unit_en") && parametrs["// imperial_unit_en"].Length > 0)
+                    imperialUnitKey = "// imperial_unit_en";
+                if (imperialUnitKey != null)
                 {
-                    imgName = parametrs["imperial_unit_en"].Replace("'", "").Replace("\"", "");
+                    imgName = parametrs[imperialUnitKey].Replace("'", "").Replace("\"", "");
                     imgName = Path.GetFileNameWithoutExtension(imgName);
                     imgNumber.imperial_unit = imgName;
                 }
@@ -48109,7 +48119,8 @@ namespace Watch_Face_Editor
             if (parametrs.ContainsKey("w") && Int32.TryParse(parametrs["w"], out value)) polyline.w = value;
             if (parametrs.ContainsKey("h") && Int32.TryParse(parametrs["h"], out value)) polyline.h = value;
             if (parametrs.ContainsKey("line_width") && Int32.TryParse(parametrs["line_width"], out value)) polyline.line_width = value;
-            if (parametrs.ContainsKey("color")) polyline.line_color = parametrs["color"].Replace("'", "");
+            if (parametrs.ContainsKey("line_color")) polyline.line_color = parametrs["line_color"].Replace("'", "");
+            else if (parametrs.ContainsKey("color")) polyline.line_color = parametrs["color"].Replace("'", "");
 
             if (parametrs.ContainsKey("// type"))
             {

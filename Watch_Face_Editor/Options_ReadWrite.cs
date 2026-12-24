@@ -2916,7 +2916,7 @@ namespace Watch_Face_Editor
 
 
         /// <summary>Читаем настройки графика полилинией</summary>
-        /// <param name="extendedView">Показывать настройки расширенного вида (заливка и сглаживание)</param>
+        /// <param name="extendedView">Показывать расширенные настройки (линия, заливка и сглаживание)</param>
         /// <param name="curveStyle">Показывать настройки сглаживания</param>
         private void Read_PolylineChart_Options(PolylineChartSettings chartSettings, bool extendedView, bool curveStyle)
         {

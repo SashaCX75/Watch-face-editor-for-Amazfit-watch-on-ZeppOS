@@ -2306,9 +2306,16 @@ namespace Watch_Face_Editor
             // uCtrl_PolylineChart_Opt
             // 
             resources.ApplyResources(this.uCtrl_PolylineChart_Opt, "uCtrl_PolylineChart_Opt");
+            this.uCtrl_PolylineChart_Opt.ColorFrom = true;
+            this.uCtrl_PolylineChart_Opt.ColorFromAlpha = true;
+            this.uCtrl_PolylineChart_Opt.ColorTo = true;
+            this.uCtrl_PolylineChart_Opt.ColorToAlpha = true;
             this.uCtrl_PolylineChart_Opt.CurveStyle = true;
             this.uCtrl_PolylineChart_Opt.ExtendedView = true;
+            this.uCtrl_PolylineChart_Opt.LineColor = true;
+            this.uCtrl_PolylineChart_Opt.LineWidth = true;
             this.uCtrl_PolylineChart_Opt.Name = "uCtrl_PolylineChart_Opt";
+            this.uCtrl_PolylineChart_Opt.Smoothing = true;
             this.uCtrl_PolylineChart_Opt.ValueChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.ValueChangedHandler(this.uCtrl_PolylineChart_Opt_ValueChanged);
             this.uCtrl_PolylineChart_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);
             // 

@@ -17,7 +17,14 @@ namespace ControlLibrary
 
         // режимы отображения панели, с настройками графика (Extended_view, Curve_style) не связаны
         private bool ExtendedView_mode = true;
+        private bool LineColor_mode = true;
+        private bool LineWidth_mode = true;
+        private bool ColorFrom_mode = true;
+        private bool ColorFromAlpha_mode = true;
+        private bool ColorTo_mode = true;
+        private bool ColorToAlpha_mode = true;
         private bool CurveStyle_mode = true;
+        private bool Smoothing_mode = true;
 
         public UCtrl_PolylineChart_Opt()
         {
@@ -27,8 +34,8 @@ namespace ControlLibrary
             SetSmoothingEnabled(checkBox_curve_style.Checked);
         }
 
-        /// <summary>Отображение настроек расширенного вида (заливка и сглаживание)</summary>
-        [Description("Отображение настроек расширенного вида (заливка и сглаживание)")]
+        /// <summary>Отображение переключателя расширенных настроек и всех элементов под ним</summary>
+        [Description("Отображение переключателя расширенных настроек и всех элементов под ним")]
         public virtual bool ExtendedView
         {
             get
@@ -38,12 +45,102 @@ namespace ControlLibrary
             set
             {
                 ExtendedView_mode = value;
-                groupBox_extended.Visible = ExtendedView_mode;
+                UpdateElementsVisible();
             }
         }
 
-        /// <summary>Отображение настроек сглаживания. Находятся в группе расширенного вида, поэтому видны только вместе с ней</summary>
-        [Description("Отображение настроек сглаживания (только вместе с расширенным видом)")]
+        /// <summary>Отображение цвета линии</summary>
+        [Description("Отображение цвета линии")]
+        public virtual bool LineColor
+        {
+            get
+            {
+                return LineColor_mode;
+            }
+            set
+            {
+                LineColor_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Отображение толщины линии</summary>
+        [Description("Отображение толщины линии")]
+        public virtual bool LineWidth
+        {
+            get
+            {
+                return LineWidth_mode;
+            }
+            set
+            {
+                LineWidth_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Отображение начального цвета заливки</summary>
+        [Description("Отображение начального цвета заливки")]
+        public virtual bool ColorFrom
+        {
+            get
+            {
+                return ColorFrom_mode;
+            }
+            set
+            {
+                ColorFrom_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Отображение прозрачности начального цвета заливки</summary>
+        [Description("Отображение прозрачности начального цвета заливки")]
+        public virtual bool ColorFromAlpha
+        {
+            get
+            {
+                return ColorFromAlpha_mode;
+            }
+            set
+            {
+                ColorFromAlpha_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Отображение конечного цвета заливки</summary>
+        [Description("Отображение конечного цвета заливки")]
+        public virtual bool ColorTo
+        {
+            get
+            {
+                return ColorTo_mode;
+            }
+            set
+            {
+                ColorTo_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Отображение прозрачности конечного цвета заливки</summary>
+        [Description("Отображение прозрачности конечного цвета заливки")]
+        public virtual bool ColorToAlpha
+        {
+            get
+            {
+                return ColorToAlpha_mode;
+            }
+            set
+            {
+                ColorToAlpha_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Отображение сглаживания (переключатель и величина)</summary>
+        [Description("Отображение сглаживания (переключатель и величина)")]
         public virtual bool CurveStyle
         {
             get
@@ -52,12 +149,51 @@ namespace ControlLibrary
             }
             set
             {
-                if (value == CurveStyle_mode) return;
                 CurveStyle_mode = value;
-                panel_smoothing.Visible = CurveStyle_mode;
-                // высота группы меняется на текущий размер панели, поэтому не зависит от масштаба экрана
-                groupBox_extended.Height += CurveStyle_mode ? panel_smoothing.Height : -panel_smoothing.Height;
+                UpdateElementsVisible();
             }
+        }
+
+        /// <summary>Отображение величины сглаживания. Видна только вместе с переключателем сглаживания</summary>
+        [Description("Отображение величины сглаживания (только вместе с переключателем сглаживания)")]
+        public virtual bool Smoothing
+        {
+            get
+            {
+                return Smoothing_mode;
+            }
+            set
+            {
+                Smoothing_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Показывает элементы согласно режимам отображения. Все элементы под переключателем расширенных настроек
+        /// видны только вместе с ним. Ряд без видимых элементов скрывается целиком, и ряды под ним поднимаются</summary>
+        private void UpdateElementsVisible()
+        {
+            label_line_colour.Visible = LineColor_mode;
+            comboBox_line_colour.Visible = LineColor_mode;
+            label_lineWidth.Visible = LineWidth_mode;
+            numericUpDown_lineWidth.Visible = LineWidth_mode;
+
+            label_from_colour.Visible = ColorFrom_mode;
+            comboBox_from_colour.Visible = ColorFrom_mode;
+            label_from_alpha.Visible = ColorFromAlpha_mode;
+            numericUpDown_from_alpha.Visible = ColorFromAlpha_mode;
+
+            label_to_colour.Visible = ColorTo_mode;
+            comboBox_to_colour.Visible = ColorTo_mode;
+            label_to_alpha.Visible = ColorToAlpha_mode;
+            numericUpDown_to_alpha.Visible = ColorToAlpha_mode;
+
+            panel_extended_view.Visible = ExtendedView_mode;
+            panel_line.Visible = ExtendedView_mode && (LineColor_mode || LineWidth_mode);
+            panel_color_from.Visible = ExtendedView_mode && (ColorFrom_mode || ColorFromAlpha_mode);
+            panel_color_to.Visible = ExtendedView_mode && (ColorTo_mode || ColorToAlpha_mode);
+            panel_curve_style.Visible = ExtendedView_mode && CurveStyle_mode;
+            panel_smoothing.Visible = ExtendedView_mode && CurveStyle_mode && Smoothing_mode;
         }
 
         private void checkBox_extended_view_CheckedChanged(object sender, EventArgs e)
@@ -71,13 +207,14 @@ namespace ControlLibrary
             }
         }
 
-        /// <summary>Настройки расширенных функций активны только когда они включены</summary>
+        /// <summary>Элементы под переключателем активны только когда расширенные настройки включены</summary>
         private void SetExtendedEnabled(bool enabled)
         {
-            foreach (Control control in groupBox_extended.Controls)
-            {
-                if (control != checkBox_extended_view) control.Enabled = enabled;
-            }
+            panel_line.Enabled = enabled;
+            panel_color_from.Enabled = enabled;
+            panel_color_to.Enabled = enabled;
+            panel_curve_style.Enabled = enabled;
+            panel_smoothing.Enabled = enabled;
         }
 
         private void checkBox_curve_style_CheckedChanged(object sender, EventArgs e)
@@ -97,45 +234,6 @@ namespace ControlLibrary
             numericUpDown_smoothing.Enabled = enabled;
             label_smoothing.Enabled = enabled;
             label_smoothing_hint.Enabled = enabled;
-        }
-
-        private void groupBox_Paint(object sender, PaintEventArgs e)
-        {
-            GroupBox groupBox = sender as GroupBox;
-            if (groupBox.Enabled) DrawGroupBox(groupBox, e.Graphics, this.ForeColor, Color.DarkGray);
-            else DrawGroupBox(groupBox, e.Graphics, SystemColors.GrayText, Color.DarkGray);
-        }
-        private void DrawGroupBox(GroupBox groupBox, Graphics g, Color textColor, Color borderColor)
-        {
-            if (groupBox != null)
-            {
-                Brush textBrush = new SolidBrush(textColor);
-                Brush borderBrush = new SolidBrush(borderColor);
-                Pen borderPen = new Pen(borderBrush);
-                SizeF strSize = g.MeasureString(groupBox.Text, groupBox.Font);
-                Rectangle rect = new Rectangle(groupBox.ClientRectangle.X,
-                                               groupBox.ClientRectangle.Y + (int)(strSize.Height / 2),
-                                               groupBox.ClientRectangle.Width - 1,
-                                               groupBox.ClientRectangle.Height - (int)(strSize.Height / 2) - 5);
-
-                // Clear text and border
-                g.Clear(this.BackColor);
-
-                // Draw text
-                g.DrawString(groupBox.Text, groupBox.Font, textBrush, groupBox.Padding.Left, 0);
-
-                // Drawing Border
-                //Left
-                g.DrawLine(borderPen, rect.Location, new Point(rect.X, rect.Y + rect.Height));
-                //Right
-                g.DrawLine(borderPen, new Point(rect.X + rect.Width, rect.Y), new Point(rect.X + rect.Width, rect.Y + rect.Height));
-                //Bottom
-                g.DrawLine(borderPen, new Point(rect.X, rect.Y + rect.Height), new Point(rect.X + rect.Width, rect.Y + rect.Height));
-                //Top1
-                g.DrawLine(borderPen, new Point(rect.X, rect.Y), new Point(rect.X + groupBox.Padding.Left, rect.Y));
-                //Top2
-                g.DrawLine(borderPen, new Point(rect.X + groupBox.Padding.Left + (int)(strSize.Width), rect.Y), new Point(rect.X + rect.Width, rect.Y));
-            }
         }
 
         /// <summary>Задает цвет линии графика</summary>

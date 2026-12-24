@@ -16466,7 +16466,7 @@ namespace Watch_Face_Editor
                     case "Chart_Today":
                         if (uCtrl_Heart_Elm.checkBox_Chart_Today.Checked)
                         {
-                            // заливка и сглаживание доступны с ZeppOS 2.1
+                            // расширенные настройки доступны с ZeppOS 2.1
                             bool extendedView = SelectedModel.versionOS >= 2.1;
                             Read_PolylineChart_Options(heart.Chart_Today, extendedView, extendedView);
                             ShowElemenOptions("PolylineChart");

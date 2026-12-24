@@ -436,7 +436,7 @@
     <value>NoControl</value>
   </data>
   <data name="label_line_colour.Location" type="System.Drawing.Point, System.Drawing">
-    <value>15, 116</value>
+    <value>15, 3</value>
   </data>
   <data name="label_line_colour.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
@@ -457,16 +457,16 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label_line_colour.Parent" xml:space="preserve">
-    <value>panel_settings</value>
+    <value>panel_line</value>
   </data>
   <data name="&gt;&gt;label_line_colour.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>0</value>
   </data>
   <data name="comboBox_line_colour.IntegralHeight" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="comboBox_line_colour.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 132</value>
+    <value>18, 19</value>
   </data>
   <data name="comboBox_line_colour.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 21</value>
@@ -481,10 +481,10 @@
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;comboBox_line_colour.Parent" xml:space="preserve">
-    <value>panel_settings</value>
+    <value>panel_line</value>
   </data>
   <data name="&gt;&gt;comboBox_line_colour.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>1</value>
   </data>
   <data name="label_lineWidth.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -493,7 +493,7 @@
     <value>NoControl</value>
   </data>
   <data name="label_lineWidth.Location" type="System.Drawing.Point, System.Drawing">
-    <value>151, 116</value>
+    <value>151, 3</value>
   </data>
   <data name="label_lineWidth.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
@@ -514,13 +514,13 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label_lineWidth.Parent" xml:space="preserve">
-    <value>panel_settings</value>
+    <value>panel_line</value>
   </data>
   <data name="&gt;&gt;label_lineWidth.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>2</value>
   </data>
   <data name="numericUpDown_lineWidth.Location" type="System.Drawing.Point, System.Drawing">
-    <value>154, 132</value>
+    <value>154, 19</value>
   </data>
   <data name="numericUpDown_lineWidth.Size" type="System.Drawing.Size, System.Drawing">
     <value>40, 20</value>
@@ -535,10 +535,10 @@
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;numericUpDown_lineWidth.Parent" xml:space="preserve">
-    <value>panel_settings</value>
+    <value>panel_line</value>
   </data>
   <data name="&gt;&gt;numericUpDown_lineWidth.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>3</value>
   </data>
   <data name="label_to_colour.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -547,7 +547,7 @@
     <value>NoControl</value>
   </data>
   <data name="label_to_colour.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 75</value>
+    <value>15, 3</value>
   </data>
   <data name="label_to_colour.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
@@ -568,7 +568,7 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label_to_colour.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_color_to</value>
   </data>
   <data name="&gt;&gt;label_to_colour.ZOrder" xml:space="preserve">
     <value>0</value>
@@ -577,7 +577,7 @@
     <value>False</value>
   </data>
   <data name="comboBox_to_colour.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 91</value>
+    <value>18, 19</value>
   </data>
   <data name="comboBox_to_colour.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 21</value>
@@ -592,7 +592,7 @@
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;comboBox_to_colour.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_color_to</value>
   </data>
   <data name="&gt;&gt;comboBox_to_colour.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -604,7 +604,7 @@
     <value>NoControl</value>
   </data>
   <data name="label_to_alpha.Location" type="System.Drawing.Point, System.Drawing">
-    <value>146, 75</value>
+    <value>151, 3</value>
   </data>
   <data name="label_to_alpha.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
@@ -625,13 +625,13 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label_to_alpha.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_color_to</value>
   </data>
   <data name="&gt;&gt;label_to_alpha.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
   <data name="numericUpDown_to_alpha.Location" type="System.Drawing.Point, System.Drawing">
-    <value>149, 91</value>
+    <value>154, 19</value>
   </data>
   <data name="numericUpDown_to_alpha.Size" type="System.Drawing.Size, System.Drawing">
     <value>45, 20</value>
@@ -646,7 +646,7 @@
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;numericUpDown_to_alpha.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_color_to</value>
   </data>
   <data name="&gt;&gt;numericUpDown_to_alpha.ZOrder" xml:space="preserve">
     <value>3</value>
@@ -658,7 +658,7 @@
     <value>NoControl</value>
   </data>
   <data name="label_from_colour.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 27</value>
+    <value>15, 3</value>
   </data>
   <data name="label_from_colour.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
@@ -679,16 +679,16 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label_from_colour.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_color_from</value>
   </data>
   <data name="&gt;&gt;label_from_colour.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>0</value>
   </data>
   <data name="comboBox_from_colour.IntegralHeight" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="comboBox_from_colour.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 43</value>
+    <value>18, 19</value>
   </data>
   <data name="comboBox_from_colour.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 21</value>
@@ -703,10 +703,10 @@
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;comboBox_from_colour.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_color_from</value>
   </data>
   <data name="&gt;&gt;comboBox_from_colour.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>1</value>
   </data>
   <data name="label_from_alpha.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -715,7 +715,7 @@
     <value>NoControl</value>
   </data>
   <data name="label_from_alpha.Location" type="System.Drawing.Point, System.Drawing">
-    <value>146, 27</value>
+    <value>151, 3</value>
   </data>
   <data name="label_from_alpha.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
@@ -736,13 +736,13 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label_from_alpha.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_color_from</value>
   </data>
   <data name="&gt;&gt;label_from_alpha.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>2</value>
   </data>
   <data name="numericUpDown_from_alpha.Location" type="System.Drawing.Point, System.Drawing">
-    <value>149, 43</value>
+    <value>154, 19</value>
   </data>
   <data name="numericUpDown_from_alpha.Size" type="System.Drawing.Size, System.Drawing">
     <value>45, 20</value>
@@ -757,13 +757,13 @@
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;numericUpDown_from_alpha.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_color_from</value>
   </data>
   <data name="&gt;&gt;numericUpDown_from_alpha.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>3</value>
   </data>
   <data name="numericUpDown_smoothing.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 25</value>
+    <value>18, 2</value>
   </data>
   <data name="numericUpDown_smoothing.Size" type="System.Drawing.Size, System.Drawing">
     <value>40, 20</value>
@@ -781,7 +781,7 @@
     <value>panel_smoothing</value>
   </data>
   <data name="&gt;&gt;numericUpDown_smoothing.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>0</value>
   </data>
   <data name="label_smoothing.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -790,7 +790,7 @@
     <value>NoControl</value>
   </data>
   <data name="label_smoothing.Location" type="System.Drawing.Point, System.Drawing">
-    <value>52, 27</value>
+    <value>64, 4</value>
   </data>
   <data name="label_smoothing.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
@@ -814,7 +814,7 @@
     <value>panel_smoothing</value>
   </data>
   <data name="&gt;&gt;label_smoothing.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>1</value>
   </data>
   <data name="checkBox_curve_style.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -823,7 +823,7 @@
     <value>NoControl</value>
   </data>
   <data name="checkBox_curve_style.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 3</value>
+    <value>18, 3</value>
   </data>
   <data name="checkBox_curve_style.Size" type="System.Drawing.Size, System.Drawing">
     <value>133, 17</value>
@@ -841,7 +841,7 @@
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;checkBox_curve_style.Parent" xml:space="preserve">
-    <value>panel_smoothing</value>
+    <value>panel_curve_style</value>
   </data>
   <data name="&gt;&gt;checkBox_curve_style.ZOrder" xml:space="preserve">
     <value>0</value>
@@ -850,10 +850,10 @@
     <value>NoControl</value>
   </data>
   <data name="label_smoothing_hint.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 51</value>
+    <value>15, 28</value>
   </data>
   <data name="label_smoothing_hint.Size" type="System.Drawing.Size, System.Drawing">
-    <value>232, 40</value>
+    <value>226, 40</value>
   </data>
   <data name="label_smoothing_hint.TabIndex" type="System.Int32, mscorlib">
     <value>199</value>
@@ -871,28 +871,7 @@
     <value>panel_smoothing</value>
   </data>
   <data name="&gt;&gt;label_smoothing_hint.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="panel_smoothing.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 120</value>
-  </data>
-  <data name="panel_smoothing.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 92</value>
-  </data>
-  <data name="panel_smoothing.TabIndex" type="System.Int32, mscorlib">
-    <value>196</value>
-  </data>
-  <data name="&gt;&gt;panel_smoothing.Name" xml:space="preserve">
-    <value>panel_smoothing</value>
-  </data>
-  <data name="&gt;&gt;panel_smoothing.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panel_smoothing.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
-  </data>
-  <data name="&gt;&gt;panel_smoothing.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>2</value>
   </data>
   <data name="checkBox_extended_view.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -901,13 +880,16 @@
     <value>NoControl</value>
   </data>
   <data name="checkBox_extended_view.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 0</value>
+    <value>4, 3</value>
   </data>
   <data name="checkBox_extended_view.Size" type="System.Drawing.Size, System.Drawing">
-    <value>15, 14</value>
+    <value>153, 17</value>
   </data>
   <data name="checkBox_extended_view.TabIndex" type="System.Int32, mscorlib">
     <value>187</value>
+  </data>
+  <data name="checkBox_extended_view.Text" xml:space="preserve">
+    <value>Расширенные настройки</value>
   </data>
   <data name="&gt;&gt;checkBox_extended_view.Name" xml:space="preserve">
     <value>checkBox_extended_view</value>
@@ -916,36 +898,9 @@
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;checkBox_extended_view.Parent" xml:space="preserve">
-    <value>groupBox_extended</value>
+    <value>panel_extended_view</value>
   </data>
   <data name="&gt;&gt;checkBox_extended_view.ZOrder" xml:space="preserve">
-    <value>9</value>
-  </data>
-  <data name="groupBox_extended.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="groupBox_extended.Location" type="System.Drawing.Point, System.Drawing">
-    <value>5, 168</value>
-  </data>
-  <data name="groupBox_extended.Size" type="System.Drawing.Size, System.Drawing">
-    <value>245, 220</value>
-  </data>
-  <data name="groupBox_extended.TabIndex" type="System.Int32, mscorlib">
-    <value>220</value>
-  </data>
-  <data name="groupBox_extended.Text" xml:space="preserve">
-    <value>        Расширенные функции</value>
-  </data>
-  <data name="&gt;&gt;groupBox_extended.Name" xml:space="preserve">
-    <value>groupBox_extended</value>
-  </data>
-  <data name="&gt;&gt;groupBox_extended.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupBox_extended.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;groupBox_extended.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="panel_settings.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
@@ -955,7 +910,7 @@
     <value>5, 5</value>
   </data>
   <data name="panel_settings.Size" type="System.Drawing.Size, System.Drawing">
-    <value>245, 163</value>
+    <value>245, 113</value>
   </data>
   <data name="panel_settings.TabIndex" type="System.Int32, mscorlib">
     <value>219</value>
@@ -970,7 +925,151 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;panel_settings.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="panel_extended_view.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel_extended_view.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 118</value>
+  </data>
+  <data name="panel_extended_view.Size" type="System.Drawing.Size, System.Drawing">
+    <value>245, 24</value>
+  </data>
+  <data name="panel_extended_view.TabIndex" type="System.Int32, mscorlib">
+    <value>220</value>
+  </data>
+  <data name="&gt;&gt;panel_extended_view.Name" xml:space="preserve">
+    <value>panel_extended_view</value>
+  </data>
+  <data name="&gt;&gt;panel_extended_view.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel_extended_view.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel_extended_view.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="panel_line.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel_line.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 142</value>
+  </data>
+  <data name="panel_line.Size" type="System.Drawing.Size, System.Drawing">
+    <value>245, 48</value>
+  </data>
+  <data name="panel_line.TabIndex" type="System.Int32, mscorlib">
+    <value>221</value>
+  </data>
+  <data name="&gt;&gt;panel_line.Name" xml:space="preserve">
+    <value>panel_line</value>
+  </data>
+  <data name="&gt;&gt;panel_line.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel_line.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel_line.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="panel_color_from.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel_color_from.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 190</value>
+  </data>
+  <data name="panel_color_from.Size" type="System.Drawing.Size, System.Drawing">
+    <value>245, 48</value>
+  </data>
+  <data name="panel_color_from.TabIndex" type="System.Int32, mscorlib">
+    <value>222</value>
+  </data>
+  <data name="&gt;&gt;panel_color_from.Name" xml:space="preserve">
+    <value>panel_color_from</value>
+  </data>
+  <data name="&gt;&gt;panel_color_from.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel_color_from.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel_color_from.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="panel_color_to.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel_color_to.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 238</value>
+  </data>
+  <data name="panel_color_to.Size" type="System.Drawing.Size, System.Drawing">
+    <value>245, 48</value>
+  </data>
+  <data name="panel_color_to.TabIndex" type="System.Int32, mscorlib">
+    <value>223</value>
+  </data>
+  <data name="&gt;&gt;panel_color_to.Name" xml:space="preserve">
+    <value>panel_color_to</value>
+  </data>
+  <data name="&gt;&gt;panel_color_to.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel_color_to.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel_color_to.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="panel_curve_style.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel_curve_style.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 286</value>
+  </data>
+  <data name="panel_curve_style.Size" type="System.Drawing.Size, System.Drawing">
+    <value>245, 24</value>
+  </data>
+  <data name="panel_curve_style.TabIndex" type="System.Int32, mscorlib">
+    <value>224</value>
+  </data>
+  <data name="&gt;&gt;panel_curve_style.Name" xml:space="preserve">
+    <value>panel_curve_style</value>
+  </data>
+  <data name="&gt;&gt;panel_curve_style.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel_curve_style.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel_curve_style.ZOrder" xml:space="preserve">
     <value>1</value>
+  </data>
+  <data name="panel_smoothing.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel_smoothing.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 310</value>
+  </data>
+  <data name="panel_smoothing.Size" type="System.Drawing.Size, System.Drawing">
+    <value>245, 70</value>
+  </data>
+  <data name="panel_smoothing.TabIndex" type="System.Int32, mscorlib">
+    <value>225</value>
+  </data>
+  <data name="&gt;&gt;panel_smoothing.Name" xml:space="preserve">
+    <value>panel_smoothing</value>
+  </data>
+  <data name="&gt;&gt;panel_smoothing.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel_smoothing.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panel_smoothing.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
     <value>6, 13</value>
@@ -979,7 +1078,7 @@
     <value>5, 5, 5, 5</value>
   </data>
   <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
-    <value>255, 393</value>
+    <value>255, 385</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>UCtrl_PolylineChart_Opt</value>

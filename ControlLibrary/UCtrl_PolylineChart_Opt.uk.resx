@@ -154,8 +154,8 @@
   <data name="label_smoothing_hint.Text" xml:space="preserve">
     <value>Кількість точок для усереднення: від 1 (оригінальний графік) до 10 (максимальне згладжування)</value>
   </data>
-  <data name="groupBox_extended.Text" xml:space="preserve">
-    <value>        Розширені функції</value>
+  <data name="checkBox_extended_view.Text" xml:space="preserve">
+    <value>Розширені налаштування</value>
   </data>
   <data name="вставитьКоординатуYToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

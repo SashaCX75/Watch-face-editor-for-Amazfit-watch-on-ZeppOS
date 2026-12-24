@@ -10881,13 +10881,26 @@ namespace Watch_Face_Editor
 
             if (values == null || values.Length < 2 || chart.Width <= 0 || chart.Height <= 0) return;
 
-            // заливка и сглаживание доступны с ZeppOS 2.1
+            // стандартный вид графика пульса (data_type.HEART), настройки линии и заливки на него не влияют
+            Color lineColor = Color.FromArgb(0xC4, 0x27, 0x42);
+            int lineWidth = 2;
+            Color colorStart = Color.FromArgb(0x7F, 0xC4, 0x27, 0x42);
+            Color colorEnd = Color.FromArgb(0x00, 0x00, 0x00, 0x00);
+
+            // расширенные настройки доступны с ZeppOS 2.1
             bool extendedView = chart.Extended_view && SelectedModel.versionOS >= 2.1;
+            if (extendedView)
+            {
+                lineColor = StringToColor(chart.Line_color);
+                lineWidth = Math.Max(chart.Line_width, 1);
+                colorStart = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_from_alpha, 255)), StringToColor(chart.Color_from));
+                colorEnd = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_to_alpha, 255)), StringToColor(chart.Color_to));
+            }
+
             float min = values.Min();
             float range = Math.Max(values.Max() - min, 10); // чтобы ровный график не растягивался на всю высоту
             if (extendedView && chart.Curve_style) values = AverageValues(values, chart.Smoothing);
 
-            int lineWidth = Math.Max(chart.Line_width, 1);
             float left = chart.X + lineWidth / 2f;
             float top = chart.Y + lineWidth / 2f;
             float width = Math.Max(chart.Width - lineWidth, 0);
@@ -10912,23 +10925,17 @@ namespace Watch_Face_Editor
                     if (extendedView && chart.Curve_style) line.AddCurve(points);
                     else line.AddLines(points);
 
-                    if (extendedView)
+                    // начало заливки вверху графика, конец внизу
+                    using (GraphicsPath fill = (GraphicsPath)line.Clone())
+                    using (LinearGradientBrush brush = new LinearGradientBrush(area, colorStart, colorEnd, LinearGradientMode.Vertical))
                     {
-                        // начало заливки (Color_from) вверху графика, конец (Color_to) внизу
-                        Color colorStart = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_from_alpha, 255)), StringToColor(chart.Color_from));
-                        Color colorEnd = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_to_alpha, 255)), StringToColor(chart.Color_to));
-
-                        using (GraphicsPath fill = (GraphicsPath)line.Clone())
-                        using (LinearGradientBrush brush = new LinearGradientBrush(area, colorStart, colorEnd, LinearGradientMode.Vertical))
-                        {
-                            brush.WrapMode = WrapMode.TileFlipXY; // без полосы другого цвета на границе
-                            fill.AddLine(points[points.Length - 1].X, area.Bottom, points[0].X, area.Bottom);
-                            fill.CloseFigure();
-                            gPanel.FillPath(brush, fill);
-                        }
+                        brush.WrapMode = WrapMode.TileFlipXY; // без полосы другого цвета на границе
+                        fill.AddLine(points[points.Length - 1].X, area.Bottom, points[0].X, area.Bottom);
+                        fill.CloseFigure();
+                        gPanel.FillPath(brush, fill);
                     }
 
-                    using (Pen pen = new Pen(StringToColor(chart.Line_color), lineWidth))
+                    using (Pen pen = new Pen(lineColor, lineWidth))
                     {
                         pen.StartCap = LineCap.Round;
                         pen.EndCap = LineCap.Round;

@@ -157,8 +157,8 @@
   <data name="label_smoothing_hint.Text" xml:space="preserve">
     <value>Number of averaged points: from 1 (original chart) to 10 (maximum smoothing)</value>
   </data>
-  <data name="groupBox_extended.Text" xml:space="preserve">
-    <value>        Extended features</value>
+  <data name="checkBox_extended_view.Text" xml:space="preserve">
+    <value>Advanced settings</value>
   </data>
   <data name="contextMenuStrip_Y.Size" type="System.Drawing.Size, System.Drawing">
     <value>177, 82</value>

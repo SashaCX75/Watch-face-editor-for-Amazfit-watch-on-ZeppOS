@@ -59,7 +59,11 @@
             this.checkBox_curve_style = new System.Windows.Forms.CheckBox();
             this.panel_smoothing = new System.Windows.Forms.Panel();
             this.checkBox_extended_view = new System.Windows.Forms.CheckBox();
-            this.groupBox_extended = new System.Windows.Forms.GroupBox();
+            this.panel_extended_view = new System.Windows.Forms.Panel();
+            this.panel_line = new System.Windows.Forms.Panel();
+            this.panel_color_from = new System.Windows.Forms.Panel();
+            this.panel_color_to = new System.Windows.Forms.Panel();
+            this.panel_curve_style = new System.Windows.Forms.Panel();
             this.panel_settings = new System.Windows.Forms.Panel();
             this.contextMenuStrip_Y = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.вставитьКоординатуYToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -79,7 +83,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_from_alpha)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_smoothing)).BeginInit();
             this.panel_smoothing.SuspendLayout();
-            this.groupBox_extended.SuspendLayout();
+            this.panel_extended_view.SuspendLayout();
+            this.panel_line.SuspendLayout();
+            this.panel_color_from.SuspendLayout();
+            this.panel_color_to.SuspendLayout();
+            this.panel_curve_style.SuspendLayout();
             this.contextMenuStrip_Y.SuspendLayout();
             this.contextMenuStrip_X.SuspendLayout();
             this.SuspendLayout();
@@ -365,7 +373,6 @@
             // panel_smoothing
             // 
             resources.ApplyResources(this.panel_smoothing, "panel_smoothing");
-            this.panel_smoothing.Controls.Add(this.checkBox_curve_style);
             this.panel_smoothing.Controls.Add(this.numericUpDown_smoothing);
             this.panel_smoothing.Controls.Add(this.label_smoothing);
             this.panel_smoothing.Controls.Add(this.label_smoothing_hint);
@@ -378,22 +385,44 @@
             this.checkBox_extended_view.UseVisualStyleBackColor = true;
             this.checkBox_extended_view.CheckedChanged += new System.EventHandler(this.checkBox_extended_view_CheckedChanged);
             // 
-            // groupBox_extended
+            // panel_extended_view
             // 
-            resources.ApplyResources(this.groupBox_extended, "groupBox_extended");
-            this.groupBox_extended.Controls.Add(this.label_to_colour);
-            this.groupBox_extended.Controls.Add(this.comboBox_to_colour);
-            this.groupBox_extended.Controls.Add(this.label_to_alpha);
-            this.groupBox_extended.Controls.Add(this.numericUpDown_to_alpha);
-            this.groupBox_extended.Controls.Add(this.label_from_colour);
-            this.groupBox_extended.Controls.Add(this.comboBox_from_colour);
-            this.groupBox_extended.Controls.Add(this.label_from_alpha);
-            this.groupBox_extended.Controls.Add(this.numericUpDown_from_alpha);
-            this.groupBox_extended.Controls.Add(this.panel_smoothing);
-            this.groupBox_extended.Controls.Add(this.checkBox_extended_view);
-            this.groupBox_extended.Name = "groupBox_extended";
-            this.groupBox_extended.TabStop = false;
-            this.groupBox_extended.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
+            resources.ApplyResources(this.panel_extended_view, "panel_extended_view");
+            this.panel_extended_view.Controls.Add(this.checkBox_extended_view);
+            this.panel_extended_view.Name = "panel_extended_view";
+            // 
+            // panel_line
+            // 
+            resources.ApplyResources(this.panel_line, "panel_line");
+            this.panel_line.Controls.Add(this.label_line_colour);
+            this.panel_line.Controls.Add(this.comboBox_line_colour);
+            this.panel_line.Controls.Add(this.label_lineWidth);
+            this.panel_line.Controls.Add(this.numericUpDown_lineWidth);
+            this.panel_line.Name = "panel_line";
+            // 
+            // panel_color_from
+            // 
+            resources.ApplyResources(this.panel_color_from, "panel_color_from");
+            this.panel_color_from.Controls.Add(this.label_from_colour);
+            this.panel_color_from.Controls.Add(this.comboBox_from_colour);
+            this.panel_color_from.Controls.Add(this.label_from_alpha);
+            this.panel_color_from.Controls.Add(this.numericUpDown_from_alpha);
+            this.panel_color_from.Name = "panel_color_from";
+            // 
+            // panel_color_to
+            // 
+            resources.ApplyResources(this.panel_color_to, "panel_color_to");
+            this.panel_color_to.Controls.Add(this.label_to_colour);
+            this.panel_color_to.Controls.Add(this.comboBox_to_colour);
+            this.panel_color_to.Controls.Add(this.label_to_alpha);
+            this.panel_color_to.Controls.Add(this.numericUpDown_to_alpha);
+            this.panel_color_to.Name = "panel_color_to";
+            // 
+            // panel_curve_style
+            // 
+            resources.ApplyResources(this.panel_curve_style, "panel_curve_style");
+            this.panel_curve_style.Controls.Add(this.checkBox_curve_style);
+            this.panel_curve_style.Name = "panel_curve_style";
             // 
             // panel_settings
             // 
@@ -409,10 +438,6 @@
             this.panel_settings.Controls.Add(this.comboBox_image);
             this.panel_settings.Controls.Add(this.label06);
             this.panel_settings.Controls.Add(this.label07);
-            this.panel_settings.Controls.Add(this.label_line_colour);
-            this.panel_settings.Controls.Add(this.comboBox_line_colour);
-            this.panel_settings.Controls.Add(this.label_lineWidth);
-            this.panel_settings.Controls.Add(this.numericUpDown_lineWidth);
             this.panel_settings.Name = "panel_settings";
             // 
             // contextMenuStrip_Y
@@ -477,7 +502,12 @@
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.groupBox_extended);
+            this.Controls.Add(this.panel_smoothing);
+            this.Controls.Add(this.panel_curve_style);
+            this.Controls.Add(this.panel_color_to);
+            this.Controls.Add(this.panel_color_from);
+            this.Controls.Add(this.panel_line);
+            this.Controls.Add(this.panel_extended_view);
             this.Controls.Add(this.panel_settings);
             this.Name = "UCtrl_PolylineChart_Opt";
             this.panel_settings.ResumeLayout(false);
@@ -492,8 +522,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_smoothing)).EndInit();
             this.panel_smoothing.ResumeLayout(false);
             this.panel_smoothing.PerformLayout();
-            this.groupBox_extended.ResumeLayout(false);
-            this.groupBox_extended.PerformLayout();
+            this.panel_extended_view.ResumeLayout(false);
+            this.panel_extended_view.PerformLayout();
+            this.panel_line.ResumeLayout(false);
+            this.panel_line.PerformLayout();
+            this.panel_color_from.ResumeLayout(false);
+            this.panel_color_from.PerformLayout();
+            this.panel_color_to.ResumeLayout(false);
+            this.panel_color_to.PerformLayout();
+            this.panel_curve_style.ResumeLayout(false);
+            this.panel_curve_style.PerformLayout();
             this.contextMenuStrip_Y.ResumeLayout(false);
             this.contextMenuStrip_X.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -531,7 +569,11 @@
         public System.Windows.Forms.CheckBox checkBox_curve_style;
         private System.Windows.Forms.Panel panel_smoothing;
         public System.Windows.Forms.CheckBox checkBox_extended_view;
-        private System.Windows.Forms.GroupBox groupBox_extended;
+        private System.Windows.Forms.Panel panel_extended_view;
+        private System.Windows.Forms.Panel panel_line;
+        private System.Windows.Forms.Panel panel_color_from;
+        private System.Windows.Forms.Panel panel_color_to;
+        private System.Windows.Forms.Panel panel_curve_style;
         private System.Windows.Forms.Panel panel_settings;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip_Y;
         private System.Windows.Forms.ToolStripMenuItem вставитьКоординатуYToolStripMenuItem;

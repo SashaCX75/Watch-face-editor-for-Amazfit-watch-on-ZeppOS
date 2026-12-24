@@ -1494,7 +1494,7 @@ namespace Watch_Face_Editor
         /// <summary>Толщина линии графика</summary>
         public int Line_width { get; set; } = 3;
 
-        /// <summary>Использовать расширенный вид графика (заливка и сглаживание)</summary>
+        /// <summary>Использовать расширенные настройки графика (линия, заливка и сглаживание). Без них используется стандартный вид</summary>
         public bool Extended_view { get; set; } = false;
 
         /// <summary>Начальный (верхний) цвет градиентной заливки (color_from в addLine)</summary>

@@ -18315,7 +18315,7 @@ namespace Watch_Face_Editor
                     chartBgOptions = IMG_Options(char_bg, show_level);
                 }
 
-                if (elementSleep.SleepChartSettings.useHRChart)
+                if (elementSleep.SleepChartSettings.useSleepChart)
                 {
                     chartSleepPosition = elementSleep.SleepChartSettings.position;
                     SleepChartSettings sleep_chart = elementSleep.SleepChartSettings;
@@ -45123,8 +45123,8 @@ namespace Watch_Face_Editor
                                 sleep.SleepChartSettings.HR_lineWidth = polyline.line_width;
                                 if (polyline.line_color != null) sleep.SleepChartSettings.HR_color = polyline.line_color;
 
-                                if (sleep.SleepChartSettings.Width == 0) sleep.SleepChartSettings.Width = polyline.w;
-                                if (sleep.SleepChartSettings.Height == 0) sleep.SleepChartSettings.Height = polyline.h;
+                                if (polyline.w > 0) sleep.SleepChartSettings.Width = polyline.w;
+                                if (polyline.h > 0) sleep.SleepChartSettings.Height = polyline.h;
 
                                 sleep.SleepChartSettings.visible = true;
                                 sleep.SleepChartSettings.useHRChart = true;
@@ -45193,8 +45193,8 @@ namespace Watch_Face_Editor
                                 sleep.SleepChartSettings.REM_STAGE_color = sleep_chart.REM_STAGE_color;
                                 sleep.SleepChartSettings.WAKE_STAGE_color = sleep_chart.WAKE_STAGE_color;
 
-                                if (sleep.SleepChartSettings.Width == 0) sleep.SleepChartSettings.Width = sleep_chart.Width;
-                                if (sleep.SleepChartSettings.Height == 0) sleep.SleepChartSettings.Height = sleep_chart.Height;
+                                if (sleep_chart.Width > 0) sleep.SleepChartSettings.Width = sleep_chart.Width;
+                                if (sleep_chart.Height > 0) sleep.SleepChartSettings.Height = sleep_chart.Height;
 
                                 sleep.SleepChartSettings.visible = true;
                                 sleep.SleepChartSettings.useSleepChart = true;
@@ -48268,7 +48268,7 @@ namespace Watch_Face_Editor
             if (parametrs.ContainsKey("// y") && Int32.TryParse(parametrs["// y"], out value)) sleep_chart.Y = value;
             if (parametrs.ContainsKey("// w") && Int32.TryParse(parametrs["// w"], out value)) sleep_chart.Width = value;
             if (parametrs.ContainsKey("// h") && Int32.TryParse(parametrs["// h"], out value)) sleep_chart.Height = value;
-            if (parametrs.ContainsKey("// radius") && Int32.TryParse(parametrs["// h"], out value)) sleep_chart.Radius = value;
+            if (parametrs.ContainsKey("// radius") && Int32.TryParse(parametrs["// radius"], out value)) sleep_chart.Radius = value;
             if (parametrs.ContainsKey("// deep_stage_color")) sleep_chart.DEEP_STAGE_color = parametrs["// deep_stage_color"].Replace("'", "");
             if (parametrs.ContainsKey("// light_stage_color")) sleep_chart.LIGHT_STAGE_color = parametrs["// light_stage_color"].Replace("'", "");
             if (parametrs.ContainsKey("// rem_stage_color")) sleep_chart.REM_STAGE_color = parametrs["// rem_stage_color"].Replace("'", "");

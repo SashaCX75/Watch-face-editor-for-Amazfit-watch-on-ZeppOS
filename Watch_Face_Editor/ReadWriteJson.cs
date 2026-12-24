@@ -25366,7 +25366,8 @@ namespace Watch_Face_Editor
         }
 
 
-        private string Chart_Options(int x, int y, int w, int h, int line_width, string color, string type, string show_level, int tabOffset = 0, bool commentType = true)
+        private string Chart_Options(int x, int y, int w, int h, int line_width, string color, string type, string show_level, int tabOffset = 0, bool commentType = true,
+            string additionalOptions = "")
         {
             string options = Environment.NewLine;
 
@@ -25377,7 +25378,9 @@ namespace Watch_Face_Editor
 
             options += TabInString(7 + tabOffset) + "line_width: " + line_width.ToString() + "," + Environment.NewLine;
             options += TabInString(7 + tabOffset) + "line_color: " + color + "," + Environment.NewLine;
+            options += additionalOptions;
 
+            // type и show_level всегда последние
             if (type.Length > 0) { 
                 if (commentType) options += TabInString(7) + "// type: hmUI.data_type." + type + "," + Environment.NewLine;
                 else options += TabInString(7) + "type: hmUI.data_type." + type + "," + Environment.NewLine;
@@ -25396,18 +25399,16 @@ namespace Watch_Face_Editor
         /// <param name="extendedView">Данные рассчитываются в JS, поэтому type тоже закомментирован</param>
         private string PolylineChart_Options(PolylineChartSettings chart, string type, string show_level, bool extendedView)
         {
-            string options = Chart_Options(chart.X, chart.Y, chart.Width, chart.Height, chart.Line_width, chart.Line_color,
-                type, show_level, 0, extendedView);
-
-            options += TabInString(7) + "// extended_view: " + chart.Extended_view.ToString() + "," + Environment.NewLine;
-            options += TabInString(7) + "// color_from: " + chart.Color_from + "," + Environment.NewLine;
+            string options = TabInString(7) + "// extended_view: " + chart.Extended_view.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + "// color_from: " + ColorWithAlpha(chart.Color_from, chart.Color_from_alpha) + "," + Environment.NewLine;
             options += TabInString(7) + "// color_from_alpha: " + chart.Color_from_alpha.ToString() + "," + Environment.NewLine;
-            options += TabInString(7) + "// color_to: " + chart.Color_to + "," + Environment.NewLine;
+            options += TabInString(7) + "// color_to: " + ColorWithAlpha(chart.Color_to, chart.Color_to_alpha) + "," + Environment.NewLine;
             options += TabInString(7) + "// color_to_alpha: " + chart.Color_to_alpha.ToString() + "," + Environment.NewLine;
             options += TabInString(7) + "// curve_style: " + chart.Curve_style.ToString() + "," + Environment.NewLine;
             options += TabInString(7) + "// smoothing: " + chart.Smoothing.ToString() + "," + Environment.NewLine;
 
-            return options;
+            return Chart_Options(chart.X, chart.Y, chart.Width, chart.Height, chart.Line_width, chart.Line_color,
+                type, show_level, 0, extendedView, options);
         }
 
         private string SleepChart_Commented_Options(SleepChartSettings sleep_chart, string show_level, int tabOffset = 0)
@@ -48249,9 +48250,19 @@ namespace Watch_Face_Editor
             if (parametrs.ContainsKey("line_color")) chart.Line_color = parametrs["line_color"].Replace("'", "");
 
             if (parametrs.ContainsKey("// extended_view")) chart.Extended_view = StringToBool(parametrs["// extended_view"]);
-            if (parametrs.ContainsKey("// color_from")) chart.Color_from = parametrs["// color_from"].Replace("'", "");
+            if (parametrs.ContainsKey("// color_from"))
+            {
+                string color_from = parametrs["// color_from"].Replace("'", "");
+                chart.Color_from = ColorToString(StringToColor(color_from));
+                chart.Color_from_alpha = AlphaFromColor(color_from, chart.Color_from_alpha);
+            }
             if (parametrs.ContainsKey("// color_from_alpha") && Int32.TryParse(parametrs["// color_from_alpha"], out value)) chart.Color_from_alpha = value;
-            if (parametrs.ContainsKey("// color_to")) chart.Color_to = parametrs["// color_to"].Replace("'", "");
+            if (parametrs.ContainsKey("// color_to"))
+            {
+                string color_to = parametrs["// color_to"].Replace("'", "");
+                chart.Color_to = ColorToString(StringToColor(color_to));
+                chart.Color_to_alpha = AlphaFromColor(color_to, chart.Color_to_alpha);
+            }
             if (parametrs.ContainsKey("// color_to_alpha") && Int32.TryParse(parametrs["// color_to_alpha"], out value)) chart.Color_to_alpha = value;
             if (parametrs.ContainsKey("// curve_style")) chart.Curve_style = StringToBool(parametrs["// curve_style"]);
             if (parametrs.ContainsKey("// smoothing") && Int32.TryParse(parametrs["// smoothing"], out value)) chart.Smoothing = value;
@@ -48827,6 +48838,16 @@ namespace Watch_Face_Editor
             Color value = StringToColor(color);
             alpha = Math.Max(0, Math.Min(alpha, 255));
             return "0x" + alpha.ToString("X2") + value.R.ToString("X2") + value.G.ToString("X2") + value.B.ToString("X2");
+        }
+
+        /// <summary>Возвращает прозрачность из цвета вида 0xAARRGGBB. Если в номере цвета ее нет, то возвращает defaultAlpha</summary>
+        private int AlphaFromColor(string color, int defaultAlpha)
+        {
+            int alpha;
+            if (color.Length == 10 && color.StartsWith("0x", StringComparison.OrdinalIgnoreCase) &&
+                Int32.TryParse(color.Substring(2, 2), System.Globalization.NumberStyles.HexNumber,
+                    System.Globalization.CultureInfo.InvariantCulture, out alpha)) return alpha;
+            return defaultAlpha;
         }
 
         /// <summary>Вычисляем в text_update максимальный и минимальный пульс за сегодня

@@ -1515,6 +1515,13 @@ namespace Watch_Face_Editor
                 if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                     items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
 
+                // датчик создается только на обычном экране, но переменная читается при включении и выключении любого
+                variables += TabInString(4) + "let compass = '';" + Environment.NewLine;
+                if (resume_call.IndexOf("compass.start()") < 0)
+                    resume_call += TabInString(8) + "if (compass && screenType == hmSetting.screen_type.WATCHFACE) compass.start();" + Environment.NewLine;
+                if (pause_call.IndexOf("compass.stop()") < 0)
+                    pause_call += TabInString(8) + "if (compass) compass.stop();" + Environment.NewLine;
+
                 //items += Environment.NewLine + TabInString(6) + "//start of ignored block";
                 items += Environment.NewLine + TabInString(6) + "//#region compass_update";
                 items += Environment.NewLine + TabInString(6) + "console.log('compass_update()');";
@@ -1528,8 +1535,8 @@ namespace Watch_Face_Editor
                 items += Environment.NewLine + compass_error;
                 items += Environment.NewLine + TabInString(7) + "}" + Environment.NewLine;
 
-                compass_update = compass_update.Replace("compass.", "compass_res.");
-                compass_error = compass_error.Replace("compass.", "compass_res.");
+                compass_update = compass_update.Replace("compass.direction", "compass_res.direction");
+                compass_error = compass_error.Replace("compass.direction", "compass_res.direction");
                 compass_update = compass_update.Replace(TabInString(7), TabInString(8));
                 compass_error = compass_error.Replace(TabInString(7), TabInString(8));
 
@@ -6992,7 +6999,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) + 
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -7018,7 +7025,7 @@ namespace Watch_Face_Editor
                             if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             if (optionNameStart == "normal_")
-                                items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                                items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
@@ -7081,7 +7088,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) + 
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "step", show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -7370,7 +7377,7 @@ namespace Watch_Face_Editor
                                 /*if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "battery");
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -7389,7 +7396,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -7415,7 +7422,7 @@ namespace Watch_Face_Editor
                             if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             if (optionNameStart == "normal_")
-                                items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                                items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
@@ -7485,7 +7492,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "battery", show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -7868,7 +7875,7 @@ namespace Watch_Face_Editor
                                 /*if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_WidgetDelegate_Options(circle_scale, optionNameStart, "calorie");
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -7887,7 +7894,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -7913,7 +7920,7 @@ namespace Watch_Face_Editor
                             if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             if (optionNameStart == "normal_")
-                                items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                                items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
@@ -7982,7 +7989,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "calorie", show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -8301,7 +8308,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -8350,7 +8357,7 @@ namespace Watch_Face_Editor
                             if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             if (optionNameStart == "normal_")
-                                items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                                items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
@@ -8423,7 +8430,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "heart_rate", show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -8775,7 +8782,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -8801,7 +8808,7 @@ namespace Watch_Face_Editor
                             if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             if (optionNameStart == "normal_")
-                                items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                                items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
@@ -8871,7 +8878,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "pai", show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -9153,7 +9160,7 @@ namespace Watch_Face_Editor
                             if (optionNameStart == "normal_")
                             {
                                 text_update += Environment.NewLine + TabInString(7) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                 text_update += Text_Rotate_Function_Options(text_rotate, variableStartName, "distanceCurrent", variableStartName + "rotate_string", true, "DISTANCE", 5) + Environment.NewLine;
                                 text_update += TabInString(7) + "};" + Environment.NewLine;
                             }
@@ -9343,7 +9350,7 @@ namespace Watch_Face_Editor
                             if (optionNameStart == "normal_")
                             {
                                 text_update += Environment.NewLine + TabInString(7) +
-                                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                    "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                 text_update += Text_Circle_Function_Options(text_circle, variableStartName, "distanceCurrent", variableStartName + "circle_string", true, "DISTANCE", 5) + Environment.NewLine;
                                 text_update += TabInString(7) + "};" + Environment.NewLine;
                             }
@@ -9725,7 +9732,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -9751,7 +9758,7 @@ namespace Watch_Face_Editor
                             if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             if (optionNameStart == "normal_")
-                                items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                                items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
@@ -9814,7 +9821,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "stand", show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -10140,7 +10147,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -10166,7 +10173,7 @@ namespace Watch_Face_Editor
                             if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             if (optionNameStart == "normal_")
-                                items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                                items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
@@ -10234,7 +10241,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "activity", show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -10904,7 +10911,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Circle_Scale_Progress_WidgetDelegate_Options(circle_scale, optionName, optionNameMirror, progress_name, show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -10930,7 +10937,7 @@ namespace Watch_Face_Editor
                             if (items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             if (optionNameStart == "normal_")
-                                items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                                items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
 
                             items += Environment.NewLine + TabInString(7) +
@@ -10993,7 +11000,7 @@ namespace Watch_Face_Editor
                                 if (optionNameStart == "normal_")
                                 {
                                     scale_update_function += Environment.NewLine + TabInString(8) +
-                                        "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                                        "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                                     scale_update_function += Linear_Scale_WidgetDelegate_Options(linear_scale, optionNameStart, "fat_burning", show_level);
                                     scale_update_function += TabInString(8) + "};" + Environment.NewLine;
                                 }
@@ -14093,72 +14100,12 @@ namespace Watch_Face_Editor
                                     valueLenght.ToString() + ", '0');" + Environment.NewLine;
 
 
-                            if (optionNameStart == "normal_")
-                            {
-                                //compass_update += Environment.NewLine + TabInString(8) +
-                                //    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                compass_update += Text_Rotate_Function_Options(text_rotate, variableStartName, valueName, variableStartName + "rotate_string", false, "Compass", valueLenght) + Environment.NewLine;
-                                //compass_update += TabInString(8) + "};" + Environment.NewLine;
-
-                                if (text_rotate.invalid_image != null && text_rotate.invalid_image.Length > 0)
-                                {
-                                    compass_error += TabInString(8) + "// Compass Text_Rotate" + Environment.NewLine;
-                                    switch (text_rotate.align)
-                                    {
-                                        case "CENTER_H":
-                                            compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.POS_X, " +
-                                                text_rotate.imageX.ToString() + " - " + optionNameStart + "TextRotate_error_img_width / 2);" + Environment.NewLine;
-                                            break;
-                                        case "RIGHT":
-                                            compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.POS_X, " +
-                                                text_rotate.imageX.ToString() + " - " + optionNameStart + "TextRotate_error_img_width / 2);" + Environment.NewLine;
-                                            break;
-                                        default:
-                                            compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.POS_X, " +
-                                                text_rotate.imageX.ToString() + ");" + Environment.NewLine;
-                                            break;
-                                    }
-
-                                    compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.SRC, '" +
-                                        text_rotate.invalid_image + ".png');" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.VISIBLE, true);" + Environment.NewLine;
-                                }
-                            }
-                            else
-                            {
-                                //compass_update += Environment.NewLine + TabInString(8) +
-                                //    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                compass_update += Text_Rotate_Function_Options(text_rotate, variableStartName, valueName, variableStartName + "rotate_string", false, "Compass", valueLenght) + Environment.NewLine;
-                                //compass_update += TabInString(8) + "};" + Environment.NewLine;
-
-                                if (text_rotate.invalid_image != null && text_rotate.invalid_image.Length > 0)
-                                {
-                                    compass_error += TabInString(8) + "// Compass Text_Rotate" + Environment.NewLine;
-                                    switch (text_rotate.align)
-                                    {
-                                        case "CENTER_H":
-                                            compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.POS_X, " +
-                                                text_rotate.imageX.ToString() + " - " + optionNameStart + "TextRotate_error_img_width / 2);" + Environment.NewLine;
-                                            break;
-                                        case "RIGHT":
-                                            compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.POS_X, " +
-                                                text_rotate.imageX.ToString() + " - " + optionNameStart + "TextRotate_error_img_width / 2);" + Environment.NewLine;
-                                            break;
-                                        default:
-                                            compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.POS_X, " +
-                                                text_rotate.imageX.ToString() + ");" + Environment.NewLine;
-                                            break;
-                                    }
-
-                                    compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.SRC, '" +
-                                        text_rotate.invalid_image + ".png');" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextRotate[0].setProperty(hmUI.prop.VISIBLE, true);" + Environment.NewLine;
-                                }
-                            }
+                            compass_update += Text_Rotate_Function_Options(text_rotate, variableStartName, valueName, variableStartName + "rotate_string", false, "Compass", valueLenght) + Environment.NewLine;
+                            compass_error += Compass_Text_Rotate_Error_JS(text_rotate, variableStartName, valueLenght);
                         }
 
                         // Text_Circle
-                        if (text_rotate != null && index == textCirclePosition && textCircleOptions.Length > 5)
+                        if (text_circle != null && index == textCirclePosition && textCircleOptions.Length > 5)
                         {
                             string variableStartName = optionNameStart + "compass_";
                             int valueLenght = 3;
@@ -14304,42 +14251,11 @@ namespace Watch_Face_Editor
                             }
 
 
-                            if (optionNameStart == "normal_")
-                            {
-                                //compass_update += Environment.NewLine + TabInString(8) +
-                                //    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                compass_update += Text_Circle_Function_Options(text_circle, variableStartName, valueName, variableStartName + "circle_string", false, "Compass", valueLenght) + Environment.NewLine;
-                                //compass_update += TabInString(8) + "};" + Environment.NewLine;
-
-                                if (text_circle.error_image != null && text_circle.error_image.Length > 0)
-                                {
-                                    compass_error += TabInString(8) + "// Compass Text_Circle" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextCircle[0].setProperty(hmUI.prop.ANGLE, char_Angle);" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextCircle[0].setProperty(hmUI.prop.POS_X, " + text_circle.circle_center_X.ToString() +
-                                        " - " + optionNameStart + "TextCircle_error_img_width / 2);" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextCircle[0].setProperty(hmUI.prop.SRC, '" +
-                                        text_circle.error_image + ".png');" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextCircle[0].setProperty(hmUI.prop.VISIBLE, true);" + Environment.NewLine;
-                                }
-                            }
-                            else
-                            {
-                                //compass_update += Environment.NewLine + TabInString(8) +
-                                //    "if (screenType == hmSetting.screen_type.AOD) {" + Environment.NewLine;
-                                compass_update += Text_Circle_Function_Options(text_circle, variableStartName, valueName, variableStartName + "circle_string", false, "Compass", valueLenght) + Environment.NewLine;
-                                //compass_update += TabInString(8) + "};" + Environment.NewLine;
-
-                                if (text_circle.error_image != null && text_circle.error_image.Length > 0)
-                                {
-                                    compass_error += TabInString(8) + "// Compass Text_Circle" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextCircle[0].setProperty(hmUI.prop.ANGLE, char_Angle);" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextCircle[0].setProperty(hmUI.prop.POS_X, " + text_circle.circle_center_X.ToString() +
-                                        " - " + optionNameStart + "TextCircle_error_img_width / 2);" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextCircle[0].setProperty(hmUI.prop.SRC, '" +
-                                        text_circle.error_image + ".png');" + Environment.NewLine;
-                                    compass_error += TabInString(8) + optionNameStart + "TextCircle[0].setProperty(hmUI.prop.VISIBLE, true);" + Environment.NewLine;
-                                }
-                            }
+                            string circleFunction = Text_Circle_Function_Options(text_circle, variableStartName, valueName, variableStartName + "circle_string", false, "Compass", valueLenght);
+                            // обычный экран и AOD обновляются в одной функции, повторное объявление переменной - ошибка JS
+                            if (compass_update.IndexOf("let char_Angle = ") >= 0) circleFunction = circleFunction.Replace("let char_Angle = ", "char_Angle = ");
+                            compass_update += circleFunction + Environment.NewLine;
+                            compass_error += Compass_Text_Circle_Error_JS(text_circle, variableStartName, valueLenght);
                         }
 
                         // Pointer
@@ -19792,7 +19708,7 @@ namespace Watch_Face_Editor
                                 items.IndexOf("let screenType = hmSetting.getScreenType();") < 0)
                                 items += Environment.NewLine + TabInString(6) + "let screenType = hmSetting.getScreenType();";
                             //if (optionNameStart == "normal_")
-                            //    items += Environment.NewLine + TabInString(6) + "if (screenType != hmSetting.screen_type.AOD) {";
+                            //    items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
                             //else items += Environment.NewLine + TabInString(6) + "if (screenType == hmSetting.screen_type.AOD) {";
                             if (show_level == "ONLY_NORMAL")
                                 outItems += Environment.NewLine + TabInString(8) + "if (screenType == hmSetting.screen_type.WATCHFACE) {";
@@ -24298,6 +24214,47 @@ namespace Watch_Face_Editor
             }
 
             return options;
+        }
+
+        /// <summary>JS код для компаса без данных: изображение ошибки вместо текста под углом</summary>
+        private string Compass_Text_Rotate_Error_JS(hmUI_widget_IMG_NUMBER text_rotate, string variableStartName, int valueLenght)
+        {
+            if (string.IsNullOrEmpty(text_rotate.invalid_image)) return "";
+            string name = variableStartName + "TextRotate";
+            string posX = text_rotate.imageX.ToString();
+            if (text_rotate.align == "CENTER_H" || text_rotate.align == "RIGHT") posX += " - " + name + "_error_img_width / 2";
+
+            string js = TabInString(8) + "// Compass Text_Rotate" + Environment.NewLine;
+            js += Compass_Hide_Symbols_JS(name, text_rotate.unit, valueLenght);
+            js += TabInString(8) + name + "[0].setProperty(hmUI.prop.POS_X, " + posX + ");" + Environment.NewLine;
+            js += TabInString(8) + name + "[0].setProperty(hmUI.prop.SRC, '" + text_rotate.invalid_image + ".png');" + Environment.NewLine;
+            js += TabInString(8) + name + "[0].setProperty(hmUI.prop.VISIBLE, true);" + Environment.NewLine;
+            return js;
+        }
+
+        /// <summary>JS код для компаса без данных: изображение ошибки вместо текста по кругу</summary>
+        private string Compass_Text_Circle_Error_JS(Text_Circle text_circle, string variableStartName, int valueLenght)
+        {
+            if (string.IsNullOrEmpty(text_circle.error_image)) return "";
+            string name = variableStartName + "TextCircle";
+            int angle = text_circle.reverse_direction ? text_circle.angle + 180 : text_circle.angle;
+
+            string js = TabInString(8) + "// Compass Text_Circle" + Environment.NewLine;
+            js += Compass_Hide_Symbols_JS(name, text_circle.unit, valueLenght);
+            js += TabInString(8) + name + "[0].setProperty(hmUI.prop.ANGLE, " + angle.ToString() + ");" + Environment.NewLine;
+            js += TabInString(8) + name + "[0].setProperty(hmUI.prop.POS_X, " + text_circle.circle_center_X.ToString() +
+                " - " + name + "_error_img_width / 2);" + Environment.NewLine;
+            js += TabInString(8) + name + "[0].setProperty(hmUI.prop.SRC, '" + text_circle.error_image + ".png');" + Environment.NewLine;
+            js += TabInString(8) + name + "[0].setProperty(hmUI.prop.VISIBLE, true);" + Environment.NewLine;
+            return js;
+        }
+
+        /// <summary>JS код, который скрывает прежнее значение компаса, кроме первого символа: на его месте выводится изображение ошибки</summary>
+        private string Compass_Hide_Symbols_JS(string name, string unit, int valueLenght)
+        {
+            string js = TabInString(8) + "for (let i = 1; i < " + valueLenght.ToString() + "; i++) " + name + "[i].setProperty(hmUI.prop.VISIBLE, false);" + Environment.NewLine;
+            if (!string.IsNullOrEmpty(unit)) js += TabInString(8) + name + "_unit.setProperty(hmUI.prop.VISIBLE, false);" + Environment.NewLine;
+            return js;
         }
 
         private string Text_Circle_Function_Options(Text_Circle text_circle, string optionNameStart, string intValueName, string strValueName, 
@@ -35034,6 +34991,8 @@ namespace Watch_Face_Editor
                         if (statisticNumber != null)
                         {
                             hmUI_widget_IMG_NUMBER statistic = ElementHeart.CloneNumber(imgNumber);
+                            // в dot_image высоты записана копия изображения ошибки, см. AddAltimeterStatisticNumberJS
+                            if (statisticNumber.StartsWith("Altitude")) statistic.dot_image = null;
                             statistic.type = null;
                             statistic.show_level = "";
                             statistic.visible = true;
@@ -49097,7 +49056,7 @@ namespace Watch_Face_Editor
                 // запись высоты: байт калибровки и высота в метрах, запись давления: давление в Па
                 string values = altitude ? "baroChartValues('altitude.dat', 5, " + count + ", -1000, 10000)" :
                     "baroChartValues('pressure.dat', 4, " + count + ", 30000, 120000)";
-                string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
+                string screenCondition = optionNameStart == "normal_" ? "screenType == hmSetting.screen_type.WATCHFACE" : "screenType == hmSetting.screen_type.AOD";
                 chart_function += Environment.NewLine + TabInString(7) + "let " + valuesName + " = " + screenCondition + " ? " + values + " : [];" + Environment.NewLine;
             }
             return valuesName;
@@ -49189,8 +49148,9 @@ namespace Watch_Face_Editor
             string statisticName = optionNameStart + (altitude ? "altitudeMaxMin" : "pressureMaxMin");
             if (chart_function.IndexOf("let " + statisticName + " = ") < 0)
             {
-                chart_function += TabInString(7) + "let " + statisticName + " = baroMaxMin(" + valuesName + ", " +
-                    (altitude ? "'altitude', 1, -1000, 10000" : "'pressure', 100, 30000, 120000") + ");" + Environment.NewLine;
+                string screenCondition = optionNameStart == "normal_" ? "screenType == hmSetting.screen_type.WATCHFACE" : "screenType == hmSetting.screen_type.AOD";
+                chart_function += TabInString(7) + "let " + statisticName + " = " + screenCondition + " ? baroMaxMin(" + valuesName + ", " +
+                    (altitude ? "'altitude', 1, -1000, 10000" : "'pressure', 100, 30000, 120000") + ") : {};" + Environment.NewLine;
             }
             return statisticName + "." + name.Substring(name.IndexOf("_") + 1).ToLower();
         }
@@ -49209,13 +49169,21 @@ namespace Watch_Face_Editor
         private void AddAltimeterStatisticNumberJS(hmUI_widget_IMG_NUMBER img_number, string name, PolylineChartSettings chart, string show_level, string optionNameStart,
             ref string variables, ref string items, ref string chart_function)
         {
+            bool altitude = name.StartsWith("Altitude");
+            if (altitude)
+            {
+                // negative_image у высоты - знак минус, поэтому изображение ошибки выводится через dot_image
+                img_number = ElementHeart.CloneNumber(img_number);
+                img_number.dot_image = img_number.invalid_image;
+            }
             string type = "type: hmUI.data_type." + AltimeterStatisticType(name) + ",";
             string options = IMG_NUMBER_Options(img_number, AltimeterStatisticType(name), show_level).Replace(type, "// " + type);
             if (options.Length <= 5) return;
 
             string valueName = AddAltimeterStatisticValueJS(name, chart, optionNameStart, ref chart_function);
             AddCalculatedNumberJS(img_number, optionNameStart + AltimeterStatisticWidgetName(name), options, IMG_Separator_Options(img_number, show_level),
-                valueName, AltimeterStatisticTextJS(name, valueName), 4, optionNameStart, ref variables, ref items, ref chart_function);
+                valueName, AltimeterStatisticTextJS(name, valueName), 4, optionNameStart, ref variables, ref items, ref chart_function,
+                altitude ? "." : "-");
         }
 
         /// <summary>Добавляем код для максимума, минимума или среднего барометра (шрифтом)</summary>
@@ -49264,7 +49232,7 @@ namespace Watch_Face_Editor
         {
             string fillComment = chart.Fill ? "" : "// "; // без цветов график рисуется без заливки
             string linesName = widgetName + "_lines";
-            string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
+            string screenCondition = optionNameStart == "normal_" ? "screenType == hmSetting.screen_type.WATCHFACE" : "screenType == hmSetting.screen_type.AOD";
             chart_function += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
             chart_function += TabInString(8) + "let " + linesName + " = " + lines + ";" + Environment.NewLine;
             chart_function += TabInString(8) + widgetName + ".clear();" + Environment.NewLine;
@@ -49377,27 +49345,36 @@ namespace Watch_Face_Editor
             AddChartFunctionJS(function, ref chart_function);
         }
 
-        /// <summary>Добавляем в chart_update функцию baroMaxMin. Журнал отстает до 10 минут, поэтому учитывается и текущее значение датчика</summary>
+        /// <summary>Добавляем в chart_update функцию baroMaxMin. Журнал отстает до 10 минут, поэтому учитывается и текущее значение датчика.
+        /// Если в журнале данных нет, то текущее значение не используется и выводится ошибка</summary>
         private void AddBaroMaxMinFunctionJS(ref string chart_function)
         {
             if (chart_function.IndexOf("function baroMaxMin(") >= 0) return;
 
             string[] function =
             {
-                "// maximum, minimum and the middle between them (undefined if there is no data)",
+                "// maximum, minimum and the middle between them (undefined if there is no data in the log)",
                 "// the log is up to 10 minutes late, so the current sensor value is used too",
                 "function baroMaxMin(values, sensorValue, factor, min, max) {",
                 "\tlet list = values.filter(v => v != undefined);",
+                "\tlet current = undefined;",
                 "\ttry {",
-                "\t\tlet current = hmSensor.createSensor(hmSensor.id.BARO)[sensorValue] * factor;",
-                "\t\tif (current > min && current < max) list.push(current);",
+                "\t\tcurrent = hmSensor.createSensor(hmSensor.id.BARO)[sensorValue] * factor;",
                 "\t} catch (e) {",
                 "\t\tconsole.log('BARO sensor error: ' + e);",
                 "\t};",
-                "\tif (list.length == 0) return {};",
+                "\tconsole.log('baroMaxMin ' + sensorValue + ': values: ' + values.length + ', with data: ' + list.length + ', current: ' + current);",
+                "\tif (list.length == 0) {",
+                "\t\tconsole.log('baroMaxMin ' + sensorValue + ': no data');",
+                "\t\treturn {};",
+                "\t};",
+                "",
+                "\tif (current > min && current < max) list.push(current);",
                 "\tlet maxValue = Math.max(...list);",
                 "\tlet minValue = Math.min(...list);",
-                "\treturn {max: maxValue, min: minValue, avg: (maxValue + minValue) / 2};",
+                "\tlet avgValue = (maxValue + minValue) / 2;",
+                "\tconsole.log('baroMaxMin ' + sensorValue + ': max: ' + maxValue + ', min: ' + minValue + ', avg: ' + avgValue);",
+                "\treturn {max: maxValue, min: minValue, avg: avgValue};",
                 "};",
             };
 
@@ -49569,8 +49546,10 @@ namespace Watch_Face_Editor
         /// <param name="valueText">JS выражение, которое переводит значение в текст</param>
         /// <param name="valueLength">Длина значения с ведущими нулями</param>
         /// <param name="update">Функция, в которой обновляется значение</param>
+        /// <param name="errorSymbol">Символ, вместо которого рисуется изображение ошибки: "-" (negative_image) или "." (dot_image)</param>
         private void AddCalculatedNumberJS(hmUI_widget_IMG_NUMBER img_number, string name, string numberOptions, string numberOptions_separator,
-            string valueName, string valueText, int valueLength, string optionNameStart, ref string variables, ref string items, ref string update)
+            string valueName, string valueText, int valueLength, string optionNameStart, ref string variables, ref string items, ref string update,
+            string errorSymbol = "-")
         {
             string widgetName = name + "_text_img";
             variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
@@ -49592,9 +49571,10 @@ namespace Watch_Face_Editor
             }
 
             string textName = widgetName + "_value";
-            string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
-            // нет данных: символ '-' TEXT_IMG рисует картинкой negative_image (изображение ошибки)
-            string errorText = img_number.negative_image != null && img_number.negative_image.Length > 0 ? "'-'" : "''";
+            string screenCondition = optionNameStart == "normal_" ? "screenType == hmSetting.screen_type.WATCHFACE" : "screenType == hmSetting.screen_type.AOD";
+            // нет данных: TEXT_IMG рисует символ '-' картинкой negative_image, а '.' картинкой dot_image (изображение ошибки)
+            string errorImage = errorSymbol == "." ? img_number.dot_image : img_number.negative_image;
+            string errorText = string.IsNullOrEmpty(errorImage) ? "''" : "'" + errorSymbol + "'";
             update += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
             update += TabInString(8) + "let " + textName + " = " + errorText + ";" + Environment.NewLine;
             update += TabInString(8) + "if (" + valueName + " != undefined) " + textName + " = " + valueText;
@@ -49655,7 +49635,7 @@ namespace Watch_Face_Editor
                 widgetName + " = hmUI.createWidget(hmUI.widget.TEXT, {" + fontOptions + TabInString(6) + "});" + Environment.NewLine;
 
             string textName = widgetName + "_value";
-            string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
+            string screenCondition = optionNameStart == "normal_" ? "screenType == hmSetting.screen_type.WATCHFACE" : "screenType == hmSetting.screen_type.AOD";
             update += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
             update += TabInString(8) + "let " + textName + " = '--';" + Environment.NewLine;
             update += TabInString(8) + "if (" + valueName + " != undefined) {" + Environment.NewLine;
@@ -50016,7 +49996,7 @@ namespace Watch_Face_Editor
             if (optionNameStart == "normal_")
             {
                 text_update += Environment.NewLine + TabInString(7) +
-                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                    "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                 text_update += Text_Rotate_Function_Options(text_rotate, variableStartName, valueName, variableStartName + "rotate_string", false, sensorID, valueLenght) + Environment.NewLine;
                 text_update += TabInString(7) + "};" + Environment.NewLine;
             }
@@ -50210,7 +50190,7 @@ namespace Watch_Face_Editor
             if (optionNameStart == "normal_")
             {
                 text_update += Environment.NewLine + TabInString(7) +
-                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                    "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                 text_update += Text_Rotate_Function_Options(text_rotate, variableStartName, valueName, variableStartName + "rotate_string", true, "WeatherHighLow", valueLenght, 0, true) + Environment.NewLine;
                 text_update += TabInString(7) + "};" + Environment.NewLine;
             }
@@ -50532,7 +50512,7 @@ namespace Watch_Face_Editor
             if (optionNameStart == "normal_")
             {
                 text_update += Environment.NewLine + TabInString(7) +
-                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                    "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                 text_update += Text_Circle_Function_Options(text_circle, variableStartName, valueName, variableStartName + "circle_string", false, sensorID, valueLenght) + Environment.NewLine;
                 text_update += TabInString(7) + "};" + Environment.NewLine;
             }
@@ -50759,7 +50739,7 @@ namespace Watch_Face_Editor
             if (optionNameStart == "normal_")
             {
                 text_update += Environment.NewLine + TabInString(7) +
-                    "if (screenType != hmSetting.screen_type.AOD) {" + Environment.NewLine;
+                    "if (screenType == hmSetting.screen_type.WATCHFACE) {" + Environment.NewLine;
                 text_update += Text_Circle_Function_Options(text_circle, variableStartName, valueName, variableStartName + "circle_string", true, "WeatherHighLow", valueLenght, 0, true) + Environment.NewLine;
                 text_update += TabInString(7) + "};" + Environment.NewLine;
             }

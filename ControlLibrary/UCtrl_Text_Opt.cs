@@ -248,7 +248,15 @@ namespace ControlLibrary
                 comboBox_imageDecimalPoint.Visible = OptionalSymbol_mode;
                 label_imageDecimalPoint.Visible = OptionalSymbol_mode;
 
-                if (OptionalSymbol_mode && !Altitude_mode)
+                label_angle.Height = label_unit_miles.Height;
+                if (OptionalSymbol_mode && Altitude_mode && ImageError_mode)
+                {
+                    // место под символом "-" занято изображением ошибки, поэтому угол на одном уровне с прозрачностью
+                    numericUpDown_angle.Location = new Point(numericUpDown_angle.Location.X, numericUpDown_Alpha.Location.Y);
+                    label_angle.Height = label_alpha.Height; // чтобы не перекрывать список с изображением ошибки
+                    label_angle.Location = new Point(label_angle.Location.X, label_alpha.Location.Y);
+                }
+                else if (OptionalSymbol_mode && !Altitude_mode)
                 {
                     Point location = new Point(numericUpDown_angle.Location.X, location_unit_miles.Y);
                     numericUpDown_angle.Location = location;

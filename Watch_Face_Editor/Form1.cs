@@ -18360,7 +18360,7 @@ namespace Watch_Face_Editor
                         if (uCtrl_Altimeter_Elm_v2.checkBox_Number.Checked)
                         {
                             img_number = altimeter.Number;
-                            Read_ImgNumber_Options(img_number, false, false, "", false, false, true, true);
+                            Read_ImgNumber_Options(img_number, false, false, "", true, false, true, true);
                             ShowElemenOptions("Text");
                         }
                         else HideAllElemenrOptions();
@@ -18396,7 +18396,7 @@ namespace Watch_Face_Editor
                         if (uCtrl_Altimeter_Elm_v2.checkBox_Number_Target.Checked)
                         {
                             img_number = altimeter.Number_Target;
-                            Read_ImgNumber_Options(img_number, false, false, "", false, true, false, true, false, true);
+                            Read_ImgNumber_Options(img_number, false, false, "", true, true, false, true, false, true);
                             ShowElemenOptions("Text");
                         }
                         else HideAllElemenrOptions();
@@ -21567,7 +21567,7 @@ namespace Watch_Face_Editor
             }
             else if (altitude)
             {
-                Read_ImgNumber_Options(group.GetNumber(name), false, false, "", false, true, false, true, _altitude: true);
+                Read_ImgNumber_Options(group.GetNumber(name), false, false, "", true, true, false, true, _altitude: true);
                 ShowElemenOptions("Text");
             }
             else

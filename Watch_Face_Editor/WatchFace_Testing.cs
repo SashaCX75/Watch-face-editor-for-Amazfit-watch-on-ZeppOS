@@ -191,7 +191,7 @@ namespace Watch_Face_Editor
 
         /// <summary>Диалог выбора файла для загрузки, когда проект не открыт. По умолчанию показываются *.zpk,
         /// вторым фильтром — *.zip. Выбранный zip упаковывается в zpk во временной папке Temp
-        /// (ее очищают после загрузки)</summary>
+        /// (ее очищают после загрузки, кроме режима отладки)</summary>
         /// <returns>Путь к zpk файлу или пустая строка, если файл не выбран или не удалось его подготовить</returns>
         private string SelectZpkForUpload()
         {
@@ -296,8 +296,11 @@ namespace Watch_Face_Editor
                     ShowServerError(ex, "litterbox.catbox.moe", "Upload error");
                 }
 
+#if !DEBUG
+                // в режиме отладки временная папка остается
                 string tempDir = Application.StartupPath + @"\Temp";
                 if (Directory.Exists(tempDir)) DeleteDirectory(tempDir);
+#endif
             }
         }
 
@@ -391,16 +394,22 @@ namespace Watch_Face_Editor
                     if (ShowServerError(ex, "filepost.dev", "Upload error"))
                     {
                         // связи нет — сведения об аккаунте запрашивать бессмысленно
+#if !DEBUG
+                        // в режиме отладки временная папка остается
                         string tempDirectory = Application.StartupPath + @"\Temp";
                         if (Directory.Exists(tempDirectory)) DeleteDirectory(tempDirectory);
+#endif
                         return;
                     }
                 }
 
                 panel_FilePost_info.Visible = true;
 
+#if !DEBUG
+                // в режиме отладки временная папка остается
                 string tempDir = Application.StartupPath + @"\Temp";
                 if (Directory.Exists(tempDir)) DeleteDirectory(tempDir);
+#endif
 
                 try
                 {
@@ -572,8 +581,11 @@ namespace Watch_Face_Editor
 
                 }
 
+#if !DEBUG
+                // в режиме отладки временная папка остается
                 string tempDir = Application.StartupPath + @"\Temp";
                 if (Directory.Exists(tempDir)) DeleteDirectory(tempDir);
+#endif
             }
         }
 
@@ -1535,6 +1547,8 @@ namespace Watch_Face_Editor
                     UseShellExecute = false
                 });
 
+#if !DEBUG
+                // в режиме отладки временная папка остается
                 // Ждём 5 секунд
                 await Task.Delay(5000);
 
@@ -1546,6 +1560,7 @@ namespace Watch_Face_Editor
 
                 // Удаляем временную папку
                 if (Directory.Exists(tempDir)) DeleteDirectory(tempDir);
+#endif
             }
         }
 
@@ -1642,8 +1657,11 @@ namespace Watch_Face_Editor
             MessageBox.Show(Properties.FormStrings.Message_Simulator_PushSuccess_Text,
                 Properties.FormStrings.Message_Infirmation_Caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+#if !DEBUG
+            // в режиме отладки временная папка остается
             string tempDir = Application.StartupPath + @"\Temp";
             if (Directory.Exists(tempDir)) DeleteDirectory(tempDir);
+#endif
         }
 
         private void textBox_ZeppPlayerPath_TextChanged(object sender, EventArgs e)
@@ -2057,7 +2075,10 @@ namespace Watch_Face_Editor
                     WindowHelper.BringToFront(hWnd_ModelEmulator);
                 }
 
+#if !DEBUG
+                // в режиме отладки временная папка остается
                 if (Directory.Exists(tempDir)) DeleteDirectory(tempDir);
+#endif
             }
         }
 

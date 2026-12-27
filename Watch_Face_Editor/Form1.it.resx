@@ -687,7 +687,7 @@ PayPal: sashacx75@gmail.com</value>
     <value>Aggiorna anteprima</value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Evidenzia lo spazio occupato dalle barre di avanzamento circolari e lineari</value>
+    <value>Evidenzia la scala completa</value>
   </data>
   <data name="checkBox_Show_Shortcuts.Text" xml:space="preserve">
     <value>Evidenzia le aree con shortcuts</value>

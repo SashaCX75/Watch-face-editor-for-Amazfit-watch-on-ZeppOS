@@ -927,6 +927,12 @@
   <data name="button_Reset.Text" xml:space="preserve">
     <value>Reset</value>
   </data>
+  <data name="button_Settings_Export.Text" xml:space="preserve">
+    <value>Export settings</value>
+  </data>
+  <data name="button_Settings_Import.Text" xml:space="preserve">
+    <value>Import settings</value>
+  </data>
   <data name="numericUpDown_Gif_Speed.Location" type="System.Drawing.Point, System.Drawing">
     <value>530, 363</value>
   </data>
@@ -5518,7 +5524,7 @@ PayPal: sashacx75@gmail.com</value>
     <value>Refresh Preview</value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Highlight the entire space occupied by circle and line progress</value>
+    <value>Highlight the full scale</value>
   </data>
   <data name="checkBox_Show_Shortcuts.Text" xml:space="preserve">
     <value>Highlight shortcut area</value>

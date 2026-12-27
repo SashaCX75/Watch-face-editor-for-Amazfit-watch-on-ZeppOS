@@ -4543,6 +4543,7 @@ namespace Watch_Face_Editor
         }
     }
 
+    /// <summary>Пульс в редактируемых зонах, в старых проектах и при чтении JS. На экранах циферблата заменяется на ElementHeart_v2</summary>
     public class ElementHeart : ICloneable
     {
         public string elementName = "ElementHeart";
@@ -4573,10 +4574,30 @@ namespace Watch_Face_Editor
         /// <summary>Минимальный пульс за сегодня (шрифтом)</summary>
         public hmUI_widget_TEXT Number_Min_Font { get; set; }
 
+        /// <summary>Среднее между максимальным и минимальным пульсом за сегодня</summary>
+        public hmUI_widget_IMG_NUMBER Number_Avg { get; set; }
+        /// <summary>Среднее между максимальным и минимальным пульсом за сегодня (шрифтом)</summary>
+        public hmUI_widget_TEXT Number_Avg_Font { get; set; }
+
+        // Максимальный, минимальный и средний пульс под углом и по кругу
+        public hmUI_widget_IMG_NUMBER Text_rotation_Max { get; set; }
+        public Text_Circle Text_circle_Max { get; set; }
+        public hmUI_widget_IMG_NUMBER Text_rotation_Min { get; set; }
+        public Text_Circle Text_circle_Min { get; set; }
+        public hmUI_widget_IMG_NUMBER Text_rotation_Avg { get; set; }
+        public Text_Circle Text_circle_Avg { get; set; }
+
         /// <summary>График пульса за сегодня</summary>
         public PolylineChartSettings Chart_Today { get; set; }
 
-        private static hmUI_widget_IMG_NUMBER CloneNumber(hmUI_widget_IMG_NUMBER source)
+        /// <summary>Количество заданных параметров под углом и по кругу для максимума, минимума и среднего</summary>
+        public int StatisticTextCount()
+        {
+            return new object[] { Text_rotation_Max, Text_circle_Max, Text_rotation_Min, Text_circle_Min, Text_rotation_Avg, Text_circle_Avg }
+                .Count(text => text != null);
+        }
+
+        internal static hmUI_widget_IMG_NUMBER CloneNumber(hmUI_widget_IMG_NUMBER source)
         {
             if (source == null) return null;
             return new hmUI_widget_IMG_NUMBER
@@ -4589,6 +4610,7 @@ namespace Watch_Face_Editor
                 align = source.align,
                 img_First = source.img_First,
                 unit = source.unit,
+                unit_in_alignment = source.unit_in_alignment,
                 imperial_unit = source.imperial_unit,
                 icon = source.icon,
                 iconPosX = source.iconPosX,
@@ -4607,7 +4629,36 @@ namespace Watch_Face_Editor
             };
         }
 
-        private static hmUI_widget_TEXT CloneText(hmUI_widget_TEXT source)
+        internal static Text_Circle CloneTextCircle(Text_Circle source)
+        {
+            if (source == null) return null;
+            return new Text_Circle
+            {
+                circle_center_X = source.circle_center_X,
+                circle_center_Y = source.circle_center_Y,
+                radius = source.radius,
+                angle = source.angle,
+                char_space_angle = source.char_space_angle,
+                zero = source.zero,
+                img_First = source.img_First,
+                unit = source.unit,
+                imperial_unit = source.imperial_unit,
+                dot_image = source.dot_image,
+                error_image = source.error_image,
+                separator_image = source.separator_image,
+                vertical_alignment = source.vertical_alignment,
+                horizontal_alignment = source.horizontal_alignment,
+                reverse_direction = source.reverse_direction,
+                unit_in_alignment = source.unit_in_alignment,
+
+                position = source.position,
+                visible = source.visible,
+                show_level = source.show_level,
+                type = source.type,
+            };
+        }
+
+        internal static hmUI_widget_TEXT CloneText(hmUI_widget_TEXT source)
         {
             if (source == null) return null;
             return new hmUI_widget_TEXT
@@ -4933,7 +4984,199 @@ namespace Watch_Face_Editor
                 Number_Max_Font = CloneText(this.Number_Max_Font),
                 Number_Min = CloneNumber(this.Number_Min),
                 Number_Min_Font = CloneText(this.Number_Min_Font),
+                Number_Avg = CloneNumber(this.Number_Avg),
+                Number_Avg_Font = CloneText(this.Number_Avg_Font),
+                Text_rotation_Max = CloneNumber(this.Text_rotation_Max),
+                Text_circle_Max = CloneTextCircle(this.Text_circle_Max),
+                Text_rotation_Min = CloneNumber(this.Text_rotation_Min),
+                Text_circle_Min = CloneTextCircle(this.Text_circle_Min),
+                Text_rotation_Avg = CloneNumber(this.Text_rotation_Avg),
+                Text_circle_Avg = CloneTextCircle(this.Text_circle_Avg),
                 Chart_Today = (PolylineChartSettings)this.Chart_Today?.Clone(),
+            };
+        }
+    }
+
+    public class ElementHeart_v2 : ICloneable
+    {
+        public string elementName = "ElementHeart_v2";
+
+        /// <summary>Видимость элемента</summary>
+        public bool visible = true;
+
+        public hmUI_widget_IMG_LEVEL Images { get; set; }
+        public hmUI_widget_IMG_PROGRESS Segments { get; set; }
+        public hmUI_widget_IMG_NUMBER Number { get; set; }
+        public hmUI_widget_TEXT Number_Font { get; set; }
+        public hmUI_widget_IMG_NUMBER Text_rotation { get; set; }
+        public Text_Circle Text_circle { get; set; }
+        public hmUI_widget_IMG_POINTER Pointer { get; set; }
+        public Circle_Scale Circle_Scale { get; set; }
+        public Linear_Scale Linear_Scale { get; set; }
+        public hmUI_widget_IMG Icon { get; set; }
+
+        /// <summary>Максимальный пульс за сегодня</summary>
+        public HeartGroup Group_Max { get; set; }
+
+        /// <summary>Среднее между максимальным и минимальным пульсом за сегодня</summary>
+        public HeartGroup Group_Avg { get; set; }
+
+        /// <summary>Минимальный пульс за сегодня</summary>
+        public HeartGroup Group_Min { get; set; }
+
+        /// <summary>График пульса за сегодня</summary>
+        public PolylineChartSettings Chart_Today { get; set; }
+
+        /// <summary>Названия групп сверху вниз без начала Group_</summary>
+        public static readonly string[] GroupNames = { "Max", "Avg", "Min" };
+
+        /// <summary>Возвращает группу по названию из GroupNames</summary>
+        public HeartGroup GetGroup(string name)
+        {
+            return (HeartGroup)GetType().GetProperty("Group_" + name).GetValue(this);
+        }
+
+        /// <summary>Задает группу по названию из GroupNames</summary>
+        public void SetGroup(string name, HeartGroup value)
+        {
+            GetType().GetProperty("Group_" + name).SetValue(this, value);
+        }
+
+        public object Clone()
+        {
+            // все параметры, кроме групп, копирует старый класс
+            ElementHeart heart = (ElementHeart)new ElementHeart
+            {
+                Images = this.Images,
+                Segments = this.Segments,
+                Number = this.Number,
+                Number_Font = this.Number_Font,
+                Text_rotation = this.Text_rotation,
+                Text_circle = this.Text_circle,
+                Pointer = this.Pointer,
+                Circle_Scale = this.Circle_Scale,
+                Linear_Scale = this.Linear_Scale,
+                Icon = this.Icon,
+                Chart_Today = this.Chart_Today,
+            }.Clone();
+
+            return new ElementHeart_v2
+            {
+                elementName = this.elementName,
+                visible = this.visible,
+
+                Images = heart.Images,
+                Segments = heart.Segments,
+                Number = heart.Number,
+                Number_Font = heart.Number_Font,
+                Text_rotation = heart.Text_rotation,
+                Text_circle = heart.Text_circle,
+                Pointer = heart.Pointer,
+                Circle_Scale = heart.Circle_Scale,
+                Linear_Scale = heart.Linear_Scale,
+                Icon = heart.Icon,
+                Chart_Today = heart.Chart_Today,
+                Group_Max = (HeartGroup)this.Group_Max?.Clone(),
+                Group_Avg = (HeartGroup)this.Group_Avg?.Clone(),
+                Group_Min = (HeartGroup)this.Group_Min?.Clone(),
+            };
+        }
+    }
+
+    /// <summary>Максимальный, средний или минимальный пульс. Порядок внутри группы не меняется, положение задается для всей группы</summary>
+    public class HeartGroup : ICloneable
+    {
+        /// <summary>Позиция в наборе элементов</summary>
+        public int position = -1;
+
+        public hmUI_widget_IMG_NUMBER Number { get; set; }
+        public hmUI_widget_TEXT Number_Font { get; set; }
+        public hmUI_widget_IMG_NUMBER Text_rotation { get; set; }
+        public Text_Circle Text_circle { get; set; }
+
+        public object Clone()
+        {
+            return new HeartGroup
+            {
+                position = this.position,
+
+                Number = ElementHeart.CloneNumber(this.Number),
+                Number_Font = ElementHeart.CloneText(this.Number_Font),
+                Text_rotation = ElementHeart.CloneNumber(this.Text_rotation),
+                Text_circle = ElementHeart.CloneTextCircle(this.Text_circle),
+            };
+        }
+    }
+
+    /// <summary>Максимальное, минимальное и среднее значения давления или высоты. Порядок внутри группы не меняется, положение задается для всей группы</summary>
+    public class StatisticsGroup : ICloneable
+    {
+        /// <summary>Позиция в наборе элементов</summary>
+        public int position = -1;
+
+        public hmUI_widget_IMG_NUMBER Number_Max { get; set; }
+        public hmUI_widget_TEXT Number_Max_Font { get; set; }
+        public hmUI_widget_IMG_NUMBER Number_Min { get; set; }
+        public hmUI_widget_TEXT Number_Min_Font { get; set; }
+        public hmUI_widget_IMG_NUMBER Number_Avg { get; set; }
+        public hmUI_widget_TEXT Number_Avg_Font { get; set; }
+
+        // Давление в мм рт.ст, есть только в группе давления (Number_... - давление в гПа)
+        public hmUI_widget_IMG_NUMBER Pressure_Max { get; set; }
+        public hmUI_widget_TEXT Pressure_Max_Font { get; set; }
+        public hmUI_widget_IMG_NUMBER Pressure_Min { get; set; }
+        public hmUI_widget_TEXT Pressure_Min_Font { get; set; }
+        public hmUI_widget_IMG_NUMBER Pressure_Avg { get; set; }
+        public hmUI_widget_TEXT Pressure_Avg_Font { get; set; }
+
+        /// <summary>Названия параметров группы сверху вниз. У каждого есть такой же параметр шрифтом (с окончанием _Font)</summary>
+        public static readonly string[] Names = { "Number_Max", "Number_Min", "Number_Avg" };
+
+        /// <summary>Возвращает параметр по названию</summary>
+        public hmUI_widget_IMG_NUMBER GetNumber(string name)
+        {
+            return (hmUI_widget_IMG_NUMBER)GetType().GetProperty(name).GetValue(this);
+        }
+
+        /// <summary>Возвращает параметр, который отображается шрифтом</summary>
+        /// <param name="name">Название без окончания _Font</param>
+        public hmUI_widget_TEXT GetFont(string name)
+        {
+            return (hmUI_widget_TEXT)GetType().GetProperty(name + "_Font").GetValue(this);
+        }
+
+        /// <summary>Задает параметр по названию</summary>
+        public void SetNumber(string name, hmUI_widget_IMG_NUMBER value)
+        {
+            GetType().GetProperty(name).SetValue(this, value);
+        }
+
+        /// <summary>Задает параметр, который отображается шрифтом</summary>
+        /// <param name="name">Название без окончания _Font</param>
+        public void SetFont(string name, hmUI_widget_TEXT value)
+        {
+            GetType().GetProperty(name + "_Font").SetValue(this, value);
+        }
+
+        public object Clone()
+        {
+            return new StatisticsGroup
+            {
+                position = this.position,
+
+                Number_Max = ElementHeart.CloneNumber(this.Number_Max),
+                Number_Max_Font = ElementHeart.CloneText(this.Number_Max_Font),
+                Number_Min = ElementHeart.CloneNumber(this.Number_Min),
+                Number_Min_Font = ElementHeart.CloneText(this.Number_Min_Font),
+                Number_Avg = ElementHeart.CloneNumber(this.Number_Avg),
+                Number_Avg_Font = ElementHeart.CloneText(this.Number_Avg_Font),
+
+                Pressure_Max = ElementHeart.CloneNumber(this.Pressure_Max),
+                Pressure_Max_Font = ElementHeart.CloneText(this.Pressure_Max_Font),
+                Pressure_Min = ElementHeart.CloneNumber(this.Pressure_Min),
+                Pressure_Min_Font = ElementHeart.CloneText(this.Pressure_Min_Font),
+                Pressure_Avg = ElementHeart.CloneNumber(this.Pressure_Avg),
+                Pressure_Avg_Font = ElementHeart.CloneText(this.Pressure_Avg_Font),
             };
         }
     }
@@ -8750,6 +8993,7 @@ namespace Watch_Face_Editor
         }
     }
 
+    /// <summary>Барометр в редактируемых зонах, в старых проектах и при чтении JS. На экранах циферблата заменяется на ElementAltimeter_v2</summary>
     public class ElementAltimeter : ICloneable
     {
         public string elementName = "ElementAltimeter";
@@ -8768,6 +9012,108 @@ namespace Watch_Face_Editor
         public hmUI_widget_TEXT Number_Target_Font { get; set; }
         public hmUI_widget_IMG_POINTER Pointer { get; set; }
         public hmUI_widget_IMG Icon { get; set; }
+
+        /// <summary>Давление в гПа под углом</summary>
+        public hmUI_widget_IMG_NUMBER Text_rotation { get; set; }
+        /// <summary>Давление в гПа по кругу</summary>
+        public Text_Circle Text_circle { get; set; }
+        /// <summary>Давление в мм рт.ст под углом</summary>
+        public hmUI_widget_IMG_NUMBER Text_rotation_Pressure { get; set; }
+        /// <summary>Давление в мм рт.ст по кругу</summary>
+        public Text_Circle Text_circle_Pressure { get; set; }
+        /// <summary>Высота под углом</summary>
+        public hmUI_widget_IMG_NUMBER Text_rotation_Target { get; set; }
+        /// <summary>Высота по кругу</summary>
+        public Text_Circle Text_circle_Target { get; set; }
+
+        /// <summary>График высоты за последние 4 часа, со сглаживанием - за 4 или 24 часа (Period)</summary>
+        public PolylineChartSettings Chart_Altitude { get; set; }
+
+        /// <summary>График давления за последние 4 часа, со сглаживанием - за 4 или 24 часа (Period)</summary>
+        public PolylineChartSettings Chart_Pressure { get; set; }
+
+        // Максимум, минимум и среднее между ними за период графика (или за 4 часа)
+        /// <summary>Максимум: давление в гПа</summary>
+        public hmUI_widget_IMG_NUMBER Number_Max { get; set; }
+        /// <summary>Максимум: давление в гПа (шрифтом)</summary>
+        public hmUI_widget_TEXT Number_Max_Font { get; set; }
+        /// <summary>Минимум: давление в гПа</summary>
+        public hmUI_widget_IMG_NUMBER Number_Min { get; set; }
+        /// <summary>Минимум: давление в гПа (шрифтом)</summary>
+        public hmUI_widget_TEXT Number_Min_Font { get; set; }
+        /// <summary>Среднее: давление в гПа</summary>
+        public hmUI_widget_IMG_NUMBER Number_Avg { get; set; }
+        /// <summary>Среднее: давление в гПа (шрифтом)</summary>
+        public hmUI_widget_TEXT Number_Avg_Font { get; set; }
+        /// <summary>Максимум: давление в мм рт.ст</summary>
+        public hmUI_widget_IMG_NUMBER Pressure_Max { get; set; }
+        /// <summary>Максимум: давление в мм рт.ст (шрифтом)</summary>
+        public hmUI_widget_TEXT Pressure_Max_Font { get; set; }
+        /// <summary>Минимум: давление в мм рт.ст</summary>
+        public hmUI_widget_IMG_NUMBER Pressure_Min { get; set; }
+        /// <summary>Минимум: давление в мм рт.ст (шрифтом)</summary>
+        public hmUI_widget_TEXT Pressure_Min_Font { get; set; }
+        /// <summary>Среднее: давление в мм рт.ст</summary>
+        public hmUI_widget_IMG_NUMBER Pressure_Avg { get; set; }
+        /// <summary>Среднее: давление в мм рт.ст (шрифтом)</summary>
+        public hmUI_widget_TEXT Pressure_Avg_Font { get; set; }
+        /// <summary>Максимум: высота</summary>
+        public hmUI_widget_IMG_NUMBER Altitude_Max { get; set; }
+        /// <summary>Максимум: высота (шрифтом)</summary>
+        public hmUI_widget_TEXT Altitude_Max_Font { get; set; }
+        /// <summary>Минимум: высота</summary>
+        public hmUI_widget_IMG_NUMBER Altitude_Min { get; set; }
+        /// <summary>Минимум: высота (шрифтом)</summary>
+        public hmUI_widget_TEXT Altitude_Min_Font { get; set; }
+        /// <summary>Среднее: высота</summary>
+        public hmUI_widget_IMG_NUMBER Altitude_Avg { get; set; }
+        /// <summary>Среднее: высота (шрифтом)</summary>
+        public hmUI_widget_TEXT Altitude_Avg_Font { get; set; }
+
+        /// <summary>Названия параметров с максимумом, минимумом и средним. У каждого есть такой же параметр шрифтом (с окончанием _Font)</summary>
+        public static readonly string[] StatisticNames =
+        {
+            "Number_Max", "Number_Min", "Number_Avg",
+            "Pressure_Max", "Pressure_Min", "Pressure_Avg",
+            "Altitude_Max", "Altitude_Min", "Altitude_Avg"
+        };
+
+        /// <summary>Возвращает параметр из StatisticNames</summary>
+        public hmUI_widget_IMG_NUMBER GetStatistic(string name)
+        {
+            return (hmUI_widget_IMG_NUMBER)GetType().GetProperty(name).GetValue(this);
+        }
+
+        /// <summary>Возвращает параметр из StatisticNames, который отображается шрифтом</summary>
+        public hmUI_widget_TEXT GetStatisticFont(string name)
+        {
+            return (hmUI_widget_TEXT)GetType().GetProperty(name + "_Font").GetValue(this);
+        }
+
+        /// <summary>Задает параметр из StatisticNames</summary>
+        public void SetStatistic(string name, hmUI_widget_IMG_NUMBER value)
+        {
+            GetType().GetProperty(name).SetValue(this, value);
+        }
+
+        /// <summary>Задает параметр из StatisticNames, который отображается шрифтом</summary>
+        public void SetStatisticFont(string name, hmUI_widget_TEXT value)
+        {
+            GetType().GetProperty(name + "_Font").SetValue(this, value);
+        }
+
+        /// <summary>Возвращает количество созданных параметров с данными под углом и по кругу</summary>
+        public int TextCount()
+        {
+            object[] texts = { Text_rotation, Text_circle, Text_rotation_Pressure, Text_circle_Pressure, Text_rotation_Target, Text_circle_Target };
+            return texts.Count(text => text != null);
+        }
+
+        /// <summary>Возвращает количество созданных параметров с максимумом, минимумом и средним</summary>
+        public int StatisticCount()
+        {
+            return StatisticNames.Count(name => GetStatistic(name) != null) + StatisticNames.Count(name => GetStatisticFont(name) != null);
+        }
 
         public object Clone()
         {
@@ -9042,6 +9388,126 @@ namespace Watch_Face_Editor
                 Number_Target_Font = Number_Target_Font,
                 Pointer = Pointer,
                 Icon = Icon,
+                Text_rotation = ElementHeart.CloneNumber(this.Text_rotation),
+                Text_circle = ElementHeart.CloneTextCircle(this.Text_circle),
+                Text_rotation_Pressure = ElementHeart.CloneNumber(this.Text_rotation_Pressure),
+                Text_circle_Pressure = ElementHeart.CloneTextCircle(this.Text_circle_Pressure),
+                Text_rotation_Target = ElementHeart.CloneNumber(this.Text_rotation_Target),
+                Text_circle_Target = ElementHeart.CloneTextCircle(this.Text_circle_Target),
+                Chart_Altitude = (PolylineChartSettings)this.Chart_Altitude?.Clone(),
+                Chart_Pressure = (PolylineChartSettings)this.Chart_Pressure?.Clone(),
+                Number_Max = ElementHeart.CloneNumber(this.Number_Max),
+                Number_Max_Font = ElementHeart.CloneText(this.Number_Max_Font),
+                Number_Min = ElementHeart.CloneNumber(this.Number_Min),
+                Number_Min_Font = ElementHeart.CloneText(this.Number_Min_Font),
+                Number_Avg = ElementHeart.CloneNumber(this.Number_Avg),
+                Number_Avg_Font = ElementHeart.CloneText(this.Number_Avg_Font),
+                Pressure_Max = ElementHeart.CloneNumber(this.Pressure_Max),
+                Pressure_Max_Font = ElementHeart.CloneText(this.Pressure_Max_Font),
+                Pressure_Min = ElementHeart.CloneNumber(this.Pressure_Min),
+                Pressure_Min_Font = ElementHeart.CloneText(this.Pressure_Min_Font),
+                Pressure_Avg = ElementHeart.CloneNumber(this.Pressure_Avg),
+                Pressure_Avg_Font = ElementHeart.CloneText(this.Pressure_Avg_Font),
+                Altitude_Max = ElementHeart.CloneNumber(this.Altitude_Max),
+                Altitude_Max_Font = ElementHeart.CloneText(this.Altitude_Max_Font),
+                Altitude_Min = ElementHeart.CloneNumber(this.Altitude_Min),
+                Altitude_Min_Font = ElementHeart.CloneText(this.Altitude_Min_Font),
+                Altitude_Avg = ElementHeart.CloneNumber(this.Altitude_Avg),
+                Altitude_Avg_Font = ElementHeart.CloneText(this.Altitude_Avg_Font),
+            };
+        }
+    }
+
+    public class ElementAltimeter_v2 : ICloneable
+    {
+        public string elementName = "ElementAltimeter_v2";
+
+        /// <summary>Видимость элемента</summary>
+        public bool visible = true;
+
+        public hmUI_widget_IMG_NUMBER Number { get; set; }
+        public hmUI_widget_TEXT Number_Font { get; set; }
+        public hmUI_widget_IMG_NUMBER Pressure { get; set; }
+        public hmUI_widget_TEXT Pressure_Font { get; set; }
+        public hmUI_widget_IMG_NUMBER Number_Target { get; set; }
+        public hmUI_widget_TEXT Number_Target_Font { get; set; }
+        public hmUI_widget_IMG_POINTER Pointer { get; set; }
+        public hmUI_widget_IMG Icon { get; set; }
+
+        /// <summary>Давление в гПа под углом</summary>
+        public hmUI_widget_IMG_NUMBER Text_rotation { get; set; }
+        /// <summary>Давление в гПа по кругу</summary>
+        public Text_Circle Text_circle { get; set; }
+        /// <summary>Давление в мм рт.ст под углом</summary>
+        public hmUI_widget_IMG_NUMBER Text_rotation_Pressure { get; set; }
+        /// <summary>Давление в мм рт.ст по кругу</summary>
+        public Text_Circle Text_circle_Pressure { get; set; }
+        /// <summary>Высота под углом</summary>
+        public hmUI_widget_IMG_NUMBER Text_rotation_Target { get; set; }
+        /// <summary>Высота по кругу</summary>
+        public Text_Circle Text_circle_Target { get; set; }
+
+        /// <summary>График высоты за последние 4 часа, со сглаживанием - за 4 или 24 часа (Period)</summary>
+        public PolylineChartSettings Chart_Altitude { get; set; }
+
+        /// <summary>График давления за последние 4 часа, со сглаживанием - за 4 или 24 часа (Period)</summary>
+        public PolylineChartSettings Chart_Pressure { get; set; }
+
+        /// <summary>Максимальное и минимальное давление (гПа и мм рт.ст) и среднее между ними за период графика (или за 4 часа)</summary>
+        public StatisticsGroup Group_Pressure { get; set; }
+
+        /// <summary>Максимальная и минимальная высота и среднее между ними за период графика (или за 4 часа)</summary>
+        public StatisticsGroup Group_Altitude { get; set; }
+
+        /// <summary>Названия параметров группы давления сверху вниз: гПа и мм рт.ст</summary>
+        public static readonly string[] PressureNames = { "Number_Max", "Number_Min", "Number_Avg", "Pressure_Max", "Pressure_Min", "Pressure_Avg" };
+
+        public object Clone()
+        {
+            // все параметры, кроме групп, копирует старый класс
+            ElementAltimeter altimeter = (ElementAltimeter)new ElementAltimeter
+            {
+                Number = this.Number,
+                Number_Font = this.Number_Font,
+                Pressure = this.Pressure,
+                Pressure_Font = this.Pressure_Font,
+                Number_Target = this.Number_Target,
+                Number_Target_Font = this.Number_Target_Font,
+                Pointer = this.Pointer,
+                Icon = this.Icon,
+                Text_rotation = this.Text_rotation,
+                Text_circle = this.Text_circle,
+                Text_rotation_Pressure = this.Text_rotation_Pressure,
+                Text_circle_Pressure = this.Text_circle_Pressure,
+                Text_rotation_Target = this.Text_rotation_Target,
+                Text_circle_Target = this.Text_circle_Target,
+                Chart_Altitude = this.Chart_Altitude,
+                Chart_Pressure = this.Chart_Pressure,
+            }.Clone();
+
+            return new ElementAltimeter_v2
+            {
+                elementName = this.elementName,
+                visible = this.visible,
+
+                Number = altimeter.Number,
+                Number_Font = altimeter.Number_Font,
+                Pressure = altimeter.Pressure,
+                Pressure_Font = altimeter.Pressure_Font,
+                Number_Target = altimeter.Number_Target,
+                Number_Target_Font = altimeter.Number_Target_Font,
+                Pointer = altimeter.Pointer,
+                Icon = altimeter.Icon,
+                Text_rotation = altimeter.Text_rotation,
+                Text_circle = altimeter.Text_circle,
+                Text_rotation_Pressure = altimeter.Text_rotation_Pressure,
+                Text_circle_Pressure = altimeter.Text_circle_Pressure,
+                Text_rotation_Target = altimeter.Text_rotation_Target,
+                Text_circle_Target = altimeter.Text_circle_Target,
+                Chart_Altitude = altimeter.Chart_Altitude,
+                Chart_Pressure = altimeter.Chart_Pressure,
+                Group_Pressure = (StatisticsGroup)this.Group_Pressure?.Clone(),
+                Group_Altitude = (StatisticsGroup)this.Group_Altitude?.Clone(),
             };
         }
     }

@@ -6862,7 +6862,7 @@ PayPal: sashacx75@gmail.com</value>
 </value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Mettre en surbrillance les zones de progression circulaire et linéaire</value>
+    <value>Mettre en surbrillance l'échelle complète</value>
   </data>
   <data name="button_ZeppOsPlayerSend.Text" xml:space="preserve">
     <value>Envoyer</value>

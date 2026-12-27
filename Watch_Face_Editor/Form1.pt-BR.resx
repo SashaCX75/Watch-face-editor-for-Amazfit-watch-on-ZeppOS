@@ -5485,7 +5485,7 @@ PayPal: sashacx75@gmail.com</value>
     <value>Atualizar prévia</value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Destacar todo o espaço ocupado pelos progressos circular e linear</value>
+    <value>Destacar a escala completa</value>
   </data>
   <data name="checkBox_Show_Shortcuts.Text" xml:space="preserve">
     <value>Destacar área do atalho</value>

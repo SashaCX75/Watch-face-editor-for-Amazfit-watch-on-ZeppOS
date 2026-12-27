@@ -73,7 +73,7 @@ namespace Watch_Face_Editor.Classes
         // необходимость корректировки ширины изображения
         public bool fixSize;
 
-        public float versionOS;
+        public double versionOS; // не float: 2.1f меньше, чем 2.1, и сравнение versionOS >= 2.1 дает неверный результат
 
         public override string ToString() =>
         $"Name: {name}; designWidth: {designWidth}; Background: w: {background.w}, h: {background.h}; versionOS: {versionOS};";

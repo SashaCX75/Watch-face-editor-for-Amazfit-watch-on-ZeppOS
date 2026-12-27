@@ -5506,7 +5506,7 @@ PayPal: sashacx75@gmail.com</value>
     <value>Vorschau aktualisieren</value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Hervorhebung von gesamter Fortschrittsanzeige</value>
+    <value>Gesamte Skala hervorheben</value>
   </data>
   <data name="checkBox_Show_Shortcuts.Text" xml:space="preserve">
     <value>Verknüpfungsbereich anzeigen</value>

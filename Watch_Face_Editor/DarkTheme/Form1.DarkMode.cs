@@ -114,6 +114,15 @@ namespace Watch_Face_Editor
             }
         }
 
+        /// <summary>Shows the saved theme choice after importing settings. The theme itself changes after a restart.</summary>
+        private void DarkMode_ShowSettings()
+        {
+            if (button_ThemeToggle != null) button_ThemeToggle.SetState(ProgramSettings.DarkMode);
+            if (themeOptions == null) return;
+            bool orange = "orange".Equals(ProgramSettings.DarkAccent, StringComparison.OrdinalIgnoreCase);
+            foreach (AccentOption o in themeOptions) o.Selected = (o.AccentName == "orange") == orange;
+        }
+
         // ---------------------------------------------------------------- dark theme choice (Settings tab)
 
         private static readonly string[] DarkThemeIds = { "blue", "orange" };
@@ -318,6 +327,14 @@ namespace Watch_Face_Editor
                     }
                     Invalidate();
                 };
+            }
+
+            /// <summary>Sets the state without animation and without the Toggled event.</summary>
+            public void SetState(bool dark)
+            {
+                anim.Stop();
+                on = dark; pos = dark ? 1f : 0f;
+                Invalidate();
             }
 
             protected override void Dispose(bool disposing) { if (disposing) anim.Dispose(); base.Dispose(disposing); }

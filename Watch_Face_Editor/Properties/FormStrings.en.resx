@@ -637,4 +637,28 @@ Check your internet connection and try again.</value>
   <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
     <value>With mirroring the background image has to cover both halves of the scale, so the doubled scale length is taken into account.</value>
   </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>Export editor settings</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>Import editor settings</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>Editor settings (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>Failed to save the settings file.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>The settings contain access keys: the FilePost key or the GitHub token. They are written to the file as plain text, and anyone who gets this file will be able to use them.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>Save the keys to the file? If you choose No, the settings are saved without the keys.</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>Failed to load the settings from the file.</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>The settings are imported.</value>
+  </data>
 </root>

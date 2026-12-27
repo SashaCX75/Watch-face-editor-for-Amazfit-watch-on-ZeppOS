@@ -157,6 +157,18 @@
   <data name="label_smoothing_hint.Text" xml:space="preserve">
     <value>Number of averaged points: from 1 (original chart) to 10 (maximum smoothing)</value>
   </data>
+  <data name="label_period.Text" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="radioButton_period_4.Text" xml:space="preserve">
+    <value>4 hours</value>
+  </data>
+  <data name="radioButton_period_24.Text" xml:space="preserve">
+    <value>24 hours</value>
+  </data>
+  <data name="checkBox_fill.Text" xml:space="preserve">
+    <value>Fill</value>
+  </data>
   <data name="checkBox_extended_view.Text" xml:space="preserve">
     <value>Advanced settings</value>
   </data>
@@ -295,5 +307,20 @@
   </data>
   <data name="contextMenuStrip_X.Size" type="System.Drawing.Size, System.Drawing">
     <value>177, 82</value>
+  </data>
+  <data name="копироватьСвойстваToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>159, 26</value>
+  </data>
+  <data name="копироватьСвойстваToolStripMenuItem.Text" xml:space="preserve">
+    <value>Copy properties</value>
+  </data>
+  <data name="вставитьСвойстваToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>159, 26</value>
+  </data>
+  <data name="вставитьСвойстваToolStripMenuItem.Text" xml:space="preserve">
+    <value>Insert properties</value>
+  </data>
+  <data name="context_WidgetProperty.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 56</value>
   </data>
 </root>

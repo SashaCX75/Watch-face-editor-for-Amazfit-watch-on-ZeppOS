@@ -411,7 +411,30 @@ namespace Watch_Face_Editor
                     Scale_TEXT(elementHeart.Number_Max_Font, scale);
                     Scale_IMG_NUMBER(elementHeart.Number_Min, scale);
                     Scale_TEXT(elementHeart.Number_Min_Font, scale);
+                    Scale_IMG_NUMBER(elementHeart.Number_Avg, scale);
+                    Scale_TEXT(elementHeart.Number_Avg_Font, scale);
+                    Scale_IMG_NUMBER(elementHeart.Text_rotation_Max, scale);
+                    Scale_Text_Circle(elementHeart.Text_circle_Max, scale);
+                    Scale_IMG_NUMBER(elementHeart.Text_rotation_Min, scale);
+                    Scale_Text_Circle(elementHeart.Text_circle_Min, scale);
+                    Scale_IMG_NUMBER(elementHeart.Text_rotation_Avg, scale);
+                    Scale_Text_Circle(elementHeart.Text_circle_Avg, scale);
                     Scale_PolylineChart(elementHeart.Chart_Today, scale);
+                    break;
+                case "ElementHeart_v2":
+                    ElementHeart_v2 elementHeart_v2 = (ElementHeart_v2)elements;
+                    Scale_IMG_LEVEL(elementHeart_v2.Images, scale);
+                    Scale_IMG_PROGRESS(elementHeart_v2.Segments, scale);
+                    Scale_IMG_NUMBER(elementHeart_v2.Number, scale);
+                    Scale_TEXT(elementHeart_v2.Number_Font, scale);
+                    Scale_IMG_NUMBER(elementHeart_v2.Text_rotation, scale);
+                    Scale_Text_Circle(elementHeart_v2.Text_circle, scale);
+                    Scale_IMG_POINTER(elementHeart_v2.Pointer, scale);
+                    Scale_Circle_Scale(elementHeart_v2.Circle_Scale, scale);
+                    Scale_Linear_Scale(elementHeart_v2.Linear_Scale, scale);
+                    Scale_IMG(elementHeart_v2.Icon, scale);
+                    foreach (string name in ElementHeart_v2.GroupNames) Scale_HeartGroup(elementHeart_v2.GetGroup(name), scale);
+                    Scale_PolylineChart(elementHeart_v2.Chart_Today, scale);
                     break;
                 case "ElementPAI":
                     ElementPAI elementPAI = (ElementPAI)elements;
@@ -574,6 +597,40 @@ namespace Watch_Face_Editor
                     Scale_TEXT(elementAltimeter.Number_Target_Font, scale);
                     Scale_IMG_POINTER(elementAltimeter.Pointer, scale);
                     Scale_IMG(elementAltimeter.Icon, scale);
+                    Scale_IMG_NUMBER(elementAltimeter.Text_rotation, scale);
+                    Scale_Text_Circle(elementAltimeter.Text_circle, scale);
+                    Scale_IMG_NUMBER(elementAltimeter.Text_rotation_Pressure, scale);
+                    Scale_Text_Circle(elementAltimeter.Text_circle_Pressure, scale);
+                    Scale_IMG_NUMBER(elementAltimeter.Text_rotation_Target, scale);
+                    Scale_Text_Circle(elementAltimeter.Text_circle_Target, scale);
+                    Scale_PolylineChart(elementAltimeter.Chart_Altitude, scale);
+                    Scale_PolylineChart(elementAltimeter.Chart_Pressure, scale);
+                    foreach (string name in ElementAltimeter.StatisticNames)
+                    {
+                        Scale_IMG_NUMBER(elementAltimeter.GetStatistic(name), scale);
+                        Scale_TEXT(elementAltimeter.GetStatisticFont(name), scale);
+                    }
+                    break;
+                case "ElementAltimeter_v2":
+                    ElementAltimeter_v2 elementAltimeter_v2 = (ElementAltimeter_v2)elements;
+                    Scale_IMG_NUMBER(elementAltimeter_v2.Number, scale);
+                    Scale_TEXT(elementAltimeter_v2.Number_Font, scale);
+                    Scale_IMG_NUMBER(elementAltimeter_v2.Pressure, scale);
+                    Scale_TEXT(elementAltimeter_v2.Pressure_Font, scale);
+                    Scale_IMG_NUMBER(elementAltimeter_v2.Number_Target, scale);
+                    Scale_TEXT(elementAltimeter_v2.Number_Target_Font, scale);
+                    Scale_IMG_POINTER(elementAltimeter_v2.Pointer, scale);
+                    Scale_IMG(elementAltimeter_v2.Icon, scale);
+                    Scale_IMG_NUMBER(elementAltimeter_v2.Text_rotation, scale);
+                    Scale_Text_Circle(elementAltimeter_v2.Text_circle, scale);
+                    Scale_IMG_NUMBER(elementAltimeter_v2.Text_rotation_Pressure, scale);
+                    Scale_Text_Circle(elementAltimeter_v2.Text_circle_Pressure, scale);
+                    Scale_IMG_NUMBER(elementAltimeter_v2.Text_rotation_Target, scale);
+                    Scale_Text_Circle(elementAltimeter_v2.Text_circle_Target, scale);
+                    Scale_PolylineChart(elementAltimeter_v2.Chart_Altitude, scale);
+                    Scale_PolylineChart(elementAltimeter_v2.Chart_Pressure, scale);
+                    Scale_StatisticsGroup(elementAltimeter_v2.Group_Pressure, ElementAltimeter_v2.PressureNames, scale);
+                    Scale_StatisticsGroup(elementAltimeter_v2.Group_Altitude, StatisticsGroup.Names, scale);
                     break;
                 case "ElementSunrise":
                     ElementSunrise elementSunrise = (ElementSunrise)elements;
@@ -883,6 +940,25 @@ namespace Watch_Face_Editor
             Scale_TEXT(weatherGroup.Number_Font, scale);
             Scale_IMG_NUMBER(weatherGroup.Text_rotation, scale);
             Scale_Text_Circle(weatherGroup.Text_circle, scale);
+        }
+
+        private void Scale_HeartGroup(HeartGroup group, float scale)
+        {
+            if (group == null) return;
+            Scale_IMG_NUMBER(group.Number, scale);
+            Scale_TEXT(group.Number_Font, scale);
+            Scale_IMG_NUMBER(group.Text_rotation, scale);
+            Scale_Text_Circle(group.Text_circle, scale);
+        }
+
+        private void Scale_StatisticsGroup(StatisticsGroup group, string[] names, float scale)
+        {
+            if (group == null) return;
+            foreach (string name in names)
+            {
+                Scale_IMG_NUMBER(group.GetNumber(name), scale);
+                Scale_TEXT(group.GetFont(name), scale);
+            }
         }
 
         private void Scale_WeatherFewDays(FewDays fewDays, float scale)

@@ -201,8 +201,8 @@
   <data name="&gt;&gt;button_SimulatorDisconnect.Name" xml:space="preserve">
     <value>button_SimulatorDisconnect</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Altimeter_Elm.Name" xml:space="preserve">
-    <value>uCtrl_Altimeter_Elm</value>
+  <data name="&gt;&gt;uCtrl_Altimeter_Elm_v2.Name" xml:space="preserve">
+    <value>uCtrl_Altimeter_Elm_v2</value>
   </data>
   <data name="&gt;&gt;comboBox_AddDate.Name" xml:space="preserve">
     <value>comboBox_AddDate</value>
@@ -394,8 +394,8 @@
   <data name="panel_UC_SpO2.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
-  <data name="&gt;&gt;panel_UC_Heart.Name" xml:space="preserve">
-    <value>panel_UC_Heart</value>
+  <data name="&gt;&gt;panel_UC_Heart_v2.Name" xml:space="preserve">
+    <value>panel_UC_Heart_v2</value>
   </data>
   <data name="&gt;&gt;uCtrl_ButtonOne_Opt.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_ButtonOne_Opt, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
@@ -565,7 +565,7 @@
   <data name="button_PreviewBig.Text" xml:space="preserve">
     <value>Увеличить</value>
   </data>
-  <data name="panel_UC_Heart.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="panel_UC_Heart_v2.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 748</value>
   </data>
   <data name="&gt;&gt;panel_Choosing_FileSharing.Name" xml:space="preserve">
@@ -742,7 +742,7 @@
   <data name="&gt;&gt;uCtrl_TopImage_Elm.Parent" xml:space="preserve">
     <value>panel_UC_TopImage</value>
   </data>
-  <data name="&gt;&gt;panel_UC_Heart.Parent" xml:space="preserve">
+  <data name="&gt;&gt;panel_UC_Heart_v2.Parent" xml:space="preserve">
     <value>tableLayoutPanel_ElemetsWatchFace</value>
   </data>
   <data name="button_unpack_zip.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -1095,7 +1095,7 @@
   <data name="&gt;&gt;label19.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="panel_UC_Altimeter.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="panel_UC_Altimeter_v2.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
   <data name="panel_open_saveJson.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
@@ -1359,7 +1359,7 @@
   <data name="uCtrl_Images_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
-  <data name="panel_UC_Altimeter.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+  <data name="panel_UC_Altimeter_v2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
   </data>
   <data name="uCtrl_Weather_FewDay_Elm.Location" type="System.Drawing.Point, System.Drawing">
@@ -1548,7 +1548,7 @@
   <data name="uCtrl_BodyTemp_Elm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="panel_UC_Heart.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="panel_UC_Heart_v2.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
   <data name="label_token.AutoSize" type="System.Boolean, mscorlib">
@@ -2711,7 +2711,7 @@
   <data name="button_SavePNG_shortcut.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Altimeter_Elm.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;uCtrl_Altimeter_Elm_v2.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="&gt;&gt;uCtrl_DateMonth_Elm.Type" xml:space="preserve">
@@ -3084,7 +3084,7 @@
   <data name="uCtrl_AnalogTimeCircle_Elm.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="uCtrl_Heart_Elm.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="uCtrl_Heart_Elm_v2.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
   <data name="&gt;&gt;button_CaptureStart.Type" xml:space="preserve">
@@ -3403,7 +3403,7 @@
   <data name="&gt;&gt;checkBox_AddPreviewQR.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="uCtrl_Heart_Elm.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="uCtrl_Heart_Elm_v2.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
   </data>
   <data name="uCtrl_SpO2_Elm.TabIndex" type="System.Int32, mscorlib">
@@ -7395,7 +7395,7 @@
   <data name="comboBox_watch_model.Size" type="System.Drawing.Size, System.Drawing">
     <value>121, 21</value>
   </data>
-  <data name="panel_UC_Altimeter.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="panel_UC_Altimeter_v2.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 1224</value>
   </data>
   <data name="&gt;&gt;label_ConvertingHelp01.Parent" xml:space="preserve">
@@ -7861,7 +7861,7 @@
   <data name="radioButton_unlimited_fp.TabIndex" type="System.Int32, mscorlib">
     <value>34</value>
   </data>
-  <data name="&gt;&gt;panel_UC_Heart.Type" xml:space="preserve">
+  <data name="&gt;&gt;panel_UC_Heart_v2.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;uCtrl_DateYear_Elm.Name" xml:space="preserve">
@@ -8201,7 +8201,7 @@
   <data name="button_CopyAOD.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="panel_UC_Heart.TabIndex" type="System.Int32, mscorlib">
+  <data name="panel_UC_Heart_v2.TabIndex" type="System.Int32, mscorlib">
     <value>27</value>
   </data>
   <data name="groupBox2.TabIndex" type="System.Int32, mscorlib">
@@ -9084,7 +9084,7 @@
   <data name="panel_UC_TextWidgets.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 1768</value>
   </data>
-  <data name="panel_UC_Heart.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="panel_UC_Heart_v2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
   </data>
   <data name="uCtrl_Battery_Elm.Size" type="System.Drawing.Size, System.Drawing">
@@ -9274,10 +9274,10 @@
   <data name="&gt;&gt;textBox_FilePost_API_key.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="panel_UC_Altimeter.AutoSize" type="System.Boolean, mscorlib">
+  <data name="panel_UC_Altimeter_v2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="uCtrl_Altimeter_Elm.AutoSize" type="System.Boolean, mscorlib">
+  <data name="uCtrl_Altimeter_Elm_v2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="panel_UC_Steps.Size" type="System.Drawing.Size, System.Drawing">
@@ -9388,7 +9388,7 @@
   <data name="uCtrl_Background_Elm.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
   </data>
-  <data name="&gt;&gt;panel_UC_Altimeter.Type" xml:space="preserve">
+  <data name="&gt;&gt;panel_UC_Altimeter_v2.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="checkBox_WebW.AutoSize" type="System.Boolean, mscorlib">
@@ -9851,7 +9851,7 @@
   <data name="userCtrl_Set6.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 115</value>
   </data>
-  <data name="uCtrl_Heart_Elm.AutoSize" type="System.Boolean, mscorlib">
+  <data name="uCtrl_Heart_Elm_v2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -11135,8 +11135,8 @@
   <data name="pictureBox_IconActivity.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;panel_UC_Altimeter.Name" xml:space="preserve">
-    <value>panel_UC_Altimeter</value>
+  <data name="&gt;&gt;panel_UC_Altimeter_v2.Name" xml:space="preserve">
+    <value>panel_UC_Altimeter_v2</value>
   </data>
   <data name="uCtrl_Battery_Elm.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -11570,7 +11570,7 @@ PayPal: sashacx75@gmail.com</value>
   <data name="&gt;&gt;groupBox8.Type" xml:space="preserve">
     <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="uCtrl_Heart_Elm.Visible" type="System.Boolean, mscorlib">
+  <data name="uCtrl_Heart_Elm_v2.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="uCtrl_FatBurning_Elm.Location" type="System.Drawing.Point, System.Drawing">
@@ -12126,7 +12126,7 @@ Ukrainian - kartoris82</value>
   <data name="panel_UC_Image.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 1326</value>
   </data>
-  <data name="uCtrl_Altimeter_Elm.Visible" type="System.Boolean, mscorlib">
+  <data name="uCtrl_Altimeter_Elm_v2.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="&gt;&gt;tabPage_Edit.Type" xml:space="preserve">
@@ -12330,8 +12330,8 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;label6.Parent" xml:space="preserve">
     <value>groupBox_simulator</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Altimeter_Elm.Parent" xml:space="preserve">
-    <value>panel_UC_Altimeter</value>
+  <data name="&gt;&gt;uCtrl_Altimeter_Elm_v2.Parent" xml:space="preserve">
+    <value>panel_UC_Altimeter_v2</value>
   </data>
   <data name="button_saveQR.Location" type="System.Drawing.Point, System.Drawing">
     <value>9, 75</value>
@@ -12660,7 +12660,7 @@ Ukrainian - kartoris82</value>
   <data name="label9.Text" xml:space="preserve">
     <value>Необходимо выбрать модель эмулятора, соответствующую циферблату. Эмулятор - это не рольные часы, не все элементы на нем работают правильно.</value>
   </data>
-  <data name="panel_UC_Heart.AutoSize" type="System.Boolean, mscorlib">
+  <data name="panel_UC_Heart_v2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="uCtrl_AlarmClock_Elm.AutoSize" type="System.Boolean, mscorlib">
@@ -12879,7 +12879,7 @@ Ukrainian - kartoris82</value>
   <data name="button_SaveJson.Text" xml:space="preserve">
     <value>Сохранить Json файл</value>
   </data>
-  <data name="uCtrl_Altimeter_Elm.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="uCtrl_Altimeter_Elm_v2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
   <data name="&gt;&gt;checkBox_AddPreviewQR.Parent" xml:space="preserve">
@@ -13197,7 +13197,7 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_DisconnectAlert_Elm.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="panel_UC_Altimeter.TabIndex" type="System.Int32, mscorlib">
+  <data name="panel_UC_Altimeter_v2.TabIndex" type="System.Int32, mscorlib">
     <value>39</value>
   </data>
   <data name="&gt;&gt;button_WatchSkin_PathGet.Parent" xml:space="preserve">
@@ -13344,7 +13344,7 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;numericUpDown_CaptureHeight.Parent" xml:space="preserve">
     <value>panel_SimulatorCapture</value>
   </data>
-  <data name="&gt;&gt;panel_UC_Heart.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;panel_UC_Heart_v2.ZOrder" xml:space="preserve">
     <value>13</value>
   </data>
   <data name="groupBox_UploadToLitterbox.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
@@ -13374,7 +13374,7 @@ Ukrainian - kartoris82</value>
   <data name="checkBox_ShowIn12hourFormat.TabIndex" type="System.Int32, mscorlib">
     <value>44</value>
   </data>
-  <data name="uCtrl_Altimeter_Elm.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="uCtrl_Altimeter_Elm_v2.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 3, 3, 3</value>
   </data>
   <data name="&gt;&gt;label_version.Parent" xml:space="preserve">
@@ -13458,8 +13458,8 @@ Ukrainian - kartoris82</value>
   <data name="uCtrl_EditableElements_Elm.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Heart_Elm.Name" xml:space="preserve">
-    <value>uCtrl_Heart_Elm</value>
+  <data name="&gt;&gt;uCtrl_Heart_Elm_v2.Name" xml:space="preserve">
+    <value>uCtrl_Heart_Elm_v2</value>
   </data>
   <data name="button_ZeppOsPlayer_UpdateScreenPos.Size" type="System.Drawing.Size, System.Drawing">
     <value>196, 23</value>
@@ -13891,8 +13891,8 @@ Ukrainian - kartoris82</value>
   <data name="comboBox_ConvertingOutput_Model.Items6" xml:space="preserve">
     <value>390 (Bip 6)</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Heart_Elm.Parent" xml:space="preserve">
-    <value>panel_UC_Heart</value>
+  <data name="&gt;&gt;uCtrl_Heart_Elm_v2.Parent" xml:space="preserve">
+    <value>panel_UC_Heart_v2</value>
   </data>
   <data name="checkBox_WatchSkin_Use.Size" type="System.Drawing.Size, System.Drawing">
     <value>343, 17</value>
@@ -14179,8 +14179,8 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;groupBox8.Name" xml:space="preserve">
     <value>groupBox8</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Heart_Elm.Type" xml:space="preserve">
-    <value>ControlLibrary.UCtrl_Heart_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  <data name="&gt;&gt;uCtrl_Heart_Elm_v2.Type" xml:space="preserve">
+    <value>ControlLibrary.UCtrl_Heart_Elm_v2, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="label_URL.Size" type="System.Drawing.Size, System.Drawing">
     <value>32, 13</value>
@@ -14188,10 +14188,10 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;numericUpDown_CapturePosX.Parent" xml:space="preserve">
     <value>panel_SimulatorCapture</value>
   </data>
-  <data name="panel_UC_Altimeter.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="panel_UC_Altimeter_v2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>0, 0, 0, 0</value>
   </data>
-  <data name="&gt;&gt;panel_UC_Altimeter.Parent" xml:space="preserve">
+  <data name="&gt;&gt;panel_UC_Altimeter_v2.Parent" xml:space="preserve">
     <value>tableLayoutPanel_ElemetsWatchFace</value>
   </data>
   <data name="radioButton_ScreenIdle.AutoSize" type="System.Boolean, mscorlib">
@@ -14461,7 +14461,7 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;panel_UC_Weather_v2.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;panel_UC_Altimeter.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;panel_UC_Altimeter_v2.ZOrder" xml:space="preserve">
     <value>25</value>
   </data>
   <data name="uCtrl_Weather_FewDay_Elm.TabIndex" type="System.Int32, mscorlib">
@@ -14855,7 +14855,7 @@ Ukrainian - kartoris82</value>
     <value>panel_UC_AQI</value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Подсвечивать полную шкалу для кругового и линейного прогресса</value>
+    <value>Подсвечивать полную шкалу</value>
   </data>
   <data name="&gt;&gt;comboBox_AddBackground.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -15587,7 +15587,7 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;userCtrl_Set4.Type" xml:space="preserve">
     <value>ControlLibrary.UCtrl_Set, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="uCtrl_Altimeter_Elm.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="uCtrl_Altimeter_Elm_v2.Size" type="System.Drawing.Size, System.Drawing">
     <value>231, 34</value>
   </data>
   <data name="panel_SimulatorCapture.Visible" type="System.Boolean, mscorlib">
@@ -15820,6 +15820,66 @@ Ukrainian - kartoris82</value>
   </data>
   <data name="button_Reset.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>System</value>
+  </data>
+  <data name="button_Settings_Export.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>System</value>
+  </data>
+  <data name="button_Settings_Export.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="button_Settings_Export.Location" type="System.Drawing.Point, System.Drawing">
+    <value>443, 618</value>
+  </data>
+  <data name="button_Settings_Export.Size" type="System.Drawing.Size, System.Drawing">
+    <value>130, 23</value>
+  </data>
+  <data name="button_Settings_Export.TabIndex" type="System.Int32, mscorlib">
+    <value>65</value>
+  </data>
+  <data name="button_Settings_Export.Text" xml:space="preserve">
+    <value>Экспорт настроек</value>
+  </data>
+  <data name="&gt;&gt;button_Settings_Export.Name" xml:space="preserve">
+    <value>button_Settings_Export</value>
+  </data>
+  <data name="&gt;&gt;button_Settings_Export.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;button_Settings_Export.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;button_Settings_Export.ZOrder" xml:space="preserve">
+    <value>33</value>
+  </data>
+  <data name="button_Settings_Import.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>System</value>
+  </data>
+  <data name="button_Settings_Import.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="button_Settings_Import.Location" type="System.Drawing.Point, System.Drawing">
+    <value>579, 618</value>
+  </data>
+  <data name="button_Settings_Import.Size" type="System.Drawing.Size, System.Drawing">
+    <value>130, 23</value>
+  </data>
+  <data name="button_Settings_Import.TabIndex" type="System.Int32, mscorlib">
+    <value>66</value>
+  </data>
+  <data name="button_Settings_Import.Text" xml:space="preserve">
+    <value>Импорт настроек</value>
+  </data>
+  <data name="&gt;&gt;button_Settings_Import.Name" xml:space="preserve">
+    <value>button_Settings_Import</value>
+  </data>
+  <data name="&gt;&gt;button_Settings_Import.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;button_Settings_Import.Parent" xml:space="preserve">
+    <value>tabPage_Settings</value>
+  </data>
+  <data name="&gt;&gt;button_Settings_Import.ZOrder" xml:space="preserve">
+    <value>34</value>
   </data>
   <data name="&gt;&gt;panel1.Name" xml:space="preserve">
     <value>panel1</value>
@@ -16195,7 +16255,7 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;panel_FilePost_info.Name" xml:space="preserve">
     <value>panel_FilePost_info</value>
   </data>
-  <data name="uCtrl_Heart_Elm.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="uCtrl_Heart_Elm_v2.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
   <data name="panel_UC_VO2Max.Location" type="System.Drawing.Point, System.Drawing">
@@ -16306,7 +16366,7 @@ Ukrainian - kartoris82</value>
   <data name="label_AutoSave.Location" type="System.Drawing.Point, System.Drawing">
     <value>214, 332</value>
   </data>
-  <data name="uCtrl_Altimeter_Elm.TabIndex" type="System.Int32, mscorlib">
+  <data name="uCtrl_Altimeter_Elm_v2.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
   <data name="uCtrl_Image_Elm.TabIndex" type="System.Int32, mscorlib">
@@ -16418,7 +16478,7 @@ Ukrainian - kartoris82</value>
     <value>211, 17</value>
   </data>
   <data name="tableLayoutPanel_ElemetsWatchFace.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
-    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="panel_UC_EditableElements" Row="13" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DigitalTime" Row="9" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AnalogTime" Row="8" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DateDay" Row="14" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_RepeatingAlert" Row="4" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DateMonth" Row="15" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DateYear" Row="16" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Background" Row="56" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DateWeek" Row="17" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Steps" Row="20" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Statuses" Row="19" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Shortcuts" Row="18" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Battery" Row="21" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Heart" Row="22" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Calories" Row="23" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_PAI" Row="24" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Distance" Row="25" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Weather" Row="29" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Stand" Row="26" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Activity" Row="27" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_SpO2" Row="28" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_UVIndex" Row="32" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Humidity" Row="33" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Stress" Row="34" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_FatBurning" Row="35" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Altimeter" Row="36" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_EditableTimePointer" Row="6" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Sunrise" Row="37" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Wind" Row="38" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Moon" Row="40" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Animation" Row="55" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DisconnectAlert" Row="3" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AnalogTimePro" Row="7" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Image" Row="39" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_TopImage" Row="5" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Buttons" Row="2" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_JS" Row="54" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Compass" Row="41" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Weather_v2" Row="30" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Weather_FewDay" Row="31" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DigitalTime_v2" Row="10" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Switch_Background" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_Switch_BG_Color" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AlarmClock" Row="42" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_TrainingLoad" Row="43" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_VO2Max" Row="44" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AQI" Row="45" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_BodyTemp" Row="46" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Floor" Row="47" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Readiness" Row="48" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_HRV" Row="49" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AnalogTimeCircle" Row="11" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_WorldClock" Row="12" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_BioCharge" Row="50" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Sleep" Row="51" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_TextWidgets" Row="52" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Images" Row="53" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,100" /&gt;&lt;Rows Styles="AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="panel_UC_EditableElements" Row="13" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DigitalTime" Row="9" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AnalogTime" Row="8" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DateDay" Row="14" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_RepeatingAlert" Row="4" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DateMonth" Row="15" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DateYear" Row="16" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Background" Row="56" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DateWeek" Row="17" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Steps" Row="20" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Statuses" Row="19" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Shortcuts" Row="18" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Battery" Row="21" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Heart_v2" Row="22" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Calories" Row="23" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_PAI" Row="24" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Distance" Row="25" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Weather" Row="29" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Stand" Row="26" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Activity" Row="27" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_SpO2" Row="28" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_UVIndex" Row="32" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Humidity" Row="33" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Stress" Row="34" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_FatBurning" Row="35" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Altimeter_v2" Row="36" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_EditableTimePointer" Row="6" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Sunrise" Row="37" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Wind" Row="38" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Moon" Row="40" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Animation" Row="55" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DisconnectAlert" Row="3" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AnalogTimePro" Row="7" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Image" Row="39" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_TopImage" Row="5" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Buttons" Row="2" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_JS" Row="54" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Compass" Row="41" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Weather_v2" Row="30" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Weather_FewDay" Row="31" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_DigitalTime_v2" Row="10" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Switch_Background" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_Switch_BG_Color" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AlarmClock" Row="42" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_TrainingLoad" Row="43" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_VO2Max" Row="44" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AQI" Row="45" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_BodyTemp" Row="46" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Floor" Row="47" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Readiness" Row="48" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_HRV" Row="49" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_AnalogTimeCircle" Row="11" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_WorldClock" Row="12" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_BioCharge" Row="50" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Sleep" Row="51" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_TextWidgets" Row="52" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panel_UC_Images" Row="53" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,100" /&gt;&lt;Rows Styles="AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
   <data name="&gt;&gt;uCtrl_DigitalTime_Elm.Name" xml:space="preserve">
     <value>uCtrl_DigitalTime_Elm</value>
@@ -16732,7 +16792,7 @@ Ukrainian - kartoris82</value>
   <data name="label_GitHub_help.Text" xml:space="preserve">
     <value>Инструкция</value>
   </data>
-  <data name="uCtrl_Altimeter_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+  <data name="uCtrl_Altimeter_Elm_v2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
   <data name="&gt;&gt;button_CaptureResumeGif.ZOrder" xml:space="preserve">
@@ -16815,7 +16875,7 @@ Ukrainian - kartoris82</value>
   <data name="checkBox_Buttons_In_Gif.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
   </data>
-  <data name="uCtrl_Heart_Elm.TabIndex" type="System.Int32, mscorlib">
+  <data name="uCtrl_Heart_Elm_v2.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
   <data name="label22.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
@@ -17076,8 +17136,8 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;radioButton_Litterbox.Name" xml:space="preserve">
     <value>radioButton_Litterbox</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Altimeter_Elm.Type" xml:space="preserve">
-    <value>ControlLibrary.UCtrl_Altimeter_Elm, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  <data name="&gt;&gt;uCtrl_Altimeter_Elm_v2.Type" xml:space="preserve">
+    <value>ControlLibrary.UCtrl_Altimeter_Elm_v2, ControlLibrary, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="uCtrl_Wind_Elm.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -18333,7 +18393,7 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;groupBox_ZeppPlayer.Name" xml:space="preserve">
     <value>groupBox_ZeppPlayer</value>
   </data>
-  <data name="uCtrl_Altimeter_Elm.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="uCtrl_Altimeter_Elm_v2.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
   <data name="button_createZAB.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
@@ -18384,7 +18444,7 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;comboBox_ConvertingOutput_Model.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="panel_UC_Heart.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+  <data name="panel_UC_Heart_v2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
   </data>
   <data name="&gt;&gt;panel_UC_Compass.ZOrder" xml:space="preserve">
@@ -18553,7 +18613,7 @@ Ukrainian - kartoris82</value>
   <data name="&gt;&gt;panel_UC_DigitalTime_v2.ZOrder" xml:space="preserve">
     <value>40</value>
   </data>
-  <data name="&gt;&gt;uCtrl_Heart_Elm.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;uCtrl_Heart_Elm_v2.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="btnUploadToLitterbox.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
@@ -18628,7 +18688,7 @@ Ukrainian - kartoris82</value>
   <data name="comboBox_AddTime.Size" type="System.Drawing.Size, System.Drawing">
     <value>130, 21</value>
   </data>
-  <data name="uCtrl_Heart_Elm.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="uCtrl_Heart_Elm_v2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
   <data name="&gt;&gt;groupBox3.Parent" xml:space="preserve">
@@ -18820,7 +18880,7 @@ Ukrainian - kartoris82</value>
   <data name="panel_FilePost_info.TabIndex" type="System.Int32, mscorlib">
     <value>30</value>
   </data>
-  <data name="uCtrl_Heart_Elm.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+  <data name="uCtrl_Heart_Elm_v2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
   <data name="uCtrl_AQI_Elm.TabIndex" type="System.Int32, mscorlib">
@@ -19268,7 +19328,7 @@ Ukrainian - kartoris82</value>
     <value>panel_ElementsOpt</value>
   </data>
   <data name="uCtrl_PolylineChart_Opt.Size" type="System.Drawing.Size, System.Drawing">
-    <value>258, 393</value>
+    <value>258, 441</value>
   </data>
   <data name="&gt;&gt;uCtrl_PolylineChart_Opt.ZOrder" xml:space="preserve">
     <value>33</value>

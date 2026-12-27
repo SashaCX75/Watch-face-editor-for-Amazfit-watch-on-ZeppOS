@@ -21,7 +21,7 @@ namespace Watch_Face_Editor
                 return type;
             }
         }
-        public FormAddEditableElement(float versionOS)
+        public FormAddEditableElement(double versionOS)
         {
             InitializeComponent();
             if (versionOS < 3)

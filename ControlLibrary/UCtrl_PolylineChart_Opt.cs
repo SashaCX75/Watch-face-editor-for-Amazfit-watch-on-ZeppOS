@@ -13,9 +13,11 @@ namespace ControlLibrary
         private bool setValue; // режим задания параметров
         private List<string> ListImagesFullName = new List<string>(); // перечень путей к файлам с картинками
         public Object _ChartSettings;
+        public Dictionary<string, Object> WidgetProperty = new Dictionary<string, Object>();
         private int[] CustomColors = { }; // пользовательские цвета
 
-        // режимы отображения панели, с настройками графика (Extended_view, Curve_style) не связаны
+        // режимы отображения панели, с настройками графика (Fill, Extended_view, Curve_style) не связаны
+        private bool Fill_mode = true;
         private bool ExtendedView_mode = true;
         private bool LineColor_mode = true;
         private bool LineWidth_mode = true;
@@ -25,6 +27,12 @@ namespace ControlLibrary
         private bool ColorToAlpha_mode = true;
         private bool CurveStyle_mode = true;
         private bool Smoothing_mode = true;
+        private bool ExtendedViewAvailable_mode = true;
+        private bool LineWithoutExtended_mode = false;
+        private bool FillWithoutExtended_mode = false;
+        private bool Period_mode = false;
+
+        private bool extendedView = false; // настройка Extended_view, сохраняется и когда переключатель недоступен
 
         public UCtrl_PolylineChart_Opt()
         {
@@ -32,6 +40,38 @@ namespace ControlLibrary
             setValue = false;
             SetExtendedEnabled(checkBox_extended_view.Checked);
             SetSmoothingEnabled(checkBox_curve_style.Checked);
+        }
+
+        /// <summary>Отображение переключателя заливки</summary>
+        [Description("Отображение переключателя заливки")]
+        public virtual bool Fill
+        {
+            get
+            {
+                return Fill_mode;
+            }
+            set
+            {
+                Fill_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Заливка действует и без расширенных настроек. Пока они выключены, переключатель заливки находится над ними,
+        /// иначе над цветами заливки</summary>
+        [Description("Заливка действует и без расширенных настроек. Пока они выключены, переключатель заливки находится над ними")]
+        public virtual bool FillWithoutExtended
+        {
+            get
+            {
+                return FillWithoutExtended_mode;
+            }
+            set
+            {
+                FillWithoutExtended_mode = value;
+                UpdateElementsVisible();
+                SetExtendedEnabled(checkBox_extended_view.Checked);
+            }
         }
 
         /// <summary>Отображение переключателя расширенных настроек и всех элементов под ним</summary>
@@ -46,6 +86,38 @@ namespace ControlLibrary
             {
                 ExtendedView_mode = value;
                 UpdateElementsVisible();
+            }
+        }
+
+        /// <summary>Доступность расширенных настроек. Если они недоступны, переключатель выключен и неактивен,
+        /// но сама настройка не меняется (GetExtendedView)</summary>
+        [Description("Доступность расширенных настроек. Если они недоступны, переключатель выключен и неактивен")]
+        public virtual bool ExtendedView_available
+        {
+            get
+            {
+                return ExtendedViewAvailable_mode;
+            }
+            set
+            {
+                ExtendedViewAvailable_mode = value;
+                UpdateExtendedView();
+            }
+        }
+
+        /// <summary>Цвет и толщина линии действуют и без расширенных настроек, поэтому находятся над ними</summary>
+        [Description("Цвет и толщина линии действуют и без расширенных настроек, поэтому находятся над ними")]
+        public virtual bool LineWithoutExtended
+        {
+            get
+            {
+                return LineWithoutExtended_mode;
+            }
+            set
+            {
+                LineWithoutExtended_mode = value;
+                UpdateElementsVisible();
+                SetExtendedEnabled(checkBox_extended_view.Checked);
             }
         }
 
@@ -169,6 +241,21 @@ namespace ControlLibrary
             }
         }
 
+        /// <summary>Отображение выбора периода графика. Виден только вместе с переключателем сглаживания</summary>
+        [Description("Отображение выбора периода графика (только вместе с переключателем сглаживания)")]
+        public virtual bool Period
+        {
+            get
+            {
+                return Period_mode;
+            }
+            set
+            {
+                Period_mode = value;
+                UpdateElementsVisible();
+            }
+        }
+
         /// <summary>Показывает элементы согласно режимам отображения. Все элементы под переключателем расширенных настроек
         /// видны только вместе с ним. Ряд без видимых элементов скрывается целиком, и ряды под ним поднимаются</summary>
         private void UpdateElementsVisible()
@@ -188,17 +275,19 @@ namespace ControlLibrary
             label_to_alpha.Visible = ColorToAlpha_mode;
             numericUpDown_to_alpha.Visible = ColorToAlpha_mode;
 
+            panel_fill.Visible = Fill_mode && (ExtendedView_mode || FillWithoutExtended_mode);
             panel_extended_view.Visible = ExtendedView_mode;
-            panel_line.Visible = ExtendedView_mode && (LineColor_mode || LineWidth_mode);
+            panel_line.Visible = (ExtendedView_mode || LineWithoutExtended_mode) && (LineColor_mode || LineWidth_mode);
             panel_color_from.Visible = ExtendedView_mode && (ColorFrom_mode || ColorFromAlpha_mode);
             panel_color_to.Visible = ExtendedView_mode && (ColorTo_mode || ColorToAlpha_mode);
             panel_curve_style.Visible = ExtendedView_mode && CurveStyle_mode;
             panel_smoothing.Visible = ExtendedView_mode && CurveStyle_mode && Smoothing_mode;
+            panel_period.Visible = ExtendedView_mode && CurveStyle_mode && Period_mode;
         }
 
-        private void checkBox_extended_view_CheckedChanged(object sender, EventArgs e)
+        private void checkBox_fill_CheckedChanged(object sender, EventArgs e)
         {
-            SetExtendedEnabled(checkBox_extended_view.Checked);
+            SetFillColorsEnabled();
 
             if (ValueChanged != null && !setValue)
             {
@@ -207,14 +296,88 @@ namespace ControlLibrary
             }
         }
 
+        private void checkBox_extended_view_CheckedChanged(object sender, EventArgs e)
+        {
+            SetExtendedEnabled(checkBox_extended_view.Checked);
+            if (setValue) return;
+
+            extendedView = checkBox_extended_view.Checked;
+            if (ValueChanged != null)
+            {
+                EventArgs eventArgs = new EventArgs();
+                ValueChanged(this, eventArgs);
+            }
+        }
+
+        /// <summary>Задает использование расширенных настроек (Extended_view)</summary>
+        public void SetExtendedView(bool value)
+        {
+            extendedView = value;
+            UpdateExtendedView();
+        }
+
+        /// <summary>Возвращает использование расширенных настроек (Extended_view)</summary>
+        public bool GetExtendedView()
+        {
+            return extendedView;
+        }
+
+        /// <summary>Показывает настройку на переключателе с учетом ее доступности</summary>
+        private void UpdateExtendedView()
+        {
+            bool oldSetValue = setValue;
+            setValue = true;
+            checkBox_extended_view.Enabled = ExtendedViewAvailable_mode;
+            checkBox_extended_view.Checked = ExtendedViewAvailable_mode && extendedView;
+            setValue = oldSetValue;
+        }
+
         /// <summary>Элементы под переключателем активны только когда расширенные настройки включены</summary>
         private void SetExtendedEnabled(bool enabled)
         {
-            panel_line.Enabled = enabled;
-            panel_color_from.Enabled = enabled;
-            panel_color_to.Enabled = enabled;
+            panel_line.Enabled = enabled || LineWithoutExtended_mode;
             panel_curve_style.Enabled = enabled;
             panel_smoothing.Enabled = enabled;
+            panel_period.Enabled = enabled;
+
+            checkBox_fill.Enabled = enabled || FillWithoutExtended_mode;
+            SetFillColorsEnabled();
+            UpdateRowsOrder();
+        }
+
+        /// <summary>Цвета заливки активны только когда включены расширенные настройки и сама заливка</summary>
+        private void SetFillColorsEnabled()
+        {
+            bool enabled = checkBox_extended_view.Checked && checkBox_fill.Checked;
+            panel_color_from.Enabled = enabled;
+            panel_color_to.Enabled = enabled;
+        }
+
+        /// <summary>Расставляет ряды. То, что действует без расширенных настроек, находится над их переключателем</summary>
+        private void UpdateRowsOrder()
+        {
+            bool fillAbove = FillWithoutExtended_mode && !checkBox_extended_view.Checked;
+
+            List<Control> rows = new List<Control> { panel_settings }; // сверху вниз
+            if (LineWithoutExtended_mode) rows.Add(panel_line);
+            if (fillAbove) rows.Add(panel_fill);
+            rows.Add(panel_extended_view);
+            if (!LineWithoutExtended_mode) rows.Add(panel_line);
+            if (!fillAbove) rows.Add(panel_fill);
+            rows.Add(panel_color_from);
+            rows.Add(panel_color_to);
+            rows.Add(panel_curve_style);
+            rows.Add(panel_smoothing);
+            rows.Add(panel_period);
+
+            SuspendLayout();
+            for (int i = 0; i < rows.Count; i++)
+            {
+                // ряды закреплены сверху, у верхнего ряда самый большой индекс
+                Controls.SetChildIndex(rows[rows.Count - 1 - i], i);
+                rows[i].TabIndex = i;
+            }
+            ResumeLayout();
         }
 
         private void checkBox_curve_style_CheckedChanged(object sender, EventArgs e)
@@ -228,12 +391,39 @@ namespace ControlLibrary
             }
         }
 
-        /// <summary>Величина сглаживания активна только когда сглаживание включено</summary>
+        private void radioButton_period_CheckedChanged(object sender, EventArgs e)
+        {
+            // событие приходит от обеих кнопок, достаточно той, которую включили
+            if (((RadioButton)sender).Checked && ValueChanged != null && !setValue)
+            {
+                EventArgs eventArgs = new EventArgs();
+                ValueChanged(this, eventArgs);
+            }
+        }
+
+        /// <summary>Задает период графика</summary>
+        /// <param name="hours">4 или 24 часа</param>
+        public void SetPeriod(int hours)
+        {
+            if (hours == 4) radioButton_period_4.Checked = true;
+            else radioButton_period_24.Checked = true;
+        }
+
+        /// <summary>Возвращает период графика в часах (4 или 24)</summary>
+        public int GetPeriod()
+        {
+            return radioButton_period_4.Checked ? 4 : 24;
+        }
+
+        /// <summary>Величина сглаживания и период активны только когда сглаживание включено</summary>
         private void SetSmoothingEnabled(bool enabled)
         {
             numericUpDown_smoothing.Enabled = enabled;
             label_smoothing.Enabled = enabled;
             label_smoothing_hint.Enabled = enabled;
+            label_period.Enabled = enabled;
+            radioButton_period_4.Enabled = enabled;
+            radioButton_period_24.Enabled = enabled;
         }
 
         /// <summary>Задает цвет линии графика</summary>
@@ -278,6 +468,40 @@ namespace ControlLibrary
         [Description("Происходит при изменении пользовательских цветов")]
         public event CustomColorsChangedHandler CustomColorsChanged;
         public delegate void CustomColorsChangedHandler(int[] customColors);
+
+        [Browsable(true)]
+        [Description("Происходит при копировании свойст виджета")]
+        public event WidgetProperty_Copy_Handler WidgetProperty_Copy;
+        public delegate void WidgetProperty_Copy_Handler(object sender, EventArgs eventArgs);
+
+        [Browsable(true)]
+        [Description("Происходит при вставке свойст виджета")]
+        public event WidgetProperty_Paste_Handler WidgetProperty_Paste;
+        public delegate void WidgetProperty_Paste_Handler(object sender, EventArgs eventArgs);
+
+        private void context_WidgetProperty_Opening(object sender, CancelEventArgs e)
+        {
+            context_WidgetProperty.Items[1].Enabled = WidgetProperty.ContainsKey("PolylineChartSettings");
+        }
+
+        private void копироватьСвойстваToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (WidgetProperty_Copy != null && !setValue)
+            {
+                EventArgs eventArgs = new EventArgs();
+                WidgetProperty_Copy(this, eventArgs);
+            }
+        }
+
+        private void вставитьСвойстваToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Focus();
+            if (WidgetProperty_Paste != null && !setValue)
+            {
+                EventArgs eventArgs = new EventArgs();
+                WidgetProperty_Paste(this, eventArgs);
+            }
+        }
 
         public void SetBackground(string value)
         {
@@ -447,13 +671,15 @@ namespace ControlLibrary
             comboBox_line_colour.BackColor = Color.FromArgb(0xE6, 0x00, 0x39);
             numericUpDown_lineWidth.Value = 3;
 
-            checkBox_extended_view.Checked = false;
+            checkBox_fill.Checked = true;
+            SetExtendedView(false);
             comboBox_from_colour.BackColor = Color.FromArgb(0xE6, 0x00, 0x39);
             numericUpDown_from_alpha.Value = 55;
             comboBox_to_colour.BackColor = Color.Black;
             numericUpDown_to_alpha.Value = 255;
             checkBox_curve_style.Checked = false;
             numericUpDown_smoothing.Value = 1;
+            SetPeriod(24);
 
             setValue = false;
         }

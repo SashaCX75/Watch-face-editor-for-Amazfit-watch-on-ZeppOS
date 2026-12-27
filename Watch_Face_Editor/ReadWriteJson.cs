@@ -8018,9 +8018,9 @@ namespace Watch_Face_Editor
                     break;
                 #endregion
 
-                #region ElementHeart
-                case "ElementHeart":
-                    ElementHeart Heart = (ElementHeart)element;
+                #region ElementHeart_v2
+                case "ElementHeart_v2":
+                    ElementHeart_v2 Heart = (ElementHeart_v2)element;
 
                     if (!Heart.visible) return;
                     if (Heart.Images != null && Heart.Images.visible)
@@ -8109,45 +8109,6 @@ namespace Watch_Face_Editor
                         iconOptions = IMG_Options(img_icon, show_level);
                     }
 
-                    // Максимальный/минимальный пульс за сегодня. Значение задаётся в text_update,
-                    // поэтому type закомментирован и используется только при чтении JS
-                    int heartMaxPosition = 99;
-                    int heartMaxFontPosition = 99;
-                    int heartMinPosition = 99;
-                    int heartMinFontPosition = 99;
-                    string heartMaxOptions = "";
-                    string heartMaxOptions_separator = "";
-                    string heartMaxFontOptions = "";
-                    string heartMinOptions = "";
-                    string heartMinOptions_separator = "";
-                    string heartMinFontOptions = "";
-                    if (Heart.Number_Max != null && Heart.Number_Max.visible)
-                    {
-                        heartMaxPosition = Heart.Number_Max.position;
-                        heartMaxOptions = IMG_NUMBER_Options(Heart.Number_Max, "HEART_MAX", show_level).
-                            Replace("type: hmUI.data_type.HEART_MAX,", "// type: hmUI.data_type.HEART_MAX,");
-                        heartMaxOptions_separator = IMG_Separator_Options(Heart.Number_Max, show_level);
-                    }
-                    if (Heart.Number_Max_Font != null && Heart.Number_Max_Font.visible)
-                    {
-                        heartMaxFontPosition = Heart.Number_Max_Font.position;
-                        heartMaxFontOptions = TEXT_Options(Heart.Number_Max_Font, show_level) +
-                            TabInString(7) + "// type: hmUI.data_type.HEART_MAX," + Environment.NewLine;
-                    }
-                    if (Heart.Number_Min != null && Heart.Number_Min.visible)
-                    {
-                        heartMinPosition = Heart.Number_Min.position;
-                        heartMinOptions = IMG_NUMBER_Options(Heart.Number_Min, "HEART_MIN", show_level).
-                            Replace("type: hmUI.data_type.HEART_MIN,", "// type: hmUI.data_type.HEART_MIN,");
-                        heartMinOptions_separator = IMG_Separator_Options(Heart.Number_Min, show_level);
-                    }
-                    if (Heart.Number_Min_Font != null && Heart.Number_Min_Font.visible)
-                    {
-                        heartMinFontPosition = Heart.Number_Min_Font.position;
-                        heartMinFontOptions = TEXT_Options(Heart.Number_Min_Font, show_level) +
-                            TabInString(7) + "// type: hmUI.data_type.HEART_MIN," + Environment.NewLine;
-                    }
-
                     for (int index = 1; index <= 20; index++)
                     {
                         // Chart_Today
@@ -8156,32 +8117,13 @@ namespace Watch_Face_Editor
                             AddHeartChartTodayJS(Heart.Chart_Today, show_level, optionNameStart, ref variables, ref items, ref chart_function);
                         }
 
-                        // Number_Max
-                        if (index == heartMaxPosition && heartMaxOptions.Length > 5)
+                        // максимум, среднее и минимум
+                        foreach (string name in ElementHeart_v2.GroupNames)
                         {
-                            AddHeartMaxMinNumberJS(Heart.Number_Max, "max", heartMaxOptions, heartMaxOptions_separator,
-                                optionNameStart, ref variables, ref items, ref text_update);
-                        }
-
-                        // Number_Max_Font
-                        if (index == heartMaxFontPosition && heartMaxFontOptions.Length > 5)
-                        {
-                            AddHeartMaxMinFontJS(Heart.Number_Max_Font, "max", heartMaxFontOptions,
-                                optionNameStart, ref variables, ref items, ref text_update, ref fonts_cache);
-                        }
-
-                        // Number_Min
-                        if (index == heartMinPosition && heartMinOptions.Length > 5)
-                        {
-                            AddHeartMaxMinNumberJS(Heart.Number_Min, "min", heartMinOptions, heartMinOptions_separator,
-                                optionNameStart, ref variables, ref items, ref text_update);
-                        }
-
-                        // Number_Min_Font
-                        if (index == heartMinFontPosition && heartMinFontOptions.Length > 5)
-                        {
-                            AddHeartMaxMinFontJS(Heart.Number_Min_Font, "min", heartMinFontOptions,
-                                optionNameStart, ref variables, ref items, ref text_update, ref fonts_cache);
+                            HeartGroup group = Heart.GetGroup(name);
+                            if (group != null && index == group.position)
+                                AddHeartGroupJS(group, name, show_level, optionNameStart, ref variables, ref items, ref text_update, ref fonts_cache,
+                                    ref resume_call, ref pause_call);
                         }
 
                         // Images
@@ -12532,9 +12474,9 @@ namespace Watch_Face_Editor
                     break;
                 #endregion
 
-                #region ElementAltimeter
-                case "ElementAltimeter":
-                    ElementAltimeter Altimeter = (ElementAltimeter)element;
+                #region ElementAltimeter_v2
+                case "ElementAltimeter_v2":
+                    ElementAltimeter_v2 Altimeter = (ElementAltimeter_v2)element;
                     int pressurePosition = 99;
                     string pressureOptions = "";
                     string pressureOptions_separator = "";
@@ -12602,7 +12544,7 @@ namespace Watch_Face_Editor
                         iconOptions = IMG_Options(img_icon, show_level);
                     }
 
-                    for (int index = 1; index <= 10; index++)
+                    for (int index = 1; index <= 30; index++)
                     {
                         // Number
                         if (index == numberPosition && numberOptions.Length > 5)
@@ -12802,6 +12744,72 @@ namespace Watch_Face_Editor
                             items += Environment.NewLine + TabInString(6) +
                                 optionNameStart + "altimeter_pointer_progress_img_pointer = hmUI.createWidget(hmUI.widget.IMG_POINTER, {" +
                                     pointerOptions + TabInString(6) + "});" + Environment.NewLine;
+                        }
+
+                        // максимум, минимум и среднее
+                        if (Altimeter.Group_Pressure != null && index == Altimeter.Group_Pressure.position)
+                        {
+                            AddAltimeterStatisticsJS(Altimeter.Group_Pressure, ElementAltimeter_v2.PressureNames, "Number_", Altimeter.Chart_Pressure,
+                                show_level, optionNameStart, ref variables, ref items, ref chart_function, ref fonts_cache);
+                        }
+                        if (Altimeter.Group_Altitude != null && index == Altimeter.Group_Altitude.position)
+                        {
+                            AddAltimeterStatisticsJS(Altimeter.Group_Altitude, StatisticsGroup.Names, "Altitude_", Altimeter.Chart_Altitude,
+                                show_level, optionNameStart, ref variables, ref items, ref chart_function, ref fonts_cache);
+                        }
+
+                        // Text_Rotate
+                        if (Altimeter.Text_rotation != null && Altimeter.Text_rotation.visible && index == Altimeter.Text_rotation.position)
+                        {
+                            AddAltimeterTextRotationJS(Altimeter.Text_rotation, "ALTIMETER", "pressure", "valueAirPressure", 4, show_level, optionNameStart,
+                                ref variables, ref items, ref text_update, ref resume_call, ref pause_call);
+                        }
+
+                        // Text_Circle
+                        if (Altimeter.Text_circle != null && Altimeter.Text_circle.visible && index == Altimeter.Text_circle.position)
+                        {
+                            AddAltimeterTextCircleJS(Altimeter.Text_circle, "ALTIMETER", "pressure", "valueAirPressure", 4, show_level, optionNameStart,
+                                ref variables, ref items, ref text_update, ref resume_call, ref pause_call);
+                        }
+
+                        // Text_Rotate_Pressure
+                        if (Altimeter.Text_rotation_Pressure != null && Altimeter.Text_rotation_Pressure.visible && index == Altimeter.Text_rotation_Pressure.position)
+                        {
+                            AddAltimeterTextRotationJS(Altimeter.Text_rotation_Pressure, "BARO", "pressure", "valueAirPressure_mmHg", 3, show_level, optionNameStart,
+                                ref variables, ref items, ref text_update, ref resume_call, ref pause_call);
+                        }
+
+                        // Text_Circle_Pressure
+                        if (Altimeter.Text_circle_Pressure != null && Altimeter.Text_circle_Pressure.visible && index == Altimeter.Text_circle_Pressure.position)
+                        {
+                            AddAltimeterTextCircleJS(Altimeter.Text_circle_Pressure, "BARO", "pressure", "valueAirPressure_mmHg", 3, show_level, optionNameStart,
+                                ref variables, ref items, ref text_update, ref resume_call, ref pause_call);
+                        }
+
+                        // Text_Rotate_Target
+                        if (Altimeter.Text_rotation_Target != null && Altimeter.Text_rotation_Target.visible && index == Altimeter.Text_rotation_Target.position)
+                        {
+                            AddAltimeterTextRotationJS(Altimeter.Text_rotation_Target, "ALTITUDE", "altitude", "valueAltitude", 5, show_level, optionNameStart,
+                                ref variables, ref items, ref text_update, ref resume_call, ref pause_call);
+                        }
+
+                        // Text_Circle_Target
+                        if (Altimeter.Text_circle_Target != null && Altimeter.Text_circle_Target.visible && index == Altimeter.Text_circle_Target.position)
+                        {
+                            AddAltimeterTextCircleJS(Altimeter.Text_circle_Target, "ALTITUDE", "altitude", "valueAltitude", 5, show_level, optionNameStart,
+                                ref variables, ref items, ref text_update, ref resume_call, ref pause_call);
+                        }
+
+                        // Chart_Altitude
+                        if (Altimeter.Chart_Altitude != null && Altimeter.Chart_Altitude.visible && index == Altimeter.Chart_Altitude.position)
+                        {
+                            AddAltimeterChartJS(Altimeter.Chart_Altitude, "ALTITUDE", show_level, optionNameStart, ref variables, ref items, ref chart_function);
+                        }
+
+                        // Chart_Pressure
+                        if (Altimeter.Chart_Pressure != null && Altimeter.Chart_Pressure.visible && index == Altimeter.Chart_Pressure.position)
+                        {
+                            AddAltimeterChartJS(Altimeter.Chart_Pressure, "BARO", show_level, optionNameStart, ref variables, ref items, ref chart_function);
                         }
 
                         // Icon
@@ -24418,6 +24426,11 @@ namespace Watch_Face_Editor
                         options += TabInString(9 + tabOffset) + angleOffsetName + " = " + angleOffsetName + " + (" + img_angle_name + " + " +
                             optionNameStart + "TextCircle_unit_angle + " + text_circle.char_space_angle.ToString() + ") / 2;" + Environment.NewLine;
                     }
+                    if (type == "BARO" && !string.IsNullOrEmpty(text_circle.dot_image))
+                    {
+                        options += TabInString(9 + tabOffset) + "if (" + strValueName + ".startsWith('-')) " + angleOffsetName + " = " + angleOffsetName + " + (" +
+                            optionNameStart + "TextCircle_dot_img_angle - " + img_angle_name + ") / 2;" + Environment.NewLine;
+                    }
                     if (text_circle.reverse_direction)
                     {
                         options += TabInString(9 + tabOffset) + angleOffsetName + " = -" + angleOffsetName + ";" + Environment.NewLine;
@@ -24746,6 +24759,11 @@ namespace Watch_Face_Editor
                         options += TabInString(9 + tabOffset) + posOffsetName + " = " + posOffsetName + " - " + optionNameStart + "TextRotate_img_width" +
                             " + " + optionNameStart + "TextRotate_dot_width;" + Environment.NewLine;
                     }
+                    if (type == "BARO" && !string.IsNullOrEmpty(text_rotate.dot_image))
+                    {
+                        options += TabInString(9 + tabOffset) + "if (" + strValueName + ".startsWith('-')) " + posOffsetName + " = " + posOffsetName + " - " +
+                            optionNameStart + "TextRotate_img_width + " + optionNameStart + "TextRotate_dot_width;" + Environment.NewLine;
+                    }
                     if (type == "WeatherHighLow")
                     {
                         options += TabInString(9 + tabOffset) + posOffsetName + " = " + posOffsetName + " - " + optionNameStart + "TextRotate_img_width" +
@@ -24779,6 +24797,11 @@ namespace Watch_Face_Editor
                     {
                         options += TabInString(9 + tabOffset) + posOffsetName + " = " + posOffsetName + " - " + optionNameStart + "TextRotate_img_width" +
                             " + " + optionNameStart + "TextRotate_dot_width;" + Environment.NewLine;
+                    }
+                    if (type == "BARO" && !string.IsNullOrEmpty(text_rotate.dot_image))
+                    {
+                        options += TabInString(9 + tabOffset) + "if (" + strValueName + ".startsWith('-')) " + posOffsetName + " = " + posOffsetName + " - " +
+                            optionNameStart + "TextRotate_img_width + " + optionNameStart + "TextRotate_dot_width;" + Environment.NewLine;
                     }
                     if (type == "WeatherHighLow")
                     {
@@ -25394,21 +25417,24 @@ namespace Watch_Face_Editor
         }
 
 
-        /// <summary>Параметры графика полилинией. Расширенные настройки передаются в addLine,
-        /// поэтому здесь они закомментированы и используются только при чтении JS</summary>
-        /// <param name="extendedView">Данные рассчитываются в JS, поэтому type тоже закомментирован</param>
-        private string PolylineChart_Options(PolylineChartSettings chart, string type, string show_level, bool extendedView)
+        /// <summary>Параметры графика полилинией. Закомментированные параметры используются только при чтении JS</summary>
+        /// <param name="fill">Заливка графика, который рисует прошивка. Она включается, если заданы оба цвета</param>
+        /// <param name="drawInJS">График рисуется в chart_update, поэтому type и цвета заливки здесь закомментированы</param>
+        private string PolylineChart_Options(PolylineChartSettings chart, string type, string show_level, bool fill, bool drawInJS)
         {
+            string fillComment = !drawInJS && fill ? "" : "// ";
             string options = TabInString(7) + "// extended_view: " + chart.Extended_view.ToString() + "," + Environment.NewLine;
-            options += TabInString(7) + "// color_from: " + ColorWithAlpha(chart.Color_from, chart.Color_from_alpha) + "," + Environment.NewLine;
+            options += TabInString(7) + "// fill: " + chart.Fill.ToString() + "," + Environment.NewLine;
+            options += TabInString(7) + fillComment + "color_from: " + ColorWithAlpha(chart.Color_from, chart.Color_from_alpha) + "," + Environment.NewLine;
             options += TabInString(7) + "// color_from_alpha: " + chart.Color_from_alpha.ToString() + "," + Environment.NewLine;
-            options += TabInString(7) + "// color_to: " + ColorWithAlpha(chart.Color_to, chart.Color_to_alpha) + "," + Environment.NewLine;
+            options += TabInString(7) + fillComment + "color_to: " + ColorWithAlpha(chart.Color_to, chart.Color_to_alpha) + "," + Environment.NewLine;
             options += TabInString(7) + "// color_to_alpha: " + chart.Color_to_alpha.ToString() + "," + Environment.NewLine;
             options += TabInString(7) + "// curve_style: " + chart.Curve_style.ToString() + "," + Environment.NewLine;
             options += TabInString(7) + "// smoothing: " + chart.Smoothing.ToString() + "," + Environment.NewLine;
+            if (type != "HEART") options += TabInString(7) + "// period: " + chart.Period.ToString() + "," + Environment.NewLine;
 
             return Chart_Options(chart.X, chart.Y, chart.Width, chart.Height, chart.Line_width, chart.Line_color,
-                type, show_level, 0, extendedView, options);
+                type, show_level, 0, drawInJS, options);
         }
 
         private string SleepChart_Commented_Options(SleepChartSettings sleep_chart, string show_level, int tabOffset = 0)
@@ -26591,12 +26617,14 @@ namespace Watch_Face_Editor
                                     }
                                 }
 
-                                if (objectName.EndsWith("heart_rate_max_separator_img") || objectName.EndsWith("heart_rate_min_separator_img"))
+                                if (objectName.EndsWith("heart_rate_max_separator_img") || objectName.EndsWith("heart_rate_min_separator_img") ||
+                                    objectName.EndsWith("heart_rate_avg_separator_img"))
                                 {
                                     ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
                                     hmUI_widget_IMG_NUMBER heartNumber = null;
                                     if (heart != null)
-                                        heartNumber = objectName.EndsWith("heart_rate_max_separator_img") ? heart.Number_Max : heart.Number_Min;
+                                        heartNumber = objectName.EndsWith("heart_rate_max_separator_img") ? heart.Number_Max :
+                                            objectName.EndsWith("heart_rate_avg_separator_img") ? heart.Number_Avg : heart.Number_Min;
                                     if (heartNumber != null)
                                     {
                                         heartNumber.icon = img.src;
@@ -26901,6 +26929,20 @@ namespace Watch_Face_Editor
                                         altimeter.Pressure.iconPosX = img.x;
                                         altimeter.Pressure.iconPosY = img.y;
                                         altimeter.Pressure.icon_alpha = img.alpha;
+                                    }
+                                }
+
+                                foreach (string statisticName in ElementAltimeter.StatisticNames)
+                                {
+                                    if (!objectName.EndsWith(AltimeterStatisticWidgetName(statisticName) + "_separator_img")) continue;
+                                    ElementAltimeter altimeter = (ElementAltimeter)elementsList.Find(e => e.GetType().Name == "ElementAltimeter");
+                                    hmUI_widget_IMG_NUMBER statistic = altimeter == null ? null : altimeter.GetStatistic(statisticName);
+                                    if (statistic != null)
+                                    {
+                                        statistic.icon = img.src;
+                                        statistic.iconPosX = img.x;
+                                        statistic.iconPosY = img.y;
+                                        statistic.icon_alpha = img.alpha;
                                     }
                                 }
 
@@ -27211,6 +27253,9 @@ namespace Watch_Face_Editor
                                         if (heart.Number_Max_Font != null) offset++;
                                         if (heart.Number_Min != null) offset++;
                                         if (heart.Number_Min_Font != null) offset++;
+                                        if (heart.Number_Avg != null) offset++;
+                                        if (heart.Number_Avg_Font != null) offset++;
+                                        offset += heart.StatisticTextCount();
                                         if (heart.Chart_Today != null) offset++;
 
                                         heart.Icon = new hmUI_widget_IMG();
@@ -27616,6 +27661,9 @@ namespace Watch_Face_Editor
                                         if (altimeter.Number_Target_Font != null) offset++;
                                         if (altimeter.Pointer != null) offset++;
                                         //if (altimeter.Icon != null) offset++;
+                                        if (altimeter.Chart_Altitude != null) offset++;
+                                        if (altimeter.Chart_Pressure != null) offset++;
+                                        offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                         altimeter.Icon = new hmUI_widget_IMG();
                                         altimeter.Icon.src = img.src;
@@ -28236,6 +28284,17 @@ namespace Watch_Face_Editor
                                 heart.Chart_Today.Background = img.src;
                                 heart.Chart_Today.X = img.x;
                                 heart.Chart_Today.Y = img.y;
+                            }
+
+                            if (objectName.EndsWith("altitude_chart_bg_img") || objectName.EndsWith("pressure_chart_bg_img"))
+                            {
+                                // фон графика создается раньше самого графика
+                                bool altitude = objectName.EndsWith("altitude_chart_bg_img");
+                                PolylineChartSettings chart = altitude ? NewAltitudeChart() : NewPressureChart();
+                                chart.Background = img.src;
+                                chart.X = img.x;
+                                chart.Y = img.y;
+                                SetAltimeterChart(elementsList, chart, altitude);
                             }
 
                             if (objectName.EndsWith("sleep_chart_bg_img"))
@@ -30846,6 +30905,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
 
                                 if (heart.Icon == null)
@@ -31482,6 +31544,9 @@ namespace Watch_Face_Editor
                                 if (altimeter.Number_Target_Font != null) offset++;
                                 if (altimeter.Pointer != null) offset++;
                                 //if (altimeter.Icon != null) offset++;
+                                if (altimeter.Chart_Altitude != null) offset++;
+                                if (altimeter.Chart_Pressure != null) offset++;
+                                offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 if (altimeter.Icon == null)
                                 {
@@ -32290,6 +32355,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
@@ -33200,6 +33268,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
@@ -33947,6 +34018,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
@@ -33969,7 +34043,7 @@ namespace Watch_Face_Editor
                             }
                         }
 
-                        if (imgNumber.type == "HEART_MAX" || imgNumber.type == "HEART_MIN")
+                        if (imgNumber.type == "HEART_MAX" || imgNumber.type == "HEART_MIN" || imgNumber.type == "HEART_AVG")
                         {
                             ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
                             if (heart == null)
@@ -33997,6 +34071,7 @@ namespace Watch_Face_Editor
                                 heartNumber.position = ElementHeartOffset(heart);
 
                                 if (imgNumber.type == "HEART_MAX") heart.Number_Max = heartNumber;
+                                else if (imgNumber.type == "HEART_AVG") heart.Number_Avg = heartNumber;
                                 else heart.Number_Min = heartNumber;
                             }
                         }
@@ -34848,6 +34923,9 @@ namespace Watch_Face_Editor
                                 if (altimeter.Number_Target_Font != null) offset++;
                                 if (altimeter.Pointer != null) offset++;
                                 if (altimeter.Icon != null) offset++;
+                                if (altimeter.Chart_Altitude != null) offset++;
+                                if (altimeter.Chart_Pressure != null) offset++;
+                                offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Number = new hmUI_widget_IMG_NUMBER();
                                 altimeter.Number.img_First = imgNumber.img_First;
@@ -34887,6 +34965,9 @@ namespace Watch_Face_Editor
                                 if (altimeter.Number_Target_Font != null) offset++;
                                 if (altimeter.Pointer != null) offset++;
                                 if (altimeter.Icon != null) offset++;
+                                if (altimeter.Chart_Altitude != null) offset++;
+                                if (altimeter.Chart_Pressure != null) offset++;
+                                offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Number_Target = new hmUI_widget_IMG_NUMBER();
                                 altimeter.Number_Target.img_First = imgNumber.img_First;
@@ -34926,6 +35007,9 @@ namespace Watch_Face_Editor
                                 if (altimeter.Number_Target_Font != null) offset++;
                                 if (altimeter.Pointer != null) offset++;
                                 if (altimeter.Icon != null) offset++;
+                                if (altimeter.Chart_Altitude != null) offset++;
+                                if (altimeter.Chart_Pressure != null) offset++;
+                                offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Pressure = new hmUI_widget_IMG_NUMBER();
                                 altimeter.Pressure.img_First = imgNumber.img_First;
@@ -34944,6 +35028,18 @@ namespace Watch_Face_Editor
                                 altimeter.Pressure.visible = true;
                                 altimeter.Pressure.position = offset;
                             }
+                        }
+
+                        string statisticNumber = AltimeterStatisticName(imgNumber.type);
+                        if (statisticNumber != null)
+                        {
+                            hmUI_widget_IMG_NUMBER statistic = ElementHeart.CloneNumber(imgNumber);
+                            statistic.type = null;
+                            statistic.show_level = "";
+                            statistic.visible = true;
+                            ElementAltimeter altimeter = GetOrAddAltimeter(elementsList);
+                            statistic.position = ElementAltimeterOffset(altimeter);
+                            altimeter.SetStatistic(statisticNumber, statistic);
                         }
 
                         if (imgNumber.type == "SUN_RISE")
@@ -35837,6 +35933,31 @@ namespace Watch_Face_Editor
                     case "Text_Rotate":
                         hmUI_widget_IMG_NUMBER textRotate = Object_Text_Rotate(parametrs);
 
+                        if (textRotate.type == "ALTIMETER" || textRotate.type == "BARO" || textRotate.type == "ALTITUDE")
+                        {
+                            ElementAltimeter altimeter = GetOrAddAltimeter(elementsList);
+                            hmUI_widget_IMG_NUMBER rotation = ElementHeart.CloneNumber(textRotate);
+                            rotation.type = null;
+                            rotation.show_level = "";
+                            rotation.position = ElementAltimeterOffset(altimeter);
+                            if (textRotate.type == "ALTIMETER") altimeter.Text_rotation = rotation;
+                            if (textRotate.type == "BARO") altimeter.Text_rotation_Pressure = rotation;
+                            if (textRotate.type == "ALTITUDE") altimeter.Text_rotation_Target = rotation;
+                        }
+
+                        string rotateGroup = HeartGroupName(textRotate.type);
+                        if (rotateGroup != null)
+                        {
+                            ElementHeart heart = GetOrAddHeart(elementsList);
+                            hmUI_widget_IMG_NUMBER rotation = ElementHeart.CloneNumber(textRotate);
+                            rotation.type = null;
+                            rotation.show_level = "";
+                            rotation.position = ElementHeartOffset(heart);
+                            if (rotateGroup == "Max") heart.Text_rotation_Max = rotation;
+                            if (rotateGroup == "Avg") heart.Text_rotation_Avg = rotation;
+                            if (rotateGroup == "Min") heart.Text_rotation_Min = rotation;
+                        }
+
                         if (textRotate.type == "HOUR")
                         {
                             ElementDigitalTime_v2 hour = (ElementDigitalTime_v2)elementsList.Find(e => e.GetType().Name == "ElementDigitalTime_v2");
@@ -36350,6 +36471,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
@@ -37057,6 +37181,31 @@ namespace Watch_Face_Editor
                     case "Text_Circle":
                         Text_Circle textCircle = Object_Text_Circle(parametrs);
 
+                        if (textCircle.type == "ALTIMETER" || textCircle.type == "BARO" || textCircle.type == "ALTITUDE")
+                        {
+                            ElementAltimeter altimeter = GetOrAddAltimeter(elementsList);
+                            Text_Circle circle = ElementHeart.CloneTextCircle(textCircle);
+                            circle.type = null;
+                            circle.show_level = "";
+                            circle.position = ElementAltimeterOffset(altimeter);
+                            if (textCircle.type == "ALTIMETER") altimeter.Text_circle = circle;
+                            if (textCircle.type == "BARO") altimeter.Text_circle_Pressure = circle;
+                            if (textCircle.type == "ALTITUDE") altimeter.Text_circle_Target = circle;
+                        }
+
+                        string circleGroup = HeartGroupName(textCircle.type);
+                        if (circleGroup != null)
+                        {
+                            ElementHeart heart = GetOrAddHeart(elementsList);
+                            Text_Circle circle = ElementHeart.CloneTextCircle(textCircle);
+                            circle.type = null;
+                            circle.show_level = "";
+                            circle.position = ElementHeartOffset(heart);
+                            if (circleGroup == "Max") heart.Text_circle_Max = circle;
+                            if (circleGroup == "Avg") heart.Text_circle_Avg = circle;
+                            if (circleGroup == "Min") heart.Text_circle_Min = circle;
+                        }
+
                         if (textCircle.type == "HOUR")
                         {
                             ElementDigitalTime_v2 hour = (ElementDigitalTime_v2)elementsList.Find(e => e.GetType().Name == "ElementDigitalTime_v2");
@@ -37584,6 +37733,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
@@ -38479,6 +38631,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
@@ -38805,6 +38960,9 @@ namespace Watch_Face_Editor
                                 if (altimeter.Number_Target_Font != null) offset++;
                                 //if (altimeter.Pointer != null) offset++;
                                 if (altimeter.Icon != null) offset++;
+                                if (altimeter.Chart_Altitude != null) offset++;
+                                if (altimeter.Chart_Pressure != null) offset++;
+                                offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Pointer = new hmUI_widget_IMG_POINTER();
                                 altimeter.Pointer.src = imgPointer.src;
@@ -39531,6 +39689,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
@@ -39889,6 +40050,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
 
                                 heart.Linear_Scale = new Linear_Scale();
@@ -40118,6 +40282,9 @@ namespace Watch_Face_Editor
                                     if (heart.Number_Max_Font != null) offset++;
                                     if (heart.Number_Min != null) offset++;
                                     if (heart.Number_Min_Font != null) offset++;
+                                    if (heart.Number_Avg != null) offset++;
+                                    if (heart.Number_Avg_Font != null) offset++;
+                                    offset += heart.StatisticTextCount();
                                     if (heart.Chart_Today != null) offset++;
                                     if (heart.Icon != null) offset++;
 
@@ -40440,7 +40607,7 @@ namespace Watch_Face_Editor
                     case "TEXT":
                         hmUI_widget_TEXT text = Object_TEXT(parametrs);
 
-                        if (text.type == "HEART_MAX" || text.type == "HEART_MIN")
+                        if (text.type == "HEART_MAX" || text.type == "HEART_MIN" || text.type == "HEART_AVG")
                         {
                             ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
                             if (heart == null)
@@ -40488,8 +40655,21 @@ namespace Watch_Face_Editor
                                 heartFont.position = ElementHeartOffset(heart);
 
                                 if (text.type == "HEART_MAX") heart.Number_Max_Font = heartFont;
+                                else if (text.type == "HEART_AVG") heart.Number_Avg_Font = heartFont;
                                 else heart.Number_Min_Font = heartFont;
                             }
+                        }
+
+                        string statisticFont = AltimeterStatisticName(text.type);
+                        if (statisticFont != null)
+                        {
+                            hmUI_widget_TEXT statistic = ElementHeart.CloneText(text);
+                            statistic.type = null;
+                            statistic.show_level = "";
+                            statistic.visible = true;
+                            ElementAltimeter altimeter = GetOrAddAltimeter(elementsList);
+                            statistic.position = ElementAltimeterOffset(altimeter);
+                            altimeter.SetStatisticFont(statisticFont, statistic);
                         }
 
                         if (objectName.EndsWith("time_gmt_text"))
@@ -41748,6 +41928,9 @@ namespace Watch_Face_Editor
                                 if (altimeter.Number_Target_Font != null) offset++;
                                 if (altimeter.Pointer != null) offset++;
                                 if (altimeter.Icon != null) offset++;
+                                if (altimeter.Chart_Altitude != null) offset++;
+                                if (altimeter.Chart_Pressure != null) offset++;
+                                offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Pressure_Font = new hmUI_widget_TEXT();
                                 altimeter.Pressure_Font.x = text.x;
@@ -42893,6 +43076,9 @@ namespace Watch_Face_Editor
                                 if (heart.Number_Max_Font != null) offset++;
                                 if (heart.Number_Min != null) offset++;
                                 if (heart.Number_Min_Font != null) offset++;
+                                if (heart.Number_Avg != null) offset++;
+                                if (heart.Number_Avg_Font != null) offset++;
+                                offset += heart.StatisticTextCount();
                                 if (heart.Chart_Today != null) offset++;
                                 if (heart.Icon != null) offset++;
 
@@ -44138,6 +44324,9 @@ namespace Watch_Face_Editor
                                 if (altimeter.Number_Target_Font != null) offset++;
                                 if (altimeter.Pointer != null) offset++;
                                 if (altimeter.Icon != null) offset++;
+                                if (altimeter.Chart_Altitude != null) offset++;
+                                if (altimeter.Chart_Pressure != null) offset++;
+                                offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Number_Font = new hmUI_widget_TEXT();
                                 altimeter.Number_Font.x = text_font.x;
@@ -44195,6 +44384,9 @@ namespace Watch_Face_Editor
                                 //if (altimeter.Number_Target_Font != null) offset++;
                                 if (altimeter.Pointer != null) offset++;
                                 if (altimeter.Icon != null) offset++;
+                                if (altimeter.Chart_Altitude != null) offset++;
+                                if (altimeter.Chart_Pressure != null) offset++;
+                                offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Number_Target_Font = new hmUI_widget_TEXT();
                                 altimeter.Number_Target_Font.x = text_font.x;
@@ -45140,7 +45332,10 @@ namespace Watch_Face_Editor
                                 heart = new ElementHeart();
                                 elementsList.Add(heart);
                             }
-                            PolylineChartSettings chart = Object_PolylineChart(parametrs);
+                            PolylineChartSettings chart = Object_PolylineChart(parametrs, new PolylineChartSettings());
+                            // JS старых версий без параметра fill: у простого графика цвета выключенной заливки закомментированы
+                            if (!parametrs.ContainsKey("// fill") && !parametrs.ContainsKey("// type"))
+                                chart.Fill = parametrs.ContainsKey("color_from") && parametrs.ContainsKey("color_to");
                             if (heart.Chart_Today != null)
                             {
                                 // фон графика создается раньше самого графика
@@ -45150,6 +45345,14 @@ namespace Watch_Face_Editor
                             else chart.position = ElementHeartOffset(heart);
                             chart.visible = true;
                             heart.Chart_Today = chart;
+                        }
+
+                        if (polyline.type == "ALTITUDE" || polyline.type == "BARO")
+                        {
+                            bool altitude = polyline.type == "ALTITUDE";
+                            PolylineChartSettings chart = Object_PolylineChart(parametrs, altitude ? NewAltitudeChart() : NewPressureChart());
+                            chart.visible = true;
+                            SetAltimeterChart(elementsList, chart, altitude);
                         }
                         break;
                     #endregion
@@ -48128,8 +48331,95 @@ namespace Watch_Face_Editor
             if (heart.Number_Max_Font != null) offset++;
             if (heart.Number_Min != null) offset++;
             if (heart.Number_Min_Font != null) offset++;
+            if (heart.Number_Avg != null) offset++;
+            if (heart.Number_Avg_Font != null) offset++;
+            offset += heart.StatisticTextCount();
             if (heart.Chart_Today != null) offset++;
             return offset;
+        }
+
+        /// <summary>Возвращает пульс из списка элементов. Если его нет, создает</summary>
+        private static ElementHeart GetOrAddHeart(List<object> elementsList)
+        {
+            ElementHeart heart = (ElementHeart)elementsList.Find(e => e.GetType().Name == "ElementHeart");
+            if (heart == null)
+            {
+                heart = new ElementHeart();
+                elementsList.Add(heart);
+            }
+            return heart;
+        }
+
+        /// <summary>Название группы пульса (максимум, среднее или минимум) по типу данных. Если это другой тип, возвращает null</summary>
+        private static string HeartGroupName(string type)
+        {
+            return ElementHeart_v2.GroupNames.FirstOrDefault(name => type == "HEART_" + name.ToUpper());
+        }
+
+        /// <summary>Возвращает барометр из списка элементов. Если его нет, создает</summary>
+        private static ElementAltimeter GetOrAddAltimeter(List<object> elementsList)
+        {
+            ElementAltimeter altimeter = (ElementAltimeter)elementsList.Find(e => e.GetType().Name == "ElementAltimeter");
+            if (altimeter == null)
+            {
+                altimeter = new ElementAltimeter();
+                elementsList.Add(altimeter);
+            }
+            return altimeter;
+        }
+
+        /// <summary>Позиция для очередного параметра барометра при чтении JS (1 + количество уже прочитанных параметров)</summary>
+        private static int ElementAltimeterOffset(ElementAltimeter altimeter)
+        {
+            int offset = 1;
+            if (altimeter.Number != null) offset++;
+            if (altimeter.Number_Font != null) offset++;
+            if (altimeter.Pressure != null) offset++;
+            if (altimeter.Pressure_Font != null) offset++;
+            if (altimeter.Number_Target != null) offset++;
+            if (altimeter.Number_Target_Font != null) offset++;
+            if (altimeter.Pointer != null) offset++;
+            if (altimeter.Icon != null) offset++;
+            if (altimeter.Chart_Altitude != null) offset++;
+            if (altimeter.Chart_Pressure != null) offset++;
+            offset += altimeter.StatisticCount() + altimeter.TextCount();
+            return offset;
+        }
+
+        /// <summary>Тип данных для максимума, минимума или среднего барометра. В прошивке таких типов нет, нужен только для чтения JS</summary>
+        /// <param name="name">Название параметра из ElementAltimeter.StatisticNames</param>
+        private static string AltimeterStatisticType(string name)
+        {
+            return name.Replace("Number", "ALTIMETER").Replace("Pressure", "BARO").ToUpper();
+        }
+
+        /// <summary>Название параметра из ElementAltimeter.StatisticNames по типу данных. Если это другой тип, возвращает null</summary>
+        private static string AltimeterStatisticName(string type)
+        {
+            return ElementAltimeter.StatisticNames.FirstOrDefault(name => AltimeterStatisticType(name) == type);
+        }
+
+        /// <summary>Общая часть имен виджетов в JS для максимума, минимума или среднего барометра</summary>
+        private static string AltimeterStatisticWidgetName(string name)
+        {
+            return name.Replace("Number", "altimeter").ToLower();
+        }
+
+        /// <summary>Задает график высоты или давления при чтении JS. Позиция и фон уже прочитанного графика сохраняются</summary>
+        /// <param name="altitude">График высоты, иначе график давления</param>
+        private void SetAltimeterChart(List<object> elementsList, PolylineChartSettings chart, bool altitude)
+        {
+            ElementAltimeter altimeter = GetOrAddAltimeter(elementsList);
+            PolylineChartSettings oldChart = altitude ? altimeter.Chart_Altitude : altimeter.Chart_Pressure;
+            if (oldChart != null)
+            {
+                chart.position = oldChart.position;
+                if (chart.Background == null) chart.Background = oldChart.Background;
+            }
+            else chart.position = ElementAltimeterOffset(altimeter);
+
+            if (altitude) altimeter.Chart_Altitude = chart;
+            else altimeter.Chart_Pressure = chart;
         }
 
         private hmUI_widget_TEXT Object_TEXT_Options(Dictionary<string, string> parametrs)
@@ -48238,9 +48528,18 @@ namespace Watch_Face_Editor
             return polyline;
         }
 
-        private PolylineChartSettings Object_PolylineChart(Dictionary<string, string> parametrs)
+        /// <summary>Возвращает значение параметра, в том числе закомментированного. Если параметра нет, возвращает null</summary>
+        private string ParametrOrCommented(Dictionary<string, string> parametrs, string name)
         {
-            PolylineChartSettings chart = new PolylineChartSettings();
+            string value;
+            if (parametrs.TryGetValue(name, out value)) return value;
+            if (parametrs.TryGetValue("// " + name, out value)) return value;
+            return null;
+        }
+
+        /// <param name="chart">График, в который записываются параметры. Чего нет в JS, то не меняется</param>
+        private PolylineChartSettings Object_PolylineChart(Dictionary<string, string> parametrs, PolylineChartSettings chart)
+        {
             int value;
             if (parametrs.ContainsKey("x") && Int32.TryParse(parametrs["x"], out value)) chart.X = value;
             if (parametrs.ContainsKey("y") && Int32.TryParse(parametrs["y"], out value)) chart.Y = value;
@@ -48250,22 +48549,26 @@ namespace Watch_Face_Editor
             if (parametrs.ContainsKey("line_color")) chart.Line_color = parametrs["line_color"].Replace("'", "");
 
             if (parametrs.ContainsKey("// extended_view")) chart.Extended_view = StringToBool(parametrs["// extended_view"]);
-            if (parametrs.ContainsKey("// color_from"))
+            if (parametrs.ContainsKey("// fill")) chart.Fill = StringToBool(parametrs["// fill"]);
+            string color_from = ParametrOrCommented(parametrs, "color_from");
+            if (color_from != null)
             {
-                string color_from = parametrs["// color_from"].Replace("'", "");
+                color_from = color_from.Replace("'", "");
                 chart.Color_from = ColorToString(StringToColor(color_from));
                 chart.Color_from_alpha = AlphaFromColor(color_from, chart.Color_from_alpha);
             }
             if (parametrs.ContainsKey("// color_from_alpha") && Int32.TryParse(parametrs["// color_from_alpha"], out value)) chart.Color_from_alpha = value;
-            if (parametrs.ContainsKey("// color_to"))
+            string color_to = ParametrOrCommented(parametrs, "color_to");
+            if (color_to != null)
             {
-                string color_to = parametrs["// color_to"].Replace("'", "");
+                color_to = color_to.Replace("'", "");
                 chart.Color_to = ColorToString(StringToColor(color_to));
                 chart.Color_to_alpha = AlphaFromColor(color_to, chart.Color_to_alpha);
             }
             if (parametrs.ContainsKey("// color_to_alpha") && Int32.TryParse(parametrs["// color_to_alpha"], out value)) chart.Color_to_alpha = value;
             if (parametrs.ContainsKey("// curve_style")) chart.Curve_style = StringToBool(parametrs["// curve_style"]);
             if (parametrs.ContainsKey("// smoothing") && Int32.TryParse(parametrs["// smoothing"], out value)) chart.Smoothing = value;
+            if (parametrs.ContainsKey("// period") && Int32.TryParse(parametrs["// period"], out value)) chart.Period = value;
 
             return chart;
         }
@@ -48721,21 +49024,7 @@ namespace Watch_Face_Editor
             string widgetName = optionNameStart + "heart_rate_chart_today";
             // заливка и сглаживание доступны с ZeppOS 2.1
             bool extendedView = chart.Extended_view && SelectedModel.versionOS >= 2.1;
-
-            if (chart.Background != null && chart.Background.Length > 0)
-            {
-                hmUI_widget_IMG chart_bg = new hmUI_widget_IMG();
-                chart_bg.x = chart.X;
-                chart_bg.y = chart.Y;
-                chart_bg.src = chart.Background;
-                variables += TabInString(4) + "let " + widgetName + "_bg_img = ''" + Environment.NewLine;
-                items += Environment.NewLine + TabInString(6) + widgetName + "_bg_img = hmUI.createWidget(hmUI.widget.IMG, {" +
-                    IMG_Options(chart_bg, show_level) + TabInString(6) + "});" + Environment.NewLine;
-            }
-
-            variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
-            items += Environment.NewLine + TabInString(6) + widgetName + " = hmUI.createWidget(hmUI.widget.GRADKIENT_POLYLINE, {" +
-                PolylineChart_Options(chart, "HEART", show_level, extendedView) + TabInString(6) + "});" + Environment.NewLine;
+            AddPolylineChartWidgetJS(chart, widgetName, "HEART", show_level, chart.Fill, extendedView, ref variables, ref items);
 
             if (!extendedView) return;
 
@@ -48756,18 +49045,235 @@ namespace Watch_Face_Editor
             }
 
             int step = chart.Curve_style ? Math.Max(chart.Smoothing, 1) : 1;
+            string lines = "heartChartLines(heartArr || [], currentMinutes, " + step.ToString() + ", " +
+                chart.Width.ToString() + ", " + chart.Height.ToString() + ", " + chart.Line_width.ToString() + ")";
+            AddPolylineChartLinesJS(chart, widgetName, optionNameStart, lines, ref chart_function);
+        }
+
+        /// <summary>Добавляем код для графика высоты или давления. График за последние 4 часа строит сама прошивка по data_type.ALTITUDE
+        /// и data_type.BARO. Если включено сглаживание, данные за 4 или 24 часа читаются из журнала барометра в chart_update</summary>
+        /// <param name="type">"ALTITUDE" или "BARO"</param>
+        private void AddAltimeterChartJS(PolylineChartSettings chart, string type, string show_level, string optionNameStart,
+            ref string variables, ref string items, ref string chart_function)
+        {
+            bool altitude = type == "ALTITUDE";
+            string widgetName = optionNameStart + (altitude ? "altitude_chart" : "pressure_chart");
+            // заливка и сглаживание доступны с ZeppOS 2.1
+            bool extendedView = chart.Extended_view && SelectedModel.versionOS >= 2.1;
+            bool drawInJS = extendedView && chart.Curve_style;
+            // без расширенных настроек только линия
+            AddPolylineChartWidgetJS(chart, widgetName, type, show_level, extendedView && chart.Fill, drawInJS, ref variables, ref items);
+
+            if (!drawInJS) return;
+
+            AddBaroChartLinesFunctionJS(ref chart_function);
+            string valuesName = AddBaroValuesJS(altitude, chart, optionNameStart, ref chart_function);
+            int step = Math.Max(chart.Smoothing, 1);
+            // запас сверху и снизу такой же, как у графика прошивки: 5 м или 5 гПа
+            string lines = "baroChartLines(" + valuesName + ", " + step.ToString() + ", " + (altitude ? "5" : "500") + ", " +
+                chart.Width.ToString() + ", " + chart.Height.ToString() + ", " + chart.Line_width.ToString() + ")";
+            AddPolylineChartLinesJS(chart, widgetName, optionNameStart, lines, ref chart_function);
+        }
+
+        /// <summary>Период в часах для графика высоты или давления и для их максимума и минимума. 24 часа только если график
+        /// отображается со сглаживанием и выбран этот период, иначе 4 часа, как у графика прошивки</summary>
+        private int AltimeterPeriod(PolylineChartSettings chart)
+        {
+            return chart != null && chart.visible && chart.Extended_view && SelectedModel.versionOS >= 2.1 &&
+                chart.Curve_style && chart.Period != 4 ? 24 : 4;
+        }
+
+        /// <summary>Добавляем в chart_update чтение журнала барометра для экрана. Возвращает имя переменной с данными</summary>
+        /// <param name="altitude">Высота, иначе давление</param>
+        /// <param name="chart">График, от которого зависит период</param>
+        private string AddBaroValuesJS(bool altitude, PolylineChartSettings chart, string optionNameStart, ref string chart_function)
+        {
+            AddBaroValuesFunctionJS(ref chart_function);
+
+            string valuesName = optionNameStart + (altitude ? "altitudeArr" : "pressureArr");
+            if (chart_function.IndexOf("let " + valuesName + " = ") < 0)
+            {
+                string count = (AltimeterPeriod(chart) * 30).ToString(); // 30 записей в час
+                // запись высоты: байт калибровки и высота в метрах, запись давления: давление в Па
+                string values = altitude ? "baroChartValues('altitude.dat', 5, " + count + ", -1000, 10000)" :
+                    "baroChartValues('pressure.dat', 4, " + count + ", 30000, 120000)";
+                string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
+                chart_function += Environment.NewLine + TabInString(7) + "let " + valuesName + " = " + screenCondition + " ? " + values + " : [];" + Environment.NewLine;
+            }
+            return valuesName;
+        }
+
+        /// <summary>Добавляем код для давления или высоты под углом. Данные берутся с датчика давления</summary>
+        /// <param name="type">Тип данных, нужен только для чтения JS: ALTIMETER - гПа, BARO - мм рт.ст, ALTITUDE - высота</param>
+        /// <param name="sensorValue">Параметр датчика</param>
+        /// <param name="valueName">Имя переменной со значением, см. BaroSensorValueJS</param>
+        /// <param name="valueLenght">Максимальное количество символов</param>
+        private void AddAltimeterTextRotationJS(hmUI_widget_IMG_NUMBER text_rotate, string type, string sensorValue, string valueName, int valueLenght,
+            string show_level, string optionNameStart, ref string variables, ref string items, ref string text_update,
+            ref string resume_call, ref string pause_call)
+        {
+            string options = Text_Rotate_Options(text_rotate, type, show_level, false);
+            if (options.Length <= 5) return;
+            AddTextRotationJS(text_rotate, optionNameStart, type.ToLower() + "_", ref variables, ref items, ref text_update, options, show_level,
+                "baroSensor", "BARO", valueName, sensorValue, valueLenght, ref resume_call, ref pause_call);
+        }
+
+        /// <summary>Добавляем код для давления или высоты по кругу. Параметры такие же, как в AddAltimeterTextRotationJS</summary>
+        private void AddAltimeterTextCircleJS(Text_Circle text_circle, string type, string sensorValue, string valueName, int valueLenght,
+            string show_level, string optionNameStart, ref string variables, ref string items, ref string text_update,
+            ref string resume_call, ref string pause_call)
+        {
+            string options = Text_Circle_Options(text_circle, type, show_level, false);
+            if (options.Length <= 5) return;
+            AddTextCircleJS(text_circle, optionNameStart, type.ToLower() + "_", ref variables, ref items, ref text_update, options, show_level,
+                "baroSensor", "BARO", valueName, sensorValue, valueLenght, ref resume_call, ref pause_call);
+        }
+
+        /// <summary>JS выражение со значением датчика давления. Если данных нет, результат undefined</summary>
+        private static string BaroSensorValueJS(string valueName)
+        {
+            switch (valueName)
+            {
+                case "valueAltitude":
+                    return "baroSensor.altitude > -1000 && baroSensor.altitude < 10000 ? Math.round(baroSensor.altitude) : undefined";
+                case "valueAirPressure_mmHg":
+                    return "baroSensor.pressure > 0 ? Math.round(baroSensor.pressure * 0.75006375541921) : undefined";
+                default:
+                    return "baroSensor.pressure > 0 ? Math.round(baroSensor.pressure) : undefined";
+            }
+        }
+
+        /// <summary>JS код, который переводит значение датчика давления в текст</summary>
+        /// <param name="minusImage">Изображение минуса, без него отрицательная высота выводится без знака</param>
+        private string BaroSensorStringJS(string stringName, string valueName, bool zero, string minusImage)
+        {
+            string text = "String(Math.abs(" + valueName + "))";
+            if (zero) text += ".padStart(" + (valueName == "valueAirPressure_mmHg" ? "3" : "4") + ", '0')";
+            string js = TabInString(7) + "let " + stringName + " = " + text + ";" + Environment.NewLine;
+            if (valueName == "valueAltitude" && !string.IsNullOrEmpty(minusImage))
+                js += TabInString(7) + "if (" + valueName + " < 0) " + stringName + " = '-' + " + stringName + ";" + Environment.NewLine;
+            return js;
+        }
+
+        /// <summary>Добавляем код для группы с максимумом, минимумом и средним барометра</summary>
+        /// <param name="names">Названия параметров группы</param>
+        /// <param name="prefix">Начало названий в ElementAltimeter.StatisticNames вместо Number_</param>
+        /// <param name="chart">График, от которого зависит период</param>
+        private void AddAltimeterStatisticsJS(StatisticsGroup group, string[] names, string prefix, PolylineChartSettings chart, string show_level,
+            string optionNameStart, ref string variables, ref string items, ref string chart_function, ref string fonts_cache)
+        {
+            // верхний параметр группы создается последним, чтобы он был поверх остальных
+            foreach (string name in names.Reverse())
+            {
+                string statisticName = name.Replace("Number_", prefix);
+                hmUI_widget_TEXT text = group.GetFont(name);
+                if (text != null && text.visible)
+                    AddAltimeterStatisticFontJS(text, statisticName, chart, show_level, optionNameStart, ref variables, ref items, ref chart_function,
+                        ref fonts_cache);
+
+                hmUI_widget_IMG_NUMBER img_number = group.GetNumber(name);
+                if (img_number != null && img_number.visible)
+                    AddAltimeterStatisticNumberJS(img_number, statisticName, chart, show_level, optionNameStart, ref variables, ref items, ref chart_function);
+            }
+        }
+
+        /// <summary>Добавляем в chart_update расчет максимума, минимума и среднего между ними. Возвращает JS выражение со значением</summary>
+        /// <param name="name">Название параметра из ElementAltimeter.StatisticNames</param>
+        /// <param name="chart">График, от которого зависит период</param>
+        private string AddAltimeterStatisticValueJS(string name, PolylineChartSettings chart, string optionNameStart, ref string chart_function)
+        {
+            bool altitude = name.StartsWith("Altitude");
+            string valuesName = AddBaroValuesJS(altitude, chart, optionNameStart, ref chart_function);
+            AddBaroMaxMinFunctionJS(ref chart_function);
+
+            string statisticName = optionNameStart + (altitude ? "altitudeMaxMin" : "pressureMaxMin");
+            if (chart_function.IndexOf("let " + statisticName + " = ") < 0)
+            {
+                chart_function += TabInString(7) + "let " + statisticName + " = baroMaxMin(" + valuesName + ", " +
+                    (altitude ? "'altitude', 1, -1000, 10000" : "'pressure', 100, 30000, 120000") + ");" + Environment.NewLine;
+            }
+            return statisticName + "." + name.Substring(name.IndexOf("_") + 1).ToLower();
+        }
+
+        /// <summary>JS выражение, которое переводит значение в текст. Высота хранится в метрах, давление в Па</summary>
+        private static string AltimeterStatisticTextJS(string name, string valueName)
+        {
+            if (name.StartsWith("Number")) valueName += " / 100"; // гПа
+            if (name.StartsWith("Pressure")) valueName += " * 0.0075006375541921"; // мм рт.ст
+            return "String(Math.round(" + valueName + "))";
+        }
+
+        /// <summary>Добавляем код для максимума, минимума или среднего барометра (картинками)</summary>
+        /// <param name="name">Название параметра из ElementAltimeter.StatisticNames</param>
+        /// <param name="chart">График, от которого зависит период</param>
+        private void AddAltimeterStatisticNumberJS(hmUI_widget_IMG_NUMBER img_number, string name, PolylineChartSettings chart, string show_level, string optionNameStart,
+            ref string variables, ref string items, ref string chart_function)
+        {
+            string type = "type: hmUI.data_type." + AltimeterStatisticType(name) + ",";
+            string options = IMG_NUMBER_Options(img_number, AltimeterStatisticType(name), show_level).Replace(type, "// " + type);
+            if (options.Length <= 5) return;
+
+            string valueName = AddAltimeterStatisticValueJS(name, chart, optionNameStart, ref chart_function);
+            AddCalculatedNumberJS(img_number, optionNameStart + AltimeterStatisticWidgetName(name), options, IMG_Separator_Options(img_number, show_level),
+                valueName, AltimeterStatisticTextJS(name, valueName), 4, optionNameStart, ref variables, ref items, ref chart_function);
+        }
+
+        /// <summary>Добавляем код для максимума, минимума или среднего барометра (шрифтом)</summary>
+        /// <param name="name">Название параметра из ElementAltimeter.StatisticNames</param>
+        /// <param name="chart">График, от которого зависит период</param>
+        private void AddAltimeterStatisticFontJS(hmUI_widget_TEXT text, string name, PolylineChartSettings chart, string show_level, string optionNameStart,
+            ref string variables, ref string items, ref string chart_function, ref string fonts_cache)
+        {
+            string options = TEXT_Options(text, show_level) +
+                TabInString(7) + "// type: hmUI.data_type." + AltimeterStatisticType(name) + "," + Environment.NewLine;
+
+            string unit = "";
+            if (text.unit_type > 0 && !string.IsNullOrEmpty(text.unit_string))
+                unit = "`" + (text.unit_type == 2 ? text.unit_string.ToUpper() : text.unit_string) + "`";
+
+            string valueName = AddAltimeterStatisticValueJS(name, chart, optionNameStart, ref chart_function);
+            AddCalculatedFontJS(text, optionNameStart + AltimeterStatisticWidgetName(name), options, valueName, AltimeterStatisticTextJS(name, valueName),
+                4, unit, optionNameStart, ref variables, ref items, ref chart_function, ref fonts_cache);
+        }
+
+        /// <summary>Добавляем фон и виджет графика полилинией</summary>
+        /// <param name="fill">Заливка графика, который рисует прошивка</param>
+        /// <param name="drawInJS">График рисуется в chart_update, а не прошивкой</param>
+        private void AddPolylineChartWidgetJS(PolylineChartSettings chart, string widgetName, string type, string show_level, bool fill, bool drawInJS,
+            ref string variables, ref string items)
+        {
+            if (chart.Background != null && chart.Background.Length > 0)
+            {
+                hmUI_widget_IMG chart_bg = new hmUI_widget_IMG();
+                chart_bg.x = chart.X;
+                chart_bg.y = chart.Y;
+                chart_bg.src = chart.Background;
+                variables += TabInString(4) + "let " + widgetName + "_bg_img = ''" + Environment.NewLine;
+                items += Environment.NewLine + TabInString(6) + widgetName + "_bg_img = hmUI.createWidget(hmUI.widget.IMG, {" +
+                    IMG_Options(chart_bg, show_level) + TabInString(6) + "});" + Environment.NewLine;
+            }
+
+            variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
+            items += Environment.NewLine + TabInString(6) + widgetName + " = hmUI.createWidget(hmUI.widget.GRADKIENT_POLYLINE, {" +
+                PolylineChart_Options(chart, type, show_level, fill, drawInJS) + TabInString(6) + "});" + Environment.NewLine;
+        }
+
+        /// <summary>Добавляем в chart_update рисование графика полилинией</summary>
+        /// <param name="lines">JS код, который возвращает массив линий графика</param>
+        private void AddPolylineChartLinesJS(PolylineChartSettings chart, string widgetName, string optionNameStart, string lines, ref string chart_function)
+        {
+            string fillComment = chart.Fill ? "" : "// "; // без цветов график рисуется без заливки
             string linesName = widgetName + "_lines";
             string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
             chart_function += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
-            chart_function += TabInString(8) + "let " + linesName + " = heartChartLines(heartArr || [], currentMinutes, " + step.ToString() + ", " +
-                chart.Width.ToString() + ", " + chart.Height.ToString() + ", " + chart.Line_width.ToString() + ");" + Environment.NewLine;
+            chart_function += TabInString(8) + "let " + linesName + " = " + lines + ";" + Environment.NewLine;
             chart_function += TabInString(8) + widgetName + ".clear();" + Environment.NewLine;
             chart_function += TabInString(8) + "for (let i = 0; i < " + linesName + ".length; i++) {" + Environment.NewLine;
             chart_function += TabInString(9) + widgetName + ".addLine({" + Environment.NewLine;
             chart_function += TabInString(10) + "data: " + linesName + "[i]," + Environment.NewLine;
             chart_function += TabInString(10) + "count: " + linesName + "[i].length," + Environment.NewLine;
-            chart_function += TabInString(10) + "color_from: " + ColorWithAlpha(chart.Color_from, chart.Color_from_alpha) + "," + Environment.NewLine;
-            chart_function += TabInString(10) + "color_to: " + ColorWithAlpha(chart.Color_to, chart.Color_to_alpha) + "," + Environment.NewLine;
+            chart_function += TabInString(10) + fillComment + "color_from: " + ColorWithAlpha(chart.Color_from, chart.Color_from_alpha) + "," + Environment.NewLine;
+            chart_function += TabInString(10) + fillComment + "color_to: " + ColorWithAlpha(chart.Color_to, chart.Color_to_alpha) + "," + Environment.NewLine;
             chart_function += TabInString(10) + "curve_style: " + chart.Curve_style.ToString().ToLower() + "," + Environment.NewLine;
             chart_function += TabInString(9) + "});" + Environment.NewLine;
             chart_function += TabInString(8) + "};" + Environment.NewLine;
@@ -48825,6 +49331,133 @@ namespace Watch_Face_Editor
                 "};",
             };
 
+            AddChartFunctionJS(function, ref chart_function);
+        }
+
+        /// <summary>Добавляем в chart_update функцию baroChartValues, которая читает журнал барометра.
+        /// Прошивка пишет его каждые 2 минуты и хранит не меньше суток</summary>
+        private void AddBaroValuesFunctionJS(ref string chart_function)
+        {
+            if (chart_function.IndexOf("function baroChartValues(") >= 0) return;
+
+            string[] function =
+            {
+                "// the last [count] records of the barometer log (one record every 2 minutes), undefined where there is no data",
+                "// the value is a float at the end of the record",
+                "function baroChartValues(fileName, recordSize, count, min, max) {",
+                "\tlet values = [];",
+                "\tlet valid = 0;",
+                "\ttry {",
+                "\t\tlet path = '../../../baro_altim/' + fileName;",
+                "\t\tif (hmFS.stat(path)[1] != 0) path = '../' + path; // simulator",
+                "\t\tlet [stat, error] = hmFS.stat(path);",
+                "\t\tif (error == 0 && stat.size > 0) {",
+                "\t\t\tlet bytes = new Uint8Array(stat.size);",
+                "\t\t\tlet file = hmFS.open(path, hmFS.O_RDONLY);",
+                "\t\t\thmFS.read(file, bytes.buffer, 0, stat.size);",
+                "\t\t\thmFS.close(file);",
+                "\t\t\tlet view = new DataView(bytes.buffer);",
+                "\t\t\tlet total = Math.floor(stat.size / recordSize);",
+                "\t\t\tfor (let i = total - count; i < total; i++) {",
+                "\t\t\t\tlet value = i < 0 ? undefined : view.getFloat32((i + 1) * recordSize - 4, true);",
+                "\t\t\t\tif (value > min && value < max) valid++;",
+                "\t\t\t\telse value = undefined;",
+                "\t\t\t\tvalues.push(value);",
+                "\t\t\t};",
+                "\t\t}",
+                "\t\telse console.log(fileName + ' error: ' + error);",
+                "\t} catch (e) {",
+                "\t\tconsole.log(fileName + ' error: ' + e);",
+                "\t};",
+                "\tconsole.log(fileName + ': ' + valid + ' of ' + count + ' records');",
+                "\treturn values;",
+                "};",
+            };
+
+            AddChartFunctionJS(function, ref chart_function);
+        }
+
+        /// <summary>Добавляем в chart_update функцию baroMaxMin. Журнал отстает до 10 минут, поэтому учитывается и текущее значение датчика</summary>
+        private void AddBaroMaxMinFunctionJS(ref string chart_function)
+        {
+            if (chart_function.IndexOf("function baroMaxMin(") >= 0) return;
+
+            string[] function =
+            {
+                "// maximum, minimum and the middle between them (undefined if there is no data)",
+                "// the log is up to 10 minutes late, so the current sensor value is used too",
+                "function baroMaxMin(values, sensorValue, factor, min, max) {",
+                "\tlet list = values.filter(v => v != undefined);",
+                "\ttry {",
+                "\t\tlet current = hmSensor.createSensor(hmSensor.id.BARO)[sensorValue] * factor;",
+                "\t\tif (current > min && current < max) list.push(current);",
+                "\t} catch (e) {",
+                "\t\tconsole.log('BARO sensor error: ' + e);",
+                "\t};",
+                "\tif (list.length == 0) return {};",
+                "\tlet maxValue = Math.max(...list);",
+                "\tlet minValue = Math.min(...list);",
+                "\treturn {max: maxValue, min: minValue, avg: (maxValue + minValue) / 2};",
+                "};",
+            };
+
+            AddChartFunctionJS(function, ref chart_function);
+        }
+
+        /// <summary>Добавляем в chart_update функцию baroChartLines для графиков высоты и давления.
+        /// Линия прерывается, если данных нет больше 10 минут</summary>
+        private void AddBaroChartLinesFunctionJS(ref string chart_function)
+        {
+            if (chart_function.IndexOf("function baroChartLines(") >= 0) return;
+
+            string[] function =
+            {
+                "// every [step] values are replaced by their average, the line is broken where there is no data for more than 10 minutes",
+                "function baroChartLines(values, step, margin, width, height, lineWidth) {",
+                "\tlet points = [];",
+                "\tlet min = Infinity;",
+                "\tlet max = -Infinity;",
+                "\tfor (let i = 0; i < values.length; i += step) {",
+                "\t\tlet sum = 0;",
+                "\t\tlet valid = 0;",
+                "\t\tfor (let j = i; j < i + step && j < values.length; j++) {",
+                "\t\t\tlet value = values[j];",
+                "\t\t\tif (value != undefined) {",
+                "\t\t\t\tsum += value;",
+                "\t\t\t\tvalid++;",
+                "\t\t\t\tif (value < min) min = value;",
+                "\t\t\t\tif (value > max) max = value;",
+                "\t\t\t};",
+                "\t\t};",
+                "\t\tif (valid > 0) points.push({index: i / step, value: sum / valid});",
+                "\t};",
+                "",
+                "\tlet w = Math.max(width - lineWidth, 0);",
+                "\tlet h = Math.max(height - lineWidth, 0);",
+                "\tlet lastIndex = Math.max(Math.ceil(values.length / step) - 1, 1);",
+                "\tlet lines = [];",
+                "\tlet line = [];",
+                "\tfor (let i = 0; i < points.length; i++) {",
+                "\t\tif (i > 0 && (points[i].index - points[i - 1].index - 1) * step > 5) {",
+                "\t\t\tif (line.length > 1) lines.push(line);",
+                "\t\t\tline = [];",
+                "\t\t};",
+                "\t\tline.push({",
+                "\t\t\tx: Math.round(lineWidth / 2 + points[i].index * w / lastIndex),",
+                "\t\t\ty: Math.round(lineWidth / 2 + h - (points[i].value - min + margin) * h / (max - min + 2 * margin))",
+                "\t\t});",
+                "\t};",
+                "\tif (line.length > 1) lines.push(line);",
+                "\treturn lines;",
+                "};",
+            };
+
+            AddChartFunctionJS(function, ref chart_function);
+        }
+
+        /// <summary>Добавляем функцию в chart_update с отступами</summary>
+        private void AddChartFunctionJS(string[] function, ref string chart_function)
+        {
             foreach (string line in function)
             {
                 string code = line.TrimStart('\t');
@@ -48865,12 +49498,81 @@ namespace Watch_Face_Editor
             }
         }
 
-        /// <summary>Добавляем код для максимального/минимального пульса за сегодня (картинками)</summary>
-        /// <param name="maxMin">"max" или "min"</param>
+        /// <summary>Вычисляем в text_update максимальный, минимальный или средний пульс за сегодня</summary>
+        /// <param name="valueName">Имя переменной: max_heart, min_heart или avg_heart (среднее между максимальным и минимальным)</param>
+        private void AddHeartValueJS(string valueName, ref string text_update)
+        {
+            AddHeartMaxMinSensorJS(ref text_update);
+            if (valueName == "avg_heart" && text_update.IndexOf("let avg_heart = ") < 0)
+                text_update += TabInString(7) + "let avg_heart = max_heart != undefined ? Math.round((max_heart + min_heart) / 2) : undefined;" + Environment.NewLine;
+        }
+
+        /// <summary>Добавляем код для группы с максимальным, средним или минимальным пульсом за сегодня</summary>
+        /// <param name="name">Название группы из ElementHeart_v2.GroupNames</param>
+        private void AddHeartGroupJS(HeartGroup group, string name, string show_level, string optionNameStart,
+            ref string variables, ref string items, ref string text_update, ref string fonts_cache, ref string resume_call, ref string pause_call)
+        {
+            string maxMin = name.ToLower();
+            string type = "HEART_" + name.ToUpper();
+            // значение задаётся в text_update, поэтому type закомментирован и используется только при чтении JS
+            string typeOption = "type: hmUI.data_type." + type + ",";
+
+            // верхний параметр группы создается последним, чтобы он был поверх остальных
+            if (group.Text_circle != null && group.Text_circle.visible)
+            {
+                string circleOptions = Text_Circle_Options(group.Text_circle, type, show_level, false);
+                if (circleOptions.Length > 5)
+                    AddTextCircleJS(group.Text_circle, optionNameStart, "heart_rate_" + maxMin + "_", ref variables, ref items, ref text_update,
+                        circleOptions, show_level, "", "HEART_TODAY", maxMin + "_heart", "", 3, ref resume_call, ref pause_call);
+            }
+
+            if (group.Text_rotation != null && group.Text_rotation.visible)
+            {
+                string rotateOptions = Text_Rotate_Options(group.Text_rotation, type, show_level, false);
+                if (rotateOptions.Length > 5)
+                    AddTextRotationJS(group.Text_rotation, optionNameStart, "heart_rate_" + maxMin + "_", ref variables, ref items, ref text_update,
+                        rotateOptions, show_level, "", "HEART_TODAY", maxMin + "_heart", "", 3, ref resume_call, ref pause_call);
+            }
+
+            if (group.Number_Font != null && group.Number_Font.visible)
+            {
+                string fontOptions = TEXT_Options(group.Number_Font, show_level) + TabInString(7) + "// " + typeOption + Environment.NewLine;
+                AddHeartMaxMinFontJS(group.Number_Font, maxMin, fontOptions, optionNameStart, ref variables, ref items, ref text_update, ref fonts_cache);
+            }
+
+            if (group.Number != null && group.Number.visible)
+            {
+                string numberOptions = IMG_NUMBER_Options(group.Number, type, show_level).Replace(typeOption, "// " + typeOption);
+                if (numberOptions.Length > 5)
+                    AddHeartMaxMinNumberJS(group.Number, maxMin, numberOptions, IMG_Separator_Options(group.Number, show_level),
+                        optionNameStart, ref variables, ref items, ref text_update);
+            }
+        }
+
+        /// <summary>Добавляем код для максимального, минимального или среднего пульса за сегодня (картинками)</summary>
+        /// <param name="maxMin">"max", "min" или "avg"</param>
         private void AddHeartMaxMinNumberJS(hmUI_widget_IMG_NUMBER img_number, string maxMin, string numberOptions,
             string numberOptions_separator, string optionNameStart, ref string variables, ref string items, ref string text_update)
         {
-            string widgetName = optionNameStart + "heart_rate_" + maxMin + "_text_img";
+            string valueName = maxMin + "_heart";
+            AddHeartValueJS(valueName, ref text_update);
+
+            AddCalculatedNumberJS(img_number, optionNameStart + "heart_rate_" + maxMin, numberOptions, numberOptions_separator,
+                valueName, "String(" + valueName + ")", 3, optionNameStart, ref variables, ref items, ref text_update);
+        }
+
+        /// <summary>Добавляем виджет со значением, которое рассчитывается в JS (картинками)</summary>
+        /// <param name="name">Имя виджета без окончания _text_img</param>
+        /// <param name="numberOptions">Параметры виджета</param>
+        /// <param name="numberOptions_separator">Параметры иконки</param>
+        /// <param name="valueName">JS выражение со значением, undefined если данных нет</param>
+        /// <param name="valueText">JS выражение, которое переводит значение в текст</param>
+        /// <param name="valueLength">Длина значения с ведущими нулями</param>
+        /// <param name="update">Функция, в которой обновляется значение</param>
+        private void AddCalculatedNumberJS(hmUI_widget_IMG_NUMBER img_number, string name, string numberOptions, string numberOptions_separator,
+            string valueName, string valueText, int valueLength, string optionNameStart, ref string variables, ref string items, ref string update)
+        {
+            string widgetName = name + "_text_img";
             variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
             items += Environment.NewLine + TabInString(6) +
                 widgetName + " = hmUI.createWidget(hmUI.widget.TEXT_IMG, {" + numberOptions + TabInString(6) + "});" + Environment.NewLine;
@@ -48880,7 +49582,7 @@ namespace Watch_Face_Editor
 
             if (numberOptions_separator.Length > 5)
             {
-                string separatorName = optionNameStart + "heart_rate_" + maxMin + "_separator_img";
+                string separatorName = name + "_separator_img";
                 variables += TabInString(4) + "let " + separatorName + " = ''" + Environment.NewLine;
                 items += Environment.NewLine + TabInString(6) +
                     separatorName + " = hmUI.createWidget(hmUI.widget.IMG, {" + numberOptions_separator + TabInString(6) + "});" + Environment.NewLine;
@@ -48889,26 +49591,45 @@ namespace Watch_Face_Editor
                         separatorName + ".setAlpha(" + img_number.icon_alpha.ToString() + ");" + Environment.NewLine;
             }
 
-            AddHeartMaxMinSensorJS(ref text_update);
-
-            string valueName = maxMin + "_heart";
             string textName = widgetName + "_value";
             string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
             // нет данных: символ '-' TEXT_IMG рисует картинкой negative_image (изображение ошибки)
             string errorText = img_number.negative_image != null && img_number.negative_image.Length > 0 ? "'-'" : "''";
-            text_update += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
-            text_update += TabInString(8) + "let " + textName + " = " + errorText + ";" + Environment.NewLine;
-            text_update += TabInString(8) + "if (" + valueName + " != undefined) " + textName + " = String(" + valueName + ")";
-            if (img_number.zero) text_update += ".padStart(3, '0')";
-            text_update += ";" + Environment.NewLine;
-            text_update += TabInString(8) + widgetName + ".setProperty(hmUI.prop.TEXT, " + textName + ");" + Environment.NewLine;
-            text_update += TabInString(7) + "};" + Environment.NewLine;
+            update += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
+            update += TabInString(8) + "let " + textName + " = " + errorText + ";" + Environment.NewLine;
+            update += TabInString(8) + "if (" + valueName + " != undefined) " + textName + " = " + valueText;
+            if (img_number.zero) update += ".padStart(" + valueLength.ToString() + ", '0')";
+            update += ";" + Environment.NewLine;
+            update += TabInString(8) + widgetName + ".setProperty(hmUI.prop.TEXT, " + textName + ");" + Environment.NewLine;
+            update += TabInString(7) + "};" + Environment.NewLine;
         }
 
-        /// <summary>Добавляем код для максимального/минимального пульса за сегодня (шрифтом)</summary>
-        /// <param name="maxMin">"max" или "min"</param>
+        /// <summary>Добавляем код для максимального, минимального или среднего пульса за сегодня (шрифтом)</summary>
+        /// <param name="maxMin">"max", "min" или "avg"</param>
         private void AddHeartMaxMinFontJS(hmUI_widget_TEXT text, string maxMin, string fontOptions, string optionNameStart,
             ref string variables, ref string items, ref string text_update, ref string fonts_cache)
+        {
+            string valueName = maxMin + "_heart";
+            AddHeartValueJS(valueName, ref text_update);
+
+            string unit = "";
+            if (text.unit_type == 1) unit = "'bpm'";
+            if (text.unit_type == 2) unit = "'BPM'";
+
+            AddCalculatedFontJS(text, optionNameStart + "heart_rate_" + maxMin, fontOptions, valueName, "String(" + valueName + ")", 3, unit,
+                optionNameStart, ref variables, ref items, ref text_update, ref fonts_cache);
+        }
+
+        /// <summary>Добавляем виджет со значением, которое рассчитывается в JS (шрифтом)</summary>
+        /// <param name="name">Имя виджета без окончания _text_font</param>
+        /// <param name="fontOptions">Параметры виджета</param>
+        /// <param name="valueName">JS выражение со значением, undefined если данных нет</param>
+        /// <param name="valueText">JS выражение, которое переводит значение в текст</param>
+        /// <param name="valueLength">Длина значения с ведущими нулями</param>
+        /// <param name="unit">JS строка с единицами измерения (в кавычках), может быть пустой</param>
+        /// <param name="update">Функция, в которой обновляется значение</param>
+        private void AddCalculatedFontJS(hmUI_widget_TEXT text, string name, string fontOptions, string valueName, string valueText, int valueLength,
+            string unit, string optionNameStart, ref string variables, ref string items, ref string update, ref string fonts_cache)
         {
             if (SelectedModel.versionOS >= 2 && text.font != null && text.font.Length > 3)
             {
@@ -48928,27 +49649,23 @@ namespace Watch_Face_Editor
                 }
             }
 
-            string widgetName = optionNameStart + "heart_rate_" + maxMin + "_text_font";
+            string widgetName = name + "_text_font";
             variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
             items += Environment.NewLine + TabInString(6) +
                 widgetName + " = hmUI.createWidget(hmUI.widget.TEXT, {" + fontOptions + TabInString(6) + "});" + Environment.NewLine;
 
-            AddHeartMaxMinSensorJS(ref text_update);
-
-            string valueName = maxMin + "_heart";
             string textName = widgetName + "_value";
             string screenCondition = optionNameStart == "normal_" ? "screenType != hmSetting.screen_type.AOD" : "screenType == hmSetting.screen_type.AOD";
-            text_update += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
-            text_update += TabInString(8) + "let " + textName + " = '--';" + Environment.NewLine;
-            text_update += TabInString(8) + "if (" + valueName + " != undefined) {" + Environment.NewLine;
-            text_update += TabInString(9) + textName + " = String(" + valueName + ")";
-            if (text.padding) text_update += ".padStart(3, '0')";
-            text_update += ";" + Environment.NewLine;
-            if (text.unit_type == 1) text_update += TabInString(9) + textName + " += 'bpm';" + Environment.NewLine;
-            if (text.unit_type == 2) text_update += TabInString(9) + textName + " += 'BPM';" + Environment.NewLine;
-            text_update += TabInString(8) + "};" + Environment.NewLine;
-            text_update += TabInString(8) + widgetName + ".setProperty(hmUI.prop.TEXT, " + textName + ");" + Environment.NewLine;
-            text_update += TabInString(7) + "};" + Environment.NewLine;
+            update += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
+            update += TabInString(8) + "let " + textName + " = '--';" + Environment.NewLine;
+            update += TabInString(8) + "if (" + valueName + " != undefined) {" + Environment.NewLine;
+            update += TabInString(9) + textName + " = " + valueText;
+            if (text.padding) update += ".padStart(" + valueLength.ToString() + ", '0')";
+            update += ";" + Environment.NewLine;
+            if (unit.Length > 0) update += TabInString(9) + textName + " += " + unit + ";" + Environment.NewLine;
+            update += TabInString(8) + "};" + Environment.NewLine;
+            update += TabInString(8) + widgetName + ".setProperty(hmUI.prop.TEXT, " + textName + ");" + Environment.NewLine;
+            update += TabInString(7) + "};" + Environment.NewLine;
         }
 
         private void AddListener(ref string variables, ref string items, string sensorName, string valueName, string newFunction,
@@ -49202,7 +49919,7 @@ namespace Watch_Face_Editor
                     items += Environment.NewLine + TabInString(6) + "if (!timeSensor) timeSensor = hmSensor.createSensor(hmSensor.id.TIME);";
                 AddListener(ref variables, ref items, sensorName, sensorTargetValue, "text_update();", ref resume_call, ref pause_call, optionNameStart);
             }
-            else
+            else if (sensorID != "HEART_TODAY") // максимум, минимум и среднее пульса рассчитываются в text_update, подписка на датчик не нужна
             {
                 if (items.IndexOf("const " + sensorName + " = hmSensor.createSensor(hmSensor.id." + sensorID + ");") < 0 )
                 {
@@ -49217,6 +49934,12 @@ namespace Watch_Face_Editor
             {
                 if (text_update.IndexOf("let " + valueName + " = undefined;") < 0) 
                     text_update += TabInString(7) + "let " + valueName + " = undefined;" + Environment.NewLine;
+            }
+            else if (sensorID == "HEART_TODAY") AddHeartValueJS(valueName, ref text_update);
+            else if (sensorID == "BARO")
+            {
+                if (text_update.IndexOf("let " + valueName + " = ") < 0)
+                    text_update += TabInString(7) + "let " + valueName + " = " + BaroSensorValueJS(valueName) + ";" + Environment.NewLine;
             }
             else
             {
@@ -49277,6 +50000,10 @@ namespace Watch_Face_Editor
                         " + '.' + String(" + variableName + "minute).padStart(2, '0');" + Environment.NewLine;
                 }
                 text_update += TabInString(7) + "};" + Environment.NewLine;
+            }
+            else if (sensorID == "BARO")
+            {
+                text_update += BaroSensorStringJS(variableStartName + "rotate_string", valueName, text_rotate.zero, text_rotate.dot_image);
             }
             else
             {
@@ -49699,7 +50426,7 @@ namespace Watch_Face_Editor
                     items += Environment.NewLine + TabInString(6) + "if (!timeSensor) timeSensor = hmSensor.createSensor(hmSensor.id.TIME);";
                 AddListener(ref variables, ref items, sensorName, sensorTargetValue, "text_update();", ref resume_call, ref pause_call, optionNameStart);
             }
-            else
+            else if (sensorID != "HEART_TODAY") // максимум, минимум и среднее пульса рассчитываются в text_update, подписка на датчик не нужна
             {
                 if (items.IndexOf("const " + sensorName + " = hmSensor.createSensor(hmSensor.id." + sensorID + ");") < 0)
                 {
@@ -49723,6 +50450,12 @@ namespace Watch_Face_Editor
             {
                 if (text_update.IndexOf("let " + valueName + " = undefined;") < 0)
                     text_update += TabInString(7) + "let " + valueName + " = undefined;" + Environment.NewLine;
+            }
+            else if (sensorID == "HEART_TODAY") AddHeartValueJS(valueName, ref text_update);
+            else if (sensorID == "BARO")
+            {
+                if (text_update.IndexOf("let " + valueName + " = ") < 0)
+                    text_update += TabInString(7) + "let " + valueName + " = " + BaroSensorValueJS(valueName) + ";" + Environment.NewLine;
             }
             else
             {
@@ -49783,6 +50516,10 @@ namespace Watch_Face_Editor
                         " + '.' + String(" + variableName + "minute).padStart(2, '0');" + Environment.NewLine;
                 }
                 text_update += TabInString(7) + "};" + Environment.NewLine;
+            }
+            else if (sensorID == "BARO")
+            {
+                text_update += BaroSensorStringJS(variableStartName + "circle_string", valueName, text_circle.zero, text_circle.dot_image);
             }
             else
             {

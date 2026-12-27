@@ -402,6 +402,57 @@ namespace Watch_Face_Editor
 
             Logger.WriteLine("Set Settings");
 
+            SetSettingsToForm();
+
+
+            Settings_Load = false;
+            JSON_Modified = false;
+
+            switch(ProgramSettings.language)
+            {
+                case "Русский":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_ru;
+                    break;
+                case "Українська":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_uk;
+                    break;
+                case "Deutsch":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_de;
+                    break;
+                case "Chinese/简体中文":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_zh;
+                    break;
+                case "Español":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_es;
+                    break;
+                case "Čeština":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_cs;
+                    break;
+                case "French":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_fr;
+                    break;
+                case "Italiano":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_it;
+                    break;
+                case "Português (Brasil)":
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_pt;
+                    break;
+                default:
+                    richTextBox_Tips.Rtf = Properties.Resources.tips_en;
+                    break;
+            }
+
+
+            StartJsonPreview();
+            SetPreferences(userCtrl_Set1);
+            PreviewView = true;
+            InitImageDragDrop();
+            Logger.WriteLine("* Form1_Load (end)");
+        }
+
+        /// <summary>Показывает в элементах формы настройки из ProgramSettings (при запуске и после импорта настроек)</summary>
+        private void SetSettingsToForm()
+        {
             // пункты списков идут в том же порядке, что и переключатели, которые они заменили
             comboBox_Settings_Unpack.SelectedIndex = SettingsChoiceIndex(0, ProgramSettings.Settings_Unpack_Dialog,
                 ProgramSettings.Settings_Unpack_Save, ProgramSettings.Settings_Unpack_Replace);
@@ -485,51 +536,6 @@ namespace Watch_Face_Editor
             textBox_WatchSkin_Path.Text = @"\Skin\" + SelectedModel.watchSkin; // времмено оставить
 
             checkBox_SendSystemInfo.Checked = ProgramSettings.SendSystemInfo;
-
-
-            Settings_Load = false;
-            JSON_Modified = false;
-
-            switch(ProgramSettings.language)
-            {
-                case "Русский":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_ru;
-                    break;
-                case "Українська":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_uk;
-                    break;
-                case "Deutsch":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_de;
-                    break;
-                case "Chinese/简体中文":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_zh;
-                    break;
-                case "Español":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_es;
-                    break;
-                case "Čeština":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_cs;
-                    break;
-                case "French":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_fr;
-                    break;
-                case "Italiano":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_it;
-                    break;
-                case "Português (Brasil)":
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_pt;
-                    break;
-                default:
-                    richTextBox_Tips.Rtf = Properties.Resources.tips_en;
-                    break;
-            }
-
-
-            StartJsonPreview();
-            SetPreferences(userCtrl_Set1);
-            PreviewView = true;
-            InitImageDragDrop();
-            Logger.WriteLine("* Form1_Load (end)");
         }
 
         private void Form1_Shown(object sender, EventArgs e)
@@ -1559,7 +1565,7 @@ namespace Watch_Face_Editor
             if (e.Data.GetDataPresent(typeof(UCtrl_Steps_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Battery_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Calories_Elm))) typeReturn = false;
-            if (e.Data.GetDataPresent(typeof(UCtrl_Heart_Elm))) typeReturn = false;
+            if (e.Data.GetDataPresent(typeof(UCtrl_Heart_Elm_v2))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_PAI_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Distance_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Stand_Elm))) typeReturn = false;
@@ -1573,7 +1579,7 @@ namespace Watch_Face_Editor
             if (e.Data.GetDataPresent(typeof(UCtrl_Weather_FewDay_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_UVIndex_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Humidity_Elm))) typeReturn = false;
-            if (e.Data.GetDataPresent(typeof(UCtrl_Altimeter_Elm))) typeReturn = false;
+            if (e.Data.GetDataPresent(typeof(UCtrl_Altimeter_Elm_v2))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Sunrise_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Wind_Elm))) typeReturn = false;
             if (e.Data.GetDataPresent(typeof(UCtrl_Moon_Elm))) typeReturn = false;
@@ -1760,11 +1766,11 @@ namespace Watch_Face_Editor
                         if (draggedUCtrl_Elm != null) draggedPanel = (Panel)draggedUCtrl_Elm.Parent;
                         break;
 
-                    case "ControlLibrary.UCtrl_Heart_Elm":
-                        ElementHeart heart =
-                            (ElementHeart)Elements.Find(e1 => e1.GetType().Name == "ElementHeart");
+                    case "ControlLibrary.UCtrl_Heart_Elm_v2":
+                        ElementHeart_v2 heart =
+                            (ElementHeart_v2)Elements.Find(e1 => e1.GetType().Name == "ElementHeart_v2");
                         index = Elements.IndexOf(heart);
-                        draggedUCtrl_Elm = (UCtrl_Heart_Elm)e.Data.GetData(typeof(UCtrl_Heart_Elm));
+                        draggedUCtrl_Elm = (UCtrl_Heart_Elm_v2)e.Data.GetData(typeof(UCtrl_Heart_Elm_v2));
                         if (draggedUCtrl_Elm != null) draggedPanel = (Panel)draggedUCtrl_Elm.Parent;
                         break;
 
@@ -1866,11 +1872,11 @@ namespace Watch_Face_Editor
                         if (draggedUCtrl_Elm != null) draggedPanel = (Panel)draggedUCtrl_Elm.Parent;
                         break;
 
-                    case "ControlLibrary.UCtrl_Altimeter_Elm":
-                        ElementAltimeter altimeter =
-                            (ElementAltimeter)Elements.Find(e1 => e1.GetType().Name == "ElementAltimeter");
+                    case "ControlLibrary.UCtrl_Altimeter_Elm_v2":
+                        ElementAltimeter_v2 altimeter =
+                            (ElementAltimeter_v2)Elements.Find(e1 => e1.GetType().Name == "ElementAltimeter_v2");
                         index = Elements.IndexOf(altimeter);
-                        draggedUCtrl_Elm = (UCtrl_Altimeter_Elm)e.Data.GetData(typeof(UCtrl_Altimeter_Elm));
+                        draggedUCtrl_Elm = (UCtrl_Altimeter_Elm_v2)e.Data.GetData(typeof(UCtrl_Altimeter_Elm_v2));
                         if (draggedUCtrl_Elm != null) draggedPanel = (Panel)draggedUCtrl_Elm.Parent;
                         break;
 
@@ -2308,7 +2314,7 @@ namespace Watch_Face_Editor
             if (selectElementName != "Steps") uCtrl_Steps_Elm.ResetHighlightState();
             if (selectElementName != "Battery") uCtrl_Battery_Elm.ResetHighlightState();
             if (selectElementName != "Calories") uCtrl_Calories_Elm.ResetHighlightState();
-            if (selectElementName != "Heart") uCtrl_Heart_Elm.ResetHighlightState();
+            if (selectElementName != "Heart_v2") uCtrl_Heart_Elm_v2.ResetHighlightState();
             if (selectElementName != "PAI") uCtrl_PAI_Elm.ResetHighlightState();
             if (selectElementName != "Distance") uCtrl_Distance_Elm.ResetHighlightState();
             if (selectElementName != "Stand") uCtrl_Stand_Elm.ResetHighlightState();
@@ -2322,7 +2328,7 @@ namespace Watch_Face_Editor
             if (selectElementName != "Weather_FewDays") uCtrl_Weather_FewDay_Elm.ResetHighlightState();
             if (selectElementName != "UVIndex") uCtrl_UVIndex_Elm.ResetHighlightState();
             if (selectElementName != "Humidity") uCtrl_Humidity_Elm.ResetHighlightState();
-            if (selectElementName != "Altimeter") uCtrl_Altimeter_Elm.ResetHighlightState();
+            if (selectElementName != "Altimeter_v2") uCtrl_Altimeter_Elm_v2.ResetHighlightState();
             if (selectElementName != "Sunrise") uCtrl_Sunrise_Elm.ResetHighlightState();
             if (selectElementName != "Wind") uCtrl_Wind_Elm.ResetHighlightState();
             if (selectElementName != "Moon") uCtrl_Moon_Elm.ResetHighlightState();
@@ -2397,7 +2403,7 @@ namespace Watch_Face_Editor
             uCtrl_Steps_Elm.SettingsClear();
             uCtrl_Battery_Elm.SettingsClear();
             uCtrl_Calories_Elm.SettingsClear();
-            uCtrl_Heart_Elm.SettingsClear();
+            uCtrl_Heart_Elm_v2.SettingsClear();
             uCtrl_PAI_Elm.SettingsClear();
             uCtrl_Distance_Elm.SettingsClear();
             uCtrl_Stand_Elm.SettingsClear();
@@ -2411,7 +2417,7 @@ namespace Watch_Face_Editor
             uCtrl_Weather_FewDay_Elm.SettingsClear();
             uCtrl_UVIndex_Elm.SettingsClear();
             uCtrl_Humidity_Elm.SettingsClear();
-            uCtrl_Altimeter_Elm.SettingsClear();
+            uCtrl_Altimeter_Elm_v2.SettingsClear();
             uCtrl_Sunrise_Elm.SettingsClear();
             uCtrl_Wind_Elm.SettingsClear();
             uCtrl_Moon_Elm.SettingsClear();
@@ -5800,14 +5806,14 @@ namespace Watch_Face_Editor
                     Watch_Face.ScreenAOD.Elements != null) Elements = Watch_Face.ScreenAOD.Elements;
             }
 
-            bool exists = Elements.Exists(e => e.GetType().Name == "ElementHeart"); // проверяем что такого элемента нет
+            bool exists = Elements.Exists(e => e.GetType().Name == "ElementHeart_v2"); // проверяем что такого элемента нет
             if (!exists)
             {
-                ElementHeart heart = new ElementHeart();
+                ElementHeart_v2 heart = new ElementHeart_v2();
                 heart.visible = true;
 
                 Elements.Insert(0, heart);
-                uCtrl_Heart_Elm.SettingsClear();
+                uCtrl_Heart_Elm_v2.SettingsClear();
                 return true;
             }
             else MessageBox.Show(Properties.FormStrings.Message_Widget_Exists, Properties.FormStrings.Message_Warning_Caption,
@@ -6542,14 +6548,14 @@ namespace Watch_Face_Editor
                     Watch_Face.ScreenAOD.Elements != null) Elements = Watch_Face.ScreenAOD.Elements;
             }
 
-            bool exists = Elements.Exists(e => e.GetType().Name == "ElementAltimeter"); // проверяем что такого элемента нет
+            bool exists = Elements.Exists(e => e.GetType().Name == "ElementAltimeter_v2"); // проверяем что такого элемента нет
             if (!exists)
             {
-                ElementAltimeter altimete = new ElementAltimeter();
+                ElementAltimeter_v2 altimete = new ElementAltimeter_v2();
                 altimete.visible = true;
 
                 Elements.Insert(0, altimete);
-                uCtrl_Altimeter_Elm.SettingsClear();
+                uCtrl_Altimeter_Elm_v2.SettingsClear();
                 return true;
             }
             else MessageBox.Show(Properties.FormStrings.Message_Widget_Exists, Properties.FormStrings.Message_Warning_Caption,
@@ -6996,7 +7002,7 @@ namespace Watch_Face_Editor
             uCtrl_Steps_Elm.Visible = false;
             uCtrl_Battery_Elm.Visible = false;
             uCtrl_Calories_Elm.Visible = false;
-            uCtrl_Heart_Elm.Visible = false;
+            uCtrl_Heart_Elm_v2.Visible = false;
             uCtrl_PAI_Elm.Visible = false;
             uCtrl_Distance_Elm.Visible = false;
             uCtrl_Stand_Elm.Visible = false;
@@ -7010,7 +7016,7 @@ namespace Watch_Face_Editor
             uCtrl_Weather_FewDay_Elm.Visible = false;
             uCtrl_UVIndex_Elm.Visible = false;
             uCtrl_Humidity_Elm.Visible = false;
-            uCtrl_Altimeter_Elm.Visible = false;
+            uCtrl_Altimeter_Elm_v2.Visible = false;
             uCtrl_Sunrise_Elm.Visible = false;
             uCtrl_Wind_Elm.Visible = false;
             uCtrl_Image_Elm.Visible = false;
@@ -7948,90 +7954,87 @@ namespace Watch_Face_Editor
                                 break;
                             #endregion
 
-                            #region ElementHeart
-                            case "ElementHeart":
-                                ElementHeart Heart = (ElementHeart)element;
-                                uCtrl_Heart_Elm.SetVisibilityElementStatus(Heart.visible);
+                            #region ElementHeart_v2
+                            case "ElementHeart_v2":
+                                ElementHeart_v2 Heart = (ElementHeart_v2)element;
+                                uCtrl_Heart_Elm_v2.SetVisibilityElementStatus(Heart.visible);
                                 elementOptions = new Dictionary<int, string>();
                                 if (Heart.Images != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Images.Checked = Heart.Images.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Images.Checked = Heart.Images.visible;
                                     elementOptions.Add(Heart.Images.position, "Images");
                                 }
                                 if (Heart.Segments != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Segments.Checked = Heart.Segments.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Segments.Checked = Heart.Segments.visible;
                                     elementOptions.Add(Heart.Segments.position, "Segments");
                                 }
                                 if (Heart.Number != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Number.Checked = Heart.Number.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Number.Checked = Heart.Number.visible;
                                     elementOptions.Add(Heart.Number.position, "Number");
                                 }
                                 if (Heart.Number_Font != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Number_Font.Checked = Heart.Number_Font.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Number_Font.Checked = Heart.Number_Font.visible;
                                     elementOptions.Add(Heart.Number_Font.position, "Number_Font");
                                 }
                                 if (Heart.Text_rotation != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Text_rotation.Checked = Heart.Text_rotation.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Text_rotation.Checked = Heart.Text_rotation.visible;
                                     elementOptions.Add(Heart.Text_rotation.position, "Text_rotation");
                                 }
                                 if (Heart.Text_circle != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Text_circle.Checked = Heart.Text_circle.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Text_circle.Checked = Heart.Text_circle.visible;
                                     elementOptions.Add(Heart.Text_circle.position, "Text_circle");
                                 }
                                 if (Heart.Pointer != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Pointer.Checked = Heart.Pointer.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Pointer.Checked = Heart.Pointer.visible;
                                     elementOptions.Add(Heart.Pointer.position, "Pointer");
                                 }
                                 if (Heart.Circle_Scale != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Circle_Scale.Checked = Heart.Circle_Scale.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Circle_Scale.Checked = Heart.Circle_Scale.visible;
                                     elementOptions.Add(Heart.Circle_Scale.position, "Circle_Scale");
                                 }
                                 if (Heart.Linear_Scale != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Linear_Scale.Checked = Heart.Linear_Scale.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Linear_Scale.Checked = Heart.Linear_Scale.visible;
                                     elementOptions.Add(Heart.Linear_Scale.position, "Linear_Scale");
                                 }
                                 if (Heart.Icon != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Icon.Checked = Heart.Icon.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Icon.Checked = Heart.Icon.visible;
                                     elementOptions.Add(Heart.Icon.position, "Icon");
                                 }
-                                if (Heart.Number_Max != null)
+                                foreach (string name in ElementHeart_v2.GroupNames)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Number_Max.Checked = Heart.Number_Max.visible;
-                                    elementOptions.Add(Heart.Number_Max.position, "Number_Max");
-                                }
-                                if (Heart.Number_Max_Font != null)
-                                {
-                                    uCtrl_Heart_Elm.checkBox_Number_Max_Font.Checked = Heart.Number_Max_Font.visible;
-                                    elementOptions.Add(Heart.Number_Max_Font.position, "Number_Max_Font");
-                                }
-                                if (Heart.Number_Min != null)
-                                {
-                                    uCtrl_Heart_Elm.checkBox_Number_Min.Checked = Heart.Number_Min.visible;
-                                    elementOptions.Add(Heart.Number_Min.position, "Number_Min");
-                                }
-                                if (Heart.Number_Min_Font != null)
-                                {
-                                    uCtrl_Heart_Elm.checkBox_Number_Min_Font.Checked = Heart.Number_Min_Font.visible;
-                                    elementOptions.Add(Heart.Number_Min_Font.position, "Number_Min_Font");
+                                    HeartGroup group = Heart.GetGroup(name);
+                                    if (group == null) continue;
+                                    if (group.Number != null) uCtrl_Heart_Elm_v2.SetVisibilityOptionsStatus("Number_" + name, group.Number.visible);
+                                    if (group.Number_Font != null) uCtrl_Heart_Elm_v2.SetVisibilityOptionsStatus("Number_" + name + "_Font", group.Number_Font.visible);
+                                    if (group.Text_rotation != null) uCtrl_Heart_Elm_v2.SetVisibilityOptionsStatus("Text_rotation_" + name, group.Text_rotation.visible);
+                                    if (group.Text_circle != null) uCtrl_Heart_Elm_v2.SetVisibilityOptionsStatus("Text_circle_" + name, group.Text_circle.visible);
+                                    if (group.position > 0) elementOptions.Add(group.position, "Group_" + name);
                                 }
                                 if (Heart.Chart_Today != null)
                                 {
-                                    uCtrl_Heart_Elm.checkBox_Chart_Today.Checked = Heart.Chart_Today.visible;
+                                    uCtrl_Heart_Elm_v2.checkBox_Chart_Today.Checked = Heart.Chart_Today.visible;
                                     elementOptions.Add(Heart.Chart_Today.position, "Chart_Today");
                                 }
 
-                                uCtrl_Heart_Elm.SetOptionsPosition(elementOptions);
+                                // в старых проектах может не быть графика и групп. График показываем над группами, а если их нет - под текущим пульсом
+                                bool heartGroupExists = ElementHeart_v2.GroupNames.Any(name => Heart.GetGroup(name) != null);
+                                InsertOptionUnder(ref elementOptions, "Chart_Today", heartGroupExists ? "Number_Font" : "Text_circle");
+                                InsertOptionUnder(ref elementOptions, "Group_Max", "Chart_Today");
+                                InsertOptionUnder(ref elementOptions, "Group_Avg", "Group_Max");
+                                InsertOptionUnder(ref elementOptions, "Group_Min", "Group_Avg");
 
-                                uCtrl_Heart_Elm.Visible = true;
+                                uCtrl_Heart_Elm_v2.SetOptionsPosition(elementOptions);
+
+                                uCtrl_Heart_Elm_v2.Visible = true;
                                 SetElementPositionInGUI(type, count - i - 2);
                                 //SetElementPositionInGUI(type, i + 1);
                                 break;
@@ -8836,55 +8839,120 @@ namespace Watch_Face_Editor
                                 break;
                             #endregion
 
-                            #region ElementAltimeter
-                            case "ElementAltimeter":
-                                ElementAltimeter Altimeter = (ElementAltimeter)element;
-                                uCtrl_Altimeter_Elm.SetVisibilityElementStatus(Altimeter.visible);
+                            #region ElementAltimeter_v2
+                            case "ElementAltimeter_v2":
+                                ElementAltimeter_v2 Altimeter = (ElementAltimeter_v2)element;
+                                uCtrl_Altimeter_Elm_v2.SetVisibilityElementStatus(Altimeter.visible);
                                 elementOptions = new Dictionary<int, string>();
                                 if (Altimeter.Number != null)
                                 {
-                                    uCtrl_Altimeter_Elm.checkBox_Number.Checked = Altimeter.Number.visible;
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Number.Checked = Altimeter.Number.visible;
                                     elementOptions.Add(Altimeter.Number.position, "Number");
                                 }
                                 if (Altimeter.Number_Font != null)
                                 {
-                                    uCtrl_Altimeter_Elm.checkBox_Number_Font.Checked = Altimeter.Number_Font.visible;
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Number_Font.Checked = Altimeter.Number_Font.visible;
                                     elementOptions.Add(Altimeter.Number_Font.position, "Number_Font");
                                 }
                                 if (Altimeter.Pressure != null)
                                 {
-                                    uCtrl_Altimeter_Elm.checkBox_Pressure.Checked = Altimeter.Pressure.visible;
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Pressure.Checked = Altimeter.Pressure.visible;
                                     elementOptions.Add(Altimeter.Pressure.position, "Pressure");
                                 }
                                 if (Altimeter.Pressure_Font != null)
                                 {
-                                    uCtrl_Altimeter_Elm.checkBox_Pressure_Font.Checked = Altimeter.Pressure_Font.visible;
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Pressure_Font.Checked = Altimeter.Pressure_Font.visible;
                                     elementOptions.Add(Altimeter.Pressure_Font.position, "Pressure_Font");
                                 }
                                 if (Altimeter.Number_Target != null)
                                 {
-                                    uCtrl_Altimeter_Elm.checkBox_Number_Target.Checked = Altimeter.Number_Target.visible;
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Number_Target.Checked = Altimeter.Number_Target.visible;
                                     elementOptions.Add(Altimeter.Number_Target.position, "Number_Target");
                                 }
                                 if (Altimeter.Number_Target_Font != null)
                                 {
-                                    uCtrl_Altimeter_Elm.checkBox_Number_Target_Font.Checked = Altimeter.Number_Target_Font.visible;
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Number_Target_Font.Checked = Altimeter.Number_Target_Font.visible;
                                     elementOptions.Add(Altimeter.Number_Target_Font.position, "Number_Target_Font");
                                 }
                                 if (Altimeter.Pointer != null)
                                 {
-                                    uCtrl_Altimeter_Elm.checkBox_Pointer.Checked = Altimeter.Pointer.visible;
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Pointer.Checked = Altimeter.Pointer.visible;
                                     elementOptions.Add(Altimeter.Pointer.position, "Pointer");
                                 }
                                 if (Altimeter.Icon != null)
                                 {
-                                    uCtrl_Altimeter_Elm.checkBox_Icon.Checked = Altimeter.Icon.visible;
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Icon.Checked = Altimeter.Icon.visible;
                                     elementOptions.Add(Altimeter.Icon.position, "Icon");
                                 }
+                                if (Altimeter.Text_rotation != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Text_rotation.Checked = Altimeter.Text_rotation.visible;
+                                    elementOptions.Add(Altimeter.Text_rotation.position, "Text_rotation");
+                                }
+                                if (Altimeter.Text_circle != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Text_circle.Checked = Altimeter.Text_circle.visible;
+                                    elementOptions.Add(Altimeter.Text_circle.position, "Text_circle");
+                                }
+                                if (Altimeter.Text_rotation_Pressure != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Text_rotation_Pressure.Checked = Altimeter.Text_rotation_Pressure.visible;
+                                    elementOptions.Add(Altimeter.Text_rotation_Pressure.position, "Text_rotation_Pressure");
+                                }
+                                if (Altimeter.Text_circle_Pressure != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Text_circle_Pressure.Checked = Altimeter.Text_circle_Pressure.visible;
+                                    elementOptions.Add(Altimeter.Text_circle_Pressure.position, "Text_circle_Pressure");
+                                }
+                                if (Altimeter.Text_rotation_Target != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Text_rotation_Target.Checked = Altimeter.Text_rotation_Target.visible;
+                                    elementOptions.Add(Altimeter.Text_rotation_Target.position, "Text_rotation_Target");
+                                }
+                                if (Altimeter.Text_circle_Target != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Text_circle_Target.Checked = Altimeter.Text_circle_Target.visible;
+                                    elementOptions.Add(Altimeter.Text_circle_Target.position, "Text_circle_Target");
+                                }
+                                if (Altimeter.Chart_Altitude != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Chart_Altitude.Checked = Altimeter.Chart_Altitude.visible;
+                                    elementOptions.Add(Altimeter.Chart_Altitude.position, "Chart_Altitude");
+                                }
+                                if (Altimeter.Chart_Pressure != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Chart_Pressure.Checked = Altimeter.Chart_Pressure.visible;
+                                    elementOptions.Add(Altimeter.Chart_Pressure.position, "Chart_Pressure");
+                                }
 
-                                uCtrl_Altimeter_Elm.SetOptionsPosition(elementOptions);
+                                if (Altimeter.Group_Pressure != null)
+                                {
+                                    ShowStatisticsGroup(Altimeter.Group_Pressure, ElementAltimeter_v2.PressureNames, "Number_", uCtrl_Altimeter_Elm_v2.SetVisibilityOptionsStatus);
+                                    int position = Altimeter.Group_Pressure.position;
+                                    if (position > 0) elementOptions.Add(position, "Group_Pressure");
+                                }
+                                if (Altimeter.Group_Altitude != null)
+                                {
+                                    ShowStatisticsGroup(Altimeter.Group_Altitude, StatisticsGroup.Names, "Altitude_", uCtrl_Altimeter_Elm_v2.SetVisibilityOptionsStatus);
+                                    int position = Altimeter.Group_Altitude.position;
+                                    if (position > 0) elementOptions.Add(position, "Group_Altitude");
+                                }
 
-                                uCtrl_Altimeter_Elm.Visible = true;
+                                // чего в проекте еще нет, показываем под своими показателями
+                                InsertOptionUnder(ref elementOptions, "Text_rotation", "Number_Font");
+                                InsertOptionUnder(ref elementOptions, "Text_circle", "Text_rotation");
+                                InsertOptionUnder(ref elementOptions, "Text_rotation_Pressure", "Pressure_Font");
+                                InsertOptionUnder(ref elementOptions, "Text_circle_Pressure", "Text_rotation_Pressure");
+                                InsertOptionUnder(ref elementOptions, "Chart_Pressure", "Text_circle_Pressure");
+                                InsertOptionUnder(ref elementOptions, "Group_Pressure", "Chart_Pressure");
+                                InsertOptionUnder(ref elementOptions, "Text_rotation_Target", "Number_Target_Font");
+                                InsertOptionUnder(ref elementOptions, "Text_circle_Target", "Text_rotation_Target");
+                                InsertOptionUnder(ref elementOptions, "Chart_Altitude", "Text_circle_Target");
+                                InsertOptionUnder(ref elementOptions, "Group_Altitude", "Chart_Altitude");
+
+                                uCtrl_Altimeter_Elm_v2.SetOptionsPosition(elementOptions);
+
+                                uCtrl_Altimeter_Elm_v2.Visible = true;
                                 SetElementPositionInGUI(type, count - i - 2);
                                 //SetElementPositionInGUI(type, i + 1);
                                 break;
@@ -10004,9 +10072,9 @@ namespace Watch_Face_Editor
                     break;
                 #endregion
 
-                #region ElementHeart
-                case "ElementHeart":
-                    uCtrl_Heart_Elm.Visible = true;
+                #region ElementHeart_v2
+                case "ElementHeart_v2":
+                    uCtrl_Heart_Elm_v2.Visible = true;
                     SetElementPositionInGUI(type, count - i - 2);
                     break;
                 #endregion
@@ -10097,9 +10165,9 @@ namespace Watch_Face_Editor
                     break;
                 #endregion
 
-                #region ElementAltimeter
-                case "ElementAltimeter":
-                    uCtrl_Altimeter_Elm.Visible = true;
+                #region ElementAltimeter_v2
+                case "ElementAltimeter_v2":
+                    uCtrl_Altimeter_Elm_v2.Visible = true;
                     SetElementPositionInGUI(type, count - i - 2);
                     break;
                 #endregion
@@ -10217,8 +10285,8 @@ namespace Watch_Face_Editor
                 case "ElementCalories":
                     panel = panel_UC_Calories;
                     break;
-                case "ElementHeart":
-                    panel = panel_UC_Heart;
+                case "ElementHeart_v2":
+                    panel = panel_UC_Heart_v2;
                     break;
                 case "ElementPAI":
                     panel = panel_UC_PAI;
@@ -10258,8 +10326,8 @@ namespace Watch_Face_Editor
                 case "ElementHumidity":
                     panel = panel_UC_Humidity;
                     break;
-                case "ElementAltimeter":
-                    panel = panel_UC_Altimeter;
+                case "ElementAltimeter_v2":
+                    panel = panel_UC_Altimeter_v2;
                     break;
                 case "ElementSunrise":
                     panel = panel_UC_Sunrise;
@@ -11013,8 +11081,8 @@ namespace Watch_Face_Editor
                 case "UCtrl_Calories_Elm":
                     objectName = "ElementCalories";
                     break;
-                case "UCtrl_Heart_Elm":
-                    objectName = "ElementHeart";
+                case "UCtrl_Heart_Elm_v2":
+                    objectName = "ElementHeart_v2";
                     break;
                 case "UCtrl_PAI_Elm":
                     objectName = "ElementPAI";
@@ -11053,8 +11121,8 @@ namespace Watch_Face_Editor
                 case "UCtrl_Humidity_Elm":
                     objectName = "ElementHumidity";
                     break;
-                case "UCtrl_Altimeter_Elm":
-                    objectName = "ElementAltimeter";
+                case "UCtrl_Altimeter_Elm_v2":
+                    objectName = "ElementAltimeter_v2";
                     break;
                 case "UCtrl_Sunrise_Elm":
                     objectName = "ElementSunrise";
@@ -12540,6 +12608,7 @@ namespace Watch_Face_Editor
             uCtrl_Weather_FewDay_Elm.GraphUse = SelectedModel.versionOS >= 3;
             uCtrl_HRV_Elm.Progress_available = SelectedModel.versionOS >= 5;
             uCtrl_Wind_Elm.WindSpeed_available = SelectedModel.versionOS >= 4;
+            uCtrl_PolylineChart_Opt.ExtendedView_available = SelectedModel.versionOS >= 2.1;
             uCtrl_Text_SystemFont_Opt.TextCircle = SelectedModel.versionOS >= 3;
             uCtrl_Text_Widgets_Opt.TextCircle = SelectedModel.versionOS >= 3;
 
@@ -16295,20 +16364,20 @@ namespace Watch_Face_Editor
             }
         }
 
-        private void uCtrl_Heart_Elm_SelectChanged(object sender, EventArgs eventArgs)
+        private void uCtrl_Heart_Elm_v2_SelectChanged(object sender, EventArgs eventArgs)
         {
-            string selectElement = uCtrl_Heart_Elm.selectedElement;
+            string selectElement = uCtrl_Heart_Elm_v2.selectedElement;
             if (selectElement.Length == 0) HideAllElemenrOptions();
-            ResetHighlightState("Heart");
+            ResetHighlightState("Heart_v2");
 
-            ElementHeart heart = null;
+            ElementHeart_v2 heart = null;
             if (radioButton_ScreenNormal.Checked)
             {
                 if (Watch_Face != null && Watch_Face.ScreenNormal != null &&
                     Watch_Face.ScreenNormal.Elements != null)
                 {
                     //bool exists = Elements.Exists(e => e.GetType().Name == "ElementDigitalTime");
-                    heart = (ElementHeart)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementHeart");
+                    heart = (ElementHeart_v2)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementHeart_v2");
                 }
             }
             else
@@ -16316,7 +16385,7 @@ namespace Watch_Face_Editor
                 if (Watch_Face != null && Watch_Face.ScreenAOD != null &&
                     Watch_Face.ScreenAOD.Elements != null)
                 {
-                    heart = (ElementHeart)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementHeart");
+                    heart = (ElementHeart_v2)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementHeart_v2");
                 }
             }
             if (heart != null)
@@ -16335,7 +16404,7 @@ namespace Watch_Face_Editor
                 switch (selectElement)
                 {
                     case "Images":
-                        if (uCtrl_Heart_Elm.checkBox_Images.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Images.Checked)
                         {
                             img_level = heart.Images;
                             Read_ImgLevel_Options(img_level, 6, false, true);
@@ -16344,7 +16413,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Segments":
-                        if (uCtrl_Heart_Elm.checkBox_Segments.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Segments.Checked)
                         {
                             img_prorgess = heart.Segments;
                             Read_ImgProrgess_Options(img_prorgess, 6, true);
@@ -16353,7 +16422,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Number":
-                        if (uCtrl_Heart_Elm.checkBox_Number.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Number.Checked)
                         {
                             img_number = heart.Number;
                             Read_ImgNumber_Options(img_number, false, false, "", false, false, true, true);
@@ -16363,7 +16432,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Number_Font":
-                        if (uCtrl_Heart_Elm.checkBox_Number_Font.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Number_Font.Checked)
                         {
                             text = heart.Number_Font;
                             Read_Text_Options(text, true, true);
@@ -16372,7 +16441,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Text_rotation":
-                        if (uCtrl_Heart_Elm.checkBox_Text_rotation.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Text_rotation.Checked)
                         {
                             text_rotation = heart.Text_rotation;
                             Read_ImgNumber_Rotate_Options(text_rotation, false, false, false, false, false, true);
@@ -16381,7 +16450,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Text_circle":
-                        if (uCtrl_Heart_Elm.checkBox_Text_circle.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Text_circle.Checked)
                         {
                             text_circle = heart.Text_circle;
                             Read_TextCircle_Options(text_circle, false, false, false, false, false, true);
@@ -16390,7 +16459,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Pointer":
-                        if (uCtrl_Heart_Elm.checkBox_Pointer.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Pointer.Checked)
                         {
                             img_pointer = heart.Pointer;
                             Read_ImgPointer_Options(img_pointer, false);
@@ -16399,7 +16468,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Circle_Scale":
-                        if (uCtrl_Heart_Elm.checkBox_Circle_Scale.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Circle_Scale.Checked)
                         {
                             circle_scale = heart.Circle_Scale;
                             Read_CircleScale_Options(circle_scale);
@@ -16408,7 +16477,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Linear_Scale":
-                        if (uCtrl_Heart_Elm.checkBox_Linear_Scale.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Linear_Scale.Checked)
                         {
                             linear_scale = heart.Linear_Scale;
                             Read_LinearScale_Options(linear_scale);
@@ -16417,7 +16486,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Icon":
-                        if (uCtrl_Heart_Elm.checkBox_Icon.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Icon.Checked)
                         {
                             icon = heart.Icon;
                             Read_Icon_Options(icon);
@@ -16425,53 +16494,16 @@ namespace Watch_Face_Editor
                         }
                         else HideAllElemenrOptions();
                         break;
-                    case "Number_Max":
-                        if (uCtrl_Heart_Elm.checkBox_Number_Max.Checked)
-                        {
-                            img_number = heart.Number_Max;
-                            // изображение ошибки хранится в negative_image (как у компаса): при отсутствии данных выводится '-'
-                            Read_ImgNumber_Options(img_number, false, false, "", true, false, true, true, _compass: true);
-                            ShowElemenOptions("Text");
-                        }
-                        else HideAllElemenrOptions();
-                        break;
-                    case "Number_Max_Font":
-                        if (uCtrl_Heart_Elm.checkBox_Number_Max_Font.Checked)
-                        {
-                            text = heart.Number_Max_Font;
-                            Read_Text_Options(text, true, true);
-                            ShowElemenOptions("SystemFont");
-                        }
-                        else HideAllElemenrOptions();
-                        break;
-                    case "Number_Min":
-                        if (uCtrl_Heart_Elm.checkBox_Number_Min.Checked)
-                        {
-                            img_number = heart.Number_Min;
-                            // изображение ошибки хранится в negative_image (как у компаса): при отсутствии данных выводится '-'
-                            Read_ImgNumber_Options(img_number, false, false, "", true, false, true, true, _compass: true);
-                            ShowElemenOptions("Text");
-                        }
-                        else HideAllElemenrOptions();
-                        break;
-                    case "Number_Min_Font":
-                        if (uCtrl_Heart_Elm.checkBox_Number_Min_Font.Checked)
-                        {
-                            text = heart.Number_Min_Font;
-                            Read_Text_Options(text, true, true);
-                            ShowElemenOptions("SystemFont");
-                        }
-                        else HideAllElemenrOptions();
-                        break;
                     case "Chart_Today":
-                        if (uCtrl_Heart_Elm.checkBox_Chart_Today.Checked)
+                        if (uCtrl_Heart_Elm_v2.checkBox_Chart_Today.Checked)
                         {
-                            // расширенные настройки доступны с ZeppOS 2.1
-                            bool extendedView = SelectedModel.versionOS >= 2.1;
-                            Read_PolylineChart_Options(heart.Chart_Today, extendedView, extendedView);
+                            Read_PolylineChart_Options(heart.Chart_Today, true, true, true, false, false);
                             ShowElemenOptions("PolylineChart");
                         }
                         else HideAllElemenrOptions();
+                        break;
+                    default:
+                        ShowHeartGroupOptions(heart, selectElement);
                         break;
                 }
 
@@ -18291,20 +18323,20 @@ namespace Watch_Face_Editor
             }
         }
 
-        private void uCtrl_Altimeter_Elm_SelectChanged(object sender, EventArgs eventArgs)
+        private void uCtrl_Altimeter_Elm_v2_SelectChanged(object sender, EventArgs eventArgs)
         {
-            string selectElement = uCtrl_Altimeter_Elm.selectedElement;
+            string selectElement = uCtrl_Altimeter_Elm_v2.selectedElement;
             if (selectElement.Length == 0) HideAllElemenrOptions();
-            ResetHighlightState("Altimeter");
+            ResetHighlightState("Altimeter_v2");
 
-            ElementAltimeter altimeter = null;
+            ElementAltimeter_v2 altimeter = null;
             if (radioButton_ScreenNormal.Checked)
             {
                 if (Watch_Face != null && Watch_Face.ScreenNormal != null &&
                     Watch_Face.ScreenNormal.Elements != null)
                 {
                     //bool exists = Elements.Exists(e => e.GetType().Name == "ElementDigitalTime");
-                    altimeter = (ElementAltimeter)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAltimeter");
+                    altimeter = (ElementAltimeter_v2)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAltimeter_v2");
                 }
             }
             else
@@ -18312,7 +18344,7 @@ namespace Watch_Face_Editor
                 if (Watch_Face != null && Watch_Face.ScreenAOD != null &&
                     Watch_Face.ScreenAOD.Elements != null)
                 {
-                    altimeter = (ElementAltimeter)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementAltimeter");
+                    altimeter = (ElementAltimeter_v2)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementAltimeter_v2");
                 }
             }
             if (altimeter != null)
@@ -18325,7 +18357,7 @@ namespace Watch_Face_Editor
                 switch (selectElement)
                 {
                     case "Number":
-                        if (uCtrl_Altimeter_Elm.checkBox_Number.Checked)
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Number.Checked)
                         {
                             img_number = altimeter.Number;
                             Read_ImgNumber_Options(img_number, false, false, "", false, false, true, true);
@@ -18334,7 +18366,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Number_Font":
-                        if (uCtrl_Altimeter_Elm.checkBox_Number_Font.Checked)
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Number_Font.Checked)
                         {
                             text = altimeter.Number_Font;
                             Read_Text_Options(text, true, true);
@@ -18343,7 +18375,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Pressure":
-                        if (uCtrl_Altimeter_Elm.checkBox_Pressure.Checked)
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Pressure.Checked)
                         {
                             img_number = altimeter.Pressure;
                             Read_ImgNumber_Options(img_number, false, false, "", true, false, false, true, false, false, true);
@@ -18352,7 +18384,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Pressure_Font":
-                        if (uCtrl_Altimeter_Elm.checkBox_Pressure_Font.Checked)
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Pressure_Font.Checked)
                         {
                             text = altimeter.Pressure_Font;
                             Read_Text_Options(text, true, false, true, false, false, false, 1);
@@ -18361,7 +18393,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Number_Target":
-                        if (uCtrl_Altimeter_Elm.checkBox_Number_Target.Checked)
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Number_Target.Checked)
                         {
                             img_number = altimeter.Number_Target;
                             Read_ImgNumber_Options(img_number, false, false, "", false, true, false, true, false, true);
@@ -18370,7 +18402,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Number_Target_Font":
-                        if (uCtrl_Altimeter_Elm.checkBox_Number_Target_Font.Checked)
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Number_Target_Font.Checked)
                         {
                             text = altimeter.Number_Target_Font;
                             Read_Text_Options(text, true, true);
@@ -18379,7 +18411,7 @@ namespace Watch_Face_Editor
                         else HideAllElemenrOptions();
                         break;
                     case "Pointer":
-                        if (uCtrl_Altimeter_Elm.checkBox_Pointer.Checked)
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Pointer.Checked)
                         {
                             img_pointer = altimeter.Pointer;
                             Read_ImgPointer_Options(img_pointer, false);
@@ -18387,14 +18419,81 @@ namespace Watch_Face_Editor
                         }
                         else HideAllElemenrOptions();
                         break;
+                    case "Text_rotation":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Text_rotation.Checked)
+                        {
+                            Read_ImgNumber_Rotate_Options(altimeter.Text_rotation, false, false, false, false, false, true);
+                            ShowElemenOptions("Text_rotation");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Text_circle":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Text_circle.Checked)
+                        {
+                            Read_TextCircle_Options(altimeter.Text_circle, false, false, false, false, false, true);
+                            ShowElemenOptions("Text_circle");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Text_rotation_Pressure":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Text_rotation_Pressure.Checked)
+                        {
+                            Read_ImgNumber_Rotate_Options(altimeter.Text_rotation_Pressure, false, false, false, false, false, false);
+                            ShowElemenOptions("Text_rotation");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Text_circle_Pressure":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Text_circle_Pressure.Checked)
+                        {
+                            Read_TextCircle_Options(altimeter.Text_circle_Pressure, false, false, false, false, false, false);
+                            ShowElemenOptions("Text_circle");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Text_rotation_Target":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Text_rotation_Target.Checked)
+                        {
+                            Read_ImgNumber_Rotate_Options(altimeter.Text_rotation_Target, false, false, false, false, true, false, _altitude: true);
+                            ShowElemenOptions("Text_rotation");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Text_circle_Target":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Text_circle_Target.Checked)
+                        {
+                            Read_TextCircle_Options(altimeter.Text_circle_Target, false, false, false, false, true, false, _altitude: true);
+                            ShowElemenOptions("Text_circle");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Chart_Altitude":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Chart_Altitude.Checked)
+                        {
+                            Read_PolylineChart_Options(altimeter.Chart_Altitude, true, true, false, true, true);
+                            ShowElemenOptions("PolylineChart");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
+                    case "Chart_Pressure":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Chart_Pressure.Checked)
+                        {
+                            Read_PolylineChart_Options(altimeter.Chart_Pressure, true, true, false, true, true);
+                            ShowElemenOptions("PolylineChart");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
                     case "Icon":
-                        if (uCtrl_Altimeter_Elm.checkBox_Icon.Checked)
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Icon.Checked)
                         {
                             icon = altimeter.Icon;
                             Read_Icon_Options(icon);
                             ShowElemenOptions("Icon");
                         }
                         else HideAllElemenrOptions();
+                        break;
+                    default:
+                        ShowAltimeterStatisticOptions(altimeter, selectElement);
                         break;
                 }
 
@@ -20792,10 +20891,10 @@ namespace Watch_Face_Editor
                             break;
                         #endregion
 
-                        #region ElementHeart
-                        case "ElementHeart":
-                            ElementHeart heartElement = (ElementHeart)element;
-                            Watch_Face.ScreenAOD.Elements.Add((ElementHeart)heartElement.Clone());
+                        #region ElementHeart_v2
+                        case "ElementHeart_v2":
+                            ElementHeart_v2 heartElement = (ElementHeart_v2)element;
+                            Watch_Face.ScreenAOD.Elements.Add((ElementHeart_v2)heartElement.Clone());
                             break;
                         #endregion
 
@@ -20885,10 +20984,10 @@ namespace Watch_Face_Editor
                             break;
                         #endregion
 
-                        #region ElementAltimeter
-                        case "ElementAltimeter":
-                            ElementAltimeter altimeterElement = (ElementAltimeter)element;
-                            Watch_Face.ScreenAOD.Elements.Add((ElementAltimeter)altimeterElement.Clone());
+                        #region ElementAltimeter_v2
+                        case "ElementAltimeter_v2":
+                            ElementAltimeter_v2 altimeterElement = (ElementAltimeter_v2)element;
+                            Watch_Face.ScreenAOD.Elements.Add((ElementAltimeter_v2)altimeterElement.Clone());
                             break;
                         #endregion
 
@@ -21321,6 +21420,164 @@ namespace Watch_Face_Editor
             FormText();
         }
 
+        /// <summary>Добавляет параметр в список под указанным параметром. Если он там уже есть, список не меняется</summary>
+        /// <param name="elementOptions">Позиции параметров, чем больше позиция, тем выше параметр в списке</param>
+        /// <param name="name">Добавляемый параметр</param>
+        /// <param name="nameAbove">Параметр, под которым он должен находиться</param>
+        private static void InsertOptionUnder(ref Dictionary<int, string> elementOptions, string name, string nameAbove)
+        {
+            if (elementOptions.ContainsValue(name) || !elementOptions.ContainsValue(nameAbove)) return;
+
+            int position = elementOptions.First(option => option.Value == nameAbove).Key;
+            elementOptions = elementOptions.ToDictionary(option => option.Key < position ? option.Key : option.Key + 1, option => option.Value);
+            elementOptions.Add(position, name);
+        }
+
+        /// <summary>Показывает в списке слоев, какие параметры группы с максимумом, минимумом и средним включены</summary>
+        /// <param name="prefix">Начало названий в списке слоев вместо Number_</param>
+        /// <param name="setStatus">Включает или выключает параметр в списке слоев</param>
+        private static void ShowStatisticsGroup(StatisticsGroup group, string[] names, string prefix, Action<string, bool> setStatus)
+        {
+            foreach (string name in names)
+            {
+                string optionName = name.Replace("Number_", prefix);
+                if (group.GetNumber(name) != null) setStatus(optionName, group.GetNumber(name).visible);
+                if (group.GetFont(name) != null) setStatus(optionName + "_Font", group.GetFont(name).visible);
+            }
+        }
+
+        /// <summary>Создает недостающую группу с максимумом, минимумом и средним и недостающие параметры в ней</summary>
+        private StatisticsGroup FillStatisticsGroup(StatisticsGroup group, string[] names)
+        {
+            if (group == null) group = new StatisticsGroup();
+            foreach (string name in names)
+            {
+                if (group.GetNumber(name) == null) group.SetNumber(name, new hmUI_widget_IMG_NUMBER());
+                if (group.GetFont(name) == null)
+                {
+                    hmUI_widget_TEXT text = new hmUI_widget_TEXT();
+                    if (LastColor.last_color != null) text.color = ColorToString((Color)LastColor.last_color);
+                    group.SetFont(name, text);
+                }
+            }
+            return group;
+        }
+
+        /// <summary>Включает или выключает параметр группы с максимумом, минимумом и средним</summary>
+        /// <param name="prefix">Начало названий в списке слоев вместо Number_</param>
+        /// <param name="option">Название параметра в списке слоев</param>
+        private static void SetStatisticVisible(StatisticsGroup group, string[] names, string prefix, string option, bool visible)
+        {
+            foreach (string name in names)
+            {
+                string optionName = name.Replace("Number_", prefix);
+                if (option == optionName) group.GetNumber(name).visible = visible;
+                if (option == optionName + "_Font") group.GetFont(name).visible = visible;
+            }
+        }
+
+        /// <summary>Создает недостающие группы пульса с максимумом, средним и минимумом и недостающие параметры в них</summary>
+        private void FillHeartGroups(ElementHeart_v2 heart)
+        {
+            foreach (string name in ElementHeart_v2.GroupNames)
+            {
+                HeartGroup group = heart.GetGroup(name) ?? new HeartGroup();
+                if (group.Number == null) group.Number = new hmUI_widget_IMG_NUMBER();
+                if (group.Number_Font == null)
+                {
+                    group.Number_Font = new hmUI_widget_TEXT();
+                    if (LastColor.last_color != null) group.Number_Font.color = ColorToString((Color)LastColor.last_color);
+                }
+                if (group.Text_rotation == null) group.Text_rotation = new hmUI_widget_IMG_NUMBER();
+                if (group.Text_circle == null) group.Text_circle = new Text_Circle();
+                heart.SetGroup(name, group);
+            }
+        }
+
+        /// <summary>Включает или выключает параметр в группе пульса</summary>
+        /// <param name="option">Название параметра в списке слоев</param>
+        private static void SetHeartGroupVisible(ElementHeart_v2 heart, string option, bool visible)
+        {
+            foreach (string name in ElementHeart_v2.GroupNames)
+            {
+                HeartGroup group = heart.GetGroup(name);
+                if (option == "Number_" + name) group.Number.visible = visible;
+                if (option == "Number_" + name + "_Font") group.Number_Font.visible = visible;
+                if (option == "Text_rotation_" + name) group.Text_rotation.visible = visible;
+                if (option == "Text_circle_" + name) group.Text_circle.visible = visible;
+            }
+        }
+
+        /// <summary>Показывает настройки параметра из группы пульса</summary>
+        /// <param name="selectElement">Название параметра в списке слоев</param>
+        private void ShowHeartGroupOptions(ElementHeart_v2 heart, string selectElement)
+        {
+            string option = selectElement.Replace("_Font", "");
+            string name = ElementHeart_v2.GroupNames.FirstOrDefault(n => option.EndsWith("_" + n));
+            if (name == null) return;
+            HeartGroup group = heart.GetGroup(name);
+            if (group == null || !uCtrl_Heart_Elm_v2.GetVisibilityOptionsStatus(selectElement))
+            {
+                HideAllElemenrOptions();
+                return;
+            }
+
+            if (selectElement.EndsWith("_Font"))
+            {
+                Read_Text_Options(group.Number_Font, true, true);
+                ShowElemenOptions("SystemFont");
+            }
+            else if (selectElement.StartsWith("Text_rotation"))
+            {
+                Read_ImgNumber_Rotate_Options(group.Text_rotation, false, false, false, false, false, true);
+                ShowElemenOptions("Text_rotation");
+            }
+            else if (selectElement.StartsWith("Text_circle"))
+            {
+                Read_TextCircle_Options(group.Text_circle, false, false, false, false, false, true);
+                ShowElemenOptions("Text_circle");
+            }
+            else
+            {
+                // изображение ошибки хранится в negative_image (как у компаса): при отсутствии данных выводится '-'
+                Read_ImgNumber_Options(group.Number, false, false, "", true, false, true, true, _compass: true);
+                ShowElemenOptions("Text");
+            }
+        }
+
+        /// <summary>Показывает настройки максимума, минимума или среднего для барометра</summary>
+        /// <param name="selectElement">Название параметра в списке слоев</param>
+        private void ShowAltimeterStatisticOptions(ElementAltimeter_v2 altimeter, string selectElement)
+        {
+            bool altitude = selectElement.StartsWith("Altitude_");
+            StatisticsGroup group = altitude ? altimeter.Group_Altitude : altimeter.Group_Pressure;
+            string option = selectElement.Replace("Altitude_", "Number_");
+            string name = (altitude ? StatisticsGroup.Names : ElementAltimeter_v2.PressureNames).FirstOrDefault(n => option == n || option == n + "_Font");
+            if (name == null) return;
+            if (group == null || !uCtrl_Altimeter_Elm_v2.GetVisibilityOptionsStatus(selectElement))
+            {
+                HideAllElemenrOptions();
+                return;
+            }
+
+            if (option != name)
+            {
+                Read_Text_Options(group.GetFont(name), true, false, true, false, false, false, 1);
+                ShowElemenOptions("SystemFont");
+            }
+            else if (altitude)
+            {
+                Read_ImgNumber_Options(group.GetNumber(name), false, false, "", false, true, false, true, _altitude: true);
+                ShowElemenOptions("Text");
+            }
+            else
+            {
+                // изображение ошибки хранится в negative_image (как у компаса): при отсутствии данных выводится '-'
+                Read_ImgNumber_Options(group.GetNumber(name), false, false, "", true, false, name.StartsWith("Number"), true, _compass: true);
+                ShowElemenOptions("Text");
+            }
+        }
+
         /// <summary>Создает график полилинией</summary>
         private PolylineChartSettings NewPolylineChart()
         {
@@ -21329,21 +21586,47 @@ namespace Watch_Face_Editor
             return chart;
         }
 
-        private void uCtrl_Heart_Elm_OptionsMoved(object sender, EventArgs eventArgs, Dictionary<string, int> elementOptions)
+        /// <summary>Создает график высоты с цветами по умолчанию</summary>
+        private PolylineChartSettings NewAltitudeChart()
+        {
+            return NewPolylineChart("0xFF00AC6D", 127);
+        }
+
+        /// <summary>Создает график давления с цветами по умолчанию</summary>
+        private PolylineChartSettings NewPressureChart()
+        {
+            return NewPolylineChart("0xFF0097E3", 127);
+        }
+
+        /// <summary>Создает график полилинией с однотонной заливкой цветом линии</summary>
+        /// <param name="color">Цвет линии и заливки</param>
+        /// <param name="fillAlpha">Прозрачность заливки</param>
+        private PolylineChartSettings NewPolylineChart(string color, int fillAlpha)
+        {
+            PolylineChartSettings chart = new PolylineChartSettings();
+            chart.Line_color = color;
+            chart.Color_from = color;
+            chart.Color_from_alpha = fillAlpha;
+            chart.Color_to = color;
+            chart.Color_to_alpha = fillAlpha;
+            return chart;
+        }
+
+        private void uCtrl_Heart_Elm_v2_OptionsMoved(object sender, EventArgs eventArgs, Dictionary<string, int> elementOptions)
         {
             if (!PreviewView) return;
             if (Watch_Face == null) return;
 
-            ElementHeart heart = null;
+            ElementHeart_v2 heart = null;
             if (radioButton_ScreenNormal.Checked)
             {
                 if (Watch_Face != null && Watch_Face.ScreenNormal != null &&
                     Watch_Face.ScreenNormal.Elements != null)
                 {
-                    bool exists = Watch_Face.ScreenNormal.Elements.Exists(e => e.GetType().Name == "ElementHeart");
+                    bool exists = Watch_Face.ScreenNormal.Elements.Exists(e => e.GetType().Name == "ElementHeart_v2");
                     //digitalTime = (ElementAnalogTime)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAnalogTime");
-                    if (!exists) Watch_Face.ScreenNormal.Elements.Add(new ElementHeart());
-                    heart = (ElementHeart)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementHeart");
+                    if (!exists) Watch_Face.ScreenNormal.Elements.Add(new ElementHeart_v2());
+                    heart = (ElementHeart_v2)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementHeart_v2");
                 }
             }
             else
@@ -21351,10 +21634,10 @@ namespace Watch_Face_Editor
                 if (Watch_Face != null && Watch_Face.ScreenAOD != null &&
                     Watch_Face.ScreenAOD.Elements != null)
                 {
-                    bool exists = Watch_Face.ScreenAOD.Elements.Exists(e => e.GetType().Name == "ElementHeart");
+                    bool exists = Watch_Face.ScreenAOD.Elements.Exists(e => e.GetType().Name == "ElementHeart_v2");
                     //digitalTime = (ElementAnalogTime)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAnalogTime");
-                    if (!exists) Watch_Face.ScreenAOD.Elements.Add(new ElementHeart());
-                    heart = (ElementHeart)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementHeart");
+                    if (!exists) Watch_Face.ScreenAOD.Elements.Add(new ElementHeart_v2());
+                    heart = (ElementHeart_v2)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementHeart_v2");
                 }
             }
 
@@ -21370,10 +21653,7 @@ namespace Watch_Face_Editor
                 if (heart.Circle_Scale == null) heart.Circle_Scale = new Circle_Scale();
                 if (heart.Linear_Scale == null) heart.Linear_Scale = new Linear_Scale();
                 if (heart.Icon == null) heart.Icon = new hmUI_widget_IMG();
-                if (heart.Number_Max == null) heart.Number_Max = new hmUI_widget_IMG_NUMBER();
-                if (heart.Number_Max_Font == null) heart.Number_Max_Font = new hmUI_widget_TEXT();
-                if (heart.Number_Min == null) heart.Number_Min = new hmUI_widget_IMG_NUMBER();
-                if (heart.Number_Min_Font == null) heart.Number_Min_Font = new hmUI_widget_TEXT();
+                FillHeartGroups(heart);
                 if (heart.Chart_Today == null) heart.Chart_Today = NewPolylineChart();
 
                 if (elementOptions.ContainsKey("Images")) heart.Images.position = elementOptions["Images"];
@@ -21386,10 +21666,9 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Circle_Scale")) heart.Circle_Scale.position = elementOptions["Circle_Scale"];
                 if (elementOptions.ContainsKey("Linear_Scale")) heart.Linear_Scale.position = elementOptions["Linear_Scale"];
                 if (elementOptions.ContainsKey("Icon")) heart.Icon.position = elementOptions["Icon"];
-                if (elementOptions.ContainsKey("Number_Max")) heart.Number_Max.position = elementOptions["Number_Max"];
-                if (elementOptions.ContainsKey("Number_Max_Font")) heart.Number_Max_Font.position = elementOptions["Number_Max_Font"];
-                if (elementOptions.ContainsKey("Number_Min")) heart.Number_Min.position = elementOptions["Number_Min"];
-                if (elementOptions.ContainsKey("Number_Min_Font")) heart.Number_Min_Font.position = elementOptions["Number_Min_Font"];
+                if (elementOptions.ContainsKey("Group_Max")) heart.Group_Max.position = elementOptions["Group_Max"];
+                if (elementOptions.ContainsKey("Group_Avg")) heart.Group_Avg.position = elementOptions["Group_Avg"];
+                if (elementOptions.ContainsKey("Group_Min")) heart.Group_Min.position = elementOptions["Group_Min"];
                 if (elementOptions.ContainsKey("Chart_Today")) heart.Chart_Today.position = elementOptions["Chart_Today"];
 
             }
@@ -22224,21 +22503,21 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Altimeter_Elm_OptionsMoved(object sender, EventArgs eventArgs, Dictionary<string, int> elementOptions)
+        private void uCtrl_Altimeter_Elm_v2_OptionsMoved(object sender, EventArgs eventArgs, Dictionary<string, int> elementOptions)
         {
             if (!PreviewView) return;
             if (Watch_Face == null) return;
 
-            ElementAltimeter altimeter = null;
+            ElementAltimeter_v2 altimeter = null;
             if (radioButton_ScreenNormal.Checked)
             {
                 if (Watch_Face != null && Watch_Face.ScreenNormal != null &&
                     Watch_Face.ScreenNormal.Elements != null)
                 {
-                    bool exists = Watch_Face.ScreenNormal.Elements.Exists(e => e.GetType().Name == "ElementAltimeter");
+                    bool exists = Watch_Face.ScreenNormal.Elements.Exists(e => e.GetType().Name == "ElementAltimeter_v2");
                     //digitalTime = (ElementAnalogTime)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAnalogTime");
-                    if (!exists) Watch_Face.ScreenNormal.Elements.Add(new ElementAltimeter());
-                    altimeter = (ElementAltimeter)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAltimeter");
+                    if (!exists) Watch_Face.ScreenNormal.Elements.Add(new ElementAltimeter_v2());
+                    altimeter = (ElementAltimeter_v2)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAltimeter_v2");
                 }
             }
             else
@@ -22246,10 +22525,10 @@ namespace Watch_Face_Editor
                 if (Watch_Face != null && Watch_Face.ScreenAOD != null &&
                     Watch_Face.ScreenAOD.Elements != null)
                 {
-                    bool exists = Watch_Face.ScreenAOD.Elements.Exists(e => e.GetType().Name == "ElementAltimeter");
+                    bool exists = Watch_Face.ScreenAOD.Elements.Exists(e => e.GetType().Name == "ElementAltimeter_v2");
                     //digitalTime = (ElementAnalogTime)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAnalogTime");
-                    if (!exists) Watch_Face.ScreenAOD.Elements.Add(new ElementAltimeter());
-                    altimeter = (ElementAltimeter)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementAltimeter");
+                    if (!exists) Watch_Face.ScreenAOD.Elements.Add(new ElementAltimeter_v2());
+                    altimeter = (ElementAltimeter_v2)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementAltimeter_v2");
                 }
             }
 
@@ -22263,6 +22542,16 @@ namespace Watch_Face_Editor
                 if (altimeter.Number_Target_Font == null) altimeter.Number_Target_Font = new hmUI_widget_TEXT();
                 if (altimeter.Pointer == null) altimeter.Pointer = new hmUI_widget_IMG_POINTER();
                 if (altimeter.Icon == null) altimeter.Icon = new hmUI_widget_IMG();
+                if (altimeter.Text_rotation == null) altimeter.Text_rotation = new hmUI_widget_IMG_NUMBER();
+                if (altimeter.Text_circle == null) altimeter.Text_circle = new Text_Circle();
+                if (altimeter.Text_rotation_Pressure == null) altimeter.Text_rotation_Pressure = new hmUI_widget_IMG_NUMBER();
+                if (altimeter.Text_circle_Pressure == null) altimeter.Text_circle_Pressure = new Text_Circle();
+                if (altimeter.Text_rotation_Target == null) altimeter.Text_rotation_Target = new hmUI_widget_IMG_NUMBER();
+                if (altimeter.Text_circle_Target == null) altimeter.Text_circle_Target = new Text_Circle();
+                if (altimeter.Chart_Altitude == null) altimeter.Chart_Altitude = NewAltitudeChart();
+                if (altimeter.Chart_Pressure == null) altimeter.Chart_Pressure = NewPressureChart();
+                altimeter.Group_Pressure = FillStatisticsGroup(altimeter.Group_Pressure, ElementAltimeter_v2.PressureNames);
+                altimeter.Group_Altitude = FillStatisticsGroup(altimeter.Group_Altitude, StatisticsGroup.Names);
 
                 if (elementOptions.ContainsKey("Number")) altimeter.Number.position = elementOptions["Number"];
                 if (elementOptions.ContainsKey("Number_Font")) altimeter.Number_Font.position = elementOptions["Number_Font"];
@@ -22272,6 +22561,16 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Number_Target_Font")) altimeter.Number_Target_Font.position = elementOptions["Number_Target_Font"];
                 if (elementOptions.ContainsKey("Pointer")) altimeter.Pointer.position = elementOptions["Pointer"];
                 if (elementOptions.ContainsKey("Icon")) altimeter.Icon.position = elementOptions["Icon"];
+                if (elementOptions.ContainsKey("Text_rotation")) altimeter.Text_rotation.position = elementOptions["Text_rotation"];
+                if (elementOptions.ContainsKey("Text_circle")) altimeter.Text_circle.position = elementOptions["Text_circle"];
+                if (elementOptions.ContainsKey("Text_rotation_Pressure")) altimeter.Text_rotation_Pressure.position = elementOptions["Text_rotation_Pressure"];
+                if (elementOptions.ContainsKey("Text_circle_Pressure")) altimeter.Text_circle_Pressure.position = elementOptions["Text_circle_Pressure"];
+                if (elementOptions.ContainsKey("Text_rotation_Target")) altimeter.Text_rotation_Target.position = elementOptions["Text_rotation_Target"];
+                if (elementOptions.ContainsKey("Text_circle_Target")) altimeter.Text_circle_Target.position = elementOptions["Text_circle_Target"];
+                if (elementOptions.ContainsKey("Chart_Altitude")) altimeter.Chart_Altitude.position = elementOptions["Chart_Altitude"];
+                if (elementOptions.ContainsKey("Chart_Pressure")) altimeter.Chart_Pressure.position = elementOptions["Chart_Pressure"];
+                if (elementOptions.ContainsKey("Group_Pressure")) altimeter.Group_Pressure.position = elementOptions["Group_Pressure"];
+                if (elementOptions.ContainsKey("Group_Altitude")) altimeter.Group_Altitude.position = elementOptions["Group_Altitude"];
 
             }
 
@@ -23197,16 +23496,16 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Heart_Elm_VisibleElementChanged(object sender, EventArgs eventArgs, bool visible)
+        private void uCtrl_Heart_Elm_v2_VisibleElementChanged(object sender, EventArgs eventArgs, bool visible)
         {
-            ElementHeart heart = null;
+            ElementHeart_v2 heart = null;
             if (radioButton_ScreenNormal.Checked)
             {
                 if (Watch_Face != null && Watch_Face.ScreenNormal != null &&
                     Watch_Face.ScreenNormal.Elements != null)
                 {
                     //bool exists = Elements.Exists(e => e.GetType().Name == "ElementAnalogTime");
-                    heart = (ElementHeart)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementHeart");
+                    heart = (ElementHeart_v2)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementHeart_v2");
                 }
             }
             else
@@ -23214,7 +23513,7 @@ namespace Watch_Face_Editor
                 if (Watch_Face != null && Watch_Face.ScreenAOD != null &&
                     Watch_Face.ScreenAOD.Elements != null)
                 {
-                    heart = (ElementHeart)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementHeart");
+                    heart = (ElementHeart_v2)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementHeart_v2");
                 }
             }
             if (heart != null)
@@ -23618,16 +23917,16 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Altimeter_Elm_VisibleElementChanged(object sender, EventArgs eventArgs, bool visible)
+        private void uCtrl_Altimeter_Elm_v2_VisibleElementChanged(object sender, EventArgs eventArgs, bool visible)
         {
-            ElementAltimeter altimeter = null;
+            ElementAltimeter_v2 altimeter = null;
             if (radioButton_ScreenNormal.Checked)
             {
                 if (Watch_Face != null && Watch_Face.ScreenNormal != null &&
                     Watch_Face.ScreenNormal.Elements != null)
                 {
                     //bool exists = Elements.Exists(e => e.GetType().Name == "ElementAnalogTime");
-                    altimeter = (ElementAltimeter)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAltimeter");
+                    altimeter = (ElementAltimeter_v2)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAltimeter_v2");
                 }
             }
             else
@@ -23635,7 +23934,7 @@ namespace Watch_Face_Editor
                 if (Watch_Face != null && Watch_Face.ScreenAOD != null &&
                     Watch_Face.ScreenAOD.Elements != null)
                 {
-                    altimeter = (ElementAltimeter)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementAltimeter");
+                    altimeter = (ElementAltimeter_v2)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementAltimeter_v2");
                 }
             }
             if (altimeter != null)
@@ -24771,21 +25070,21 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Heart_Elm_VisibleOptionsChanged(object sender, EventArgs eventArgs)
+        private void uCtrl_Heart_Elm_v2_VisibleOptionsChanged(object sender, EventArgs eventArgs)
         {
             if (!PreviewView) return;
             if (Watch_Face == null) return;
 
-            ElementHeart heart = null;
+            ElementHeart_v2 heart = null;
             if (radioButton_ScreenNormal.Checked)
             {
                 if (Watch_Face != null && Watch_Face.ScreenNormal != null &&
                     Watch_Face.ScreenNormal.Elements != null)
                 {
-                    bool exists = Watch_Face.ScreenNormal.Elements.Exists(e => e.GetType().Name == "ElementHeart");
+                    bool exists = Watch_Face.ScreenNormal.Elements.Exists(e => e.GetType().Name == "ElementHeart_v2");
                     //digitalTime = (ElementAnalogTime)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAnalogTime");
-                    if (!exists) Watch_Face.ScreenNormal.Elements.Add(new ElementHeart());
-                    heart = (ElementHeart)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementHeart");
+                    if (!exists) Watch_Face.ScreenNormal.Elements.Add(new ElementHeart_v2());
+                    heart = (ElementHeart_v2)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementHeart_v2");
                 }
             }
             else
@@ -24793,10 +25092,10 @@ namespace Watch_Face_Editor
                 if (Watch_Face != null && Watch_Face.ScreenAOD != null &&
                     Watch_Face.ScreenAOD.Elements != null)
                 {
-                    bool exists = Watch_Face.ScreenAOD.Elements.Exists(e => e.GetType().Name == "ElementHeart");
+                    bool exists = Watch_Face.ScreenAOD.Elements.Exists(e => e.GetType().Name == "ElementHeart_v2");
                     //digitalTime = (ElementAnalogTime)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAnalogTime");
-                    if (!exists) Watch_Face.ScreenAOD.Elements.Add(new ElementHeart());
-                    heart = (ElementHeart)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementHeart");
+                    if (!exists) Watch_Face.ScreenAOD.Elements.Add(new ElementHeart_v2());
+                    heart = (ElementHeart_v2)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementHeart_v2");
                 }
             }
 
@@ -24821,21 +25120,10 @@ namespace Watch_Face_Editor
                     if (LastColor.last_color != null) heart.Linear_Scale.color = ColorToString((Color)LastColor.last_color);
                 }
                 if (heart.Icon == null) heart.Icon = new hmUI_widget_IMG();
-                if (heart.Number_Max == null) heart.Number_Max = new hmUI_widget_IMG_NUMBER();
-                if (heart.Number_Max_Font == null)
-                {
-                    heart.Number_Max_Font = new hmUI_widget_TEXT();
-                    if (LastColor.last_color != null) heart.Number_Max_Font.color = ColorToString((Color)LastColor.last_color);
-                }
-                if (heart.Number_Min == null) heart.Number_Min = new hmUI_widget_IMG_NUMBER();
-                if (heart.Number_Min_Font == null)
-                {
-                    heart.Number_Min_Font = new hmUI_widget_TEXT();
-                    if (LastColor.last_color != null) heart.Number_Min_Font.color = ColorToString((Color)LastColor.last_color);
-                }
+                FillHeartGroups(heart);
                 if (heart.Chart_Today == null) heart.Chart_Today = NewPolylineChart();
 
-                Dictionary<string, int> elementOptions = uCtrl_Heart_Elm.GetOptionsPosition();
+                Dictionary<string, int> elementOptions = uCtrl_Heart_Elm_v2.GetOptionsPosition();
                 if (elementOptions.ContainsKey("Images")) heart.Images.position = elementOptions["Images"];
                 if (elementOptions.ContainsKey("Segments")) heart.Segments.position = elementOptions["Segments"];
                 if (elementOptions.ContainsKey("Number")) heart.Number.position = elementOptions["Number"];
@@ -24846,28 +25134,15 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Circle_Scale")) heart.Circle_Scale.position = elementOptions["Circle_Scale"];
                 if (elementOptions.ContainsKey("Linear_Scale")) heart.Linear_Scale.position = elementOptions["Linear_Scale"];
                 if (elementOptions.ContainsKey("Icon")) heart.Icon.position = elementOptions["Icon"];
-                if (elementOptions.ContainsKey("Number_Max")) heart.Number_Max.position = elementOptions["Number_Max"];
-                if (elementOptions.ContainsKey("Number_Max_Font")) heart.Number_Max_Font.position = elementOptions["Number_Max_Font"];
-                if (elementOptions.ContainsKey("Number_Min")) heart.Number_Min.position = elementOptions["Number_Min"];
-                if (elementOptions.ContainsKey("Number_Min_Font")) heart.Number_Min_Font.position = elementOptions["Number_Min_Font"];
+                if (elementOptions.ContainsKey("Group_Max")) heart.Group_Max.position = elementOptions["Group_Max"];
+                if (elementOptions.ContainsKey("Group_Avg")) heart.Group_Avg.position = elementOptions["Group_Avg"];
+                if (elementOptions.ContainsKey("Group_Min")) heart.Group_Min.position = elementOptions["Group_Min"];
                 if (elementOptions.ContainsKey("Chart_Today")) heart.Chart_Today.position = elementOptions["Chart_Today"];
 
                 CheckBox checkBox = (CheckBox)sender;
                 string name = checkBox.Name;
                 switch (name)
                 {
-                    case "checkBox_Number_Max":
-                        heart.Number_Max.visible = checkBox.Checked;
-                        break;
-                    case "checkBox_Number_Max_Font":
-                        heart.Number_Max_Font.visible = checkBox.Checked;
-                        break;
-                    case "checkBox_Number_Min":
-                        heart.Number_Min.visible = checkBox.Checked;
-                        break;
-                    case "checkBox_Number_Min_Font":
-                        heart.Number_Min_Font.visible = checkBox.Checked;
-                        break;
                     case "checkBox_Chart_Today":
                         heart.Chart_Today.visible = checkBox.Checked;
                         break;
@@ -24901,11 +25176,14 @@ namespace Watch_Face_Editor
                     case "checkBox_Icon":
                         heart.Icon.visible = checkBox.Checked;
                         break;
+                    default:
+                        SetHeartGroupVisible(heart, name.Replace("checkBox_", ""), checkBox.Checked);
+                        break;
                 }
 
             }
 
-            uCtrl_Heart_Elm_SelectChanged(sender, eventArgs);
+            uCtrl_Heart_Elm_v2_SelectChanged(sender, eventArgs);
 
             JSON_Modified = true;
             PreviewImage();
@@ -26375,21 +26653,21 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_Altimeter_Elm_VisibleOptionsChanged(object sender, EventArgs eventArgs)
+        private void uCtrl_Altimeter_Elm_v2_VisibleOptionsChanged(object sender, EventArgs eventArgs)
         {
             if (!PreviewView) return;
             if (Watch_Face == null) return;
 
-            ElementAltimeter altimeter = null;
+            ElementAltimeter_v2 altimeter = null;
             if (radioButton_ScreenNormal.Checked)
             {
                 if (Watch_Face != null && Watch_Face.ScreenNormal != null &&
                     Watch_Face.ScreenNormal.Elements != null)
                 {
-                    bool exists = Watch_Face.ScreenNormal.Elements.Exists(e => e.GetType().Name == "ElementAltimeter");
+                    bool exists = Watch_Face.ScreenNormal.Elements.Exists(e => e.GetType().Name == "ElementAltimeter_v2");
                     //digitalTime = (ElementAnalogTime)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAnalogTime");
-                    if (!exists) Watch_Face.ScreenNormal.Elements.Add(new ElementAltimeter());
-                    altimeter = (ElementAltimeter)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAltimeter");
+                    if (!exists) Watch_Face.ScreenNormal.Elements.Add(new ElementAltimeter_v2());
+                    altimeter = (ElementAltimeter_v2)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAltimeter_v2");
                 }
             }
             else
@@ -26397,10 +26675,10 @@ namespace Watch_Face_Editor
                 if (Watch_Face != null && Watch_Face.ScreenAOD != null &&
                     Watch_Face.ScreenAOD.Elements != null)
                 {
-                    bool exists = Watch_Face.ScreenAOD.Elements.Exists(e => e.GetType().Name == "ElementAltimeter");
+                    bool exists = Watch_Face.ScreenAOD.Elements.Exists(e => e.GetType().Name == "ElementAltimeter_v2");
                     //digitalTime = (ElementAnalogTime)Watch_Face.ScreenNormal.Elements.Find(e => e.GetType().Name == "ElementAnalogTime");
-                    if (!exists) Watch_Face.ScreenAOD.Elements.Add(new ElementAltimeter());
-                    altimeter = (ElementAltimeter)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementAltimeter");
+                    if (!exists) Watch_Face.ScreenAOD.Elements.Add(new ElementAltimeter_v2());
+                    altimeter = (ElementAltimeter_v2)Watch_Face.ScreenAOD.Elements.Find(e => e.GetType().Name == "ElementAltimeter_v2");
                 }
             }
 
@@ -26424,8 +26702,18 @@ namespace Watch_Face_Editor
                 }
                 if (altimeter.Pointer == null) altimeter.Pointer = new hmUI_widget_IMG_POINTER();
                 if (altimeter.Icon == null) altimeter.Icon = new hmUI_widget_IMG();
+                if (altimeter.Text_rotation == null) altimeter.Text_rotation = new hmUI_widget_IMG_NUMBER();
+                if (altimeter.Text_circle == null) altimeter.Text_circle = new Text_Circle();
+                if (altimeter.Text_rotation_Pressure == null) altimeter.Text_rotation_Pressure = new hmUI_widget_IMG_NUMBER();
+                if (altimeter.Text_circle_Pressure == null) altimeter.Text_circle_Pressure = new Text_Circle();
+                if (altimeter.Text_rotation_Target == null) altimeter.Text_rotation_Target = new hmUI_widget_IMG_NUMBER();
+                if (altimeter.Text_circle_Target == null) altimeter.Text_circle_Target = new Text_Circle();
+                if (altimeter.Chart_Altitude == null) altimeter.Chart_Altitude = NewAltitudeChart();
+                if (altimeter.Chart_Pressure == null) altimeter.Chart_Pressure = NewPressureChart();
+                altimeter.Group_Pressure = FillStatisticsGroup(altimeter.Group_Pressure, ElementAltimeter_v2.PressureNames);
+                altimeter.Group_Altitude = FillStatisticsGroup(altimeter.Group_Altitude, StatisticsGroup.Names);
 
-                Dictionary<string, int> elementOptions = uCtrl_Altimeter_Elm.GetOptionsPosition();
+                Dictionary<string, int> elementOptions = uCtrl_Altimeter_Elm_v2.GetOptionsPosition();
                 if (elementOptions.ContainsKey("Number")) altimeter.Number.position = elementOptions["Number"];
                 if (elementOptions.ContainsKey("Number_Font")) altimeter.Number_Font.position = elementOptions["Number_Font"];
                 if (elementOptions.ContainsKey("Pressure")) altimeter.Pressure.position = elementOptions["Pressure"];
@@ -26434,6 +26722,16 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Number_Target_Font")) altimeter.Number_Target_Font.position = elementOptions["Number_Target_Font"];
                 if (elementOptions.ContainsKey("Pointer")) altimeter.Pointer.position = elementOptions["Pointer"];
                 if (elementOptions.ContainsKey("Icon")) altimeter.Icon.position = elementOptions["Icon"];
+                if (elementOptions.ContainsKey("Text_rotation")) altimeter.Text_rotation.position = elementOptions["Text_rotation"];
+                if (elementOptions.ContainsKey("Text_circle")) altimeter.Text_circle.position = elementOptions["Text_circle"];
+                if (elementOptions.ContainsKey("Text_rotation_Pressure")) altimeter.Text_rotation_Pressure.position = elementOptions["Text_rotation_Pressure"];
+                if (elementOptions.ContainsKey("Text_circle_Pressure")) altimeter.Text_circle_Pressure.position = elementOptions["Text_circle_Pressure"];
+                if (elementOptions.ContainsKey("Text_rotation_Target")) altimeter.Text_rotation_Target.position = elementOptions["Text_rotation_Target"];
+                if (elementOptions.ContainsKey("Text_circle_Target")) altimeter.Text_circle_Target.position = elementOptions["Text_circle_Target"];
+                if (elementOptions.ContainsKey("Chart_Altitude")) altimeter.Chart_Altitude.position = elementOptions["Chart_Altitude"];
+                if (elementOptions.ContainsKey("Chart_Pressure")) altimeter.Chart_Pressure.position = elementOptions["Chart_Pressure"];
+                if (elementOptions.ContainsKey("Group_Pressure")) altimeter.Group_Pressure.position = elementOptions["Group_Pressure"];
+                if (elementOptions.ContainsKey("Group_Altitude")) altimeter.Group_Altitude.position = elementOptions["Group_Altitude"];
 
                 CheckBox checkBox = (CheckBox)sender;
                 string name = checkBox.Name;
@@ -26460,14 +26758,43 @@ namespace Watch_Face_Editor
                     case "checkBox_Pointer":
                         altimeter.Pointer.visible = checkBox.Checked;
                         break;
+                    case "checkBox_Text_rotation":
+                        altimeter.Text_rotation.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Text_circle":
+                        altimeter.Text_circle.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Text_rotation_Pressure":
+                        altimeter.Text_rotation_Pressure.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Text_circle_Pressure":
+                        altimeter.Text_circle_Pressure.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Text_rotation_Target":
+                        altimeter.Text_rotation_Target.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Text_circle_Target":
+                        altimeter.Text_circle_Target.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Chart_Altitude":
+                        altimeter.Chart_Altitude.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Chart_Pressure":
+                        altimeter.Chart_Pressure.visible = checkBox.Checked;
+                        break;
                     case "checkBox_Icon":
                         altimeter.Icon.visible = checkBox.Checked;
+                        break;
+                    default:
+                        string option = name.Replace("checkBox_", "");
+                        SetStatisticVisible(altimeter.Group_Pressure, ElementAltimeter_v2.PressureNames, "Number_", option, checkBox.Checked);
+                        SetStatisticVisible(altimeter.Group_Altitude, StatisticsGroup.Names, "Altitude_", option, checkBox.Checked);
                         break;
                 }
 
             }
 
-            uCtrl_Altimeter_Elm_SelectChanged(sender, eventArgs);
+            uCtrl_Altimeter_Elm_v2_SelectChanged(sender, eventArgs);
 
             JSON_Modified = true;
             PreviewImage();
@@ -28364,6 +28691,169 @@ namespace Watch_Face_Editor
                 {
                     Application.Restart();
                 }
+            }
+        }
+
+        /// <summary>Расширение файла с настройками редактора. Внутри обычный json, как в Settings.json</summary>
+        private const string SettingsFileExtension = "wfes";
+
+        /// <summary>Ключи доступа. В Settings.json они зашифрованы для текущего пользователя Windows и на другом компьютере
+        /// не расшифруются, поэтому в файл экспорта попадают только с согласия пользователя, открытым текстом в разделе SettingsKeysSection</summary>
+        private static readonly string[] SettingsKeys = { nameof(Program_Settings.FilePost_API_key), nameof(Program_Settings.GitHub_token) };
+        private const string SettingsKeysSection = "Keys";
+
+        private void button_Settings_Export_Click(object sender, EventArgs e)
+        {
+            bool exportKeys = false;
+            if (SecretStorage.Decrypt(ProgramSettings.FilePost_API_key).Length > 0 || SecretStorage.Decrypt(ProgramSettings.GitHub_token).Length > 0)
+            {
+                exportKeys = MessageBox.Show(Properties.FormStrings.Message_ExportSettings_Keys_Text1 + Environment.NewLine + Environment.NewLine +
+                    Properties.FormStrings.Message_ExportSettings_Keys_Text2, Properties.FormStrings.Message_Warning_Caption,
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+            }
+
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.FileName = "Watch_Face_Editor." + SettingsFileExtension;
+                saveFileDialog.DefaultExt = SettingsFileExtension;
+                saveFileDialog.Filter = Properties.FormStrings.FilterSettings;
+                saveFileDialog.RestoreDirectory = true;
+                saveFileDialog.Title = Properties.FormStrings.Dialog_Title_ExportSettings;
+                if (saveFileDialog.ShowDialog() == DialogResult.OK) ExportSettings(saveFileDialog.FileName, exportKeys);
+            }
+        }
+
+        private void button_Settings_Import_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Filter = Properties.FormStrings.FilterSettings;
+                openFileDialog.RestoreDirectory = true;
+                openFileDialog.Title = Properties.FormStrings.Dialog_Title_ImportSettings;
+                if (openFileDialog.ShowDialog() == DialogResult.OK) ImportSettings(openFileDialog.FileName);
+            }
+        }
+
+        /// <summary>Сохраняет настройки редактора в файл</summary>
+        /// <param name="exportKeys">Записать ключи доступа открытым текстом</param>
+        private void ExportSettings(string fileName, bool exportKeys)
+        {
+            Logger.WriteLine("* ExportSettings");
+            try
+            {
+                Save_Settings();
+                JObject settings = JObject.FromObject(ProgramSettings);
+                JObject keys = new JObject();
+                foreach (string key in SettingsKeys)
+                {
+                    string value = SecretStorage.Decrypt((string)settings[key]);
+                    if (value.Length > 0) keys[key] = value;
+                    settings.Remove(key);
+                }
+                if (exportKeys && keys.Count > 0) settings[SettingsKeysSection] = keys;
+                File.WriteAllText(fileName, settings.ToString(Formatting.Indented), Encoding.UTF8);
+            }
+            catch (Exception ex)
+            {
+                Logger.WriteLine("Ошибка экспорта настроек " + ex);
+                MessageBox.Show(Properties.FormStrings.Message_ExportSettings_Error + Environment.NewLine + Environment.NewLine + ex.Message,
+                    Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            Logger.WriteLine("* ExportSettings (end)");
+        }
+
+        /// <summary>Загружает настройки редактора из файла и сразу применяет их. Если файл не подходит, остаются прежние настройки</summary>
+        private void ImportSettings(string fileName)
+        {
+            Logger.WriteLine("* ImportSettings");
+            Program_Settings oldSettings = ProgramSettings;
+            try
+            {
+                Save_Settings();
+                ApplySettings(ReadSettingsFile(fileName));
+                Save_Settings();
+            }
+            catch (Exception ex)
+            {
+                Logger.WriteLine("Ошибка импорта настроек " + ex);
+                if (ProgramSettings != oldSettings) ApplySettings(oldSettings);
+                MessageBox.Show(Properties.FormStrings.Message_ImportSettings_Error + Environment.NewLine + Environment.NewLine + ex.Message,
+                    Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            bool languageChanged = ProgramSettings.language != oldSettings.language;
+            if (languageChanged) SetLanguage();
+            PreviewImage();
+            FormText();
+
+            // язык, тема и список моделей читаются только при запуске программы
+            if (languageChanged || ProgramSettings.model_config != oldSettings.model_config || ProgramSettings.DarkMode != oldSettings.DarkMode ||
+                (ProgramSettings.DarkMode && ProgramSettings.DarkAccent != oldSettings.DarkAccent)) DarkMode_AskRestart();
+            else MessageBox.Show(Properties.FormStrings.Message_ImportSettings_Done, Properties.FormStrings.Dialog_Title_ImportSettings,
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Logger.WriteLine("* ImportSettings (end)");
+        }
+
+        /// <summary>Читает файл настроек. Значения, которых нет в файле или которые не подходят этому компьютеру, остаются текущими</summary>
+        private Program_Settings ReadSettingsFile(string fileName)
+        {
+            JObject fileSettings = JObject.Parse(File.ReadAllText(fileName));
+            if (fileSettings[nameof(Program_Settings.Watch_Model)] == null) throw new InvalidDataException(Path.GetFileName(fileName));
+            JObject fileKeys = fileSettings[SettingsKeysSection] as JObject;
+            fileSettings.Remove(SettingsKeysSection);
+            foreach (string key in SettingsKeys)
+            {
+                // ключ открытым текстом заменяет текущий, без него остается текущий
+                string value = (string)fileKeys?[key];
+                if (string.IsNullOrEmpty(value)) fileSettings.Remove(key);
+                else fileSettings[key] = SecretStorage.Encrypt(value);
+            }
+
+            JObject settingsJson = JObject.FromObject(ProgramSettings);
+            settingsJson.Merge(fileSettings, new JsonMergeSettings
+            {
+                MergeArrayHandling = MergeArrayHandling.Replace,
+                MergeNullValueHandling = MergeNullValueHandling.Ignore
+            });
+            Program_Settings settings = settingsJson.ToObject<Program_Settings>();
+
+            // пути с другого компьютера
+            if (!File.Exists(settings.PreviewStates_Path)) settings.PreviewStates_Path = ProgramSettings.PreviewStates_Path;
+            if (!File.Exists(settings.ZeppOsPlayerPath)) settings.ZeppOsPlayerPath = ProgramSettings.ZeppOsPlayerPath;
+            if (!File.Exists(settings.ZeppPlayerPath)) settings.ZeppPlayerPath = ProgramSettings.ZeppPlayerPath;
+            if (!File.Exists(Application.StartupPath + settings.model_config)) settings.model_config = ProgramSettings.model_config;
+
+            // модель открытого проекта не меняем
+            if (FileName != null || !AvailableConfigurations.ContainsKey(settings.Watch_Model)) settings.Watch_Model = ProgramSettings.Watch_Model;
+            if (!comboBox_Language.Items.Contains(settings.language)) settings.language = ProgramSettings.language;
+
+            return settings;
+        }
+
+        /// <summary>Заменяет текущие настройки и показывает их на форме</summary>
+        private void ApplySettings(Program_Settings settings)
+        {
+            bool modified = JSON_Modified;
+            bool previewView = PreviewView;
+            PreviewView = false;
+            Settings_Load = true;
+            try
+            {
+                ProgramSettings = settings;
+                if (comboBox_watch_model.Text != settings.Watch_Model)
+                {
+                    comboBox_watch_model.Text = settings.Watch_Model;
+                    if (Watch_Face?.WatchFace_Info != null) Watch_Face.WatchFace_Info.DeviceName = settings.Watch_Model;
+                }
+                SetSettingsToForm();
+                DarkMode_ShowSettings();
+            }
+            finally
+            {
+                Settings_Load = false;
+                PreviewView = previewView;
+                JSON_Modified = modified;
             }
         }
 

@@ -4268,6 +4268,47 @@ namespace Watch_Face_Editor
                         valueSegmentIndex = IMG_progress_index(elementValue, goal, segmentCount, "ElementHeart");
                     }
 
+                    DrawActivity(gPanel, img_level, img_prorgess, img_number, font_number, text_rotation, text_circle, img_number_target, font_number_target,
+                        text_rotation_target, text_circle_target, img_pointer, circle_scale, linear_scale, icon, elementValue, value_lenght, goal,
+                        progress, valueImgIndex, valueSegmentIndex, BBorder, showProgressArea,
+                        showCentrHend, "ElementHeart");
+
+
+                    break;
+                #endregion
+
+                #region ElementHeart_v2
+                case "ElementHeart_v2":
+                    ElementHeart_v2 activityElementHeart_v2 = (ElementHeart_v2)element;
+                    if (!activityElementHeart_v2.visible) return;
+
+                    img_level = activityElementHeart_v2.Images;
+                    img_prorgess = activityElementHeart_v2.Segments;
+                    img_number = activityElementHeart_v2.Number;
+                    font_number = activityElementHeart_v2.Number_Font;
+                    text_rotation = activityElementHeart_v2.Text_rotation;
+                    text_circle = activityElementHeart_v2.Text_circle;
+                    img_pointer = activityElementHeart_v2.Pointer;
+                    circle_scale = activityElementHeart_v2.Circle_Scale;
+                    linear_scale = activityElementHeart_v2.Linear_Scale;
+                    icon = activityElementHeart_v2.Icon;
+
+                    elementValue = WatchFacePreviewSet.Activity.HeartRate;
+                    value_lenght = 3;
+                    goal = 179;
+                    progress = (WatchFacePreviewSet.Activity.HeartRate - 30) / (184f - 30);
+
+                    if (img_level != null && img_level.image_length > 0)
+                    {
+                        imgCount = img_level.image_length;
+                        valueImgIndex = IMG_progress_index(elementValue, goal, imgCount, "ElementHeart");
+                    }
+                    if (img_prorgess != null && img_prorgess.image_length > 0)
+                    {
+                        segmentCount = img_prorgess.image_length;
+                        valueSegmentIndex = IMG_progress_index(elementValue, goal, segmentCount, "ElementHeart");
+                    }
+
                     // для предпросмотра: текущий пульс ± 15..30; генератор с зерном от пульса,
                     // чтобы значения не менялись при каждой перерисовке
                     Random heartRandom = new Random(WatchFacePreviewSet.Activity.HeartRate);
@@ -4278,9 +4319,8 @@ namespace Watch_Face_Editor
                         text_rotation_target, text_circle_target, img_pointer, circle_scale, linear_scale, icon, elementValue, value_lenght, goal,
                         progress, valueImgIndex, valueSegmentIndex, BBorder, showProgressArea,
                         showCentrHend, "ElementHeart", false,
-                        activityElementHeart.Number_Max, activityElementHeart.Number_Max_Font, heartMax,
-                        activityElementHeart.Number_Min, activityElementHeart.Number_Min_Font, heartMin,
-                        activityElementHeart.Chart_Today, HeartRateTodaySample(WatchFacePreviewSet.Activity.HeartRate, heartMin, heartMax));
+                        activityElementHeart_v2, heartMax, heartMin, RoundAsJS((heartMax + heartMin) / 2.0),
+                        activityElementHeart_v2.Chart_Today, HeartRateTodaySample(WatchFacePreviewSet.Activity.HeartRate, heartMin, heartMax));
 
 
                     break;
@@ -4721,7 +4761,7 @@ namespace Watch_Face_Editor
 
                     bool showTemperature_FewDays = WatchFacePreviewSet.Air.showTemperature;
 
-                    DrawWeatherFewDays(gPanel, activityElement_Weather_FewDays, WatchFacePreviewSet.Air.forecastData, BBorder, showTemperature_FewDays, link);
+                    DrawWeatherFewDays(gPanel, activityElement_Weather_FewDays, WatchFacePreviewSet.Air.forecastData, BBorder, showProgressArea, showTemperature_FewDays, link);
 
 
                     break;
@@ -4917,6 +4957,39 @@ namespace Watch_Face_Editor
 
                     DrawAltimeter(gPanel, img_number, font_number, pressure, pressure_font, img_number_target, font_number_target, 
                         img_pointer, icon, elementValue, value_altitude, progress, BBorder, showProgressArea, showCentrHend);
+
+
+                    break;
+                #endregion
+
+                #region ElementAltimeter_v2
+                case "ElementAltimeter_v2":
+                    ElementAltimeter_v2 activityElementAltimeter_v2 = (ElementAltimeter_v2)element;
+                    if (!activityElementAltimeter_v2.visible) return;
+
+                    img_number = activityElementAltimeter_v2.Number;
+                    font_number = activityElementAltimeter_v2.Number_Font;
+                    hmUI_widget_IMG_NUMBER pressure_v2 = activityElementAltimeter_v2.Pressure;
+                    hmUI_widget_TEXT pressure_font_v2 = activityElementAltimeter_v2.Pressure_Font;
+                    img_number_target = activityElementAltimeter_v2.Number_Target;
+                    font_number_target = activityElementAltimeter_v2.Number_Target_Font;
+                    img_pointer = activityElementAltimeter_v2.Pointer;
+                    icon = activityElementAltimeter_v2.Icon;
+
+                    elementValue = WatchFacePreviewSet.Air.AirPressure;
+                    //value_lenght = 4;
+                    goal = 1200;
+                    //value_altitude_v2 = 1170 - 195;
+                    //progress = (WatchFacePreviewSet.Weather.AirPressure - 195) / 975f;
+                    progress = WatchFacePreviewSet.Air.AirPressure / 1200f;
+                    progress = (int)(progress * 100);
+                    progress = progress / 100f;
+                    int value_altitude_v2 = WatchFacePreviewSet.Air.Altitude;
+
+                    DrawAltimeter(gPanel, img_number, font_number, pressure_v2, pressure_font_v2, img_number_target, font_number_target, 
+                        img_pointer, icon, elementValue, value_altitude_v2, progress, BBorder, showProgressArea, showCentrHend,
+                        activityElementAltimeter_v2, BarometerSample(value_altitude_v2, 30),
+                        BarometerSample(WatchFacePreviewSet.Air.AirPressure, -4)); // выше - меньше давление
 
 
                     break;
@@ -5404,7 +5477,7 @@ namespace Watch_Face_Editor
                     ElementSleep activityElementSleep = (ElementSleep)element;
                     if (!activityElementSleep.visible) return;
 
-                    DrawSleep(gPanel, activityElementSleep, BBorder, showCentrHend, link);
+                    DrawSleep(gPanel, activityElementSleep, BBorder, showProgressArea, showCentrHend, link);
                     break;
                 #endregion
 
@@ -6229,8 +6302,7 @@ namespace Watch_Face_Editor
             hmUI_widget_IMG icon, float value, int value_lenght, int goal, float progress,
             int valueImgIndex, int valueSegmentIndex, bool BBorder, bool showProgressArea, bool showCentrHend, string elementName,
             bool ActivityGoal_Calories = false,
-            hmUI_widget_IMG_NUMBER numberMax = null, hmUI_widget_TEXT numberMax_font = null, int valueMax = 0,
-            hmUI_widget_IMG_NUMBER numberMin = null, hmUI_widget_TEXT numberMin_font = null, int valueMin = 0,
+            ElementHeart_v2 heart = null, int valueMax = 0, int valueMin = 0, int valueAvg = 0,
             PolylineChartSettings chart = null, float[] chartValues = null)
         {
             if (progress < 0) progress = 0;
@@ -6283,7 +6355,7 @@ namespace Watch_Face_Editor
 
             for (int index = 1; index <= 25; index++)
             {
-                if (chart != null && index == chart.position && chart.visible) DrawPolylineChart(gPanel, chart, chartValues);
+                if (chart != null && index == chart.position && chart.visible) DrawPolylineChart(gPanel, chart, chartValues, elementName, showProgressArea);
 
                 if (images != null && images.img_First != null && images.img_First.Length > 0 &&
                     index == images.position && images.visible)
@@ -6680,14 +6752,12 @@ namespace Watch_Face_Editor
                     }
                 }
 
-                if (numberMax != null && index == numberMax.position && numberMax.visible)
-                    DrawNumberValue(gPanel, numberMax, valueMax, value_lenght, BBorder);
-                if (numberMax_font != null && index == numberMax_font.position && numberMax_font.visible)
-                    DrawFontValue(gPanel, numberMax_font, valueMax, value_lenght, unit, BBorder, showCentrHend);
-                if (numberMin != null && index == numberMin.position && numberMin.visible)
-                    DrawNumberValue(gPanel, numberMin, valueMin, value_lenght, BBorder);
-                if (numberMin_font != null && index == numberMin_font.position && numberMin_font.visible)
-                    DrawFontValue(gPanel, numberMin_font, valueMin, value_lenght, unit, BBorder, showCentrHend);
+                if (heart != null)
+                {
+                    if (heart.Group_Max?.position == index) DrawHeartGroup(gPanel, heart.Group_Max, valueMax, unit, BBorder, showCentrHend);
+                    if (heart.Group_Avg?.position == index) DrawHeartGroup(gPanel, heart.Group_Avg, valueAvg, unit, BBorder, showCentrHend);
+                    if (heart.Group_Min?.position == index) DrawHeartGroup(gPanel, heart.Group_Min, valueMin, unit, BBorder, showCentrHend);
+                }
 
                 if (text_rotationTarget != null && text_rotationTarget.img_First != null && text_rotationTarget.img_First.Length > 0 &&
                     index == text_rotationTarget.position && text_rotationTarget.visible)
@@ -6890,18 +6960,25 @@ namespace Watch_Face_Editor
             src.Dispose();
         }
 
-        /// <summary>Рисуем дистанцию</summary>
-        /// <param name="number">Параметры цифрового значения</param>
-        /// <param name="number_font">Параметры отображения данных шрифтом</param>
-        /// <param name="text_rotation">Параметры текста под углом</param>
-        /// <param name="text_circle">Параметры текста по окружности</param>
-        /// <param name="icon">Параметры для иконки</param>
-        /// <param name="distance_value">Значение показателя</param>
-        /// <param name="BBorder">Рисовать рамку по координатам, вокруг элементов с выравниванием</param>
-        /// <param name="showProgressArea">Подсвечивать круговую шкалу при наличии фонового изображения</param>
-        /// <param name="showCentrHend">Подсвечивать центр стрелки</param>
+        /// <summary>Рисуем группу с максимальным, средним или минимальным пульсом</summary>
+        private void DrawHeartGroup(Graphics gPanel, HeartGroup group, int value, string unit, bool BBorder, bool showCentrHend)
+        {
+            const int value_lenght = 3; // значение рассчитывается в JS и дополняется нулями до трех цифр
+            // верхний параметр группы рисуется последним
+            if (group.Text_circle != null && group.Text_circle.visible)
+                DrawTextCircleValue(gPanel, group.Text_circle, value, value_lenght, BBorder, showCentrHend, "ElementHeart");
+            if (group.Text_rotation != null && group.Text_rotation.visible)
+                DrawTextRotationValue(gPanel, group.Text_rotation, value, value_lenght, BBorder, "ElementHeart");
+            if (group.Number_Font != null && group.Number_Font.visible)
+                DrawFontValue(gPanel, group.Number_Font, value, value_lenght, unit, BBorder, showCentrHend);
+            if (group.Number != null && group.Number.visible)
+                DrawNumberValue(gPanel, group.Number, value, value_lenght, BBorder, "ElementHeart_Max/Min");
+        }
+
         /// <summary>Рисуем число картинками (с иконкой-разделителем)</summary>
-        private void DrawNumberValue(Graphics gPanel, hmUI_widget_IMG_NUMBER number, int value, int value_lenght, bool BBorder)
+        /// <param name="value_lenght">Длина значения с ведущими нулями</param>
+        /// <param name="elementName">Имя отображаемого элемента, от него может зависеть длина для выравнивания</param>
+        private void DrawNumberValue(Graphics gPanel, hmUI_widget_IMG_NUMBER number, int value, int value_lenght, bool BBorder, string elementName = "")
         {
             if (number.img_First == null || number.img_First.Length == 0) return;
             int imageIndex = ListImages.IndexOf(number.img_First);
@@ -6909,8 +6986,12 @@ namespace Watch_Face_Editor
             if (number.unit != null && number.unit.Length > 0)
                 separator_index = ListImages.IndexOf(number.unit);
 
-            Draw_dagital_text(gPanel, imageIndex, number.imageX, number.imageY, number.space, AlignmentToInt(number.align),
-                value, number.alpha, number.zero, value_lenght, separator_index, number.angle, BBorder);
+            if (value >= 0)
+                Draw_dagital_text(gPanel, imageIndex, number.imageX, number.imageY, number.space, AlignmentToInt(number.align),
+                    value, number.alpha, number.zero, value_lenght, separator_index, number.angle, BBorder, elementName);
+            else // отрицательная высота, минус задается в negative_image
+                Draw_weather_text(gPanel, imageIndex, number.imageX, number.imageY, number.space, AlignmentToInt(number.align),
+                    value, value_lenght, number.zero, ListImages.IndexOf(number.negative_image ?? ""), separator_index, number.angle, BBorder);
 
             if (number.icon != null && number.icon.Length > 0)
             {
@@ -6986,6 +7067,16 @@ namespace Watch_Face_Editor
             }
         }
 
+        /// <summary>Рисуем дистанцию</summary>
+        /// <param name="number">Параметры цифрового значения</param>
+        /// <param name="number_font">Параметры отображения данных шрифтом</param>
+        /// <param name="text_rotation">Параметры текста под углом</param>
+        /// <param name="text_circle">Параметры текста по окружности</param>
+        /// <param name="icon">Параметры для иконки</param>
+        /// <param name="distance_value">Значение показателя</param>
+        /// <param name="BBorder">Рисовать рамку по координатам, вокруг элементов с выравниванием</param>
+        /// <param name="showProgressArea">Подсвечивать круговую шкалу при наличии фонового изображения</param>
+        /// <param name="showCentrHend">Подсвечивать центр стрелки</param>
         private void DrawDistance(Graphics gPanel, hmUI_widget_IMG_NUMBER number, hmUI_widget_TEXT number_font, hmUI_widget_IMG_NUMBER text_rotation,
             Text_Circle text_circle, hmUI_widget_IMG icon, float distance_value, bool BBorder, bool showCentrHend)
         {
@@ -9129,9 +9220,10 @@ namespace Watch_Face_Editor
         /// <param name="gPanel">Поверхность для рисования</param>
         /// <param name="weather_FewDays">Погода на несколько дней</param>
         /// <param name="BBorder">Рисовать рамку по координатам, вокруг элементов с выравниванием</param>
+        /// <param name="showProgressArea">Подсвечивать область графика температуры</param>
         /// <param name="showTemperature">Показывать температуру</param>
         private void DrawWeatherFewDays(Graphics gPanel, Element_Weather_FewDays weather_FewDays, List<ForecastData> forecastData,
-            bool BBorder, bool showTemperature, int link)
+            bool BBorder, bool showProgressArea, bool showTemperature, int link)
         {
             Logger.WriteLine("* DrawWeatherFewDays");
             if (weather_FewDays == null) return;
@@ -9345,6 +9437,11 @@ namespace Watch_Face_Editor
                         weather_FewDays.Diagram.Max_pointType, StringToColor(weather_FewDays.Diagram.Max_color));
 
                     gPanel.SmoothingMode = smoothingMode;
+
+                    // по ширине график занимает столбцы всех дней прогноза
+                    if (showProgressArea && (weather_FewDays.Diagram.Use_max_diagram || weather_FewDays.Diagram.Use_average_diagram || weather_FewDays.Diagram.Use_min_diagram))
+                        HighlightArea(gPanel, new Rectangle(x, y + weather_FewDays.Diagram.Y,
+                            weather_FewDays.FewDays.ColumnWidth * weather_FewDays.FewDays.DaysCount, weather_FewDays.Diagram.Height));
                 }
 
 
@@ -10093,8 +10190,9 @@ namespace Watch_Face_Editor
         /// <param name="gPanel">Поверхность для рисования</param>
         /// <param name="sleep">Виджет сна</param>
         /// <param name="BBorder">Рисовать рамку по координатам, вокруг элементов с выравниванием</param>
+        /// <param name="showProgressArea">Подсвечивать область графика</param>
         /// <param name="showCentrHend">Подсвечивать центр</param>
-        private void DrawSleep(Graphics gPanel, ElementSleep sleep, bool BBorder, bool showCentrHend, int link)
+        private void DrawSleep(Graphics gPanel, ElementSleep sleep, bool BBorder, bool showProgressArea, bool showCentrHend, int link)
         {
             Logger.WriteLine("* DrawSleep");
             if (sleep == null) return;
@@ -10135,6 +10233,9 @@ namespace Watch_Face_Editor
                     }
                     if (sleep.SleepChartSettings.useSleepChart) DrawChartSleep(gPanel, sleep.SleepChartSettings);
                     if (sleep.SleepChartSettings.useHRChart) DrawChartHR(gPanel, sleep.SleepChartSettings);
+                    if (showProgressArea && (sleep.SleepChartSettings.useSleepChart || sleep.SleepChartSettings.useHRChart))
+                        HighlightArea(gPanel, new Rectangle(sleep.SleepChartSettings.X, sleep.SleepChartSettings.Y,
+                            sleep.SleepChartSettings.Width, sleep.SleepChartSettings.Height));
                 }
                 if (sleep.StartSleep != null && index == sleep.StartSleep.position && sleep.StartSleep.visible)
                 {
@@ -10863,7 +10964,9 @@ namespace Watch_Face_Editor
         /// <param name="chart">Настройки графика</param>
         /// <param name="values">Данные графика. По ширине занимают весь график, по высоте растягиваются от минимума до максимума.
         /// Точки рассчитываются так же, как в JS (heartChartLines) для полных суток</param>
-        private void DrawPolylineChart(Graphics gPanel, PolylineChartSettings chart, float[] values)
+        /// <param name="elementName">Имя отображаемого элемента, от него зависит стандартный вид графика</param>
+        /// <param name="showProgressArea">Подсвечивать область графика</param>
+        private void DrawPolylineChart(Graphics gPanel, PolylineChartSettings chart, float[] values, string elementName, bool showProgressArea)
         {
             if (chart == null) return;
 
@@ -10881,25 +10984,44 @@ namespace Watch_Face_Editor
 
             if (values == null || values.Length < 2 || chart.Width <= 0 || chart.Height <= 0) return;
 
-            // стандартный вид графика пульса (data_type.HEART), настройки линии и заливки на него не влияют
-            Color lineColor = Color.FromArgb(0xC4, 0x27, 0x42);
-            int lineWidth = 2;
-            Color colorStart = Color.FromArgb(0x7F, 0xC4, 0x27, 0x42);
-            Color colorEnd = Color.FromArgb(0x00, 0x00, 0x00, 0x00);
+            Color lineColor = StringToColor(chart.Line_color);
+            int lineWidth = Math.Max(chart.Line_width, 1);
+            Color colorStart = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_from_alpha, 255)), StringToColor(chart.Color_from));
+            Color colorEnd = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_to_alpha, 255)), StringToColor(chart.Color_to));
 
             // расширенные настройки доступны с ZeppOS 2.1
             bool extendedView = chart.Extended_view && SelectedModel.versionOS >= 2.1;
-            if (extendedView)
+            bool fill = chart.Fill;
+            if (!extendedView)
             {
-                lineColor = StringToColor(chart.Line_color);
-                lineWidth = Math.Max(chart.Line_width, 1);
-                colorStart = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_from_alpha, 255)), StringToColor(chart.Color_from));
-                colorEnd = Color.FromArgb(Math.Max(0, Math.Min(chart.Color_to_alpha, 255)), StringToColor(chart.Color_to));
+                // без расширенных настроек вид графика не зависит от настроек виджета, для каждого типа данных он свой
+                switch (elementName)
+                {
+                    case "ElementHeart":
+                        lineColor = Color.FromArgb(0xC4, 0x27, 0x42);
+                        lineWidth = 2;
+                        colorStart = Color.FromArgb(0x7F, 0xC4, 0x27, 0x42);
+                        colorEnd = Color.FromArgb(0x00, 0x00, 0x00, 0x00);
+                        break;
+                    case "ElementAltimeter":
+                        fill = false; // только линия, ее цвет и толщина берутся из настроек виджета
+                        break;
+                }
             }
 
+            if (elementName == "ElementAltimeter")
+                values = values.Skip(values.Length - AltimeterPeriod(chart) * 30).ToArray(); // 30 записей в час
+
             float min = values.Min();
-            float range = Math.Max(values.Max() - min, 10); // чтобы ровный график не растягивался на всю высоту
-            if (extendedView && chart.Curve_style) values = AverageValues(values, chart.Smoothing);
+            float range = values.Max() - min;
+            if (elementName == "ElementAltimeter")
+            {
+                // как в прошивке: сверху и снизу запас 5 м или 5 гПа
+                min -= 5;
+                range += 10;
+            }
+            else range = Math.Max(range, 10); // чтобы ровный график не растягивался на всю высоту
+            if (extendedView && chart.Curve_style) values = AverageValues(values, chart.Smoothing, elementName == "ElementHeart");
 
             float left = chart.X + lineWidth / 2f;
             float top = chart.Y + lineWidth / 2f;
@@ -10925,14 +11047,17 @@ namespace Watch_Face_Editor
                     if (extendedView && chart.Curve_style) line.AddCurve(points);
                     else line.AddLines(points);
 
-                    // начало заливки вверху графика, конец внизу
-                    using (GraphicsPath fill = (GraphicsPath)line.Clone())
-                    using (LinearGradientBrush brush = new LinearGradientBrush(area, colorStart, colorEnd, LinearGradientMode.Vertical))
+                    if (fill)
                     {
-                        brush.WrapMode = WrapMode.TileFlipXY; // без полосы другого цвета на границе
-                        fill.AddLine(points[points.Length - 1].X, area.Bottom, points[0].X, area.Bottom);
-                        fill.CloseFigure();
-                        gPanel.FillPath(brush, fill);
+                        // начало заливки вверху графика, конец внизу
+                        using (GraphicsPath fillPath = (GraphicsPath)line.Clone())
+                        using (LinearGradientBrush brush = new LinearGradientBrush(area, colorStart, colorEnd, LinearGradientMode.Vertical))
+                        {
+                            brush.WrapMode = WrapMode.TileFlipXY; // без полосы другого цвета на границе
+                            fillPath.AddLine(points[points.Length - 1].X, area.Bottom, points[0].X, area.Bottom);
+                            fillPath.CloseFigure();
+                            gPanel.FillPath(brush, fillPath);
+                        }
                     }
 
                     using (Pen pen = new Pen(lineColor, lineWidth))
@@ -10948,17 +11073,33 @@ namespace Watch_Face_Editor
             {
                 gPanel.Restore(state);
             }
+
+            if (showProgressArea) HighlightArea(gPanel, area);
+        }
+
+        /// <summary>Подсвечивает всю область графика так же, как линейную шкалу, и обводит ее по контуру</summary>
+        private void HighlightArea(Graphics gPanel, Rectangle area)
+        {
+            using (HatchBrush lightBrush = new HatchBrush(HatchStyle.Percent20, Color.White, Color.Transparent))
+            using (HatchBrush darkBrush = new HatchBrush(HatchStyle.Percent10, Color.Black, Color.Transparent))
+            {
+                gPanel.FillRectangle(lightBrush, area);
+                gPanel.FillRectangle(darkBrush, area);
+            }
+            DrawImgWidgetBorder(gPanel, area.X, area.Y, area.Width, area.Height, true);
         }
 
         /// <summary>Заменяет каждые count значений подряд их средним. При count = 1 данные не меняются</summary>
-        private static float[] AverageValues(float[] values, int count)
+        /// <param name="round">Округлять средние до целых</param>
+        private static float[] AverageValues(float[] values, int count, bool round)
         {
             if (count <= 1 || values.Length <= count) return values;
 
             float[] result = new float[(values.Length + count - 1) / count];
             for (int i = 0; i < result.Length; i++)
             {
-                result[i] = (float)Math.Floor(values.Skip(i * count).Take(count).Average() + 0.5f); // как Math.round в JS
+                result[i] = values.Skip(i * count).Take(count).Average();
+                if (round) result[i] = RoundAsJS(result[i]);
             }
             return result;
         }
@@ -10989,6 +11130,26 @@ namespace Watch_Face_Editor
                 level += wave + (random.NextDouble() - 0.5) * 0.02;
                 values[i] = (float)Math.Round(min + Math.Max(0, Math.Min(level, 1)) * (max - min));
             }
+            return values;
+        }
+
+        /// <summary>Пример высоты или давления для предпросмотра: последние 24 часа, запись каждые 2 минуты (как в часах).
+        /// Последнее значение равно текущему</summary>
+        /// <param name="value">Текущее значение</param>
+        /// <param name="amplitude">Размах изменений. Отрицательный переворачивает график</param>
+        private static float[] BarometerSample(int value, float amplitude)
+        {
+            Random random = new Random(value); // график не меняется при каждой перерисовке
+            float[] values = new float[720];
+            double wave = 0; // колебания, соседние значения связаны между собой
+            for (int i = 0; i < values.Length; i++)
+            {
+                double t = i / (values.Length - 1.0);
+                wave = wave * 0.8 + (random.NextDouble() - 0.5) * 0.05;
+                values[i] = (float)(amplitude * (0.5 * Math.Sin(t * 5.2 - 0.6) + 0.3 * Math.Sin(t * 13 + 1) + 0.2 * Math.Sin(t * 31) + wave));
+            }
+            float offset = value - values[values.Length - 1];
+            for (int i = 0; i < values.Length; i++) values[i] += offset;
             return values;
         }
 
@@ -12120,18 +12281,27 @@ namespace Watch_Face_Editor
         /// <param name="BBorder">Рисовать рамку по координатам, вокруг элементов с выравниванием</param>
         /// <param name="showProgressArea">Подсвечивать круговую шкалу при наличии фонового изображения</param>
         /// <param name="showCentrHend">Подсвечивать центр стрелки</param>
-        /// <param name="elementName">Имя отображаемого элемента</param>
+        /// <param name="altimeter">Элемент барометра (графики, максимум, минимум и среднее)</param>
+        /// <param name="altitudeValues">Высота за последние 24 часа</param>
+        /// <param name="pressureValues">Давление за последние 24 часа, гПа</param>
         private void DrawAltimeter(Graphics gPanel, hmUI_widget_IMG_NUMBER number, hmUI_widget_TEXT number_font,
             hmUI_widget_IMG_NUMBER pressure, hmUI_widget_TEXT pressure_font, hmUI_widget_IMG_NUMBER numberAltitude,
             hmUI_widget_TEXT numberAltitude_font, hmUI_widget_IMG_POINTER pointer, hmUI_widget_IMG icon, float value, int value_altitude, float progress,
-            bool BBorder, bool showProgressArea, bool showCentrHend)
+            bool BBorder, bool showProgressArea, bool showCentrHend,
+            ElementAltimeter_v2 altimeter = null, float[] altitudeValues = null, float[] pressureValues = null)
         {
             if (progress < 0) progress = 0;
             if (progress > 1) progress = 1;
             Bitmap src = new Bitmap(1, 1);
             //string unit = "hpa";
 
-            for (int index = 1; index <= 25; index++)
+            // в редактируемых зонах графиков, максимума, минимума и среднего нет
+            PolylineChartSettings chartAltitude = altimeter?.Chart_Altitude;
+            PolylineChartSettings chartPressure = altimeter?.Chart_Pressure;
+            StatisticsGroup groupAltitude = altimeter?.Group_Altitude;
+            StatisticsGroup groupPressure = altimeter?.Group_Pressure;
+
+            for (int index = 1; index <= 30; index++)
             {
                 if (number != null && number.img_First != null && number.img_First.Length > 0 &&
                     index == number.position && number.visible)
@@ -12492,6 +12662,26 @@ namespace Watch_Face_Editor
                     }
                 }
 
+                if (altimeter != null)
+                {
+                    int valuePressure = RoundAsJS(value * 0.75006375541921); // мм рт.ст
+                    DrawAltimeterText(gPanel, altimeter.Text_rotation, altimeter.Text_circle, index, (int)value, 4, BBorder, showCentrHend);
+                    DrawAltimeterText(gPanel, altimeter.Text_rotation_Pressure, altimeter.Text_circle_Pressure, index, valuePressure, 3, BBorder, showCentrHend);
+                    DrawAltimeterText(gPanel, altimeter.Text_rotation_Target, altimeter.Text_circle_Target, index, value_altitude, 4, BBorder, showCentrHend);
+                }
+
+                if (groupPressure != null && index == groupPressure.position)
+                    DrawAltimeterStatistics(gPanel, groupPressure, ElementAltimeter_v2.PressureNames, pressureValues, chartPressure, BBorder, showCentrHend);
+
+                if (groupAltitude != null && index == groupAltitude.position)
+                    DrawAltimeterStatistics(gPanel, groupAltitude, StatisticsGroup.Names, altitudeValues, chartAltitude, BBorder, showCentrHend);
+
+                if (chartAltitude != null && index == chartAltitude.position && chartAltitude.visible)
+                    DrawPolylineChart(gPanel, chartAltitude, altitudeValues, "ElementAltimeter", showProgressArea);
+
+                if (chartPressure != null && index == chartPressure.position && chartPressure.visible)
+                    DrawPolylineChart(gPanel, chartPressure, pressureValues, "ElementAltimeter", showProgressArea);
+
                 if (icon != null && icon.src != null && icon.src.Length > 0 &&
                     index == icon.position && icon.visible)
                 {
@@ -12510,6 +12700,86 @@ namespace Watch_Face_Editor
             }
 
             src.Dispose();
+        }
+
+        /// <summary>Рисуем давление или высоту под углом и по кругу, если сейчас их очередь</summary>
+        /// <param name="index">Позиция, которая рисуется сейчас</param>
+        /// <param name="value_lenght">Длина значения с ведущими нулями</param>
+        private void DrawAltimeterText(Graphics gPanel, hmUI_widget_IMG_NUMBER text_rotation, Text_Circle text_circle, int index, int value,
+            int value_lenght, bool BBorder, bool showCentrHend)
+        {
+            if (text_rotation != null && text_rotation.visible && index == text_rotation.position)
+                DrawTextRotationValue(gPanel, text_rotation, value, value_lenght, BBorder, "ElementAltimeter");
+            if (text_circle != null && text_circle.visible && index == text_circle.position)
+                DrawTextCircleValue(gPanel, text_circle, value, value_lenght, BBorder, showCentrHend, "ElementAltimeter");
+        }
+
+        /// <summary>Рисуем значение под углом</summary>
+        /// <param name="value_lenght">Длина значения с ведущими нулями</param>
+        private void DrawTextRotationValue(Graphics gPanel, hmUI_widget_IMG_NUMBER text_rotation, int value, int value_lenght, bool BBorder, string elementName)
+        {
+            if (string.IsNullOrEmpty(text_rotation.img_First)) return;
+            int dot_image_index = ListImages.IndexOf(text_rotation.dot_image);
+            Draw_dagital_text_rotate(gPanel, text_rotation.imageX, text_rotation.imageY, text_rotation.space, text_rotation.angle, text_rotation.zero,
+                ListImages.IndexOf(text_rotation.img_First), ListImages.IndexOf(text_rotation.unit), dot_image_index, text_rotation.align,
+                text_rotation.unit_in_alignment, TextValue(value, text_rotation.zero, value_lenght, dot_image_index >= 0),
+                value_lenght, BBorder, -1, -1, false, elementName);
+        }
+
+        /// <summary>Рисуем значение по кругу</summary>
+        /// <param name="value_lenght">Длина значения с ведущими нулями</param>
+        private void DrawTextCircleValue(Graphics gPanel, Text_Circle text_circle, int value, int value_lenght, bool BBorder, bool showCentrHend, string elementName)
+        {
+            if (string.IsNullOrEmpty(text_circle.img_First)) return;
+            int dot_image_index = ListImages.IndexOf(text_circle.dot_image);
+            Draw_dagital_text_on_circle(gPanel, text_circle.circle_center_X, text_circle.circle_center_Y, text_circle.radius,
+                text_circle.char_space_angle, text_circle.angle, text_circle.zero, ListImages.IndexOf(text_circle.img_First),
+                ListImages.IndexOf(text_circle.unit), dot_image_index, text_circle.vertical_alignment, text_circle.horizontal_alignment,
+                text_circle.reverse_direction, text_circle.unit_in_alignment,
+                TextValue(value, text_circle.zero, value_lenght, dot_image_index >= 0),
+                value_lenght, BBorder, showCentrHend, -1, -1, false, elementName);
+        }
+
+        /// <summary>Текст значения под углом и по кругу, как в JS (для высоты см. BaroSensorStringJS)</summary>
+        /// <param name="minusImage">Изображение минуса задано</param>
+        private static string TextValue(int value, bool zero, int value_lenght, bool minusImage)
+        {
+            string valueStr = Math.Abs(value).ToString();
+            if (zero) valueStr = valueStr.PadLeft(value_lenght, '0');
+            if (value < 0 && minusImage) valueStr = "-" + valueStr;
+            return valueStr;
+        }
+
+        /// <summary>Рисуем группу с максимумом, минимумом и средним барометра</summary>
+        /// <param name="names">Названия параметров группы</param>
+        /// <param name="values">Значения за последние 24 часа</param>
+        /// <param name="chart">График, от которого зависит период</param>
+        private void DrawAltimeterStatistics(Graphics gPanel, StatisticsGroup group, string[] names, float[] values, PolylineChartSettings chart,
+            bool BBorder, bool showCentrHend)
+        {
+            values = values.Skip(values.Length - AltimeterPeriod(chart) * 30).ToArray(); // 30 записей в час
+            // верхний параметр группы рисуется последним
+            foreach (string name in names.Reverse())
+            {
+                double value = (values.Max() + values.Min()) / 2.0;
+                if (name.EndsWith("_Max")) value = values.Max();
+                if (name.EndsWith("_Min")) value = values.Min();
+                if (name.StartsWith("Pressure")) value = value * 0.75006375541921; // мм рт.ст
+
+                hmUI_widget_TEXT statisticFont = group.GetFont(name);
+                if (statisticFont != null && statisticFont.visible)
+                    DrawFontValue(gPanel, statisticFont, RoundAsJS(value), 4, statisticFont.unit_string, BBorder, showCentrHend);
+
+                hmUI_widget_IMG_NUMBER statistic = group.GetNumber(name);
+                if (statistic != null && statistic.visible)
+                    DrawNumberValue(gPanel, statistic, RoundAsJS(value), name.StartsWith("Pressure") ? 3 : 4, BBorder);
+            }
+        }
+
+        /// <summary>Округляет так же, как Math.round в JS</summary>
+        private static int RoundAsJS(double value)
+        {
+            return (int)Math.Floor(value + 0.5);
         }
 
         /// <summary>Рисуем все параметры элемента ветер</summary>
@@ -13871,6 +14141,7 @@ namespace Watch_Face_Editor
             int width = src.Width;
             int height = src.Height;
             //int DateLenght = width * value_lenght + spacing * (value_lenght - 1);ElementHumidity
+            if (elementName == "ElementHeart_Max/Min") value_lenght = 5; // максимальный, средний и минимальный пульс
             if (elementName == "ElementStand") value_lenght = 4;
             if (elementName == "ElementUVIndex") value_lenght = 2;
             if (elementName == "ElementHumidity") value_lenght = 3;
@@ -15711,7 +15982,7 @@ namespace Watch_Face_Editor
             int DateLenght = image_width * value.Length + spacing * (value.Length - 1);
             if ((elementName == "ElementDistance" || elementName == "ElementSunrise") && dot_image_width > 0)
                 DateLenght = DateLenght - image_width + dot_image_width;
-            if (elementName == "ElementWeather" && dot_image_width > 0 && value.StartsWith("-"))
+            if ((elementName == "ElementWeather" || elementName == "ElementAltimeter") && dot_image_width > 0 && value.StartsWith("-"))
                 DateLenght = DateLenght - image_width + dot_image_width;
             if (elementName == "ElementWeather_Max/Min")
             {
@@ -16000,6 +16271,10 @@ namespace Watch_Face_Editor
                     //    }
                     //    if (separator_width > 0) angleOffset = angleOffset - image_angle + separator_angle;
                     //}
+
+                    // ширина минуса отличается от ширины цифр
+                    if (elementName == "ElementAltimeter" && dot_image_width > 0 && value.StartsWith("-"))
+                        angleOffset = angleOffset + dot_image_angle - image_angle;
 
                     if (reverse_direction) angleOffset = -angleOffset;
                     graphics.RotateTransform((float)(angle - angleOffset));
@@ -18102,7 +18377,7 @@ namespace Watch_Face_Editor
             DrawImgWidgetBorder(gPanel, x, y, boxW, boxH, BBorder);
         }
 
-        /// <summary>Подсветка контура области виджета IMG (переключатель checkBox_border)</summary>
+        /// <summary>Подсветка контура области виджета IMG (переключатель checkBox_border) или графика (переключатель checkBox_CircleScaleArea)</summary>
         private void DrawImgWidgetBorder(Graphics gPanel, int x, int y, int w, int h, bool BBorder)
         {
             if (!BBorder || w <= 0 || h <= 0) return;

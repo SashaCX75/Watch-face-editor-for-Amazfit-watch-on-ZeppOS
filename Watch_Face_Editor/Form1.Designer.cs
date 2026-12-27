@@ -110,8 +110,8 @@ namespace Watch_Face_Editor
             this.uCtrl_Shortcuts_Elm = new ControlLibrary.UCtrl_Shortcuts_Elm();
             this.panel_UC_Battery = new System.Windows.Forms.Panel();
             this.uCtrl_Battery_Elm = new ControlLibrary.UCtrl_Battery_Elm();
-            this.panel_UC_Heart = new System.Windows.Forms.Panel();
-            this.uCtrl_Heart_Elm = new ControlLibrary.UCtrl_Heart_Elm();
+            this.panel_UC_Heart_v2 = new System.Windows.Forms.Panel();
+            this.uCtrl_Heart_Elm_v2 = new ControlLibrary.UCtrl_Heart_Elm_v2();
             this.panel_UC_Calories = new System.Windows.Forms.Panel();
             this.uCtrl_Calories_Elm = new ControlLibrary.UCtrl_Calories_Elm();
             this.panel_UC_PAI = new System.Windows.Forms.Panel();
@@ -134,8 +134,8 @@ namespace Watch_Face_Editor
             this.uCtrl_Stress_Elm = new ControlLibrary.UCtrl_Stress_Elm();
             this.panel_UC_FatBurning = new System.Windows.Forms.Panel();
             this.uCtrl_FatBurning_Elm = new ControlLibrary.UCtrl_FatBurning_Elm();
-            this.panel_UC_Altimeter = new System.Windows.Forms.Panel();
-            this.uCtrl_Altimeter_Elm = new ControlLibrary.UCtrl_Altimeter_Elm();
+            this.panel_UC_Altimeter_v2 = new System.Windows.Forms.Panel();
+            this.uCtrl_Altimeter_Elm_v2 = new ControlLibrary.UCtrl_Altimeter_Elm_v2();
             this.panel_UC_EditableTimePointer = new System.Windows.Forms.Panel();
             this.uCtrl_EditableTimePointer_Elm = new ControlLibrary.UCtrl_EditableTimePointer_Elm();
             this.panel_UC_Sunrise = new System.Windows.Forms.Panel();
@@ -391,6 +391,8 @@ namespace Watch_Face_Editor
             this.checkBox_Buttons_Area = new System.Windows.Forms.CheckBox();
             this.comboBox_Animation_Preview_Speed = new System.Windows.Forms.ComboBox();
             this.button_Reset = new System.Windows.Forms.Button();
+            this.button_Settings_Export = new System.Windows.Forms.Button();
+            this.button_Settings_Import = new System.Windows.Forms.Button();
             this.numericUpDown_Gif_Speed = new System.Windows.Forms.NumericUpDown();
             this.checkBox_AllWidgetsInGif = new System.Windows.Forms.CheckBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
@@ -508,7 +510,7 @@ namespace Watch_Face_Editor
             this.panel_UC_Statuses.SuspendLayout();
             this.panel_UC_Shortcuts.SuspendLayout();
             this.panel_UC_Battery.SuspendLayout();
-            this.panel_UC_Heart.SuspendLayout();
+            this.panel_UC_Heart_v2.SuspendLayout();
             this.panel_UC_Calories.SuspendLayout();
             this.panel_UC_PAI.SuspendLayout();
             this.panel_UC_Distance.SuspendLayout();
@@ -520,7 +522,7 @@ namespace Watch_Face_Editor
             this.panel_UC_Humidity.SuspendLayout();
             this.panel_UC_Stress.SuspendLayout();
             this.panel_UC_FatBurning.SuspendLayout();
-            this.panel_UC_Altimeter.SuspendLayout();
+            this.panel_UC_Altimeter_v2.SuspendLayout();
             this.panel_UC_EditableTimePointer.SuspendLayout();
             this.panel_UC_Sunrise.SuspendLayout();
             this.panel_UC_Wind.SuspendLayout();
@@ -1105,7 +1107,7 @@ namespace Watch_Face_Editor
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Statuses, 0, 19);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Shortcuts, 0, 18);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Battery, 0, 21);
-            this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Heart, 0, 22);
+            this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Heart_v2, 0, 22);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Calories, 0, 23);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_PAI, 0, 24);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Distance, 0, 25);
@@ -1117,7 +1119,7 @@ namespace Watch_Face_Editor
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Humidity, 0, 33);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Stress, 0, 34);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_FatBurning, 0, 35);
-            this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Altimeter, 0, 36);
+            this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Altimeter_v2, 0, 36);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_EditableTimePointer, 0, 6);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Sunrise, 0, 37);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_Wind, 0, 38);
@@ -1394,24 +1396,24 @@ namespace Watch_Face_Editor
             this.uCtrl_Battery_Elm.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
             this.uCtrl_Battery_Elm.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
             // 
-            // panel_UC_Heart
+            // panel_UC_Heart_v2
             // 
-            resources.ApplyResources(this.panel_UC_Heart, "panel_UC_Heart");
-            this.panel_UC_Heart.Controls.Add(this.uCtrl_Heart_Elm);
-            this.panel_UC_Heart.Name = "panel_UC_Heart";
+            resources.ApplyResources(this.panel_UC_Heart_v2, "panel_UC_Heart_v2");
+            this.panel_UC_Heart_v2.Controls.Add(this.uCtrl_Heart_Elm_v2);
+            this.panel_UC_Heart_v2.Name = "panel_UC_Heart_v2";
             // 
-            // uCtrl_Heart_Elm
+            // uCtrl_Heart_Elm_v2
             // 
-            resources.ApplyResources(this.uCtrl_Heart_Elm, "uCtrl_Heart_Elm");
-            this.uCtrl_Heart_Elm.Name = "uCtrl_Heart_Elm";
-            this.uCtrl_Heart_Elm.VisibleElementChanged += new ControlLibrary.UCtrl_Heart_Elm.VisibleElementChangedHandler(this.uCtrl_Heart_Elm_VisibleElementChanged);
-            this.uCtrl_Heart_Elm.VisibleOptionsChanged += new ControlLibrary.UCtrl_Heart_Elm.VisibleOptionsChangedHandler(this.uCtrl_Heart_Elm_VisibleOptionsChanged);
-            this.uCtrl_Heart_Elm.OptionsMoved += new ControlLibrary.UCtrl_Heart_Elm.OptionsMovedHandler(this.uCtrl_Heart_Elm_OptionsMoved);
-            this.uCtrl_Heart_Elm.SelectChanged += new ControlLibrary.UCtrl_Heart_Elm.SelectChangedHandler(this.uCtrl_Heart_Elm_SelectChanged);
-            this.uCtrl_Heart_Elm.DelElement += new ControlLibrary.UCtrl_Heart_Elm.DelElementHandler(this.uCtrl_Elm_DelElement);
-            this.uCtrl_Heart_Elm.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Control_MouseDown);
-            this.uCtrl_Heart_Elm.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
-            this.uCtrl_Heart_Elm.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
+            resources.ApplyResources(this.uCtrl_Heart_Elm_v2, "uCtrl_Heart_Elm_v2");
+            this.uCtrl_Heart_Elm_v2.Name = "uCtrl_Heart_Elm_v2";
+            this.uCtrl_Heart_Elm_v2.VisibleElementChanged += new ControlLibrary.UCtrl_Heart_Elm_v2.VisibleElementChangedHandler(this.uCtrl_Heart_Elm_v2_VisibleElementChanged);
+            this.uCtrl_Heart_Elm_v2.VisibleOptionsChanged += new ControlLibrary.UCtrl_Heart_Elm_v2.VisibleOptionsChangedHandler(this.uCtrl_Heart_Elm_v2_VisibleOptionsChanged);
+            this.uCtrl_Heart_Elm_v2.OptionsMoved += new ControlLibrary.UCtrl_Heart_Elm_v2.OptionsMovedHandler(this.uCtrl_Heart_Elm_v2_OptionsMoved);
+            this.uCtrl_Heart_Elm_v2.SelectChanged += new ControlLibrary.UCtrl_Heart_Elm_v2.SelectChangedHandler(this.uCtrl_Heart_Elm_v2_SelectChanged);
+            this.uCtrl_Heart_Elm_v2.DelElement += new ControlLibrary.UCtrl_Heart_Elm_v2.DelElementHandler(this.uCtrl_Elm_DelElement);
+            this.uCtrl_Heart_Elm_v2.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Control_MouseDown);
+            this.uCtrl_Heart_Elm_v2.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
+            this.uCtrl_Heart_Elm_v2.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
             // 
             // panel_UC_Calories
             // 
@@ -1622,24 +1624,24 @@ namespace Watch_Face_Editor
             this.uCtrl_FatBurning_Elm.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
             this.uCtrl_FatBurning_Elm.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
             // 
-            // panel_UC_Altimeter
+            // panel_UC_Altimeter_v2
             // 
-            resources.ApplyResources(this.panel_UC_Altimeter, "panel_UC_Altimeter");
-            this.panel_UC_Altimeter.Controls.Add(this.uCtrl_Altimeter_Elm);
-            this.panel_UC_Altimeter.Name = "panel_UC_Altimeter";
+            resources.ApplyResources(this.panel_UC_Altimeter_v2, "panel_UC_Altimeter_v2");
+            this.panel_UC_Altimeter_v2.Controls.Add(this.uCtrl_Altimeter_Elm_v2);
+            this.panel_UC_Altimeter_v2.Name = "panel_UC_Altimeter_v2";
             // 
-            // uCtrl_Altimeter_Elm
+            // uCtrl_Altimeter_Elm_v2
             // 
-            resources.ApplyResources(this.uCtrl_Altimeter_Elm, "uCtrl_Altimeter_Elm");
-            this.uCtrl_Altimeter_Elm.Name = "uCtrl_Altimeter_Elm";
-            this.uCtrl_Altimeter_Elm.VisibleElementChanged += new ControlLibrary.UCtrl_Altimeter_Elm.VisibleElementChangedHandler(this.uCtrl_Altimeter_Elm_VisibleElementChanged);
-            this.uCtrl_Altimeter_Elm.VisibleOptionsChanged += new ControlLibrary.UCtrl_Altimeter_Elm.VisibleOptionsChangedHandler(this.uCtrl_Altimeter_Elm_VisibleOptionsChanged);
-            this.uCtrl_Altimeter_Elm.OptionsMoved += new ControlLibrary.UCtrl_Altimeter_Elm.OptionsMovedHandler(this.uCtrl_Altimeter_Elm_OptionsMoved);
-            this.uCtrl_Altimeter_Elm.SelectChanged += new ControlLibrary.UCtrl_Altimeter_Elm.SelectChangedHandler(this.uCtrl_Altimeter_Elm_SelectChanged);
-            this.uCtrl_Altimeter_Elm.DelElement += new ControlLibrary.UCtrl_Altimeter_Elm.DelElementHandler(this.uCtrl_Elm_DelElement);
-            this.uCtrl_Altimeter_Elm.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Control_MouseDown);
-            this.uCtrl_Altimeter_Elm.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
-            this.uCtrl_Altimeter_Elm.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
+            resources.ApplyResources(this.uCtrl_Altimeter_Elm_v2, "uCtrl_Altimeter_Elm_v2");
+            this.uCtrl_Altimeter_Elm_v2.Name = "uCtrl_Altimeter_Elm_v2";
+            this.uCtrl_Altimeter_Elm_v2.VisibleElementChanged += new ControlLibrary.UCtrl_Altimeter_Elm_v2.VisibleElementChangedHandler(this.uCtrl_Altimeter_Elm_v2_VisibleElementChanged);
+            this.uCtrl_Altimeter_Elm_v2.VisibleOptionsChanged += new ControlLibrary.UCtrl_Altimeter_Elm_v2.VisibleOptionsChangedHandler(this.uCtrl_Altimeter_Elm_v2_VisibleOptionsChanged);
+            this.uCtrl_Altimeter_Elm_v2.OptionsMoved += new ControlLibrary.UCtrl_Altimeter_Elm_v2.OptionsMovedHandler(this.uCtrl_Altimeter_Elm_v2_OptionsMoved);
+            this.uCtrl_Altimeter_Elm_v2.SelectChanged += new ControlLibrary.UCtrl_Altimeter_Elm_v2.SelectChangedHandler(this.uCtrl_Altimeter_Elm_v2_SelectChanged);
+            this.uCtrl_Altimeter_Elm_v2.DelElement += new ControlLibrary.UCtrl_Altimeter_Elm_v2.DelElementHandler(this.uCtrl_Elm_DelElement);
+            this.uCtrl_Altimeter_Elm_v2.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Control_MouseDown);
+            this.uCtrl_Altimeter_Elm_v2.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
+            this.uCtrl_Altimeter_Elm_v2.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
             // 
             // panel_UC_EditableTimePointer
             // 
@@ -2312,12 +2314,16 @@ namespace Watch_Face_Editor
             this.uCtrl_PolylineChart_Opt.ColorToAlpha = true;
             this.uCtrl_PolylineChart_Opt.CurveStyle = true;
             this.uCtrl_PolylineChart_Opt.ExtendedView = true;
+            this.uCtrl_PolylineChart_Opt.ExtendedView_available = true;
+            this.uCtrl_PolylineChart_Opt.Fill = true;
             this.uCtrl_PolylineChart_Opt.LineColor = true;
             this.uCtrl_PolylineChart_Opt.LineWidth = true;
             this.uCtrl_PolylineChart_Opt.Name = "uCtrl_PolylineChart_Opt";
             this.uCtrl_PolylineChart_Opt.Smoothing = true;
             this.uCtrl_PolylineChart_Opt.ValueChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.ValueChangedHandler(this.uCtrl_PolylineChart_Opt_ValueChanged);
             this.uCtrl_PolylineChart_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);
+            this.uCtrl_PolylineChart_Opt.WidgetProperty_Copy += new ControlLibrary.UCtrl_PolylineChart_Opt.WidgetProperty_Copy_Handler(this.uCtrl_PolylineChart_Opt_WidgetProperty_Copy);
+            this.uCtrl_PolylineChart_Opt.WidgetProperty_Paste += new ControlLibrary.UCtrl_PolylineChart_Opt.WidgetProperty_Paste_Handler(this.uCtrl_PolylineChart_Opt_WidgetProperty_Paste);
             // 
             // uCtrl_Switch_BG_Color_Opt
             // 
@@ -3933,6 +3939,8 @@ namespace Watch_Face_Editor
             this.tabPage_Settings.Controls.Add(this.comboBox_Language);
             this.tabPage_Settings.Controls.Add(this.label356);
             this.tabPage_Settings.Controls.Add(this.label483);
+            this.tabPage_Settings.Controls.Add(this.button_Settings_Export);
+            this.tabPage_Settings.Controls.Add(this.button_Settings_Import);
             this.tabPage_Settings.Name = "tabPage_Settings";
             // 
             // comboBox_Palette_Dither
@@ -4160,6 +4168,20 @@ namespace Watch_Face_Editor
             this.button_Reset.Name = "button_Reset";
             this.button_Reset.UseVisualStyleBackColor = true;
             this.button_Reset.Click += new System.EventHandler(this.button_Reset_Click);
+            // 
+            // button_Settings_Export
+            // 
+            resources.ApplyResources(this.button_Settings_Export, "button_Settings_Export");
+            this.button_Settings_Export.Name = "button_Settings_Export";
+            this.button_Settings_Export.UseVisualStyleBackColor = true;
+            this.button_Settings_Export.Click += new System.EventHandler(this.button_Settings_Export_Click);
+            // 
+            // button_Settings_Import
+            // 
+            resources.ApplyResources(this.button_Settings_Import, "button_Settings_Import");
+            this.button_Settings_Import.Name = "button_Settings_Import";
+            this.button_Settings_Import.UseVisualStyleBackColor = true;
+            this.button_Settings_Import.Click += new System.EventHandler(this.button_Settings_Import_Click);
             // 
             // numericUpDown_Gif_Speed
             // 
@@ -4811,8 +4833,8 @@ namespace Watch_Face_Editor
             this.panel_UC_Shortcuts.PerformLayout();
             this.panel_UC_Battery.ResumeLayout(false);
             this.panel_UC_Battery.PerformLayout();
-            this.panel_UC_Heart.ResumeLayout(false);
-            this.panel_UC_Heart.PerformLayout();
+            this.panel_UC_Heart_v2.ResumeLayout(false);
+            this.panel_UC_Heart_v2.PerformLayout();
             this.panel_UC_Calories.ResumeLayout(false);
             this.panel_UC_Calories.PerformLayout();
             this.panel_UC_PAI.ResumeLayout(false);
@@ -4835,8 +4857,8 @@ namespace Watch_Face_Editor
             this.panel_UC_Stress.PerformLayout();
             this.panel_UC_FatBurning.ResumeLayout(false);
             this.panel_UC_FatBurning.PerformLayout();
-            this.panel_UC_Altimeter.ResumeLayout(false);
-            this.panel_UC_Altimeter.PerformLayout();
+            this.panel_UC_Altimeter_v2.ResumeLayout(false);
+            this.panel_UC_Altimeter_v2.PerformLayout();
             this.panel_UC_EditableTimePointer.ResumeLayout(false);
             this.panel_UC_EditableTimePointer.PerformLayout();
             this.panel_UC_Sunrise.ResumeLayout(false);
@@ -5094,6 +5116,8 @@ namespace Watch_Face_Editor
         private ControlLibrary.UCtrl_Circle_Scale_Opt uCtrl_Circle_Scale_Opt;
         private ControlLibrary.UCtrl_Segments_Opt uCtrl_Segments_Opt;
         private System.Windows.Forms.Button button_Reset;
+        private System.Windows.Forms.Button button_Settings_Export;
+        private System.Windows.Forms.Button button_Settings_Import;
         private System.Windows.Forms.Label label_ConvertingHelp03;
         private System.Windows.Forms.Label label_ConvertingHelp02;
         private System.Windows.Forms.Label label_ConvertingHelp01;
@@ -5111,8 +5135,8 @@ namespace Watch_Face_Editor
         private System.Windows.Forms.CheckBox checkBox_Shortcuts_Image;
         private System.Windows.Forms.Panel panel_UC_Battery;
         private ControlLibrary.UCtrl_Battery_Elm uCtrl_Battery_Elm;
-        private System.Windows.Forms.Panel panel_UC_Heart;
-        private ControlLibrary.UCtrl_Heart_Elm uCtrl_Heart_Elm;
+        private System.Windows.Forms.Panel panel_UC_Heart_v2;
+        private ControlLibrary.UCtrl_Heart_Elm_v2 uCtrl_Heart_Elm_v2;
         private System.Windows.Forms.Panel panel_UC_Calories;
         private ControlLibrary.UCtrl_Calories_Elm uCtrl_Calories_Elm;
         private System.Windows.Forms.Panel panel_UC_PAI;
@@ -5144,13 +5168,13 @@ namespace Watch_Face_Editor
         private System.Windows.Forms.DataGridViewImageColumn Column1;
         private System.Windows.Forms.Panel panel_UC_Stress;
         private System.Windows.Forms.Panel panel_UC_FatBurning;
-        private System.Windows.Forms.Panel panel_UC_Altimeter;
+        private System.Windows.Forms.Panel panel_UC_Altimeter_v2;
         private System.Windows.Forms.Panel panel_UC_Sunrise;
         private System.Windows.Forms.Panel panel_UC_Wind;
         private System.Windows.Forms.Panel panel_UC_Moon;
         private ControlLibrary.UCtrl_Stress_Elm uCtrl_Stress_Elm;
         private ControlLibrary.UCtrl_FatBurning_Elm uCtrl_FatBurning_Elm;
-        private ControlLibrary.UCtrl_Altimeter_Elm uCtrl_Altimeter_Elm;
+        private ControlLibrary.UCtrl_Altimeter_Elm_v2 uCtrl_Altimeter_Elm_v2;
         private ControlLibrary.UCtrl_Sunrise_Elm uCtrl_Sunrise_Elm;
         private ControlLibrary.UCtrl_Wind_Elm uCtrl_Wind_Elm;
         private ControlLibrary.UCtrl_Moon_Elm uCtrl_Moon_Elm;

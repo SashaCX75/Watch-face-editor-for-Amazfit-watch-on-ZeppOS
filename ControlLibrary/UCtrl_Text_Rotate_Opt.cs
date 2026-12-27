@@ -21,6 +21,7 @@ namespace ControlLibrary
         private bool Year_mode = false;
         private bool Sunrise_mode = false;
         private bool Weather_mode = false;
+        private bool Altitude_mode = false;
         private bool Separator_mode = false;
         private bool Imperial_unit_mode = false;
         private bool Unit_alignment_mode = true;
@@ -411,6 +412,22 @@ namespace ControlLibrary
             }
         }
 
+        /// <summary>Режим отображения высоты: вместо десятичного разделителя задается символ "-"</summary>
+        [Description("Режим отображения высоты")]
+        public virtual bool Altitude
+        {
+            get
+            {
+                return Altitude_mode;
+            }
+            set
+            {
+                Altitude_mode = value;
+                if (Altitude_mode) label_imageDecimalPoint.Text = Properties.Strings.UCtrl_Text_Opt_Altitude_true;
+                else if (!Sunrise_mode) label_imageDecimalPoint.Text = Properties.Strings.UCtrl_Text_Opt_Sunrise_false;
+            }
+        }
+
         /// <summary>Режим отображения погоды</summary>
         [Description("Режим отображения погоды")]
         public virtual bool Weather
@@ -688,6 +705,7 @@ namespace ControlLibrary
             Year = false;
             Sunrise = false;
             Weather = false;
+            Altitude = false;
             Separator = false;
 
             comboBox_image.Text = null;

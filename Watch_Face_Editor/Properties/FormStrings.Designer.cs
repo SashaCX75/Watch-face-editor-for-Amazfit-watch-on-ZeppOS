@@ -79,11 +79,29 @@ namespace Watch_Face_Editor.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Экспорт настроек редактора.
+        /// </summary>
+        internal static string Dialog_Title_ExportSettings {
+            get {
+                return ResourceManager.GetString("Dialog_Title_ExportSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Выберите файл шрифта.
         /// </summary>
         internal static string Dialog_Title_Font_Add {
             get {
                 return ResourceManager.GetString("Dialog_Title_Font_Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Импорт настроек редактора.
+        /// </summary>
+        internal static string Dialog_Title_ImportSettings {
+            get {
+                return ResourceManager.GetString("Dialog_Title_ImportSettings", resourceCulture);
             }
         }
         
@@ -246,6 +264,15 @@ namespace Watch_Face_Editor.Properties {
         internal static string FilterPng {
             get {
                 return ResourceManager.GetString("FilterPng", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Настройки редактора (*.wfes)|*.wfes.
+        /// </summary>
+        internal static string FilterSettings {
+            get {
+                return ResourceManager.GetString("FilterSettings", resourceCulture);
             }
         }
         
@@ -844,6 +871,33 @@ namespace Watch_Face_Editor.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Не удалось сохранить файл настроек..
+        /// </summary>
+        internal static string Message_ExportSettings_Error {
+            get {
+                return ResourceManager.GetString("Message_ExportSettings_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на В настройках есть ключи доступа: ключ FilePost или токен GitHub. В файл они записываются открытым текстом, и любой, кто получит этот файл, сможет ими воспользоваться..
+        /// </summary>
+        internal static string Message_ExportSettings_Keys_Text1 {
+            get {
+                return ResourceManager.GetString("Message_ExportSettings_Keys_Text1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Сохранить ключи в файл? Если выбрать «Нет», настройки сохранятся без ключей..
+        /// </summary>
+        internal static string Message_ExportSettings_Keys_Text2 {
+            get {
+                return ResourceManager.GetString("Message_ExportSettings_Keys_Text2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Перейти к файлу.
         /// </summary>
         internal static string Message_GoToFile_Caption {
@@ -867,6 +921,24 @@ namespace Watch_Face_Editor.Properties {
         internal static string Message_HR_Image_Count_Error {
             get {
                 return ResourceManager.GetString("Message_HR_Image_Count_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Настройки импортированы..
+        /// </summary>
+        internal static string Message_ImportSettings_Done {
+            get {
+                return ResourceManager.GetString("Message_ImportSettings_Done", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Не удалось загрузить настройки из файла..
+        /// </summary>
+        internal static string Message_ImportSettings_Error {
+            get {
+                return ResourceManager.GetString("Message_ImportSettings_Error", resourceCulture);
             }
         }
         

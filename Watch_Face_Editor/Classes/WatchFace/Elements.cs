@@ -1492,7 +1492,10 @@ namespace Watch_Face_Editor
         public string Line_color { get; set; } = "0xFFE60039";
 
         /// <summary>Толщина линии графика</summary>
-        public int Line_width { get; set; } = 3;
+        public int Line_width { get; set; } = 2;
+
+        /// <summary>Заливка под графиком. Если выключена, color_from и color_to в JS закомментированы</summary>
+        public bool Fill { get; set; } = true;
 
         /// <summary>Использовать расширенные настройки графика (линия, заливка и сглаживание). Без них используется стандартный вид</summary>
         public bool Extended_view { get; set; } = false;
@@ -1514,6 +1517,9 @@ namespace Watch_Face_Editor
 
         /// <summary>Величина сглаживания: количество усредняемых точек от 1 (оригинальный график) до 10. Действует при включенном Curve_style</summary>
         public int Smoothing { get; set; } = 5;
+
+        /// <summary>Период графика высоты и давления в часах: 4 или 24. Действует при включенном Curve_style</summary>
+        public int Period { get; set; } = 24;
 
         /// <summary>Тип данных графика</summary>
         public string type { get; set; }

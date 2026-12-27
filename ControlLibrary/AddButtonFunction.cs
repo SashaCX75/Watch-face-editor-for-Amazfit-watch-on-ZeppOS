@@ -20,7 +20,7 @@ namespace ControlLibrary
         bool updateFunction = false;
         string clickFunc = "";
         string longPressFunc = "";
-        float apiLevel = 0;
+        double apiLevel = 0;
         int _width = -1;
         int _height = -1;
         public bool UpdateFunction
@@ -47,7 +47,7 @@ namespace ControlLibrary
 
         private Dictionary<string, string> UserScriptList = new Dictionary<string, string>();
 
-        public AddButtonFunction(string click_func, string longpress_func, float api_level, int width, int height)
+        public AddButtonFunction(string click_func, string longpress_func, double api_level, int width, int height)
         {
             InitializeComponent();
             clickFunc = click_func;

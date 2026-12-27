@@ -637,4 +637,28 @@
   <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
     <value>З дзеркальним відображенням зображення фону має покривати обидві половини шкали, тому враховується подвійна довжина шкали.</value>
   </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>Експорт налаштувань редактора</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>Імпорт налаштувань редактора</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>Налаштування редактора (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>Не вдалося зберегти файл налаштувань.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>У налаштуваннях є ключі доступу: ключ FilePost або токен GitHub. У файл вони записуються відкритим текстом, і будь-хто, хто отримає цей файл, зможе ними скористатися.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>Зберегти ключі у файл? Якщо вибрати «Ні», налаштування збережуться без ключів.</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>Не вдалося завантажити налаштування з файлу.</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>Налаштування імпортовано.</value>
+  </data>
 </root>

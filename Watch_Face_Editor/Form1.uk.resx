@@ -838,6 +838,12 @@
   <data name="button_Reset.Text" xml:space="preserve">
     <value>Скинути налаштування</value>
   </data>
+  <data name="button_Settings_Export.Text" xml:space="preserve">
+    <value>Експорт налаштувань</value>
+  </data>
+  <data name="button_Settings_Import.Text" xml:space="preserve">
+    <value>Імпорт налаштувань</value>
+  </data>
   <data name="checkBox_AllWidgetsInGif.Size" type="System.Drawing.Size, System.Drawing">
     <value>388, 17</value>
   </data>
@@ -5405,7 +5411,7 @@ PayPal: sashacx75@gmail.com</value>
     <value>Оновити Preview</value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Виділяти повну шкалу для кругового та лінійного прогресу</value>
+    <value>Підсвічувати повну шкалу</value>
   </data>
   <data name="checkBox_Show_Shortcuts.Text" xml:space="preserve">
     <value>Виділити області з ярликами</value>

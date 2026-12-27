@@ -112,6 +112,165 @@ namespace Watch_Face_Editor
             return Watch_Face_return;
         }
 
+        /// <summary>Переносит пульс из старого формата: максимум, минимум и среднее собираются в группы</summary>
+        private static ElementHeart_v2 ElementHeartToV2(ElementHeart heart)
+        {
+            ElementHeart_v2 heart_v2 = new ElementHeart_v2
+            {
+                visible = heart.visible,
+                Images = heart.Images,
+                Segments = heart.Segments,
+                Number = heart.Number,
+                Number_Font = heart.Number_Font,
+                Text_rotation = heart.Text_rotation,
+                Text_circle = heart.Text_circle,
+                Pointer = heart.Pointer,
+                Circle_Scale = heart.Circle_Scale,
+                Linear_Scale = heart.Linear_Scale,
+                Icon = heart.Icon,
+                Chart_Today = heart.Chart_Today,
+                Group_Max = NewHeartGroup(heart.Number_Max, heart.Number_Max_Font, heart.Text_rotation_Max, heart.Text_circle_Max),
+                Group_Avg = NewHeartGroup(heart.Number_Avg, heart.Number_Avg_Font, heart.Text_rotation_Avg, heart.Text_circle_Avg),
+                Group_Min = NewHeartGroup(heart.Number_Min, heart.Number_Min_Font, heart.Text_rotation_Min, heart.Text_circle_Min),
+            };
+            RenumberHeartOptions(heart_v2);
+            return heart_v2;
+        }
+
+        /// <summary>Нумерует параметры и группы пульса подряд, порядок не меняется</summary>
+        private static void RenumberHeartOptions(ElementHeart_v2 heart)
+        {
+            object[] options = { heart.Images, heart.Segments, heart.Number, heart.Number_Font, heart.Text_rotation, heart.Text_circle,
+                heart.Pointer, heart.Circle_Scale, heart.Linear_Scale, heart.Icon, heart.Chart_Today, heart.Group_Min, heart.Group_Avg, heart.Group_Max };
+
+            int index = 1;
+            foreach (object option in options.Where(option => option != null && OptionPosition(option) > 0).OrderBy(OptionPosition).ToList())
+            {
+                option.GetType().GetField("position").SetValue(option, index++);
+            }
+        }
+
+        /// <summary>Позиция параметра или группы в элементе</summary>
+        private static int OptionPosition(object option)
+        {
+            return (int)option.GetType().GetField("position").GetValue(option);
+        }
+
+        /// <summary>Собирает группу пульса из отдельных параметров. Если их нет, возвращает null</summary>
+        private static HeartGroup NewHeartGroup(hmUI_widget_IMG_NUMBER number, hmUI_widget_TEXT font, hmUI_widget_IMG_NUMBER rotation, Text_Circle circle)
+        {
+            List<int> positions = new List<int>();
+            List<int> visiblePositions = new List<int>();
+            void AddPosition(ref int position, bool visible)
+            {
+                positions.Add(position);
+                if (visible) visiblePositions.Add(position);
+                position = -1; // порядок внутри группы не меняется
+            }
+            if (number != null) AddPosition(ref number.position, number.visible);
+            if (font != null) AddPosition(ref font.position, font.visible);
+            if (rotation != null) AddPosition(ref rotation.position, rotation.visible);
+            if (circle != null) AddPosition(ref circle.position, circle.visible);
+            if (positions.Count == 0) return null;
+
+            return new HeartGroup
+            {
+                // группа становится на место самого верхнего из включенных параметров
+                position = visiblePositions.Count > 0 ? visiblePositions.Max() : positions.Max(),
+                Number = number,
+                Number_Font = font,
+                Text_rotation = rotation,
+                Text_circle = circle,
+            };
+        }
+
+        /// <summary>Переносит барометр из старого формата: максимум, минимум и среднее собираются в группы давления и высоты</summary>
+        private static ElementAltimeter_v2 ElementAltimeterToV2(ElementAltimeter altimeter)
+        {
+            ElementAltimeter_v2 altimeter_v2 = new ElementAltimeter_v2
+            {
+                visible = altimeter.visible,
+                Number = altimeter.Number,
+                Number_Font = altimeter.Number_Font,
+                Pressure = altimeter.Pressure,
+                Pressure_Font = altimeter.Pressure_Font,
+                Number_Target = altimeter.Number_Target,
+                Number_Target_Font = altimeter.Number_Target_Font,
+                Pointer = altimeter.Pointer,
+                Icon = altimeter.Icon,
+                Text_rotation = altimeter.Text_rotation,
+                Text_circle = altimeter.Text_circle,
+                Text_rotation_Pressure = altimeter.Text_rotation_Pressure,
+                Text_circle_Pressure = altimeter.Text_circle_Pressure,
+                Text_rotation_Target = altimeter.Text_rotation_Target,
+                Text_circle_Target = altimeter.Text_circle_Target,
+                Chart_Altitude = altimeter.Chart_Altitude,
+                Chart_Pressure = altimeter.Chart_Pressure,
+                Group_Pressure = NewStatisticsGroup(altimeter, ElementAltimeter_v2.PressureNames, "Number_"),
+                Group_Altitude = NewStatisticsGroup(altimeter, StatisticsGroup.Names, "Altitude_"),
+            };
+
+            int index = 1;
+            for (int i = 1; i < 40; i++)
+            {
+                if (altimeter_v2.Number != null && altimeter_v2.Number.position == i) altimeter_v2.Number.position = index++;
+                if (altimeter_v2.Number_Font != null && altimeter_v2.Number_Font.position == i) altimeter_v2.Number_Font.position = index++;
+                if (altimeter_v2.Pressure != null && altimeter_v2.Pressure.position == i) altimeter_v2.Pressure.position = index++;
+                if (altimeter_v2.Pressure_Font != null && altimeter_v2.Pressure_Font.position == i) altimeter_v2.Pressure_Font.position = index++;
+                if (altimeter_v2.Number_Target != null && altimeter_v2.Number_Target.position == i) altimeter_v2.Number_Target.position = index++;
+                if (altimeter_v2.Number_Target_Font != null && altimeter_v2.Number_Target_Font.position == i) altimeter_v2.Number_Target_Font.position = index++;
+                if (altimeter_v2.Pointer != null && altimeter_v2.Pointer.position == i) altimeter_v2.Pointer.position = index++;
+                if (altimeter_v2.Icon != null && altimeter_v2.Icon.position == i) altimeter_v2.Icon.position = index++;
+                if (altimeter_v2.Text_rotation != null && altimeter_v2.Text_rotation.position == i) altimeter_v2.Text_rotation.position = index++;
+                if (altimeter_v2.Text_circle != null && altimeter_v2.Text_circle.position == i) altimeter_v2.Text_circle.position = index++;
+                if (altimeter_v2.Text_rotation_Pressure != null && altimeter_v2.Text_rotation_Pressure.position == i) altimeter_v2.Text_rotation_Pressure.position = index++;
+                if (altimeter_v2.Text_circle_Pressure != null && altimeter_v2.Text_circle_Pressure.position == i) altimeter_v2.Text_circle_Pressure.position = index++;
+                if (altimeter_v2.Text_rotation_Target != null && altimeter_v2.Text_rotation_Target.position == i) altimeter_v2.Text_rotation_Target.position = index++;
+                if (altimeter_v2.Text_circle_Target != null && altimeter_v2.Text_circle_Target.position == i) altimeter_v2.Text_circle_Target.position = index++;
+                if (altimeter_v2.Chart_Altitude != null && altimeter_v2.Chart_Altitude.position == i) altimeter_v2.Chart_Altitude.position = index++;
+                if (altimeter_v2.Chart_Pressure != null && altimeter_v2.Chart_Pressure.position == i) altimeter_v2.Chart_Pressure.position = index++;
+                if (altimeter_v2.Group_Pressure != null && altimeter_v2.Group_Pressure.position == i) altimeter_v2.Group_Pressure.position = index++;
+                if (altimeter_v2.Group_Altitude != null && altimeter_v2.Group_Altitude.position == i) altimeter_v2.Group_Altitude.position = index++;
+            }
+            return altimeter_v2;
+        }
+
+        /// <summary>Собирает в группу максимум, минимум и среднее из элемента старого формата. Если в нем их нет, возвращает null</summary>
+        /// <param name="names">Названия параметров группы</param>
+        /// <param name="oldPrefix">Начало названий в старом элементе вместо Number_</param>
+        private static StatisticsGroup NewStatisticsGroup(object element, string[] names, string oldPrefix)
+        {
+            StatisticsGroup group = new StatisticsGroup();
+            bool exists = false;
+            int visiblePosition = -1;
+            foreach (string name in names)
+            {
+                string oldName = name.Replace("Number_", oldPrefix);
+                hmUI_widget_IMG_NUMBER number = (hmUI_widget_IMG_NUMBER)element.GetType().GetProperty(oldName).GetValue(element);
+                hmUI_widget_TEXT font = (hmUI_widget_TEXT)element.GetType().GetProperty(oldName + "_Font").GetValue(element);
+                group.SetNumber(name, number);
+                group.SetFont(name, font);
+
+                // группа становится на место самого верхнего из включенных параметров
+                if (number != null)
+                {
+                    exists = true;
+                    group.position = Math.Max(group.position, number.position);
+                    if (number.visible) visiblePosition = Math.Max(visiblePosition, number.position);
+                    number.position = -1;
+                }
+                if (font != null)
+                {
+                    exists = true;
+                    group.position = Math.Max(group.position, font.position);
+                    if (font.visible) visiblePosition = Math.Max(visiblePosition, font.position);
+                    font.position = -1;
+                }
+            }
+            if (visiblePosition > 0) group.position = visiblePosition;
+            return exists ? group : null;
+        }
+
         /// <summary>Распознаем конкретный тип объекта</summary>
         private List<object> ObjectsToElements(List<object> elements, bool editableElement = false)
         {
@@ -579,7 +738,31 @@ namespace Watch_Face_Editor
                             MessageBox.Show(Properties.FormStrings.Message_JsonError_Text + Environment.NewLine + ex,
                                 Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
-                        if (Heart != null) NewElements.Add(Heart);
+                        if (Heart != null)
+                        {
+                            if (editableElement) NewElements.Add(Heart);
+                            else NewElements.Add(ElementHeartToV2(Heart)); // на экранах максимум, минимум и среднее собраны в группы
+                        }
+                        break;
+                    #endregion
+
+                    #region ElementHeart_v2
+                    case "ElementHeart_v2":
+                        ElementHeart_v2 Heart_v2 = null;
+                        try
+                        {
+                            Heart_v2 = JsonConvert.DeserializeObject<ElementHeart_v2>(elementStr, new JsonSerializerSettings
+                            {
+                                //DefaultValueHandling = DefaultValueHandling.Ignore,
+                                NullValueHandling = NullValueHandling.Ignore
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show(Properties.FormStrings.Message_JsonError_Text + Environment.NewLine + ex,
+                                Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                        if (Heart_v2 != null) NewElements.Add(Heart_v2);
                         break;
                     #endregion
 
@@ -956,7 +1139,31 @@ namespace Watch_Face_Editor
                             MessageBox.Show(Properties.FormStrings.Message_JsonError_Text + Environment.NewLine + ex,
                                 Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
-                        if (Altimeter != null) NewElements.Add(Altimeter);
+                        if (Altimeter != null)
+                        {
+                            if (editableElement) NewElements.Add(Altimeter);
+                            else NewElements.Add(ElementAltimeterToV2(Altimeter)); // на экранах максимум, минимум и среднее собраны в группы
+                        }
+                        break;
+                    #endregion
+
+                    #region ElementAltimeter_v2
+                    case "ElementAltimeter_v2":
+                        ElementAltimeter_v2 Altimeter_v2 = null;
+                        try
+                        {
+                            Altimeter_v2 = JsonConvert.DeserializeObject<ElementAltimeter_v2>(elementStr, new JsonSerializerSettings
+                            {
+                                //DefaultValueHandling = DefaultValueHandling.Ignore,
+                                NullValueHandling = NullValueHandling.Ignore
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show(Properties.FormStrings.Message_JsonError_Text + Environment.NewLine + ex,
+                                Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                        if (Altimeter_v2 != null) NewElements.Add(Altimeter_v2);
                         break;
                     #endregion
 
@@ -1502,7 +1709,7 @@ namespace Watch_Face_Editor
         /// <param name="_weather">Режим отображения для погоды</param>
         /// <param name="_year">Режим отображения для года</param>
         private void Read_ImgNumber_Rotate_Options(hmUI_widget_IMG_NUMBER img_number, bool _dastance, bool _weather, bool _sunrise, bool _year,
-            bool _optionalSymbol, bool _padingZero)
+            bool _optionalSymbol, bool _padingZero, bool _altitude = false)
         {
             PreviewView = false;
 
@@ -1513,6 +1720,7 @@ namespace Watch_Face_Editor
             uCtrl_Text_Rotate_Opt.Weather = _weather;
             uCtrl_Text_Rotate_Opt.Imperial_unit = SelectedModel.versionOS > 2;
             uCtrl_Text_Rotate_Opt.Year = _year;
+            uCtrl_Text_Rotate_Opt.Altitude = _altitude;
             uCtrl_Text_Rotate_Opt.ImageError = true;
             uCtrl_Text_Rotate_Opt.OptionalSymbol = _optionalSymbol;
             uCtrl_Text_Rotate_Opt.PaddingZero = _padingZero;
@@ -1556,7 +1764,7 @@ namespace Watch_Face_Editor
         /// <param name="_padingZero">Отображение настроек ведущих нулей</param>
         /// <param name="_sunrise">Режим отображения для восхода/заката</param>
         /// <param name="_angleVisible">Видимость настроек угла</param>
-        private void Read_TextCircle_Options(Text_Circle text_circle, bool _dastance, bool _weather, bool _sunrise, bool _year, bool _optionalSymbol, bool _padingZero)
+        private void Read_TextCircle_Options(Text_Circle text_circle, bool _dastance, bool _weather, bool _sunrise, bool _year, bool _optionalSymbol, bool _padingZero, bool _altitude = false)
         {
             PreviewView = false;
 
@@ -1568,6 +1776,7 @@ namespace Watch_Face_Editor
             uCtrl_Text_Circle_Opt.Imperial_unit = SelectedModel.versionOS > 2;
             //uCtrl_Text_Circle_Opt.ImageError = _imageError;
             uCtrl_Text_Circle_Opt.Year = _year;
+            uCtrl_Text_Circle_Opt.Altitude = _altitude;
             uCtrl_Text_Circle_Opt.OptionalSymbol = _optionalSymbol;
             uCtrl_Text_Circle_Opt.PaddingZero = _padingZero;
             uCtrl_Text_Circle_Opt.Visible = true;
@@ -2918,14 +3127,22 @@ namespace Watch_Face_Editor
         /// <summary>Читаем настройки графика полилинией</summary>
         /// <param name="extendedView">Показывать расширенные настройки (линия, заливка и сглаживание)</param>
         /// <param name="curveStyle">Показывать настройки сглаживания</param>
-        private void Read_PolylineChart_Options(PolylineChartSettings chartSettings, bool extendedView, bool curveStyle)
+        /// <param name="fillWithoutExtended">Заливка действует и без расширенных настроек</param>
+        /// <param name="lineWithoutExtended">Цвет и толщина линии действуют и без расширенных настроек</param>
+        /// <param name="period">Показывать выбор периода графика</param>
+        private void Read_PolylineChart_Options(PolylineChartSettings chartSettings, bool extendedView, bool curveStyle,
+            bool fillWithoutExtended, bool lineWithoutExtended, bool period)
         {
             PreviewView = false;
 
             uCtrl_PolylineChart_Opt.SettingsClear(ProgramSettings.CustomColors);
             uCtrl_PolylineChart_Opt.Visible = true;
             uCtrl_PolylineChart_Opt.ExtendedView = extendedView;
+            uCtrl_PolylineChart_Opt.ExtendedView_available = SelectedModel.versionOS >= 2.1;
             uCtrl_PolylineChart_Opt.CurveStyle = curveStyle;
+            uCtrl_PolylineChart_Opt.FillWithoutExtended = fillWithoutExtended;
+            uCtrl_PolylineChart_Opt.LineWithoutExtended = lineWithoutExtended;
+            uCtrl_PolylineChart_Opt.Period = period;
 
             uCtrl_PolylineChart_Opt._ChartSettings = chartSettings;
 
@@ -2935,7 +3152,17 @@ namespace Watch_Face_Editor
                 return;
             }
 
-            if (chartSettings.Background != null) uCtrl_PolylineChart_Opt.SetBackground(chartSettings.Background);
+            ShowPolylineChartSettings(chartSettings);
+            uCtrl_PolylineChart_Opt.SetPeriod(chartSettings.Period);
+
+            PreviewView = true;
+        }
+
+
+        /// <summary>Показываем настройки графика полилинией на панели (кроме периода, он есть не у всех графиков)</summary>
+        private void ShowPolylineChartSettings(PolylineChartSettings chartSettings)
+        {
+            uCtrl_PolylineChart_Opt.SetBackground(chartSettings.Background);
             uCtrl_PolylineChart_Opt.numericUpDown_posX.Value = chartSettings.X;
             uCtrl_PolylineChart_Opt.numericUpDown_posY.Value = chartSettings.Y;
             uCtrl_PolylineChart_Opt.numericUpDown_width.Value = chartSettings.Width;
@@ -2944,18 +3171,17 @@ namespace Watch_Face_Editor
             uCtrl_PolylineChart_Opt.SetLineColour(StringToColor(chartSettings.Line_color));
             uCtrl_PolylineChart_Opt.numericUpDown_lineWidth.Value = chartSettings.Line_width;
 
+            uCtrl_PolylineChart_Opt.checkBox_fill.Checked = chartSettings.Fill;
+
             // расширенный вид
-            uCtrl_PolylineChart_Opt.checkBox_extended_view.Checked = chartSettings.Extended_view;
+            uCtrl_PolylineChart_Opt.SetExtendedView(chartSettings.Extended_view);
             uCtrl_PolylineChart_Opt.SetFillStartColour(StringToColor(chartSettings.Color_from));
             uCtrl_PolylineChart_Opt.numericUpDown_from_alpha.Value = chartSettings.Color_from_alpha;
             uCtrl_PolylineChart_Opt.SetFillEndColour(StringToColor(chartSettings.Color_to));
             uCtrl_PolylineChart_Opt.numericUpDown_to_alpha.Value = chartSettings.Color_to_alpha;
             uCtrl_PolylineChart_Opt.checkBox_curve_style.Checked = chartSettings.Curve_style;
             uCtrl_PolylineChart_Opt.numericUpDown_smoothing.Value = chartSettings.Smoothing;
-
-            PreviewView = true;
         }
-
 
         /// <summary>Меняем настройки фона</summary>
         private void userCtrl_Background_Options_ValueChanged(object sender, EventArgs eventArgs)
@@ -4899,14 +5125,9 @@ namespace Watch_Face_Editor
             FormText();
         }
 
-        private void uCtrl_PolylineChart_Opt_ValueChanged(object sender, EventArgs eventArgs)
+        /// <summary>Записываем настройки с панели в график полилинией</summary>
+        private void ReadPolylineChartSettings(PolylineChartSettings chart)
         {
-            if (!PreviewView) return;
-            if (Watch_Face == null) return;
-
-            PolylineChartSettings chart = (PolylineChartSettings)uCtrl_PolylineChart_Opt._ChartSettings;
-            if (chart == null) return;
-
             chart.X = (int)uCtrl_PolylineChart_Opt.numericUpDown_posX.Value;
             chart.Y = (int)uCtrl_PolylineChart_Opt.numericUpDown_posY.Value;
             chart.Width = (int)uCtrl_PolylineChart_Opt.numericUpDown_width.Value;
@@ -4916,14 +5137,28 @@ namespace Watch_Face_Editor
             chart.Line_color = ColorToString(uCtrl_PolylineChart_Opt.GetLineColour());
             chart.Line_width = (int)uCtrl_PolylineChart_Opt.numericUpDown_lineWidth.Value;
 
+            chart.Fill = uCtrl_PolylineChart_Opt.checkBox_fill.Checked;
+
             // расширенный вид
-            chart.Extended_view = uCtrl_PolylineChart_Opt.checkBox_extended_view.Checked;
+            chart.Extended_view = uCtrl_PolylineChart_Opt.GetExtendedView();
             chart.Color_from = ColorToString(uCtrl_PolylineChart_Opt.GetFillStartColour());
             chart.Color_from_alpha = (int)uCtrl_PolylineChart_Opt.numericUpDown_from_alpha.Value;
             chart.Color_to = ColorToString(uCtrl_PolylineChart_Opt.GetFillEndColour());
             chart.Color_to_alpha = (int)uCtrl_PolylineChart_Opt.numericUpDown_to_alpha.Value;
             chart.Curve_style = uCtrl_PolylineChart_Opt.checkBox_curve_style.Checked;
             chart.Smoothing = (int)uCtrl_PolylineChart_Opt.numericUpDown_smoothing.Value;
+            chart.Period = uCtrl_PolylineChart_Opt.GetPeriod();
+        }
+
+        private void uCtrl_PolylineChart_Opt_ValueChanged(object sender, EventArgs eventArgs)
+        {
+            if (!PreviewView) return;
+            if (Watch_Face == null) return;
+
+            PolylineChartSettings chart = (PolylineChartSettings)uCtrl_PolylineChart_Opt._ChartSettings;
+            if (chart == null) return;
+
+            ReadPolylineChartSettings(chart);
 
             JSON_Modified = true;
             PreviewImage();
@@ -5877,6 +6112,35 @@ namespace Watch_Face_Editor
 
             PreviewView = true;
             uCtrl_Circle_Scale_Opt_ValueChanged(sender, eventArgs);
+        }
+
+        private void uCtrl_PolylineChart_Opt_WidgetProperty_Copy(object sender, EventArgs eventArgs)
+        {
+            if (WidgetProperty.ContainsKey("PolylineChartSettings")) WidgetProperty.Remove("PolylineChartSettings");
+            PolylineChartSettings chart = new PolylineChartSettings();
+            ReadPolylineChartSettings(chart);
+            if (!uCtrl_PolylineChart_Opt.Period) chart.Period = 0; // у этого графика нет выбора периода
+
+            WidgetProperty.Add("PolylineChartSettings", chart);
+            uCtrl_PolylineChart_Opt.WidgetProperty = WidgetProperty;
+        }
+
+        private void uCtrl_PolylineChart_Opt_WidgetProperty_Paste(object sender, EventArgs eventArgs)
+        {
+            if (!WidgetProperty.ContainsKey("PolylineChartSettings")) return;
+            Object obj = null;
+            WidgetProperty.TryGetValue("PolylineChartSettings", out obj);
+            if (obj == null) return;
+            PolylineChartSettings chart = (PolylineChartSettings)obj;
+            if (uCtrl_PolylineChart_Opt._ChartSettings == null) return;
+
+            PreviewView = false;
+
+            ShowPolylineChartSettings(chart);
+            if (uCtrl_PolylineChart_Opt.Period && chart.Period > 0) uCtrl_PolylineChart_Opt.SetPeriod(chart.Period);
+
+            PreviewView = true;
+            uCtrl_PolylineChart_Opt_ValueChanged(sender, eventArgs);
         }
 
         private void uCtrl_Linear_Scale_Opt_WidgetProperty_Copy(object sender, EventArgs eventArgs)

@@ -5433,7 +5433,7 @@ PayPal: sashacx75@gmail.com</value>
     <value>Aktualizovat náhled</value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Zvýrazněte plný rozsah pro kruhový a lineární postup</value>
+    <value>Zvýraznit celou stupnici</value>
   </data>
   <data name="checkBox_Show_Shortcuts.Text" xml:space="preserve">
     <value>Zvýrazněte oblasti pomocí štítků</value>

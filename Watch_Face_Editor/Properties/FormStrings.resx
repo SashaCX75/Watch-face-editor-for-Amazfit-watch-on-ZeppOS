@@ -641,4 +641,28 @@
   <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
     <value>С зеркальным отображением картинка фона должна покрывать обе половины шкалы, поэтому учитывается двойная длина шкалы.</value>
   </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>Экспорт настроек редактора</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>Импорт настроек редактора</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>Настройки редактора (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>Не удалось сохранить файл настроек.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>В настройках есть ключи доступа: ключ FilePost или токен GitHub. В файл они записываются открытым текстом, и любой, кто получит этот файл, сможет ими воспользоваться.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>Сохранить ключи в файл? Если выбрать «Нет», настройки сохранятся без ключей.</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>Не удалось загрузить настройки из файла.</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>Настройки импортированы.</value>
+  </data>
 </root>

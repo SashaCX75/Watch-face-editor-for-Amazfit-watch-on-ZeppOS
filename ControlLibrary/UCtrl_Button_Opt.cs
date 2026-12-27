@@ -21,7 +21,7 @@ namespace ControlLibrary
         private List<string> ListImagesFullName = new List<string>(); // перечень путей к файлам с картинками
         private List<string> ListUserScriptClick;
         private List<string> ListUserScriptLongPress;
-        private float apiLevel = 0;
+        private double apiLevel = 0;
         private int _width = -1;
         private int _height = -1;
         private int[] CustomColors = { }; // пользовательские цвета
@@ -690,7 +690,7 @@ namespace ControlLibrary
         }
 
         /// <summary>Очищает выпадающие списки с картинками, сбрасывает данные на значения по умолчанию</summary>
-        public void SettingsClear(float api_level, int width, int height, int[] customColors)
+        public void SettingsClear(double api_level, int width, int height, int[] customColors)
         {
             setValue = true;
             CustomColors = customColors;

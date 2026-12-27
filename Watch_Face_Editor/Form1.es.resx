@@ -5446,7 +5446,7 @@ Paypal: sashacx75@gmail.com</value>
     <value>Actualizar vista previa</value>
   </data>
   <data name="checkBox_CircleScaleArea.Text" xml:space="preserve">
-    <value>Resalte todo el espacio ocupado por el progreso del círculo y la línea</value>
+    <value>Resaltar la escala completa</value>
   </data>
   <data name="checkBox_Show_Shortcuts.Text" xml:space="preserve">
     <value>Mostrar área de acceso directo</value>

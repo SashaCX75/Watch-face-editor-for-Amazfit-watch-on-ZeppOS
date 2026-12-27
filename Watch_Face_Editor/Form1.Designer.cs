@@ -30,11 +30,11 @@ namespace Watch_Face_Editor
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -202,7 +202,6 @@ namespace Watch_Face_Editor
             this.uCtrl_Image_Widgets_Opt = new ControlLibrary.UCtrl_Image_Widgets_Opt();
             this.uCtrl_Text_Widgets_Opt = new ControlLibrary.UCtrl_Text_Widgets_Opt();
             this.uCtrl_SleepChart_Opt = new ControlLibrary.UCtrl_SleepChart_Opt();
-            this.uCtrl_PolylineChart_Opt = new ControlLibrary.UCtrl_PolylineChart_Opt();
             this.uCtrl_Switch_BG_Color_Opt = new ControlLibrary.UCtrl_Switch_BG_Color_Opt();
             this.uCtrl_Switch_Background_Opt = new ControlLibrary.UCtrl_Switch_Background_Opt();
             this.uCtrl_TemperatureGraph_Opt = new ControlLibrary.UCtrl_TemperatureGraph_Opt();
@@ -233,6 +232,7 @@ namespace Watch_Face_Editor
             this.uCtrl_EditableBackground_Opt = new ControlLibrary.UCtrl_EditableBackground_Opt();
             this.userCtrl_Background_Options = new ControlLibrary.UCtrl_Background_Opt();
             this.uCtrl_EditableElements_Opt = new ControlLibrary.UCtrl_EditableElemets_Opt();
+            this.uCtrl_PolylineChart_Opt = new ControlLibrary.UCtrl_PolylineChart_Opt();
             this.panel_MainScreen_AOD = new System.Windows.Forms.Panel();
             this.button_CopyAOD = new System.Windows.Forms.Button();
             this.button_RandomPreview = new System.Windows.Forms.Button();
@@ -376,6 +376,18 @@ namespace Watch_Face_Editor
             this.radioButton_3days = new System.Windows.Forms.RadioButton();
             this.radioButton_1day = new System.Windows.Forms.RadioButton();
             this.tabPage_Settings = new System.Windows.Forms.TabPage();
+            this.comboBox_Palette_Dither = new System.Windows.Forms.ComboBox();
+            this.label_Palette_Dither = new System.Windows.Forms.Label();
+            this.button_PreviewStates_PathGet = new System.Windows.Forms.Button();
+            this.textBox_PreviewStates_Path = new System.Windows.Forms.TextBox();
+            this.comboBox_Settings_Open = new System.Windows.Forms.ComboBox();
+            this.label_Settings_Open = new System.Windows.Forms.Label();
+            this.comboBox_Settings_AfterUnpack = new System.Windows.Forms.ComboBox();
+            this.label_Settings_AfterUnpack = new System.Windows.Forms.Label();
+            this.comboBox_Settings_Pack = new System.Windows.Forms.ComboBox();
+            this.label_Settings_Pack = new System.Windows.Forms.Label();
+            this.comboBox_Settings_Unpack = new System.Windows.Forms.ComboBox();
+            this.label_Settings_Unpack = new System.Windows.Forms.Label();
             this.checkBox_SendSystemInfo = new System.Windows.Forms.CheckBox();
             this.button_createZAB = new System.Windows.Forms.Button();
             this.checkBox_DevelopmentMode = new System.Windows.Forms.CheckBox();
@@ -391,8 +403,6 @@ namespace Watch_Face_Editor
             this.checkBox_Buttons_Area = new System.Windows.Forms.CheckBox();
             this.comboBox_Animation_Preview_Speed = new System.Windows.Forms.ComboBox();
             this.button_Reset = new System.Windows.Forms.Button();
-            this.button_Settings_Export = new System.Windows.Forms.Button();
-            this.button_Settings_Import = new System.Windows.Forms.Button();
             this.numericUpDown_Gif_Speed = new System.Windows.Forms.NumericUpDown();
             this.checkBox_AllWidgetsInGif = new System.Windows.Forms.CheckBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
@@ -410,19 +420,9 @@ namespace Watch_Face_Editor
             this.checkBox_JsonWarnings = new System.Windows.Forms.CheckBox();
             this.comboBox_Language = new System.Windows.Forms.ComboBox();
             this.label356 = new System.Windows.Forms.Label();
-            this.label_Settings_Unpack = new System.Windows.Forms.Label();
-            this.comboBox_Settings_Unpack = new System.Windows.Forms.ComboBox();
-            this.label_Settings_Pack = new System.Windows.Forms.Label();
-            this.comboBox_Settings_Pack = new System.Windows.Forms.ComboBox();
-            this.label_Settings_AfterUnpack = new System.Windows.Forms.Label();
-            this.comboBox_Settings_AfterUnpack = new System.Windows.Forms.ComboBox();
-            this.label_Settings_Open = new System.Windows.Forms.Label();
-            this.comboBox_Settings_Open = new System.Windows.Forms.ComboBox();
-            this.textBox_PreviewStates_Path = new System.Windows.Forms.TextBox();
-            this.button_PreviewStates_PathGet = new System.Windows.Forms.Button();
-            this.label_Palette_Dither = new System.Windows.Forms.Label();
-            this.comboBox_Palette_Dither = new System.Windows.Forms.ComboBox();
             this.label483 = new System.Windows.Forms.Label();
+            this.button_Settings_Export = new System.Windows.Forms.Button();
+            this.button_Settings_Import = new System.Windows.Forms.Button();
             this.tabPage_Tips = new System.Windows.Forms.TabPage();
             this.richTextBox_Tips = new System.Windows.Forms.RichTextBox();
             this.tabPage_About = new System.Windows.Forms.TabPage();
@@ -605,37 +605,36 @@ namespace Watch_Face_Editor
             // 
             // tabControl1
             // 
-            resources.ApplyResources(this.tabControl1, "tabControl1");
             this.tabControl1.Controls.Add(this.tabPage_Edit);
             this.tabControl1.Controls.Add(this.tabPageConverting);
             this.tabControl1.Controls.Add(this.tabPage_Test);
             this.tabControl1.Controls.Add(this.tabPage_Settings);
             this.tabControl1.Controls.Add(this.tabPage_Tips);
             this.tabControl1.Controls.Add(this.tabPage_About);
+            resources.ApplyResources(this.tabControl1, "tabControl1");
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Selecting += new System.Windows.Forms.TabControlCancelEventHandler(this.tabControl1_Selecting);
             // 
             // tabPage_Edit
             // 
-            resources.ApplyResources(this.tabPage_Edit, "tabPage_Edit");
             this.tabPage_Edit.Controls.Add(this.panel1);
             this.tabPage_Edit.Controls.Add(this.tabControl_Edit_SetShow);
+            resources.ApplyResources(this.tabPage_Edit, "tabPage_Edit");
             this.tabPage_Edit.Name = "tabPage_Edit";
             // 
             // panel1
             // 
-            resources.ApplyResources(this.panel1, "panel1");
             this.panel1.Controls.Add(this.dataGridView_ImagesList);
             this.panel1.Controls.Add(this.dataGridView_AnimImagesList);
             this.panel1.Controls.Add(this.panel_imageButton);
             this.panel1.Controls.Add(this.panel_projectButton);
             this.panel1.Controls.Add(this.panel_open_saveJson);
+            resources.ApplyResources(this.panel1, "panel1");
             this.panel1.Name = "panel1";
             // 
             // dataGridView_ImagesList
             // 
-            resources.ApplyResources(this.dataGridView_ImagesList, "dataGridView_ImagesList");
             this.dataGridView_ImagesList.AllowUserToAddRows = false;
             this.dataGridView_ImagesList.AllowUserToDeleteRows = false;
             this.dataGridView_ImagesList.AllowUserToResizeRows = false;
@@ -662,6 +661,7 @@ namespace Watch_Face_Editor
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dataGridView_ImagesList.DefaultCellStyle = dataGridViewCellStyle4;
+            resources.ApplyResources(this.dataGridView_ImagesList, "dataGridView_ImagesList");
             this.dataGridView_ImagesList.Name = "dataGridView_ImagesList";
             dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
@@ -716,11 +716,11 @@ namespace Watch_Face_Editor
             // 
             // contextMenuStrip_RemoveImage
             // 
-            resources.ApplyResources(this.contextMenuStrip_RemoveImage, "contextMenuStrip_RemoveImage");
             this.contextMenuStrip_RemoveImage.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.удалитьИзображениеToolStripMenuItem,
             this.обновитьСписокИзображенийToolStripMenuItem});
             this.contextMenuStrip_RemoveImage.Name = "contextMenuStrip_RemoveImage";
+            resources.ApplyResources(this.contextMenuStrip_RemoveImage, "contextMenuStrip_RemoveImage");
             this.contextMenuStrip_RemoveImage.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip_RemoveImage_Opening);
             // 
             // удалитьИзображениеToolStripMenuItem
@@ -737,7 +737,6 @@ namespace Watch_Face_Editor
             // 
             // dataGridView_AnimImagesList
             // 
-            resources.ApplyResources(this.dataGridView_AnimImagesList, "dataGridView_AnimImagesList");
             this.dataGridView_AnimImagesList.AllowUserToAddRows = false;
             this.dataGridView_AnimImagesList.AllowUserToDeleteRows = false;
             this.dataGridView_AnimImagesList.AllowUserToResizeRows = false;
@@ -764,6 +763,7 @@ namespace Watch_Face_Editor
             dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dataGridView_AnimImagesList.DefaultCellStyle = dataGridViewCellStyle9;
+            resources.ApplyResources(this.dataGridView_AnimImagesList, "dataGridView_AnimImagesList");
             this.dataGridView_AnimImagesList.Name = "dataGridView_AnimImagesList";
             dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Control;
@@ -867,9 +867,9 @@ namespace Watch_Face_Editor
             // 
             // panel_open_saveJson
             // 
-            resources.ApplyResources(this.panel_open_saveJson, "panel_open_saveJson");
             this.panel_open_saveJson.Controls.Add(this.button_OpenDir);
             this.panel_open_saveJson.Controls.Add(this.button_SaveJson);
+            resources.ApplyResources(this.panel_open_saveJson, "panel_open_saveJson");
             this.panel_open_saveJson.Name = "panel_open_saveJson";
             // 
             // button_OpenDir
@@ -888,25 +888,24 @@ namespace Watch_Face_Editor
             // 
             // tabControl_Edit_SetShow
             // 
-            resources.ApplyResources(this.tabControl_Edit_SetShow, "tabControl_Edit_SetShow");
             this.tabControl_Edit_SetShow.Controls.Add(this.tabPage_Edit_Elements);
             this.tabControl_Edit_SetShow.Controls.Add(this.tabPage_Show_Set);
+            resources.ApplyResources(this.tabControl_Edit_SetShow, "tabControl_Edit_SetShow");
             this.tabControl_Edit_SetShow.Name = "tabControl_Edit_SetShow";
             this.tabControl_Edit_SetShow.SelectedIndex = 0;
             // 
             // tabPage_Edit_Elements
             // 
-            resources.ApplyResources(this.tabPage_Edit_Elements, "tabPage_Edit_Elements");
             this.tabPage_Edit_Elements.BackColor = System.Drawing.SystemColors.Control;
             this.tabPage_Edit_Elements.Controls.Add(this.groupBox_AddElemets);
             this.tabPage_Edit_Elements.Controls.Add(this.panel_WatchfaceElements);
             this.tabPage_Edit_Elements.Controls.Add(this.panel_ElementsOpt);
             this.tabPage_Edit_Elements.Controls.Add(this.panel_MainScreen_AOD);
+            resources.ApplyResources(this.tabPage_Edit_Elements, "tabPage_Edit_Elements");
             this.tabPage_Edit_Elements.Name = "tabPage_Edit_Elements";
             // 
             // groupBox_AddElemets
             // 
-            resources.ApplyResources(this.groupBox_AddElemets, "groupBox_AddElemets");
             this.groupBox_AddElemets.Controls.Add(this.pictureBox_IconBackground);
             this.groupBox_AddElemets.Controls.Add(this.comboBox_AddBackground);
             this.groupBox_AddElemets.Controls.Add(this.pictureBox_IconDate);
@@ -919,6 +918,7 @@ namespace Watch_Face_Editor
             this.groupBox_AddElemets.Controls.Add(this.comboBox_AddActivity);
             this.groupBox_AddElemets.Controls.Add(this.comboBox_AddDate);
             this.groupBox_AddElemets.Controls.Add(this.comboBox_AddTime);
+            resources.ApplyResources(this.groupBox_AddElemets, "groupBox_AddElemets");
             this.groupBox_AddElemets.Name = "groupBox_AddElemets";
             this.groupBox_AddElemets.TabStop = false;
             this.groupBox_AddElemets.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
@@ -931,7 +931,6 @@ namespace Watch_Face_Editor
             // 
             // comboBox_AddBackground
             // 
-            resources.ApplyResources(this.comboBox_AddBackground, "comboBox_AddBackground");
             this.comboBox_AddBackground.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_AddBackground.FormattingEnabled = true;
             this.comboBox_AddBackground.Items.AddRange(new object[] {
@@ -939,6 +938,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_AddBackground.Items1"),
             resources.GetString("comboBox_AddBackground.Items2"),
             resources.GetString("comboBox_AddBackground.Items3")});
+            resources.ApplyResources(this.comboBox_AddBackground, "comboBox_AddBackground");
             this.comboBox_AddBackground.Name = "comboBox_AddBackground";
             this.comboBox_AddBackground.DropDownClosed += new System.EventHandler(this.comboBox_AddBackground_DropDownClosed);
             this.comboBox_AddBackground.Click += new System.EventHandler(this.comboBox_AddElements_Click);
@@ -975,7 +975,6 @@ namespace Watch_Face_Editor
             // 
             // comboBox_AddSystem
             // 
-            resources.ApplyResources(this.comboBox_AddSystem, "comboBox_AddSystem");
             this.comboBox_AddSystem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_AddSystem.DropDownWidth = 150;
             this.comboBox_AddSystem.FormattingEnabled = true;
@@ -997,13 +996,13 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_AddSystem.Items14"),
             resources.GetString("comboBox_AddSystem.Items15"),
             resources.GetString("comboBox_AddSystem.Items16")});
+            resources.ApplyResources(this.comboBox_AddSystem, "comboBox_AddSystem");
             this.comboBox_AddSystem.Name = "comboBox_AddSystem";
             this.comboBox_AddSystem.DropDownClosed += new System.EventHandler(this.comboBox_AddSystem_DropDownClosed);
             this.comboBox_AddSystem.Click += new System.EventHandler(this.comboBox_AddElements_Click);
             // 
             // comboBox_AddAir
             // 
-            resources.ApplyResources(this.comboBox_AddAir, "comboBox_AddAir");
             this.comboBox_AddAir.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_AddAir.DropDownWidth = 150;
             this.comboBox_AddAir.FormattingEnabled = true;
@@ -1018,13 +1017,13 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_AddAir.Items7"),
             resources.GetString("comboBox_AddAir.Items8"),
             resources.GetString("comboBox_AddAir.Items9")});
+            resources.ApplyResources(this.comboBox_AddAir, "comboBox_AddAir");
             this.comboBox_AddAir.Name = "comboBox_AddAir";
             this.comboBox_AddAir.DropDownClosed += new System.EventHandler(this.comboBox_AddAir_DropDownClosed);
             this.comboBox_AddAir.Click += new System.EventHandler(this.comboBox_AddElements_Click);
             // 
             // comboBox_AddActivity
             // 
-            resources.ApplyResources(this.comboBox_AddActivity, "comboBox_AddActivity");
             this.comboBox_AddActivity.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_AddActivity.DropDownWidth = 150;
             this.comboBox_AddActivity.FormattingEnabled = true;
@@ -1046,13 +1045,13 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_AddActivity.Items14"),
             resources.GetString("comboBox_AddActivity.Items15"),
             resources.GetString("comboBox_AddActivity.Items16")});
+            resources.ApplyResources(this.comboBox_AddActivity, "comboBox_AddActivity");
             this.comboBox_AddActivity.Name = "comboBox_AddActivity";
             this.comboBox_AddActivity.DropDownClosed += new System.EventHandler(this.comboBox_AddActivity_DropDownClosed);
             this.comboBox_AddActivity.Click += new System.EventHandler(this.comboBox_AddElements_Click);
             // 
             // comboBox_AddDate
             // 
-            resources.ApplyResources(this.comboBox_AddDate, "comboBox_AddDate");
             this.comboBox_AddDate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_AddDate.FormattingEnabled = true;
             this.comboBox_AddDate.Items.AddRange(new object[] {
@@ -1061,13 +1060,13 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_AddDate.Items2"),
             resources.GetString("comboBox_AddDate.Items3"),
             resources.GetString("comboBox_AddDate.Items4")});
+            resources.ApplyResources(this.comboBox_AddDate, "comboBox_AddDate");
             this.comboBox_AddDate.Name = "comboBox_AddDate";
             this.comboBox_AddDate.DropDownClosed += new System.EventHandler(this.comboBox_AddDate_DropDownClosed);
             this.comboBox_AddDate.Click += new System.EventHandler(this.comboBox_AddElements_Click);
             // 
             // comboBox_AddTime
             // 
-            resources.ApplyResources(this.comboBox_AddTime, "comboBox_AddTime");
             this.comboBox_AddTime.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_AddTime.DropDownWidth = 150;
             this.comboBox_AddTime.FormattingEnabled = true;
@@ -1079,6 +1078,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_AddTime.Items4"),
             resources.GetString("comboBox_AddTime.Items5"),
             resources.GetString("comboBox_AddTime.Items6")});
+            resources.ApplyResources(this.comboBox_AddTime, "comboBox_AddTime");
             this.comboBox_AddTime.Name = "comboBox_AddTime";
             this.comboBox_AddTime.DropDownClosed += new System.EventHandler(this.comboBox_AddTime_DropDownClosed);
             this.comboBox_AddTime.Click += new System.EventHandler(this.comboBox_AddElements_Click);
@@ -1092,8 +1092,8 @@ namespace Watch_Face_Editor
             // 
             // tableLayoutPanel_ElemetsWatchFace
             // 
-            resources.ApplyResources(this.tableLayoutPanel_ElemetsWatchFace, "tableLayoutPanel_ElemetsWatchFace");
             this.tableLayoutPanel_ElemetsWatchFace.AllowDrop = true;
+            resources.ApplyResources(this.tableLayoutPanel_ElemetsWatchFace, "tableLayoutPanel_ElemetsWatchFace");
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_EditableElements, 0, 13);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_DigitalTime, 0, 9);
             this.tableLayoutPanel_ElemetsWatchFace.Controls.Add(this.panel_UC_AnalogTime, 0, 8);
@@ -2142,8 +2142,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_WorldClock_Elm
             // 
-            resources.ApplyResources(this.uCtrl_WorldClock_Elm, "uCtrl_WorldClock_Elm");
             this.uCtrl_WorldClock_Elm.AOD_Mode = false;
+            resources.ApplyResources(this.uCtrl_WorldClock_Elm, "uCtrl_WorldClock_Elm");
             this.uCtrl_WorldClock_Elm.Name = "uCtrl_WorldClock_Elm";
             this.uCtrl_WorldClock_Elm.VisibleElementChanged += new ControlLibrary.UCtrl_WorldClock_Elm.VisibleElementChangedHandler(this.uCtrl_WorldClock_Elm_VisibleElementChanged);
             this.uCtrl_WorldClock_Elm.VisibleOptionsChanged += new ControlLibrary.UCtrl_WorldClock_Elm.VisibleOptionsChangedHandler(this.uCtrl_WorldClock_Elm_VisibleOptionsChanged);
@@ -2269,8 +2269,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Image_Widgets_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Image_Widgets_Opt, "uCtrl_Image_Widgets_Opt");
             this.uCtrl_Image_Widgets_Opt.Alpha = false;
+            resources.ApplyResources(this.uCtrl_Image_Widgets_Opt, "uCtrl_Image_Widgets_Opt");
             this.uCtrl_Image_Widgets_Opt.Name = "uCtrl_Image_Widgets_Opt";
             this.uCtrl_Image_Widgets_Opt.WidgetProperty_Copy += new ControlLibrary.UCtrl_Image_Widgets_Opt.WidgetProperty_Copy_Handler(this.uCtrl_Image_Widgets_Opt_WidgetProperty_Copy);
             this.uCtrl_Image_Widgets_Opt.WidgetProperty_Paste += new ControlLibrary.UCtrl_Image_Widgets_Opt.WidgetProperty_Paste_Handler(this.uCtrl_Image_Widgets_Opt_WidgetProperty_Paste);
@@ -2304,26 +2304,6 @@ namespace Watch_Face_Editor
             this.uCtrl_SleepChart_Opt.Name = "uCtrl_SleepChart_Opt";
             this.uCtrl_SleepChart_Opt.ValueChanged += new ControlLibrary.UCtrl_SleepChart_Opt.ValueChangedHandler(this.uCtrl_SleepChart_Opt_ValueChanged);
             this.uCtrl_SleepChart_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_SleepChart_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);
-            // 
-            // uCtrl_PolylineChart_Opt
-            // 
-            resources.ApplyResources(this.uCtrl_PolylineChart_Opt, "uCtrl_PolylineChart_Opt");
-            this.uCtrl_PolylineChart_Opt.ColorFrom = true;
-            this.uCtrl_PolylineChart_Opt.ColorFromAlpha = true;
-            this.uCtrl_PolylineChart_Opt.ColorTo = true;
-            this.uCtrl_PolylineChart_Opt.ColorToAlpha = true;
-            this.uCtrl_PolylineChart_Opt.CurveStyle = true;
-            this.uCtrl_PolylineChart_Opt.ExtendedView = true;
-            this.uCtrl_PolylineChart_Opt.ExtendedView_available = true;
-            this.uCtrl_PolylineChart_Opt.Fill = true;
-            this.uCtrl_PolylineChart_Opt.LineColor = true;
-            this.uCtrl_PolylineChart_Opt.LineWidth = true;
-            this.uCtrl_PolylineChart_Opt.Name = "uCtrl_PolylineChart_Opt";
-            this.uCtrl_PolylineChart_Opt.Smoothing = true;
-            this.uCtrl_PolylineChart_Opt.ValueChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.ValueChangedHandler(this.uCtrl_PolylineChart_Opt_ValueChanged);
-            this.uCtrl_PolylineChart_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);
-            this.uCtrl_PolylineChart_Opt.WidgetProperty_Copy += new ControlLibrary.UCtrl_PolylineChart_Opt.WidgetProperty_Copy_Handler(this.uCtrl_PolylineChart_Opt_WidgetProperty_Copy);
-            this.uCtrl_PolylineChart_Opt.WidgetProperty_Paste += new ControlLibrary.UCtrl_PolylineChart_Opt.WidgetProperty_Paste_Handler(this.uCtrl_PolylineChart_Opt_WidgetProperty_Paste);
             // 
             // uCtrl_Switch_BG_Color_Opt
             // 
@@ -2364,8 +2344,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_JS_script_Opt
             // 
-            resources.ApplyResources(this.uCtrl_JS_script_Opt, "uCtrl_JS_script_Opt");
             this.uCtrl_JS_script_Opt.AOD = true;
+            resources.ApplyResources(this.uCtrl_JS_script_Opt, "uCtrl_JS_script_Opt");
             this.uCtrl_JS_script_Opt.Name = "uCtrl_JS_script_Opt";
             this.uCtrl_JS_script_Opt.ValueChanged += new ControlLibrary.UCtrl_JS_script_Opt.ValueChangedHandler(this.uCtrl_JS_script_Opt_ValueChanged);
             // 
@@ -2392,8 +2372,9 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Text_Rotate_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Text_Rotate_Opt, "uCtrl_Text_Rotate_Opt");
+            this.uCtrl_Text_Rotate_Opt.Altitude = false;
             this.uCtrl_Text_Rotate_Opt.Distance = false;
+            resources.ApplyResources(this.uCtrl_Text_Rotate_Opt, "uCtrl_Text_Rotate_Opt");
             this.uCtrl_Text_Rotate_Opt.ImageError = false;
             this.uCtrl_Text_Rotate_Opt.Imperial_unit = false;
             this.uCtrl_Text_Rotate_Opt.Name = "uCtrl_Text_Rotate_Opt";
@@ -2410,8 +2391,9 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Text_Circle_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Text_Circle_Opt, "uCtrl_Text_Circle_Opt");
+            this.uCtrl_Text_Circle_Opt.Altitude = false;
             this.uCtrl_Text_Circle_Opt.Distance = false;
+            resources.ApplyResources(this.uCtrl_Text_Circle_Opt, "uCtrl_Text_Circle_Opt");
             this.uCtrl_Text_Circle_Opt.Imperial_unit = false;
             this.uCtrl_Text_Circle_Opt.Name = "uCtrl_Text_Circle_Opt";
             this.uCtrl_Text_Circle_Opt.OptionalSymbol = false;
@@ -2432,8 +2414,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_SmoothSeconds_Opt
             // 
-            resources.ApplyResources(this.uCtrl_SmoothSeconds_Opt, "uCtrl_SmoothSeconds_Opt");
             this.uCtrl_SmoothSeconds_Opt.AOD = false;
+            resources.ApplyResources(this.uCtrl_SmoothSeconds_Opt, "uCtrl_SmoothSeconds_Opt");
             this.uCtrl_SmoothSeconds_Opt.Name = "uCtrl_SmoothSeconds_Opt";
             this.uCtrl_SmoothSeconds_Opt.ValueChanged += new ControlLibrary.UCtrl_SmoothSeconds_Opt.ValueChangedHandler(this.uCtrl_SmoothSeconds_Opt_ValueChanged);
             // 
@@ -2483,11 +2465,11 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Text_SystemFont_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Text_SystemFont_Opt, "uCtrl_Text_SystemFont_Opt");
             this.uCtrl_Text_SystemFont_Opt.AlignmentsEnabled = true;
             this.uCtrl_Text_SystemFont_Opt.Alpha = false;
             this.uCtrl_Text_SystemFont_Opt.AmPm = false;
             this.uCtrl_Text_SystemFont_Opt.DayMonthYear = false;
+            resources.ApplyResources(this.uCtrl_Text_SystemFont_Opt, "uCtrl_Text_SystemFont_Opt");
             this.uCtrl_Text_SystemFont_Opt.DOWMode = false;
             this.uCtrl_Text_SystemFont_Opt.MonthMode = false;
             this.uCtrl_Text_SystemFont_Opt.Name = "uCtrl_Text_SystemFont_Opt";
@@ -2510,9 +2492,9 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Text_Weather_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Text_Weather_Opt, "uCtrl_Text_Weather_Opt");
             this.uCtrl_Text_Weather_Opt.Alpha = false;
             this.uCtrl_Text_Weather_Opt.Angle = false;
+            resources.ApplyResources(this.uCtrl_Text_Weather_Opt, "uCtrl_Text_Weather_Opt");
             this.uCtrl_Text_Weather_Opt.IconShow = true;
             this.uCtrl_Text_Weather_Opt.Imperial_unit = true;
             this.uCtrl_Text_Weather_Opt.Name = "uCtrl_Text_Weather_Opt";
@@ -2539,8 +2521,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Icon_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Icon_Opt, "uCtrl_Icon_Opt");
             this.uCtrl_Icon_Opt.Alpha = false;
+            resources.ApplyResources(this.uCtrl_Icon_Opt, "uCtrl_Icon_Opt");
             this.uCtrl_Icon_Opt.Name = "uCtrl_Icon_Opt";
             this.uCtrl_Icon_Opt.SizeMode = true;
             this.uCtrl_Icon_Opt.ValueChanged += new ControlLibrary.UCtrl_Icon_Opt.ValueChangedHandler(this.uCtrl_Icon_Opt_ValueChanged);
@@ -2549,8 +2531,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Linear_Scale_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Linear_Scale_Opt, "uCtrl_Linear_Scale_Opt");
             this.uCtrl_Linear_Scale_Opt.Alpha = false;
+            resources.ApplyResources(this.uCtrl_Linear_Scale_Opt, "uCtrl_Linear_Scale_Opt");
             this.uCtrl_Linear_Scale_Opt.Name = "uCtrl_Linear_Scale_Opt";
             this.uCtrl_Linear_Scale_Opt.ValueChanged += new ControlLibrary.UCtrl_Linear_Scale_Opt.ValueChangedHandler(this.uCtrl_Linear_Scale_Opt_ValueChanged);
             this.uCtrl_Linear_Scale_Opt.WidgetProperty_Copy += new ControlLibrary.UCtrl_Linear_Scale_Opt.WidgetProperty_Copy_Handler(this.uCtrl_Linear_Scale_Opt_WidgetProperty_Copy);
@@ -2559,8 +2541,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Circle_Scale_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Circle_Scale_Opt, "uCtrl_Circle_Scale_Opt");
             this.uCtrl_Circle_Scale_Opt.Alpha = false;
+            resources.ApplyResources(this.uCtrl_Circle_Scale_Opt, "uCtrl_Circle_Scale_Opt");
             this.uCtrl_Circle_Scale_Opt.Inverse = true;
             this.uCtrl_Circle_Scale_Opt.LineCap = false;
             this.uCtrl_Circle_Scale_Opt.Name = "uCtrl_Circle_Scale_Opt";
@@ -2571,8 +2553,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Images_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Images_Opt, "uCtrl_Images_Opt");
             this.uCtrl_Images_Opt.Alpha = false;
+            resources.ApplyResources(this.uCtrl_Images_Opt, "uCtrl_Images_Opt");
             this.uCtrl_Images_Opt.ErrorMode = false;
             this.uCtrl_Images_Opt.ImagesCount = 10;
             this.uCtrl_Images_Opt.ImagesCountEnable = true;
@@ -2600,13 +2582,13 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_Text_Opt
             // 
-            resources.ApplyResources(this.uCtrl_Text_Opt, "uCtrl_Text_Opt");
             this.uCtrl_Text_Opt.Alpha = false;
             this.uCtrl_Text_Opt.Altitude = false;
             this.uCtrl_Text_Opt.Angle = false;
             this.uCtrl_Text_Opt.AngleVisible = true;
             this.uCtrl_Text_Opt.BodyTemp = false;
             this.uCtrl_Text_Opt.Distance = false;
+            resources.ApplyResources(this.uCtrl_Text_Opt, "uCtrl_Text_Opt");
             this.uCtrl_Text_Opt.Follow = true;
             this.uCtrl_Text_Opt.ImageError = true;
             this.uCtrl_Text_Opt.Name = "uCtrl_Text_Opt";
@@ -2632,8 +2614,8 @@ namespace Watch_Face_Editor
             // 
             // userCtrl_Background_Options
             // 
-            resources.ApplyResources(this.userCtrl_Background_Options, "userCtrl_Background_Options");
             this.userCtrl_Background_Options.AOD = false;
+            resources.ApplyResources(this.userCtrl_Background_Options, "userCtrl_Background_Options");
             this.userCtrl_Background_Options.Editable_background = false;
             this.userCtrl_Background_Options.Name = "userCtrl_Background_Options";
             this.userCtrl_Background_Options.ValueChanged += new ControlLibrary.UCtrl_Background_Opt.ValueChangedHandler(this.userCtrl_Background_Options_ValueChanged);
@@ -2642,8 +2624,8 @@ namespace Watch_Face_Editor
             // 
             // uCtrl_EditableElements_Opt
             // 
-            resources.ApplyResources(this.uCtrl_EditableElements_Opt, "uCtrl_EditableElements_Opt");
             this.uCtrl_EditableElements_Opt.Collapse = false;
+            resources.ApplyResources(this.uCtrl_EditableElements_Opt, "uCtrl_EditableElements_Opt");
             this.uCtrl_EditableElements_Opt.Name = "uCtrl_EditableElements_Opt";
             this.uCtrl_EditableElements_Opt.ZoneValueChanged += new ControlLibrary.UCtrl_EditableElemets_Opt.ZoneValueChangedHandler(this.uCtrl_EditableElements_Opt_ZoneValueChanged);
             this.uCtrl_EditableElements_Opt.ElementValueChanged += new ControlLibrary.UCtrl_EditableElemets_Opt.ElementValueChangedHandler(this.uCtrl_EditableElements_Opt_ElementValueChanged);
@@ -2659,14 +2641,37 @@ namespace Watch_Face_Editor
             this.uCtrl_EditableElements_Opt.SelectChanged += new ControlLibrary.UCtrl_EditableElemets_Opt.SelectChangedHandler(this.uCtrl_EditableElements_Opt_SelectChanged);
             this.uCtrl_EditableElements_Opt.VisibleOptionsChanged += new ControlLibrary.UCtrl_EditableElemets_Opt.VisibleOptionsChangedHandler(this.uCtrl_EditableElements_Opt_VisibleOptionsChanged);
             // 
+            // uCtrl_PolylineChart_Opt
+            // 
+            this.uCtrl_PolylineChart_Opt.ColorFrom = true;
+            this.uCtrl_PolylineChart_Opt.ColorFromAlpha = true;
+            this.uCtrl_PolylineChart_Opt.ColorTo = true;
+            this.uCtrl_PolylineChart_Opt.ColorToAlpha = true;
+            this.uCtrl_PolylineChart_Opt.CurveStyle = true;
+            resources.ApplyResources(this.uCtrl_PolylineChart_Opt, "uCtrl_PolylineChart_Opt");
+            this.uCtrl_PolylineChart_Opt.ExtendedView = true;
+            this.uCtrl_PolylineChart_Opt.ExtendedView_available = true;
+            this.uCtrl_PolylineChart_Opt.Fill = true;
+            this.uCtrl_PolylineChart_Opt.FillWithoutExtended = false;
+            this.uCtrl_PolylineChart_Opt.LineColor = true;
+            this.uCtrl_PolylineChart_Opt.LineWidth = true;
+            this.uCtrl_PolylineChart_Opt.LineWithoutExtended = false;
+            this.uCtrl_PolylineChart_Opt.Name = "uCtrl_PolylineChart_Opt";
+            this.uCtrl_PolylineChart_Opt.Period = false;
+            this.uCtrl_PolylineChart_Opt.Smoothing = true;
+            this.uCtrl_PolylineChart_Opt.ValueChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.ValueChangedHandler(this.uCtrl_PolylineChart_Opt_ValueChanged);
+            this.uCtrl_PolylineChart_Opt.CustomColorsChanged += new ControlLibrary.UCtrl_PolylineChart_Opt.CustomColorsChangedHandler(this.uCtrl_Text_Widgets_Opt_CustomColorsChanged);
+            this.uCtrl_PolylineChart_Opt.WidgetProperty_Copy += new ControlLibrary.UCtrl_PolylineChart_Opt.WidgetProperty_Copy_Handler(this.uCtrl_PolylineChart_Opt_WidgetProperty_Copy);
+            this.uCtrl_PolylineChart_Opt.WidgetProperty_Paste += new ControlLibrary.UCtrl_PolylineChart_Opt.WidgetProperty_Paste_Handler(this.uCtrl_PolylineChart_Opt_WidgetProperty_Paste);
+            // 
             // panel_MainScreen_AOD
             // 
-            resources.ApplyResources(this.panel_MainScreen_AOD, "panel_MainScreen_AOD");
             this.panel_MainScreen_AOD.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel_MainScreen_AOD.Controls.Add(this.button_CopyAOD);
             this.panel_MainScreen_AOD.Controls.Add(this.button_RandomPreview);
             this.panel_MainScreen_AOD.Controls.Add(this.radioButton_ScreenIdle);
             this.panel_MainScreen_AOD.Controls.Add(this.radioButton_ScreenNormal);
+            resources.ApplyResources(this.panel_MainScreen_AOD, "panel_MainScreen_AOD");
             this.panel_MainScreen_AOD.Name = "panel_MainScreen_AOD";
             // 
             // button_CopyAOD
@@ -2700,10 +2705,10 @@ namespace Watch_Face_Editor
             // 
             // tabPage_Show_Set
             // 
-            resources.ApplyResources(this.tabPage_Show_Set, "tabPage_Show_Set");
             this.tabPage_Show_Set.BackColor = System.Drawing.SystemColors.Control;
             this.tabPage_Show_Set.Controls.Add(this.panel_set);
             this.tabPage_Show_Set.Controls.Add(this.panel_PreviewStates);
+            resources.ApplyResources(this.tabPage_Show_Set, "tabPage_Show_Set");
             this.tabPage_Show_Set.Name = "tabPage_Show_Set";
             // 
             // panel_set
@@ -2833,10 +2838,10 @@ namespace Watch_Face_Editor
             // 
             // panel_PreviewStates
             // 
-            resources.ApplyResources(this.panel_PreviewStates, "panel_PreviewStates");
             this.panel_PreviewStates.Controls.Add(this.button_JsonPreview_Random);
             this.panel_PreviewStates.Controls.Add(this.button_JsonPreview_Read);
             this.panel_PreviewStates.Controls.Add(this.button_JsonPreview_Write);
+            resources.ApplyResources(this.panel_PreviewStates, "panel_PreviewStates");
             this.panel_PreviewStates.Name = "panel_PreviewStates";
             // 
             // button_JsonPreview_Random
@@ -2862,7 +2867,6 @@ namespace Watch_Face_Editor
             // 
             // tabPageConverting
             // 
-            resources.ApplyResources(this.tabPageConverting, "tabPageConverting");
             this.tabPageConverting.Controls.Add(this.label1);
             this.tabPageConverting.Controls.Add(this.label_ConvertingHelp03);
             this.tabPageConverting.Controls.Add(this.label_ConvertingHelp02);
@@ -2871,6 +2875,7 @@ namespace Watch_Face_Editor
             this.tabPageConverting.Controls.Add(this.button_Converting);
             this.tabPageConverting.Controls.Add(this.groupBox10);
             this.tabPageConverting.Controls.Add(this.groupBox9);
+            resources.ApplyResources(this.tabPageConverting, "tabPageConverting");
             this.tabPageConverting.Name = "tabPageConverting";
             // 
             // label1
@@ -2907,16 +2912,15 @@ namespace Watch_Face_Editor
             // 
             // groupBox10
             // 
-            resources.ApplyResources(this.groupBox10, "groupBox10");
             this.groupBox10.Controls.Add(this.comboBox_ConvertingOutput_Model);
             this.groupBox10.Controls.Add(this.numericUpDown_ConvertingOutput_Custom);
+            resources.ApplyResources(this.groupBox10, "groupBox10");
             this.groupBox10.Name = "groupBox10";
             this.groupBox10.TabStop = false;
             this.groupBox10.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
             // 
             // comboBox_ConvertingOutput_Model
             // 
-            resources.ApplyResources(this.comboBox_ConvertingOutput_Model, "comboBox_ConvertingOutput_Model");
             this.comboBox_ConvertingOutput_Model.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_ConvertingOutput_Model.FormattingEnabled = true;
             this.comboBox_ConvertingOutput_Model.Items.AddRange(new object[] {
@@ -2953,6 +2957,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_ConvertingOutput_Model.Items30"),
             resources.GetString("comboBox_ConvertingOutput_Model.Items31"),
             resources.GetString("comboBox_ConvertingOutput_Model.Items32")});
+            resources.ApplyResources(this.comboBox_ConvertingOutput_Model, "comboBox_ConvertingOutput_Model");
             this.comboBox_ConvertingOutput_Model.Name = "comboBox_ConvertingOutput_Model";
             this.comboBox_ConvertingOutput_Model.SelectedIndexChanged += new System.EventHandler(this.comboBox_ConvertingOutput_Model_SelectedIndexChanged);
             // 
@@ -2978,16 +2983,15 @@ namespace Watch_Face_Editor
             // 
             // groupBox9
             // 
-            resources.ApplyResources(this.groupBox9, "groupBox9");
             this.groupBox9.Controls.Add(this.comboBox_ConvertingInput_Model);
             this.groupBox9.Controls.Add(this.numericUpDown_ConvertingInput_Custom);
+            resources.ApplyResources(this.groupBox9, "groupBox9");
             this.groupBox9.Name = "groupBox9";
             this.groupBox9.TabStop = false;
             this.groupBox9.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
             // 
             // comboBox_ConvertingInput_Model
             // 
-            resources.ApplyResources(this.comboBox_ConvertingInput_Model, "comboBox_ConvertingInput_Model");
             this.comboBox_ConvertingInput_Model.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_ConvertingInput_Model.FormattingEnabled = true;
             this.comboBox_ConvertingInput_Model.Items.AddRange(new object[] {
@@ -3024,6 +3028,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_ConvertingInput_Model.Items30"),
             resources.GetString("comboBox_ConvertingInput_Model.Items31"),
             resources.GetString("comboBox_ConvertingInput_Model.Items32")});
+            resources.ApplyResources(this.comboBox_ConvertingInput_Model, "comboBox_ConvertingInput_Model");
             this.comboBox_ConvertingInput_Model.Name = "comboBox_ConvertingInput_Model";
             this.comboBox_ConvertingInput_Model.SelectedIndexChanged += new System.EventHandler(this.comboBox_ConvertingInput_Model_SelectedIndexChanged);
             // 
@@ -3049,18 +3054,17 @@ namespace Watch_Face_Editor
             // 
             // tabPage_Test
             // 
-            resources.ApplyResources(this.tabPage_Test, "tabPage_Test");
             this.tabPage_Test.BackColor = System.Drawing.SystemColors.Control;
             this.tabPage_Test.Controls.Add(this.panel_SimulatorCapture);
             this.tabPage_Test.Controls.Add(this.groupBox_simulator);
             this.tabPage_Test.Controls.Add(this.groupBox_ZeppPlayer);
             this.tabPage_Test.Controls.Add(this.groupBox_ZeppOsPlayer);
             this.tabPage_Test.Controls.Add(this.groupBox_UploadToLitterbox);
+            resources.ApplyResources(this.tabPage_Test, "tabPage_Test");
             this.tabPage_Test.Name = "tabPage_Test";
             // 
             // panel_SimulatorCapture
             // 
-            resources.ApplyResources(this.panel_SimulatorCapture, "panel_SimulatorCapture");
             this.panel_SimulatorCapture.Controls.Add(this.button_CaptureResumeGif);
             this.panel_SimulatorCapture.Controls.Add(this.button_CapturePauseGif);
             this.panel_SimulatorCapture.Controls.Add(this.checkBox_DrawCursor);
@@ -3091,6 +3095,7 @@ namespace Watch_Face_Editor
             this.panel_SimulatorCapture.Controls.Add(this.label12);
             this.panel_SimulatorCapture.Controls.Add(this.label11);
             this.panel_SimulatorCapture.Controls.Add(this.label10);
+            resources.ApplyResources(this.panel_SimulatorCapture, "panel_SimulatorCapture");
             this.panel_SimulatorCapture.Name = "panel_SimulatorCapture";
             // 
             // button_CaptureResumeGif
@@ -3255,8 +3260,8 @@ namespace Watch_Face_Editor
             // 
             // pictureBox_Capture
             // 
-            resources.ApplyResources(this.pictureBox_Capture, "pictureBox_Capture");
             this.pictureBox_Capture.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.pictureBox_Capture, "pictureBox_Capture");
             this.pictureBox_Capture.Name = "pictureBox_Capture";
             this.pictureBox_Capture.TabStop = false;
             // 
@@ -3430,7 +3435,6 @@ namespace Watch_Face_Editor
             // 
             // groupBox_ZeppPlayer
             // 
-            resources.ApplyResources(this.groupBox_ZeppPlayer, "groupBox_ZeppPlayer");
             this.groupBox_ZeppPlayer.Controls.Add(this.button_ZeppPlayer_UpdateScreenPos);
             this.groupBox_ZeppPlayer.Controls.Add(this.checkBox_ZeppPlayerCapture);
             this.groupBox_ZeppPlayer.Controls.Add(this.button_ZeppPlayerSend);
@@ -3438,6 +3442,7 @@ namespace Watch_Face_Editor
             this.groupBox_ZeppPlayer.Controls.Add(this.textBox_ZeppPlayerPath);
             this.groupBox_ZeppPlayer.Controls.Add(this.linkLabel_ZeppPlayer);
             this.groupBox_ZeppPlayer.Controls.Add(this.label19);
+            resources.ApplyResources(this.groupBox_ZeppPlayer, "groupBox_ZeppPlayer");
             this.groupBox_ZeppPlayer.Name = "groupBox_ZeppPlayer";
             this.groupBox_ZeppPlayer.TabStop = false;
             this.groupBox_ZeppPlayer.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
@@ -3472,9 +3477,9 @@ namespace Watch_Face_Editor
             // 
             // textBox_ZeppPlayerPath
             // 
-            resources.ApplyResources(this.textBox_ZeppPlayerPath, "textBox_ZeppPlayerPath");
             this.textBox_ZeppPlayerPath.BackColor = System.Drawing.SystemColors.Window;
             this.textBox_ZeppPlayerPath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.textBox_ZeppPlayerPath, "textBox_ZeppPlayerPath");
             this.textBox_ZeppPlayerPath.Name = "textBox_ZeppPlayerPath";
             this.textBox_ZeppPlayerPath.ReadOnly = true;
             this.textBox_ZeppPlayerPath.TextChanged += new System.EventHandler(this.textBox_ZeppPlayerPath_TextChanged);
@@ -3493,7 +3498,6 @@ namespace Watch_Face_Editor
             // 
             // groupBox_ZeppOsPlayer
             // 
-            resources.ApplyResources(this.groupBox_ZeppOsPlayer, "groupBox_ZeppOsPlayer");
             this.groupBox_ZeppOsPlayer.Controls.Add(this.button_ZeppOsPlayer_UpdateScreenPos);
             this.groupBox_ZeppOsPlayer.Controls.Add(this.checkBox_ZeppOsPlayerCapture);
             this.groupBox_ZeppOsPlayer.Controls.Add(this.button_ZeppOsPlayerSend);
@@ -3501,6 +3505,7 @@ namespace Watch_Face_Editor
             this.groupBox_ZeppOsPlayer.Controls.Add(this.textBox_ZeppOsPlayerPath);
             this.groupBox_ZeppOsPlayer.Controls.Add(this.linkLabel_ZeppOsPlayer);
             this.groupBox_ZeppOsPlayer.Controls.Add(this.label22);
+            resources.ApplyResources(this.groupBox_ZeppOsPlayer, "groupBox_ZeppOsPlayer");
             this.groupBox_ZeppOsPlayer.Name = "groupBox_ZeppOsPlayer";
             this.groupBox_ZeppOsPlayer.TabStop = false;
             // 
@@ -3534,9 +3539,9 @@ namespace Watch_Face_Editor
             // 
             // textBox_ZeppOsPlayerPath
             // 
-            resources.ApplyResources(this.textBox_ZeppOsPlayerPath, "textBox_ZeppOsPlayerPath");
             this.textBox_ZeppOsPlayerPath.BackColor = System.Drawing.SystemColors.Window;
             this.textBox_ZeppOsPlayerPath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.textBox_ZeppOsPlayerPath, "textBox_ZeppOsPlayerPath");
             this.textBox_ZeppOsPlayerPath.Name = "textBox_ZeppOsPlayerPath";
             this.textBox_ZeppOsPlayerPath.ReadOnly = true;
             this.textBox_ZeppOsPlayerPath.TextChanged += new System.EventHandler(this.textBox_ZeppOsPlayerPath_TextChanged);
@@ -3555,7 +3560,6 @@ namespace Watch_Face_Editor
             // 
             // groupBox_UploadToLitterbox
             // 
-            resources.ApplyResources(this.groupBox_UploadToLitterbox, "groupBox_UploadToLitterbox");
             this.groupBox_UploadToLitterbox.Controls.Add(this.radioButton_GitHub);
             this.groupBox_UploadToLitterbox.Controls.Add(this.checkBox_AddPreviewQR);
             this.groupBox_UploadToLitterbox.Controls.Add(this.panel_FilePost_info);
@@ -3566,6 +3570,7 @@ namespace Watch_Face_Editor
             this.groupBox_UploadToLitterbox.Controls.Add(this.textBox_FileSharingURL);
             this.groupBox_UploadToLitterbox.Controls.Add(this.label_URL);
             this.groupBox_UploadToLitterbox.Controls.Add(this.panel_Choosing_FileSharing);
+            resources.ApplyResources(this.groupBox_UploadToLitterbox, "groupBox_UploadToLitterbox");
             this.groupBox_UploadToLitterbox.Name = "groupBox_UploadToLitterbox";
             this.groupBox_UploadToLitterbox.TabStop = false;
             this.groupBox_UploadToLitterbox.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
@@ -3586,10 +3591,10 @@ namespace Watch_Face_Editor
             // 
             // panel_FilePost_info
             // 
-            resources.ApplyResources(this.panel_FilePost_info, "panel_FilePost_info");
             this.panel_FilePost_info.Controls.Add(this.label_FilePost_info_storage_used);
             this.panel_FilePost_info.Controls.Add(this.label_FilePost_info_uploads_month);
             this.panel_FilePost_info.Controls.Add(this.label_FilePost_info_email);
+            resources.ApplyResources(this.panel_FilePost_info, "panel_FilePost_info");
             this.panel_FilePost_info.Name = "panel_FilePost_info";
             // 
             // label_FilePost_info_storage_used
@@ -3638,9 +3643,9 @@ namespace Watch_Face_Editor
             // 
             // textBox_FileSharingURL
             // 
-            resources.ApplyResources(this.textBox_FileSharingURL, "textBox_FileSharingURL");
             this.textBox_FileSharingURL.BackColor = System.Drawing.SystemColors.Window;
             this.textBox_FileSharingURL.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            resources.ApplyResources(this.textBox_FileSharingURL, "textBox_FileSharingURL");
             this.textBox_FileSharingURL.Name = "textBox_FileSharingURL";
             this.textBox_FileSharingURL.ReadOnly = true;
             // 
@@ -3651,10 +3656,10 @@ namespace Watch_Face_Editor
             // 
             // panel_Choosing_FileSharing
             // 
-            resources.ApplyResources(this.panel_Choosing_FileSharing, "panel_Choosing_FileSharing");
             this.panel_Choosing_FileSharing.Controls.Add(this.panel_GitHub);
             this.panel_Choosing_FileSharing.Controls.Add(this.panel_FilePost);
             this.panel_Choosing_FileSharing.Controls.Add(this.panel_Litterbox);
+            resources.ApplyResources(this.panel_Choosing_FileSharing, "panel_Choosing_FileSharing");
             this.panel_Choosing_FileSharing.Name = "panel_Choosing_FileSharing";
             // 
             // panel_GitHub
@@ -3705,8 +3710,8 @@ namespace Watch_Face_Editor
             // 
             // pictureBox_GitHub_help
             // 
-            resources.ApplyResources(this.pictureBox_GitHub_help, "pictureBox_GitHub_help");
             this.pictureBox_GitHub_help.Image = global::Watch_Face_Editor.Properties.Resources.help;
+            resources.ApplyResources(this.pictureBox_GitHub_help, "pictureBox_GitHub_help");
             this.pictureBox_GitHub_help.Name = "pictureBox_GitHub_help";
             this.pictureBox_GitHub_help.TabStop = false;
             this.pictureBox_GitHub_help.Click += new System.EventHandler(this.pictureBox_GitHub_help_Click);
@@ -3905,7 +3910,6 @@ namespace Watch_Face_Editor
             // 
             // tabPage_Settings
             // 
-            resources.ApplyResources(this.tabPage_Settings, "tabPage_Settings");
             this.tabPage_Settings.Controls.Add(this.comboBox_Palette_Dither);
             this.tabPage_Settings.Controls.Add(this.label_Palette_Dither);
             this.tabPage_Settings.Controls.Add(this.button_PreviewStates_PathGet);
@@ -3941,11 +3945,11 @@ namespace Watch_Face_Editor
             this.tabPage_Settings.Controls.Add(this.label483);
             this.tabPage_Settings.Controls.Add(this.button_Settings_Export);
             this.tabPage_Settings.Controls.Add(this.button_Settings_Import);
+            resources.ApplyResources(this.tabPage_Settings, "tabPage_Settings");
             this.tabPage_Settings.Name = "tabPage_Settings";
             // 
             // comboBox_Palette_Dither
             // 
-            resources.ApplyResources(this.comboBox_Palette_Dither, "comboBox_Palette_Dither");
             this.comboBox_Palette_Dither.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_Palette_Dither.FormattingEnabled = true;
             this.comboBox_Palette_Dither.Items.AddRange(new object[] {
@@ -3953,6 +3957,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_Palette_Dither.Items1"),
             resources.GetString("comboBox_Palette_Dither.Items2"),
             resources.GetString("comboBox_Palette_Dither.Items3")});
+            resources.ApplyResources(this.comboBox_Palette_Dither, "comboBox_Palette_Dither");
             this.comboBox_Palette_Dither.Name = "comboBox_Palette_Dither";
             this.comboBox_Palette_Dither.SelectedIndexChanged += new System.EventHandler(this.comboBox_Palette_Dither_SelectedIndexChanged);
             // 
@@ -3975,7 +3980,6 @@ namespace Watch_Face_Editor
             // 
             // comboBox_Settings_Open
             // 
-            resources.ApplyResources(this.comboBox_Settings_Open, "comboBox_Settings_Open");
             this.comboBox_Settings_Open.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_Settings_Open.FormattingEnabled = true;
             this.comboBox_Settings_Open.Items.AddRange(new object[] {
@@ -3983,6 +3987,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_Settings_Open.Items1"),
             resources.GetString("comboBox_Settings_Open.Items2"),
             resources.GetString("comboBox_Settings_Open.Items3")});
+            resources.ApplyResources(this.comboBox_Settings_Open, "comboBox_Settings_Open");
             this.comboBox_Settings_Open.Name = "comboBox_Settings_Open";
             this.comboBox_Settings_Open.SelectedIndexChanged += new System.EventHandler(this.comboBox_Settings_Open_SelectedIndexChanged);
             // 
@@ -3993,13 +3998,13 @@ namespace Watch_Face_Editor
             // 
             // comboBox_Settings_AfterUnpack
             // 
-            resources.ApplyResources(this.comboBox_Settings_AfterUnpack, "comboBox_Settings_AfterUnpack");
             this.comboBox_Settings_AfterUnpack.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_Settings_AfterUnpack.FormattingEnabled = true;
             this.comboBox_Settings_AfterUnpack.Items.AddRange(new object[] {
             resources.GetString("comboBox_Settings_AfterUnpack.Items"),
             resources.GetString("comboBox_Settings_AfterUnpack.Items1"),
             resources.GetString("comboBox_Settings_AfterUnpack.Items2")});
+            resources.ApplyResources(this.comboBox_Settings_AfterUnpack, "comboBox_Settings_AfterUnpack");
             this.comboBox_Settings_AfterUnpack.Name = "comboBox_Settings_AfterUnpack";
             this.comboBox_Settings_AfterUnpack.SelectedIndexChanged += new System.EventHandler(this.comboBox_Settings_SelectedIndexChanged);
             // 
@@ -4010,13 +4015,13 @@ namespace Watch_Face_Editor
             // 
             // comboBox_Settings_Pack
             // 
-            resources.ApplyResources(this.comboBox_Settings_Pack, "comboBox_Settings_Pack");
             this.comboBox_Settings_Pack.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_Settings_Pack.FormattingEnabled = true;
             this.comboBox_Settings_Pack.Items.AddRange(new object[] {
             resources.GetString("comboBox_Settings_Pack.Items"),
             resources.GetString("comboBox_Settings_Pack.Items1"),
             resources.GetString("comboBox_Settings_Pack.Items2")});
+            resources.ApplyResources(this.comboBox_Settings_Pack, "comboBox_Settings_Pack");
             this.comboBox_Settings_Pack.Name = "comboBox_Settings_Pack";
             this.comboBox_Settings_Pack.SelectedIndexChanged += new System.EventHandler(this.comboBox_Settings_SelectedIndexChanged);
             // 
@@ -4027,13 +4032,13 @@ namespace Watch_Face_Editor
             // 
             // comboBox_Settings_Unpack
             // 
-            resources.ApplyResources(this.comboBox_Settings_Unpack, "comboBox_Settings_Unpack");
             this.comboBox_Settings_Unpack.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_Settings_Unpack.FormattingEnabled = true;
             this.comboBox_Settings_Unpack.Items.AddRange(new object[] {
             resources.GetString("comboBox_Settings_Unpack.Items"),
             resources.GetString("comboBox_Settings_Unpack.Items1"),
             resources.GetString("comboBox_Settings_Unpack.Items2")});
+            resources.ApplyResources(this.comboBox_Settings_Unpack, "comboBox_Settings_Unpack");
             this.comboBox_Settings_Unpack.Name = "comboBox_Settings_Unpack";
             this.comboBox_Settings_Unpack.SelectedIndexChanged += new System.EventHandler(this.comboBox_Settings_SelectedIndexChanged);
             // 
@@ -4104,11 +4109,11 @@ namespace Watch_Face_Editor
             // 
             // groupBox3
             // 
-            resources.ApplyResources(this.groupBox3, "groupBox3");
             this.groupBox3.Controls.Add(this.button_SavePNG_button);
             this.groupBox3.Controls.Add(this.checkBox_Buttons_In_Gif);
             this.groupBox3.Controls.Add(this.checkBox_Buttons_Border);
             this.groupBox3.Controls.Add(this.checkBox_Buttons_Area);
+            resources.ApplyResources(this.groupBox3, "groupBox3");
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.TabStop = false;
             this.groupBox3.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
@@ -4149,7 +4154,6 @@ namespace Watch_Face_Editor
             // 
             // comboBox_Animation_Preview_Speed
             // 
-            resources.ApplyResources(this.comboBox_Animation_Preview_Speed, "comboBox_Animation_Preview_Speed");
             this.comboBox_Animation_Preview_Speed.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_Animation_Preview_Speed.FormattingEnabled = true;
             this.comboBox_Animation_Preview_Speed.Items.AddRange(new object[] {
@@ -4159,6 +4163,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_Animation_Preview_Speed.Items3"),
             resources.GetString("comboBox_Animation_Preview_Speed.Items4"),
             resources.GetString("comboBox_Animation_Preview_Speed.Items5")});
+            resources.ApplyResources(this.comboBox_Animation_Preview_Speed, "comboBox_Animation_Preview_Speed");
             this.comboBox_Animation_Preview_Speed.Name = "comboBox_Animation_Preview_Speed";
             this.comboBox_Animation_Preview_Speed.SelectedIndexChanged += new System.EventHandler(this.comboBox_Animation_Preview_Speed_SelectedIndexChanged);
             // 
@@ -4169,29 +4174,15 @@ namespace Watch_Face_Editor
             this.button_Reset.UseVisualStyleBackColor = true;
             this.button_Reset.Click += new System.EventHandler(this.button_Reset_Click);
             // 
-            // button_Settings_Export
-            // 
-            resources.ApplyResources(this.button_Settings_Export, "button_Settings_Export");
-            this.button_Settings_Export.Name = "button_Settings_Export";
-            this.button_Settings_Export.UseVisualStyleBackColor = true;
-            this.button_Settings_Export.Click += new System.EventHandler(this.button_Settings_Export_Click);
-            // 
-            // button_Settings_Import
-            // 
-            resources.ApplyResources(this.button_Settings_Import, "button_Settings_Import");
-            this.button_Settings_Import.Name = "button_Settings_Import";
-            this.button_Settings_Import.UseVisualStyleBackColor = true;
-            this.button_Settings_Import.Click += new System.EventHandler(this.button_Settings_Import_Click);
-            // 
             // numericUpDown_Gif_Speed
             // 
-            resources.ApplyResources(this.numericUpDown_Gif_Speed, "numericUpDown_Gif_Speed");
             this.numericUpDown_Gif_Speed.DecimalPlaces = 1;
             this.numericUpDown_Gif_Speed.Increment = new decimal(new int[] {
             1,
             0,
             0,
             65536});
+            resources.ApplyResources(this.numericUpDown_Gif_Speed, "numericUpDown_Gif_Speed");
             this.numericUpDown_Gif_Speed.Maximum = new decimal(new int[] {
             25,
             0,
@@ -4219,10 +4210,10 @@ namespace Watch_Face_Editor
             // 
             // groupBox2
             // 
-            resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.Controls.Add(this.button_WatchSkin_PathGet);
             this.groupBox2.Controls.Add(this.textBox_WatchSkin_Path);
             this.groupBox2.Controls.Add(this.checkBox_WatchSkin_Use);
+            resources.ApplyResources(this.groupBox2, "groupBox2");
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.TabStop = false;
             this.groupBox2.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
@@ -4265,12 +4256,12 @@ namespace Watch_Face_Editor
             // 
             // groupBox8
             // 
-            resources.ApplyResources(this.groupBox8, "groupBox8");
             this.groupBox8.Controls.Add(this.button_SavePNG_shortcut);
             this.groupBox8.Controls.Add(this.checkBox_Shortcuts_In_Gif);
             this.groupBox8.Controls.Add(this.checkBox_Shortcuts_Image);
             this.groupBox8.Controls.Add(this.checkBox_Shortcuts_Border);
             this.groupBox8.Controls.Add(this.checkBox_Shortcuts_Area);
+            resources.ApplyResources(this.groupBox8, "groupBox8");
             this.groupBox8.Name = "groupBox8";
             this.groupBox8.TabStop = false;
             this.groupBox8.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
@@ -4326,7 +4317,6 @@ namespace Watch_Face_Editor
             // 
             // comboBox_Language
             // 
-            resources.ApplyResources(this.comboBox_Language, "comboBox_Language");
             this.comboBox_Language.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_Language.FormattingEnabled = true;
             this.comboBox_Language.Items.AddRange(new object[] {
@@ -4340,6 +4330,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_Language.Items7"),
             resources.GetString("comboBox_Language.Items8"),
             resources.GetString("comboBox_Language.Items9")});
+            resources.ApplyResources(this.comboBox_Language, "comboBox_Language");
             this.comboBox_Language.Name = "comboBox_Language";
             this.comboBox_Language.SelectedIndexChanged += new System.EventHandler(this.comboBox_Language_SelectedIndexChanged);
             // 
@@ -4353,24 +4344,37 @@ namespace Watch_Face_Editor
             resources.ApplyResources(this.label483, "label483");
             this.label483.Name = "label483";
             // 
+            // button_Settings_Export
+            // 
+            resources.ApplyResources(this.button_Settings_Export, "button_Settings_Export");
+            this.button_Settings_Export.Name = "button_Settings_Export";
+            this.button_Settings_Export.UseVisualStyleBackColor = true;
+            this.button_Settings_Export.Click += new System.EventHandler(this.button_Settings_Export_Click);
+            // 
+            // button_Settings_Import
+            // 
+            resources.ApplyResources(this.button_Settings_Import, "button_Settings_Import");
+            this.button_Settings_Import.Name = "button_Settings_Import";
+            this.button_Settings_Import.UseVisualStyleBackColor = true;
+            this.button_Settings_Import.Click += new System.EventHandler(this.button_Settings_Import_Click);
+            // 
             // tabPage_Tips
             // 
-            resources.ApplyResources(this.tabPage_Tips, "tabPage_Tips");
             this.tabPage_Tips.Controls.Add(this.richTextBox_Tips);
+            resources.ApplyResources(this.tabPage_Tips, "tabPage_Tips");
             this.tabPage_Tips.Name = "tabPage_Tips";
             // 
             // richTextBox_Tips
             // 
             this.richTextBox_Tips.AcceptsTab = true;
-            resources.ApplyResources(this.richTextBox_Tips, "richTextBox_Tips");
             this.richTextBox_Tips.BackColor = System.Drawing.SystemColors.Control;
             this.richTextBox_Tips.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            resources.ApplyResources(this.richTextBox_Tips, "richTextBox_Tips");
             this.richTextBox_Tips.Name = "richTextBox_Tips";
             this.richTextBox_Tips.ReadOnly = true;
             // 
             // tabPage_About
             // 
-            resources.ApplyResources(this.tabPage_About, "tabPage_About");
             this.tabPage_About.Controls.Add(this.linkLabel_ES_site);
             this.tabPage_About.Controls.Add(this.pictureBox_ES_site);
             this.tabPage_About.Controls.Add(this.label4);
@@ -4394,6 +4398,7 @@ namespace Watch_Face_Editor
             this.tabPage_About.Controls.Add(this.label_version_help);
             this.tabPage_About.Controls.Add(this.label406);
             this.tabPage_About.Controls.Add(this.pictureBox2);
+            resources.ApplyResources(this.tabPage_About, "tabPage_About");
             this.tabPage_About.Name = "tabPage_About";
             // 
             // linkLabel_ES_site
@@ -4464,9 +4469,9 @@ namespace Watch_Face_Editor
             // 
             // panel_buymeacoffee
             // 
-            resources.ApplyResources(this.panel_buymeacoffee, "panel_buymeacoffee");
             this.panel_buymeacoffee.Controls.Add(this.linkLabel_buymeacoffee);
             this.panel_buymeacoffee.Controls.Add(this.pictureBox_qr);
+            resources.ApplyResources(this.panel_buymeacoffee, "panel_buymeacoffee");
             this.panel_buymeacoffee.Name = "panel_buymeacoffee";
             // 
             // linkLabel_buymeacoffee
@@ -4553,18 +4558,18 @@ namespace Watch_Face_Editor
             // 
             // checkBox_WidgetsArea
             // 
-            resources.ApplyResources(this.checkBox_WidgetsArea, "checkBox_WidgetsArea");
             this.checkBox_WidgetsArea.Checked = true;
             this.checkBox_WidgetsArea.CheckState = System.Windows.Forms.CheckState.Checked;
+            resources.ApplyResources(this.checkBox_WidgetsArea, "checkBox_WidgetsArea");
             this.checkBox_WidgetsArea.Name = "checkBox_WidgetsArea";
             this.checkBox_WidgetsArea.UseVisualStyleBackColor = true;
             this.checkBox_WidgetsArea.CheckedChanged += new System.EventHandler(this.checkBox_VisibleSettings_CheckedChanged);
             // 
             // checkBox_center_marker
             // 
-            resources.ApplyResources(this.checkBox_center_marker, "checkBox_center_marker");
             this.checkBox_center_marker.Checked = true;
             this.checkBox_center_marker.CheckState = System.Windows.Forms.CheckState.Checked;
+            resources.ApplyResources(this.checkBox_center_marker, "checkBox_center_marker");
             this.checkBox_center_marker.Name = "checkBox_center_marker";
             this.checkBox_center_marker.UseVisualStyleBackColor = true;
             this.checkBox_center_marker.CheckedChanged += new System.EventHandler(this.checkBox_VisibleSettings_CheckedChanged);
@@ -4592,18 +4597,18 @@ namespace Watch_Face_Editor
             // 
             // checkBox_Show_Shortcuts
             // 
-            resources.ApplyResources(this.checkBox_Show_Shortcuts, "checkBox_Show_Shortcuts");
             this.checkBox_Show_Shortcuts.Checked = true;
             this.checkBox_Show_Shortcuts.CheckState = System.Windows.Forms.CheckState.Checked;
+            resources.ApplyResources(this.checkBox_Show_Shortcuts, "checkBox_Show_Shortcuts");
             this.checkBox_Show_Shortcuts.Name = "checkBox_Show_Shortcuts";
             this.checkBox_Show_Shortcuts.UseVisualStyleBackColor = true;
             this.checkBox_Show_Shortcuts.CheckedChanged += new System.EventHandler(this.checkBox_VisibleSettings_CheckedChanged);
             // 
             // checkBox_crop
             // 
-            resources.ApplyResources(this.checkBox_crop, "checkBox_crop");
             this.checkBox_crop.Checked = true;
             this.checkBox_crop.CheckState = System.Windows.Forms.CheckState.Checked;
+            resources.ApplyResources(this.checkBox_crop, "checkBox_crop");
             this.checkBox_crop.Name = "checkBox_crop";
             this.checkBox_crop.UseVisualStyleBackColor = true;
             this.checkBox_crop.CheckedChanged += new System.EventHandler(this.checkBox_VisibleSettings_CheckedChanged);
@@ -4678,7 +4683,6 @@ namespace Watch_Face_Editor
             // 
             // comboBox_watch_model
             // 
-            resources.ApplyResources(this.comboBox_watch_model, "comboBox_watch_model");
             this.comboBox_watch_model.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_watch_model.FormattingEnabled = true;
             this.comboBox_watch_model.Items.AddRange(new object[] {
@@ -4693,6 +4697,7 @@ namespace Watch_Face_Editor
             resources.GetString("comboBox_watch_model.Items8"),
             resources.GetString("comboBox_watch_model.Items9"),
             resources.GetString("comboBox_watch_model.Items10")});
+            resources.ApplyResources(this.comboBox_watch_model, "comboBox_watch_model");
             this.comboBox_watch_model.Name = "comboBox_watch_model";
             this.comboBox_watch_model.SelectedIndexChanged += new System.EventHandler(this.comboBox_watch_model_SelectedIndexChanged);
             // 
@@ -4703,9 +4708,9 @@ namespace Watch_Face_Editor
             // 
             // checkBox_Show_Buttons
             // 
-            resources.ApplyResources(this.checkBox_Show_Buttons, "checkBox_Show_Buttons");
             this.checkBox_Show_Buttons.Checked = true;
             this.checkBox_Show_Buttons.CheckState = System.Windows.Forms.CheckState.Checked;
+            resources.ApplyResources(this.checkBox_Show_Buttons, "checkBox_Show_Buttons");
             this.checkBox_Show_Buttons.Name = "checkBox_Show_Buttons";
             this.checkBox_Show_Buttons.UseVisualStyleBackColor = true;
             this.checkBox_Show_Buttons.CheckedChanged += new System.EventHandler(this.checkBox_VisibleSettings_CheckedChanged);

@@ -49,8 +49,11 @@ namespace Watch_Face_Editor
                 StartLocalShare(address, zpk);
                 checkBox_AddPreviewQR.Enabled = fromProject;
 
+#if !DEBUG
+                // в режиме отладки временная папка остается
                 string tempDir = Path.Combine(Application.StartupPath, "Temp");
                 if (Directory.Exists(tempDir)) DeleteDirectory(tempDir);
+#endif
             }
             catch (Exception ex)
             {

@@ -8925,6 +8925,11 @@ namespace Watch_Face_Editor
                                     uCtrl_Altimeter_Elm_v2.checkBox_Chart_Pressure.Checked = Altimeter.Chart_Pressure.visible;
                                     elementOptions.Add(Altimeter.Chart_Pressure.position, "Chart_Pressure");
                                 }
+                                if (Altimeter.Trend_Pressure != null)
+                                {
+                                    uCtrl_Altimeter_Elm_v2.checkBox_Trend_Pressure.Checked = Altimeter.Trend_Pressure.visible;
+                                    elementOptions.Add(Altimeter.Trend_Pressure.position, "Trend_Pressure");
+                                }
 
                                 if (Altimeter.Group_Pressure != null)
                                 {
@@ -8950,6 +8955,7 @@ namespace Watch_Face_Editor
                                 InsertOptionUnder(ref elementOptions, "Text_circle_Target", "Text_rotation_Target");
                                 InsertOptionUnder(ref elementOptions, "Chart_Altitude", "Text_circle_Target");
                                 InsertOptionUnder(ref elementOptions, "Group_Altitude", "Chart_Altitude");
+                                InsertOptionAbove(ref elementOptions, "Trend_Pressure", "Icon");
 
                                 uCtrl_Altimeter_Elm_v2.SetOptionsPosition(elementOptions);
 
@@ -18484,6 +18490,14 @@ namespace Watch_Face_Editor
                         }
                         else HideAllElemenrOptions();
                         break;
+                    case "Trend_Pressure":
+                        if (uCtrl_Altimeter_Elm_v2.checkBox_Trend_Pressure.Checked)
+                        {
+                            Read_ImgLevel_Options(altimeter.Trend_Pressure, 3, false, false, true);
+                            ShowElemenOptions("Images");
+                        }
+                        else HideAllElemenrOptions();
+                        break;
                     case "Icon":
                         if (uCtrl_Altimeter_Elm_v2.checkBox_Icon.Checked)
                         {
@@ -21434,6 +21448,19 @@ namespace Watch_Face_Editor
             elementOptions.Add(position, name);
         }
 
+        /// <summary>Добавляет параметр в список над указанным параметром. Если он там уже есть, список не меняется</summary>
+        /// <param name="elementOptions">Позиции параметров, чем больше позиция, тем выше параметр в списке</param>
+        /// <param name="name">Добавляемый параметр</param>
+        /// <param name="nameBelow">Параметр, над которым он должен находиться</param>
+        private static void InsertOptionAbove(ref Dictionary<int, string> elementOptions, string name, string nameBelow)
+        {
+            if (elementOptions.ContainsValue(name) || !elementOptions.ContainsValue(nameBelow)) return;
+
+            int position = elementOptions.First(option => option.Value == nameBelow).Key;
+            elementOptions = elementOptions.ToDictionary(option => option.Key <= position ? option.Key : option.Key + 1, option => option.Value);
+            elementOptions.Add(position + 1, name);
+        }
+
         /// <summary>Показывает в списке слоев, какие параметры группы с максимумом, минимумом и средним включены</summary>
         /// <param name="prefix">Начало названий в списке слоев вместо Number_</param>
         /// <param name="setStatus">Включает или выключает параметр в списке слоев</param>
@@ -22551,6 +22578,7 @@ namespace Watch_Face_Editor
                 if (altimeter.Text_circle_Target == null) altimeter.Text_circle_Target = new Text_Circle();
                 if (altimeter.Chart_Altitude == null) altimeter.Chart_Altitude = NewAltitudeChart();
                 if (altimeter.Chart_Pressure == null) altimeter.Chart_Pressure = NewPressureChart();
+                if (altimeter.Trend_Pressure == null) altimeter.Trend_Pressure = new hmUI_widget_IMG_LEVEL { image_length = 3 };
                 altimeter.Group_Pressure = FillStatisticsGroup(altimeter.Group_Pressure, ElementAltimeter_v2.PressureNames);
                 altimeter.Group_Altitude = FillStatisticsGroup(altimeter.Group_Altitude, StatisticsGroup.Names);
 
@@ -22570,6 +22598,7 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Text_circle_Target")) altimeter.Text_circle_Target.position = elementOptions["Text_circle_Target"];
                 if (elementOptions.ContainsKey("Chart_Altitude")) altimeter.Chart_Altitude.position = elementOptions["Chart_Altitude"];
                 if (elementOptions.ContainsKey("Chart_Pressure")) altimeter.Chart_Pressure.position = elementOptions["Chart_Pressure"];
+                if (elementOptions.ContainsKey("Trend_Pressure")) altimeter.Trend_Pressure.position = elementOptions["Trend_Pressure"];
                 if (elementOptions.ContainsKey("Group_Pressure")) altimeter.Group_Pressure.position = elementOptions["Group_Pressure"];
                 if (elementOptions.ContainsKey("Group_Altitude")) altimeter.Group_Altitude.position = elementOptions["Group_Altitude"];
 
@@ -26711,6 +26740,7 @@ namespace Watch_Face_Editor
                 if (altimeter.Text_circle_Target == null) altimeter.Text_circle_Target = new Text_Circle();
                 if (altimeter.Chart_Altitude == null) altimeter.Chart_Altitude = NewAltitudeChart();
                 if (altimeter.Chart_Pressure == null) altimeter.Chart_Pressure = NewPressureChart();
+                if (altimeter.Trend_Pressure == null) altimeter.Trend_Pressure = new hmUI_widget_IMG_LEVEL { image_length = 3 };
                 altimeter.Group_Pressure = FillStatisticsGroup(altimeter.Group_Pressure, ElementAltimeter_v2.PressureNames);
                 altimeter.Group_Altitude = FillStatisticsGroup(altimeter.Group_Altitude, StatisticsGroup.Names);
 
@@ -26731,6 +26761,7 @@ namespace Watch_Face_Editor
                 if (elementOptions.ContainsKey("Text_circle_Target")) altimeter.Text_circle_Target.position = elementOptions["Text_circle_Target"];
                 if (elementOptions.ContainsKey("Chart_Altitude")) altimeter.Chart_Altitude.position = elementOptions["Chart_Altitude"];
                 if (elementOptions.ContainsKey("Chart_Pressure")) altimeter.Chart_Pressure.position = elementOptions["Chart_Pressure"];
+                if (elementOptions.ContainsKey("Trend_Pressure")) altimeter.Trend_Pressure.position = elementOptions["Trend_Pressure"];
                 if (elementOptions.ContainsKey("Group_Pressure")) altimeter.Group_Pressure.position = elementOptions["Group_Pressure"];
                 if (elementOptions.ContainsKey("Group_Altitude")) altimeter.Group_Altitude.position = elementOptions["Group_Altitude"];
 
@@ -26782,6 +26813,9 @@ namespace Watch_Face_Editor
                         break;
                     case "checkBox_Chart_Pressure":
                         altimeter.Chart_Pressure.visible = checkBox.Checked;
+                        break;
+                    case "checkBox_Trend_Pressure":
+                        altimeter.Trend_Pressure.visible = checkBox.Checked;
                         break;
                     case "checkBox_Icon":
                         altimeter.Icon.visible = checkBox.Checked;

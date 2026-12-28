@@ -12819,6 +12819,13 @@ namespace Watch_Face_Editor
                             AddAltimeterChartJS(Altimeter.Chart_Pressure, "BARO", show_level, optionNameStart, ref variables, ref items, ref chart_function);
                         }
 
+                        // Trend_Pressure
+                        if (Altimeter.Trend_Pressure != null && Altimeter.Trend_Pressure.visible && index == Altimeter.Trend_Pressure.position)
+                        {
+                            AddPressureTrendJS(Altimeter.Trend_Pressure, Altimeter.Chart_Pressure, show_level, optionNameStart,
+                                ref variables, ref items, ref chart_function);
+                        }
+
                         // Icon
                         if (index == iconPosition && iconOptions.Length > 5)
                         {
@@ -27620,6 +27627,7 @@ namespace Watch_Face_Editor
                                         //if (altimeter.Icon != null) offset++;
                                         if (altimeter.Chart_Altitude != null) offset++;
                                         if (altimeter.Chart_Pressure != null) offset++;
+                                        if (altimeter.Trend_Pressure != null) offset++;
                                         offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                         altimeter.Icon = new hmUI_widget_IMG();
@@ -28168,6 +28176,23 @@ namespace Watch_Face_Editor
                                     topImage.Icon.alpha = img.alpha;
                                     if (img.show_level == "ONLY_NORMAL | ONLY_AOD") topImage.showInAOD = true;
                                 }
+                                continue;
+                            }
+
+                            if (objectName.EndsWith("pressure_trend_img"))
+                            {
+                                ElementAltimeter altimeter = GetOrAddAltimeter(elementsList);
+                                hmUI_widget_IMG_LEVEL trend = new hmUI_widget_IMG_LEVEL();
+                                trend.img_First = img.src;
+                                trend.image_length = 3;
+                                trend.X = img.x;
+                                trend.Y = img.y;
+                                trend.alpha = img.alpha;
+                                if (parametrs.ContainsKey("// img_error"))
+                                    trend.img_error = Path.GetFileNameWithoutExtension(parametrs["// img_error"].Replace("'", ""));
+                                trend.visible = true;
+                                trend.position = ElementAltimeterOffset(altimeter);
+                                altimeter.Trend_Pressure = trend;
                                 continue;
                             }
 
@@ -31503,6 +31528,7 @@ namespace Watch_Face_Editor
                                 //if (altimeter.Icon != null) offset++;
                                 if (altimeter.Chart_Altitude != null) offset++;
                                 if (altimeter.Chart_Pressure != null) offset++;
+                                if (altimeter.Trend_Pressure != null) offset++;
                                 offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 if (altimeter.Icon == null)
@@ -34882,6 +34908,7 @@ namespace Watch_Face_Editor
                                 if (altimeter.Icon != null) offset++;
                                 if (altimeter.Chart_Altitude != null) offset++;
                                 if (altimeter.Chart_Pressure != null) offset++;
+                                if (altimeter.Trend_Pressure != null) offset++;
                                 offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Number = new hmUI_widget_IMG_NUMBER();
@@ -34924,6 +34951,7 @@ namespace Watch_Face_Editor
                                 if (altimeter.Icon != null) offset++;
                                 if (altimeter.Chart_Altitude != null) offset++;
                                 if (altimeter.Chart_Pressure != null) offset++;
+                                if (altimeter.Trend_Pressure != null) offset++;
                                 offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Number_Target = new hmUI_widget_IMG_NUMBER();
@@ -34966,6 +34994,7 @@ namespace Watch_Face_Editor
                                 if (altimeter.Icon != null) offset++;
                                 if (altimeter.Chart_Altitude != null) offset++;
                                 if (altimeter.Chart_Pressure != null) offset++;
+                                if (altimeter.Trend_Pressure != null) offset++;
                                 offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Pressure = new hmUI_widget_IMG_NUMBER();
@@ -38921,6 +38950,7 @@ namespace Watch_Face_Editor
                                 if (altimeter.Icon != null) offset++;
                                 if (altimeter.Chart_Altitude != null) offset++;
                                 if (altimeter.Chart_Pressure != null) offset++;
+                                if (altimeter.Trend_Pressure != null) offset++;
                                 offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Pointer = new hmUI_widget_IMG_POINTER();
@@ -41889,6 +41919,7 @@ namespace Watch_Face_Editor
                                 if (altimeter.Icon != null) offset++;
                                 if (altimeter.Chart_Altitude != null) offset++;
                                 if (altimeter.Chart_Pressure != null) offset++;
+                                if (altimeter.Trend_Pressure != null) offset++;
                                 offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Pressure_Font = new hmUI_widget_TEXT();
@@ -44285,6 +44316,7 @@ namespace Watch_Face_Editor
                                 if (altimeter.Icon != null) offset++;
                                 if (altimeter.Chart_Altitude != null) offset++;
                                 if (altimeter.Chart_Pressure != null) offset++;
+                                if (altimeter.Trend_Pressure != null) offset++;
                                 offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Number_Font = new hmUI_widget_TEXT();
@@ -44345,6 +44377,7 @@ namespace Watch_Face_Editor
                                 if (altimeter.Icon != null) offset++;
                                 if (altimeter.Chart_Altitude != null) offset++;
                                 if (altimeter.Chart_Pressure != null) offset++;
+                                if (altimeter.Trend_Pressure != null) offset++;
                                 offset += altimeter.StatisticCount() + altimeter.TextCount();
 
                                 altimeter.Number_Target_Font = new hmUI_widget_TEXT();
@@ -48341,6 +48374,7 @@ namespace Watch_Face_Editor
             if (altimeter.Icon != null) offset++;
             if (altimeter.Chart_Altitude != null) offset++;
             if (altimeter.Chart_Pressure != null) offset++;
+            if (altimeter.Trend_Pressure != null) offset++;
             offset += altimeter.StatisticCount() + altimeter.TextCount();
             return offset;
         }
@@ -49062,6 +49096,58 @@ namespace Watch_Face_Editor
             return valuesName;
         }
 
+        /// <summary>Добавляем код для тенденции давления: картинку выбирает chart_update по журналу барометра.
+        /// Если данных за час нет, выводится изображение ошибки, без него картинка скрывается</summary>
+        /// <param name="chart">График давления, у него общий с тенденцией журнал</param>
+        private void AddPressureTrendJS(hmUI_widget_IMG_LEVEL trend, PolylineChartSettings chart, string show_level, string optionNameStart,
+            ref string variables, ref string items, ref string chart_function)
+        {
+            if (trend.img_First == null || trend.img_First.Length == 0) return;
+            string widgetName = optionNameStart + "pressure_trend_img";
+            int imageIndex = ListImages.IndexOf(trend.img_First);
+            if (imageIndex < 0 || imageIndex + 3 > ListImages.Count)
+            {
+                MessageBox.Show(Properties.FormStrings.Message_ImageCount_Error + Environment.NewLine + widgetName,
+                    Properties.FormStrings.Message_Warning_Caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // падает, не меняется, растет
+            string imagesName = optionNameStart + "pressure_trend_arr";
+            string images = string.Join(", ", ListImages.Skip(imageIndex).Take(3).Select(name => "\"" + name + ".png\""));
+            variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
+            variables += TabInString(4) + "let " + imagesName + " = [" + images + "];" + Environment.NewLine;
+
+            hmUI_widget_IMG img = new hmUI_widget_IMG { x = trend.X, y = trend.Y, src = trend.img_First, alpha = trend.alpha };
+            string options = IMG_Options(img, show_level);
+            bool imageError = trend.img_error != null && trend.img_error.Length > 0;
+            if (imageError) options += TabInString(7) + "// img_error: '" + trend.img_error + ".png'," + Environment.NewLine;
+            items += Environment.NewLine + TabInString(6) + widgetName + " = hmUI.createWidget(hmUI.widget.IMG, {" +
+                options + TabInString(6) + "});" + Environment.NewLine;
+            if (trend.alpha != 255 && SelectedModel.versionOS >= 2.1)
+                items += Environment.NewLine + TabInString(6) + widgetName + ".setAlpha(" + trend.alpha.ToString() + ");" + Environment.NewLine;
+
+            string valuesName = AddBaroValuesJS(false, chart, optionNameStart, ref chart_function);
+            AddBaroTrendFunctionJS(ref chart_function);
+
+            string trendName = optionNameStart + "pressureTrend";
+            string screenCondition = optionNameStart == "normal_" ? "screenType == hmSetting.screen_type.WATCHFACE" : "screenType == hmSetting.screen_type.AOD";
+            chart_function += Environment.NewLine + TabInString(7) + "if (" + screenCondition + ") {" + Environment.NewLine;
+            chart_function += TabInString(8) + "let " + trendName + " = baroTrend(" + valuesName + ");" + Environment.NewLine;
+            if (imageError)
+            {
+                chart_function += TabInString(8) + widgetName + ".setProperty(hmUI.prop.SRC, " + trendName + " == undefined ? '" +
+                    trend.img_error + ".png' : " + imagesName + "[" + trendName + "]);" + Environment.NewLine;
+            }
+            else
+            {
+                chart_function += TabInString(8) + "if (" + trendName + " != undefined) " + widgetName + ".setProperty(hmUI.prop.SRC, " +
+                    imagesName + "[" + trendName + "]);" + Environment.NewLine;
+                chart_function += TabInString(8) + widgetName + ".setProperty(hmUI.prop.VISIBLE, " + trendName + " != undefined);" + Environment.NewLine;
+            }
+            chart_function += TabInString(7) + "};" + Environment.NewLine;
+        }
+
         /// <summary>Добавляем код для давления или высоты под углом. Данные берутся с датчика давления</summary>
         /// <param name="type">Тип данных, нужен только для чтения JS: ALTIMETER - гПа, BARO - мм рт.ст, ALTITUDE - высота</param>
         /// <param name="sensorValue">Параметр датчика</param>
@@ -49375,6 +49461,39 @@ namespace Watch_Face_Editor
                 "\tlet avgValue = (maxValue + minValue) / 2;",
                 "\tconsole.log('baroMaxMin ' + sensorValue + ': max: ' + maxValue + ', min: ' + minValue + ', avg: ' + avgValue);",
                 "\treturn {max: maxValue, min: minValue, avg: avgValue};",
+                "};",
+            };
+
+            AddChartFunctionJS(function, ref chart_function);
+        }
+
+        /// <summary>Добавляем в chart_update функцию baroTrend, которая сравнивает последнее давление в журнале с давлением час назад</summary>
+        private void AddBaroTrendFunctionJS(ref string chart_function)
+        {
+            if (chart_function.IndexOf("function baroTrend(") >= 0) return;
+
+            string[] function =
+            {
+                "// pressure change over the last hour: 0 - falls, 1 - does not change, 2 - rises, undefined if there is no data",
+                "// the log has one record every 2 minutes, a missing record is replaced by the nearest one within 10 minutes",
+                "function baroTrend(values) {",
+                "\tlet last = values.length - 1;",
+                "\tfor (let i = 0; i < 5 && values[last] == undefined; i++) last--;",
+                "\tlet pressure = values[last];",
+                "\tlet pressureHourAgo = undefined;",
+                "\tfor (let i = 0; i <= 5 && pressureHourAgo == undefined; i++) {",
+                "\t\tpressureHourAgo = values[last - 30 - i];",
+                "\t\tif (pressureHourAgo == undefined) pressureHourAgo = values[last - 30 + i];",
+                "\t};",
+                "\tif (pressure == undefined || pressureHourAgo == undefined) {",
+                "\t\tconsole.log('baroTrend: no data');",
+                "\t\treturn undefined;",
+                "\t};",
+                "",
+                "\tlet difference = pressure - pressureHourAgo;",
+                "\tconsole.log('baroTrend: pressure: ' + pressure + ', hour ago: ' + pressureHourAgo + ', difference: ' + difference + ' Pa');",
+                "\tif (Math.abs(difference) < 10) return 1; // less than 0.1 hPa",
+                "\treturn difference < 0 ? 0 : 2;",
                 "};",
             };
 

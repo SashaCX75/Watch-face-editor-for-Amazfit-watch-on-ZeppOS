@@ -27,7 +27,7 @@ namespace ControlLibrary
             "Number", "Number_Font", "Text_rotation", "Text_circle",
             "Pressure", "Pressure_Font", "Text_rotation_Pressure", "Text_circle_Pressure", "Chart_Pressure", "Group_Pressure",
             "Number_Target", "Number_Target_Font", "Text_rotation_Target", "Text_circle_Target", "Chart_Altitude", "Group_Altitude",
-            "Pointer", "Icon"
+            "Pointer", "Trend_Pressure", "Icon"
         };
 
         Point cursorPos = new Point(0, 0);
@@ -122,6 +122,8 @@ namespace ControlLibrary
         {
             visibility_elements = !visibility_elements;
             tableLayoutPanel1.Visible = visibility_elements;
+            label_note.Visible = visibility_elements;
+            Controls.SetChildIndex(label_note, 0); // при первом показе порядок меняется, и примечание оказывается над таблицей
             pictureBox_Arrow_Down.Visible = visibility_elements;
             pictureBox_Arrow_Right.Visible = !visibility_elements;
         }
@@ -331,10 +333,10 @@ namespace ControlLibrary
 
             pictureBox_Del.Location = new Point(button_ElementName.Width - pictureBox_Del.Width - 4, 2);
 
-            // 911 - высота списка с развернутыми группами при масштабе экрана 100%
-            if (tableLayoutPanel1.Height > 1138)
+            // 936 - высота списка с развернутыми группами при масштабе экрана 100%
+            if (tableLayoutPanel1.Height > 1170)
             {
-                float currentDPI = tableLayoutPanel1.Height / 911f;
+                float currentDPI = tableLayoutPanel1.Height / 936f;
                 Size imageSize = new Size((int)(16 * currentDPI), (int)(16 * currentDPI));
                 List<Button> buttons = GetOptionPanels().Concat(tableLayoutPanel1.Controls.Cast<Control>())
                     .SelectMany(panel => panel.Controls.OfType<Button>()).Distinct().ToList();
@@ -463,6 +465,7 @@ namespace ControlLibrary
 
             visibility_elements = false;
             tableLayoutPanel1.Visible = visibility_elements;
+            label_note.Visible = visibility_elements;
             pictureBox_Arrow_Down.Visible = visibility_elements;
             pictureBox_Arrow_Right.Visible = !visibility_elements;
 

@@ -605,6 +605,7 @@ namespace Watch_Face_Editor
                     Scale_Text_Circle(elementAltimeter.Text_circle_Target, scale);
                     Scale_PolylineChart(elementAltimeter.Chart_Altitude, scale);
                     Scale_PolylineChart(elementAltimeter.Chart_Pressure, scale);
+                    Scale_IMG_LEVEL(elementAltimeter.Trend_Pressure, scale);
                     foreach (string name in ElementAltimeter.StatisticNames)
                     {
                         Scale_IMG_NUMBER(elementAltimeter.GetStatistic(name), scale);
@@ -629,6 +630,7 @@ namespace Watch_Face_Editor
                     Scale_Text_Circle(elementAltimeter_v2.Text_circle_Target, scale);
                     Scale_PolylineChart(elementAltimeter_v2.Chart_Altitude, scale);
                     Scale_PolylineChart(elementAltimeter_v2.Chart_Pressure, scale);
+                    Scale_IMG_LEVEL(elementAltimeter_v2.Trend_Pressure, scale);
                     Scale_StatisticsGroup(elementAltimeter_v2.Group_Pressure, ElementAltimeter_v2.PressureNames, scale);
                     Scale_StatisticsGroup(elementAltimeter_v2.Group_Altitude, StatisticsGroup.Names, scale);
                     break;

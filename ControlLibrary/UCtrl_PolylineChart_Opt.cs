@@ -283,6 +283,7 @@ namespace ControlLibrary
             panel_curve_style.Visible = ExtendedView_mode && CurveStyle_mode;
             panel_smoothing.Visible = ExtendedView_mode && CurveStyle_mode && Smoothing_mode;
             panel_period.Visible = ExtendedView_mode && CurveStyle_mode && Period_mode;
+            label_note.Visible = ExtendedView_mode && CurveStyle_mode; // примечание о сглаживании
         }
 
         private void checkBox_fill_CheckedChanged(object sender, EventArgs e)
@@ -369,6 +370,7 @@ namespace ControlLibrary
             rows.Add(panel_curve_style);
             rows.Add(panel_smoothing);
             rows.Add(panel_period);
+            rows.Add(label_note);
 
             SuspendLayout();
             for (int i = 0; i < rows.Count; i++)

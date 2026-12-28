@@ -157,6 +157,9 @@
   <data name="label_smoothing_hint.Text" xml:space="preserve">
     <value>Number of averaged points: from 1 (original chart) to 10 (maximum smoothing)</value>
   </data>
+  <data name="label_note.Text" xml:space="preserve">
+    <value>* Chart smoothing does not work on all watch models. Check it on a real watch.</value>
+  </data>
   <data name="label_period.Text" xml:space="preserve">
     <value>Period</value>
   </data>

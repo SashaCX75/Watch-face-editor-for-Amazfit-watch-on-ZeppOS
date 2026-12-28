@@ -154,6 +154,9 @@
   <data name="label_smoothing_hint.Text" xml:space="preserve">
     <value>Кількість точок для усереднення: від 1 (оригінальний графік) до 10 (максимальне згладжування)</value>
   </data>
+  <data name="label_note.Text" xml:space="preserve">
+    <value>* Згладжування графіка працює не на всіх моделях годинників. Перевіряйте його на справжньому годиннику.</value>
+  </data>
   <data name="label_period.Text" xml:space="preserve">
     <value>Період</value>
   </data>

@@ -9032,6 +9032,9 @@ namespace Watch_Face_Editor
         /// <summary>График давления за последние 4 часа, со сглаживанием - за 4 или 24 часа (Period)</summary>
         public PolylineChartSettings Chart_Pressure { get; set; }
 
+        /// <summary>Тенденция давления за последний час: 3 картинки - падает, не меняется, растет</summary>
+        public hmUI_widget_IMG_LEVEL Trend_Pressure { get; set; }
+
         // Максимум, минимум и среднее между ними за период графика (или за 4 часа)
         /// <summary>Максимум: давление в гПа</summary>
         public hmUI_widget_IMG_NUMBER Number_Max { get; set; }
@@ -9375,6 +9378,24 @@ namespace Watch_Face_Editor
                 };
             }
 
+            hmUI_widget_IMG_LEVEL Trend_Pressure = null;
+            if (this.Trend_Pressure != null)
+            {
+                Trend_Pressure = new hmUI_widget_IMG_LEVEL
+                {
+                    X = this.Trend_Pressure.X,
+                    Y = this.Trend_Pressure.Y,
+                    img_First = this.Trend_Pressure.img_First,
+                    image_length = this.Trend_Pressure.image_length,
+                    img_error = this.Trend_Pressure.img_error,
+                    alpha = this.Trend_Pressure.alpha,
+
+                    position = this.Trend_Pressure.position,
+                    visible = this.Trend_Pressure.visible,
+                    show_level = this.Trend_Pressure.show_level,
+                };
+            }
+
             return new ElementAltimeter
             {
                 elementName = this.elementName,
@@ -9396,6 +9417,7 @@ namespace Watch_Face_Editor
                 Text_circle_Target = ElementHeart.CloneTextCircle(this.Text_circle_Target),
                 Chart_Altitude = (PolylineChartSettings)this.Chart_Altitude?.Clone(),
                 Chart_Pressure = (PolylineChartSettings)this.Chart_Pressure?.Clone(),
+                Trend_Pressure = Trend_Pressure,
                 Number_Max = ElementHeart.CloneNumber(this.Number_Max),
                 Number_Max_Font = ElementHeart.CloneText(this.Number_Max_Font),
                 Number_Min = ElementHeart.CloneNumber(this.Number_Min),
@@ -9453,6 +9475,9 @@ namespace Watch_Face_Editor
         /// <summary>График давления за последние 4 часа, со сглаживанием - за 4 или 24 часа (Period)</summary>
         public PolylineChartSettings Chart_Pressure { get; set; }
 
+        /// <summary>Тенденция давления за последний час: 3 картинки - падает, не меняется, растет</summary>
+        public hmUI_widget_IMG_LEVEL Trend_Pressure { get; set; }
+
         /// <summary>Максимальное и минимальное давление (гПа и мм рт.ст) и среднее между ними за период графика (или за 4 часа)</summary>
         public StatisticsGroup Group_Pressure { get; set; }
 
@@ -9483,6 +9508,7 @@ namespace Watch_Face_Editor
                 Text_circle_Target = this.Text_circle_Target,
                 Chart_Altitude = this.Chart_Altitude,
                 Chart_Pressure = this.Chart_Pressure,
+                Trend_Pressure = this.Trend_Pressure,
             }.Clone();
 
             return new ElementAltimeter_v2
@@ -9506,6 +9532,7 @@ namespace Watch_Face_Editor
                 Text_circle_Target = altimeter.Text_circle_Target,
                 Chart_Altitude = altimeter.Chart_Altitude,
                 Chart_Pressure = altimeter.Chart_Pressure,
+                Trend_Pressure = altimeter.Trend_Pressure,
                 Group_Pressure = (StatisticsGroup)this.Group_Pressure?.Clone(),
                 Group_Altitude = (StatisticsGroup)this.Group_Altitude?.Clone(),
             };

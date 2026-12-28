@@ -206,6 +206,7 @@ namespace Watch_Face_Editor
                 Text_circle_Target = altimeter.Text_circle_Target,
                 Chart_Altitude = altimeter.Chart_Altitude,
                 Chart_Pressure = altimeter.Chart_Pressure,
+                Trend_Pressure = altimeter.Trend_Pressure,
                 Group_Pressure = NewStatisticsGroup(altimeter, ElementAltimeter_v2.PressureNames, "Number_"),
                 Group_Altitude = NewStatisticsGroup(altimeter, StatisticsGroup.Names, "Altitude_"),
             };
@@ -229,6 +230,7 @@ namespace Watch_Face_Editor
                 if (altimeter_v2.Text_circle_Target != null && altimeter_v2.Text_circle_Target.position == i) altimeter_v2.Text_circle_Target.position = index++;
                 if (altimeter_v2.Chart_Altitude != null && altimeter_v2.Chart_Altitude.position == i) altimeter_v2.Chart_Altitude.position = index++;
                 if (altimeter_v2.Chart_Pressure != null && altimeter_v2.Chart_Pressure.position == i) altimeter_v2.Chart_Pressure.position = index++;
+                if (altimeter_v2.Trend_Pressure != null && altimeter_v2.Trend_Pressure.position == i) altimeter_v2.Trend_Pressure.position = index++;
                 if (altimeter_v2.Group_Pressure != null && altimeter_v2.Group_Pressure.position == i) altimeter_v2.Group_Pressure.position = index++;
                 if (altimeter_v2.Group_Altitude != null && altimeter_v2.Group_Altitude.position == i) altimeter_v2.Group_Altitude.position = index++;
             }
@@ -6038,9 +6040,8 @@ namespace Watch_Face_Editor
                 uCtrl_Images_Opt.SetImage(img_level.img_First);
             uCtrl_Images_Opt.numericUpDown_imageX.Value = img_level.X;
             uCtrl_Images_Opt.numericUpDown_imageY.Value = img_level.Y;
-            if (img_level.image_length > 0)
+            if (img_level.image_length > 0 && uCtrl_Images_Opt.ImagesCountEnable) // фиксированное количество не меняется
                 uCtrl_Images_Opt.numericUpDown_pictures_count.Value = img_level.image_length;
-            //if (!imagesCountEnable) uCtrl_Images_Opt.numericUpDown_pictures_count.Value = imagesCount;
             uCtrl_Images_Opt.numericUpDown_Alpha.Value = img_level.alpha;
 
             uCtrl_Images_Opt.checkBox_shortcut.Checked = img_level.shortcut;

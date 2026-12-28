@@ -159,6 +159,27 @@
   <data name="button_Chart_Pressure.Text" xml:space="preserve">
     <value>Pressure chart</value>
   </data>
+  <data name="button_Trend_Pressure.Text" xml:space="preserve">
+    <value>Pressure trend</value>
+  </data>
+  <data name="label_note.Text" xml:space="preserve">
+    <value>* Statistics (max/min/avg, trend) and pressure in mmHg do not work on all watch models. Check them on a real watch.</value>
+  </data>
+  <data name="panel_Trend_Pressure.ToolTip" xml:space="preserve">
+    <value>1. Pressure is falling
+2. Pressure is steady
+3. Pressure is rising</value>
+  </data>
+  <data name="button_Trend_Pressure.ToolTip" xml:space="preserve">
+    <value>1. Pressure is falling
+2. Pressure is steady
+3. Pressure is rising</value>
+  </data>
+  <data name="checkBox_Trend_Pressure.ToolTip" xml:space="preserve">
+    <value>1. Pressure is falling
+2. Pressure is steady
+3. Pressure is rising</value>
+  </data>
   <data name="button_Number_Max.Text" xml:space="preserve">
     <value>Max pressure (hPa)</value>
   </data>

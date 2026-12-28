@@ -11141,12 +11141,13 @@ namespace Watch_Face_Editor
         {
             Random random = new Random(value); // график не меняется при каждой перерисовке
             float[] values = new float[720];
+            double phase = random.NextDouble() * Math.PI * 2; // от значения зависит, растет или падает график в последний час
             double wave = 0; // колебания, соседние значения связаны между собой
             for (int i = 0; i < values.Length; i++)
             {
                 double t = i / (values.Length - 1.0);
                 wave = wave * 0.8 + (random.NextDouble() - 0.5) * 0.05;
-                values[i] = (float)(amplitude * (0.5 * Math.Sin(t * 5.2 - 0.6) + 0.3 * Math.Sin(t * 13 + 1) + 0.2 * Math.Sin(t * 31) + wave));
+                values[i] = (float)(amplitude * (0.5 * Math.Sin(t * 5.2 - 0.6) + 0.3 * Math.Sin(t * 13 + 1) + 0.2 * Math.Sin(t * 31 + phase) + wave));
             }
             float offset = value - values[values.Length - 1];
             for (int i = 0; i < values.Length; i++) values[i] += offset;
@@ -12682,6 +12683,9 @@ namespace Watch_Face_Editor
                 if (chartPressure != null && index == chartPressure.position && chartPressure.visible)
                     DrawPolylineChart(gPanel, chartPressure, pressureValues, "ElementAltimeter", showProgressArea);
 
+                if (altimeter?.Trend_Pressure != null && index == altimeter.Trend_Pressure.position && altimeter.Trend_Pressure.visible)
+                    DrawPressureTrend(gPanel, altimeter.Trend_Pressure, pressureValues, BBorder);
+
                 if (icon != null && icon.src != null && icon.src.Length > 0 &&
                     index == icon.position && icon.visible)
                 {
@@ -12700,6 +12704,26 @@ namespace Watch_Face_Editor
             }
 
             src.Dispose();
+        }
+
+        /// <summary>Рисуем картинку с тенденцией давления за последний час: падает, не меняется или растет</summary>
+        /// <param name="pressureValues">Давление за последние 24 часа, гПа</param>
+        private void DrawPressureTrend(Graphics gPanel, hmUI_widget_IMG_LEVEL trend, float[] pressureValues, bool BBorder)
+        {
+            if (trend.img_First == null || trend.img_First.Length == 0) return;
+            int imageIndex = ListImages.IndexOf(trend.img_First);
+            if (imageIndex < 0) return;
+
+            // расчет такой же, как в JS: 30 записей в час, меньше 0.1 гПа - давление не меняется
+            float difference = pressureValues[pressureValues.Length - 1] - pressureValues[pressureValues.Length - 31];
+            if (Math.Abs(difference) < 0.1) imageIndex += 1;
+            else if (difference > 0) imageIndex += 2;
+            if (imageIndex >= ListImagesFullName.Count) return;
+
+            using (Bitmap src = OpenFileStream(ListImagesFullName[imageIndex]))
+            {
+                DrawImgWidget(gPanel, src, new hmUI_widget_IMG { alpha = trend.alpha }, trend.X, trend.Y, BBorder);
+            }
         }
 
         /// <summary>Рисуем давление или высоту под углом и по кругу, если сейчас их очередь</summary>

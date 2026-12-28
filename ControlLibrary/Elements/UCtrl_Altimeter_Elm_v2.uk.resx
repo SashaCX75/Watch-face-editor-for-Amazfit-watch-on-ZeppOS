@@ -159,6 +159,27 @@
   <data name="button_Chart_Pressure.Text" xml:space="preserve">
     <value>Графік тиску</value>
   </data>
+  <data name="button_Trend_Pressure.Text" xml:space="preserve">
+    <value>Тенденція тиску</value>
+  </data>
+  <data name="label_note.Text" xml:space="preserve">
+    <value>* Статистика (макс/мін/серед, тенденція) і тиск у мм рт.ст працюють не на всіх моделях. Перевіряйте їх на справжньому годиннику.</value>
+  </data>
+  <data name="panel_Trend_Pressure.ToolTip" xml:space="preserve">
+    <value>1. Тиск падає
+2. Тиск не змінюється
+3. Тиск зростає</value>
+  </data>
+  <data name="button_Trend_Pressure.ToolTip" xml:space="preserve">
+    <value>1. Тиск падає
+2. Тиск не змінюється
+3. Тиск зростає</value>
+  </data>
+  <data name="checkBox_Trend_Pressure.ToolTip" xml:space="preserve">
+    <value>1. Тиск падає
+2. Тиск не змінюється
+3. Тиск зростає</value>
+  </data>
   <data name="button_Number_Max.Text" xml:space="preserve">
     <value>Max тиск (гПа)</value>
   </data>

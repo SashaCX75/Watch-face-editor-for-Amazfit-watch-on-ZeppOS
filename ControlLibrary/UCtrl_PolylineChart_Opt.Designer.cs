@@ -64,6 +64,7 @@
             this.numericUpDown_smoothing = new System.Windows.Forms.NumericUpDown();
             this.label_smoothing = new System.Windows.Forms.Label();
             this.label_smoothing_hint = new System.Windows.Forms.Label();
+            this.label_note = new System.Windows.Forms.Label();
             this.checkBox_curve_style = new System.Windows.Forms.CheckBox();
             this.panel_smoothing = new System.Windows.Forms.Panel();
             this.panel_period = new System.Windows.Forms.Panel();
@@ -433,6 +434,11 @@
             resources.ApplyResources(this.label_smoothing_hint, "label_smoothing_hint");
             this.label_smoothing_hint.Name = "label_smoothing_hint";
             // 
+            // label_note
+            // 
+            resources.ApplyResources(this.label_note, "label_note");
+            this.label_note.Name = "label_note";
+            // 
             // checkBox_curve_style
             // 
             resources.ApplyResources(this.checkBox_curve_style, "checkBox_curve_style");
@@ -583,6 +589,7 @@
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ContextMenuStrip = this.context_WidgetProperty;
+            this.Controls.Add(this.label_note);
             this.Controls.Add(this.panel_period);
             this.Controls.Add(this.panel_smoothing);
             this.Controls.Add(this.panel_curve_style);
@@ -654,6 +661,7 @@
         public System.Windows.Forms.NumericUpDown numericUpDown_smoothing;
         private System.Windows.Forms.Label label_smoothing;
         private System.Windows.Forms.Label label_smoothing_hint;
+        private System.Windows.Forms.Label label_note;
         public System.Windows.Forms.CheckBox checkBox_curve_style;
         private System.Windows.Forms.Panel panel_smoothing;
         private System.Windows.Forms.Panel panel_period;

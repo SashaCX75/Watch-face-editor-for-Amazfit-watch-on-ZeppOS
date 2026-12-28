@@ -29,6 +29,7 @@ namespace ControlLibrary
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UCtrl_Altimeter_Elm_v2));
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel_Group_Pressure = new System.Windows.Forms.Panel();
@@ -140,9 +141,14 @@ namespace ControlLibrary
             this.panel_Text_circle_Target = new System.Windows.Forms.Panel();
             this.button_Text_circle_Target = new System.Windows.Forms.Button();
             this.checkBox_Text_circle_Target = new System.Windows.Forms.CheckBox();
+            this.panel_Trend_Pressure = new System.Windows.Forms.Panel();
+            this.button_Trend_Pressure = new System.Windows.Forms.Button();
+            this.checkBox_Trend_Pressure = new System.Windows.Forms.CheckBox();
             this.panel_Icon = new System.Windows.Forms.Panel();
             this.button_Icon = new System.Windows.Forms.Button();
             this.checkBox_Icon = new System.Windows.Forms.CheckBox();
+            this.toolTip_Altimeter = new System.Windows.Forms.ToolTip(this.components);
+            this.label_note = new System.Windows.Forms.Label();
             this.pictureBox_Arrow_Down = new System.Windows.Forms.PictureBox();
             this.pictureBox_NotShow = new System.Windows.Forms.PictureBox();
             this.pictureBox_Arrow_Right = new System.Windows.Forms.PictureBox();
@@ -191,6 +197,7 @@ namespace ControlLibrary
             this.panel_Text_circle_Pressure.SuspendLayout();
             this.panel_Text_rotation_Target.SuspendLayout();
             this.panel_Text_circle_Target.SuspendLayout();
+            this.panel_Trend_Pressure.SuspendLayout();
             this.panel_Icon.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Arrow_Down)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_NotShow)).BeginInit();
@@ -220,7 +227,8 @@ namespace ControlLibrary
             this.tableLayoutPanel1.Controls.Add(this.panel_Chart_Altitude, 0, 14);
             this.tableLayoutPanel1.Controls.Add(this.panel_Group_Altitude, 0, 15);
             this.tableLayoutPanel1.Controls.Add(this.panel_Pointer, 0, 16);
-            this.tableLayoutPanel1.Controls.Add(this.panel_Icon, 0, 17);
+            this.tableLayoutPanel1.Controls.Add(this.panel_Trend_Pressure, 0, 17);
+            this.tableLayoutPanel1.Controls.Add(this.panel_Icon, 0, 18);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.DragDrop += new System.Windows.Forms.DragEventHandler(this.tableLayoutPanel1_DragDrop);
             this.tableLayoutPanel1.DragOver += new System.Windows.Forms.DragEventHandler(this.tableLayoutPanel1_DragOver);
@@ -1199,6 +1207,53 @@ namespace ControlLibrary
             this.checkBox_Text_circle_Target.UseVisualStyleBackColor = true;
             this.checkBox_Text_circle_Target.CheckedChanged += new System.EventHandler(this.checkBox_Elements_CheckedChanged);
             // 
+            // panel_Trend_Pressure
+            // 
+            resources.ApplyResources(this.panel_Trend_Pressure, "panel_Trend_Pressure");
+            this.panel_Trend_Pressure.BackColor = System.Drawing.SystemColors.Control;
+            this.panel_Trend_Pressure.Controls.Add(this.button_Trend_Pressure);
+            this.panel_Trend_Pressure.Controls.Add(this.checkBox_Trend_Pressure);
+            this.panel_Trend_Pressure.Name = "panel_Trend_Pressure";
+            this.toolTip_Altimeter.SetToolTip(this.panel_Trend_Pressure, resources.GetString("panel_Trend_Pressure.ToolTip"));
+            this.panel_Trend_Pressure.Click += new System.EventHandler(this.panel_Option_Click);
+            this.panel_Trend_Pressure.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Control_MouseDown);
+            this.panel_Trend_Pressure.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
+            this.panel_Trend_Pressure.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
+            // 
+            // button_Trend_Pressure
+            // 
+            resources.ApplyResources(this.button_Trend_Pressure, "button_Trend_Pressure");
+            this.button_Trend_Pressure.FlatAppearance.BorderSize = 0;
+            this.button_Trend_Pressure.FlatAppearance.MouseDownBackColor = System.Drawing.SystemColors.Control;
+            this.button_Trend_Pressure.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.Control;
+            this.button_Trend_Pressure.Image = global::ControlLibrary.Properties.Resources.images_18;
+            this.button_Trend_Pressure.Name = "button_Trend_Pressure";
+            this.toolTip_Altimeter.SetToolTip(this.button_Trend_Pressure, resources.GetString("button_Trend_Pressure.ToolTip"));
+            this.button_Trend_Pressure.UseVisualStyleBackColor = true;
+            this.button_Trend_Pressure.Click += new System.EventHandler(this.panel_Option_Click);
+            this.button_Trend_Pressure.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Control_MouseDown);
+            this.button_Trend_Pressure.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Control_MouseMove);
+            this.button_Trend_Pressure.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Control_MouseUp);
+            // 
+            // checkBox_Trend_Pressure
+            // 
+            resources.ApplyResources(this.checkBox_Trend_Pressure, "checkBox_Trend_Pressure");
+            this.checkBox_Trend_Pressure.Name = "checkBox_Trend_Pressure";
+            this.toolTip_Altimeter.SetToolTip(this.checkBox_Trend_Pressure, resources.GetString("checkBox_Trend_Pressure.ToolTip"));
+            this.checkBox_Trend_Pressure.UseVisualStyleBackColor = true;
+            this.checkBox_Trend_Pressure.CheckedChanged += new System.EventHandler(this.checkBox_Elements_CheckedChanged);
+            // 
+            // label_note
+            // 
+            resources.ApplyResources(this.label_note, "label_note");
+            this.label_note.Name = "label_note";
+            // 
+            // toolTip_Altimeter
+            // 
+            this.toolTip_Altimeter.AutoPopDelay = 32000;
+            this.toolTip_Altimeter.InitialDelay = 500;
+            this.toolTip_Altimeter.ReshowDelay = 100;
+            // 
             // panel_Icon
             // 
             resources.ApplyResources(this.panel_Icon, "panel_Icon");
@@ -1397,6 +1452,7 @@ namespace ControlLibrary
             this.Controls.Add(this.pictureBox_Arrow_Right);
             this.Controls.Add(this.pictureBox_Show);
             this.Controls.Add(this.pictureBox_Del);
+            this.Controls.Add(this.label_note);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.button_ElementName);
             this.Name = "UCtrl_Altimeter_Elm_v2";
@@ -1477,6 +1533,8 @@ namespace ControlLibrary
             this.panel_Text_rotation_Target.PerformLayout();
             this.panel_Text_circle_Target.ResumeLayout(false);
             this.panel_Text_circle_Target.PerformLayout();
+            this.panel_Trend_Pressure.ResumeLayout(false);
+            this.panel_Trend_Pressure.PerformLayout();
             this.panel_Icon.ResumeLayout(false);
             this.panel_Icon.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Arrow_Down)).EndInit();
@@ -1591,9 +1649,14 @@ namespace ControlLibrary
         private System.Windows.Forms.Panel panel_Text_circle_Target;
         private System.Windows.Forms.Button button_Text_circle_Target;
         public System.Windows.Forms.CheckBox checkBox_Text_circle_Target;
+        private System.Windows.Forms.Panel panel_Trend_Pressure;
+        private System.Windows.Forms.Button button_Trend_Pressure;
+        public System.Windows.Forms.CheckBox checkBox_Trend_Pressure;
         private System.Windows.Forms.Panel panel_Icon;
         private System.Windows.Forms.Button button_Icon;
         public System.Windows.Forms.CheckBox checkBox_Icon;
+        private System.Windows.Forms.ToolTip toolTip_Altimeter;
+        private System.Windows.Forms.Label label_note;
         protected System.Windows.Forms.Button button_ElementName;
         private System.Windows.Forms.Panel panel_Number_Font;
         private System.Windows.Forms.Button button_Number_Font;

@@ -604,6 +604,7 @@ namespace Watch_Face_Editor
             button_saveQR.Enabled = false;
             checkBox_AddPreviewQR.Enabled = false;
             lblStatus.Text = "";
+            StopLocalShare();
         }
 
         public async Task<string> UploadToLitterboxAsync(string filePath)
@@ -1408,15 +1409,19 @@ namespace Watch_Face_Editor
             panel_Litterbox.Visible = radioButton_Litterbox.Checked;
             panel_FilePost.Visible = radioButton_FilePost.Checked;
             panel_GitHub.Visible = radioButton_GitHub.Checked;
+            panel_Local.Visible = radioButton_Local.Checked;
+            if (radioButton_Local.Checked) UpdateLocalAddresses();
 
             panel_FilePost.Location = panel_Litterbox.Location;
             panel_GitHub.Location = panel_Litterbox.Location;
+            panel_Local.Location = panel_Litterbox.Location;
             panel_FilePost_info.Visible = false;
 
             RadioButton radioButton = sender as RadioButton;
             if (Settings_Load || /*uploadServerForced ||*/ radioButton == null || !radioButton.Checked) return;
             if (radioButton_FilePost.Checked) ProgramSettings.Upload_Server = "FilePost";
             else if (radioButton_GitHub.Checked) ProgramSettings.Upload_Server = "GitHub";
+            else if (radioButton_Local.Checked) ProgramSettings.Upload_Server = "Local";
             else ProgramSettings.Upload_Server = "Litterbox";
             Save_Settings();
         }
@@ -1466,6 +1471,7 @@ namespace Watch_Face_Editor
             {
                 case "FilePost": radioButton_FilePost.Checked = true; break;
                 case "GitHub": radioButton_GitHub.Checked = true; break;
+                case "Local": radioButton_Local.Checked = true; break;
                 default: radioButton_Litterbox.Checked = true; break;
             }
             checkBox_AddPreviewQR.Checked = ProgramSettings.AddPreviewQR;

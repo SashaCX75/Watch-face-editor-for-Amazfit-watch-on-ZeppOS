@@ -592,6 +592,60 @@ namespace Watch_Face_Editor.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Телефон скачал файл. Дождитесь окончания установки в Zepp..
+        /// </summary>
+        internal static string LocalShare_Downloaded {
+            get {
+                return ResourceManager.GetString("LocalShare_Downloaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Время действия QR-кода истекло. Создайте новый..
+        /// </summary>
+        internal static string LocalShare_Expired {
+            get {
+                return ResourceManager.GetString("LocalShare_Expired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Компьютер не подключён к локальной сети..
+        /// </summary>
+        internal static string LocalShare_NoNetwork {
+            get {
+                return ResourceManager.GetString("LocalShare_NoNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ожидание телефона. Отсканируйте QR-код в Zepp: режим разработчика → «Сканировать»..
+        /// </summary>
+        internal static string LocalShare_Waiting {
+            get {
+                return ResourceManager.GetString("LocalShare_Waiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Zepp запросил файл по HTTPS, локально это невозможно. Используйте файлообменник..
+        /// </summary>
+        internal static string LocalShare_WantsHttps {
+            get {
+                return ResourceManager.GetString("LocalShare_WantsHttps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Файл скачан для часов {0}, но циферблат собран для другой модели..
+        /// </summary>
+        internal static string LocalShare_WrongModel {
+            get {
+                return ResourceManager.GetString("LocalShare_WrongModel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Вы не можете добавлять анимацию на экран AOD..
         /// </summary>
         internal static string Message_AnimationAOD_Text {

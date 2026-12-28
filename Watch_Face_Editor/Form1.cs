@@ -711,6 +711,7 @@ namespace Watch_Face_Editor
             string tempDir = Path.Combine(Application.StartupPath, "Temp");
             if (Directory.Exists(tempDir)) DeleteDirectory(tempDir);
 #endif
+            StopLocalShare();
             Logger.WriteLine("* FormClosing(end)");
         }
 
@@ -30167,6 +30168,9 @@ namespace Watch_Face_Editor
                         if (result.Text.StartsWith("zpkd1://"))
                         {
                             string url = result.Text.Replace("zpkd1://", "https://");
+                            // циферблат раздается с компьютера в локальной сети, HTTPS там нет
+                            if (Uri.TryCreate(url, UriKind.Absolute, out Uri uri) && LocalFileServer.IsLocalHost(uri.Host))
+                                url = result.Text.Replace("zpkd1://", "http://");
                             button_DownloadQR.Enabled = false;
                             progressBar1.Visible = true;
                             progressBar1.Minimum = 0;

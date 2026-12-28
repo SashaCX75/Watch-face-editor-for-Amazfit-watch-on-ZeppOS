@@ -82,7 +82,7 @@ namespace Watch_Face_Editor
         public string GitHub_token = "";
         public bool GitHub_AskConfirmation = false;
 
-        /// <summary>Сервер для загрузки файлов на тестирование: "Litterbox", "FilePost" или "GitHub"</summary>
+        /// <summary>Сервер для загрузки файлов на тестирование: "Litterbox", "FilePost", "GitHub" или "Local" (раздача в локальной сети)</summary>
         public string Upload_Server = "Litterbox";
         /// <summary>Срок хранения файла на Litterbox: "1h", "12h", "24h" или "72h"</summary>
         public string Litterbox_Lifetime = "1h";

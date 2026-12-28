@@ -215,6 +215,7 @@
   <ItemGroup>
     <Compile Include="Classes\App_WatchFace.cs" />
     <Compile Include="Classes\DeviceRegistration.cs" />
+    <Compile Include="Classes\LocalFileServer.cs" />
     <Compile Include="Classes\SystemInfo.cs" />
     <Compile Include="Classes\WatchFace\Elements.cs" />
     <Compile Include="Classes\WatchFace\Enum.cs" />
@@ -237,6 +238,10 @@
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Include="Form1.ImageDragDrop.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.LocalShare.cs">
       <DependentUpon>Form1.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>

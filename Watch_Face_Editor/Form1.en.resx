@@ -844,7 +844,7 @@
     <value>1 day</value>
   </data>
   <data name="groupBox_UploadToLitterbox.Text" xml:space="preserve">
-    <value>Upload to the website   litterbox.catbox.moe</value>
+    <value>Send to watch</value>
   </data>
   <data name="tabPage_Test.Text" xml:space="preserve">
     <value>Testing</value>
@@ -6986,5 +6986,17 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
     <value>ARGB (lossless, larger files)</value>
+  </data>
+  <data name="radioButton_Local.Text" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="btnShareLocal.Text" xml:space="preserve">
+    <value>Create QR</value>
+  </data>
+  <data name="label_LocalIP.Text" xml:space="preserve">
+    <value>IP address:</value>
+  </data>
+  <data name="label_LocalInfo.Text" xml:space="preserve">
+    <value>Zepp downloads the watch face directly from this computer, no file-sharing site is needed. The phone must be on the same Wi-Fi network with VPN turned off. If Windows asks, allow the editor to access the network. The QR code works for 1 hour or until you close the editor. Use it only on a trusted network.</value>
   </data>
 </root>

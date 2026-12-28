@@ -8987,6 +8987,36 @@
   <data name="&gt;&gt;groupBox_ZeppOsPlayer.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
+  <data name="radioButton_Local.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="radioButton_Local.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="radioButton_Local.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 22</value>
+  </data>
+  <data name="radioButton_Local.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 17</value>
+  </data>
+  <data name="radioButton_Local.TabIndex" type="System.Int32, mscorlib">
+    <value>27</value>
+  </data>
+  <data name="radioButton_Local.Text" xml:space="preserve">
+    <value>Локально</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Local.Name" xml:space="preserve">
+    <value>radioButton_Local</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Local.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Local.Parent" xml:space="preserve">
+    <value>groupBox_UploadToLitterbox</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Local.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="radioButton_GitHub.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -8994,7 +9024,7 @@
     <value>NoControl</value>
   </data>
   <data name="radioButton_GitHub.Location" type="System.Drawing.Point, System.Drawing">
-    <value>251, 22</value>
+    <value>246, 22</value>
   </data>
   <data name="radioButton_GitHub.Size" type="System.Drawing.Size, System.Drawing">
     <value>58, 17</value>
@@ -9015,7 +9045,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;radioButton_GitHub.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="checkBox_AddPreviewQR.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -9048,7 +9078,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;checkBox_AddPreviewQR.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="label_FilePost_info_storage_used.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -9165,7 +9195,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;panel_FilePost_info.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="radioButton_FilePost.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -9174,7 +9204,7 @@
     <value>NoControl</value>
   </data>
   <data name="radioButton_FilePost.Location" type="System.Drawing.Point, System.Drawing">
-    <value>148, 22</value>
+    <value>160, 22</value>
   </data>
   <data name="radioButton_FilePost.Size" type="System.Drawing.Size, System.Drawing">
     <value>83, 17</value>
@@ -9195,7 +9225,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;radioButton_FilePost.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="radioButton_Litterbox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -9204,16 +9234,16 @@
     <value>NoControl</value>
   </data>
   <data name="radioButton_Litterbox.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 22</value>
+    <value>88, 22</value>
   </data>
   <data name="radioButton_Litterbox.Size" type="System.Drawing.Size, System.Drawing">
-    <value>123, 17</value>
+    <value>65, 17</value>
   </data>
   <data name="radioButton_Litterbox.TabIndex" type="System.Int32, mscorlib">
     <value>28</value>
   </data>
   <data name="radioButton_Litterbox.Text" xml:space="preserve">
-    <value>Litterbox.catbox.moe</value>
+    <value>Litterbox</value>
   </data>
   <data name="&gt;&gt;radioButton_Litterbox.Name" xml:space="preserve">
     <value>radioButton_Litterbox</value>
@@ -9225,7 +9255,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;radioButton_Litterbox.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="button_saveQR.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -9255,7 +9285,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;button_saveQR.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="pictureBoxQRCode.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -9285,7 +9315,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;pictureBoxQRCode.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="textBox_FileSharingURL.Location" type="System.Drawing.Point, System.Drawing">
     <value>36, 49</value>
@@ -9309,7 +9339,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;textBox_FileSharingURL.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="label_URL.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -9339,7 +9369,166 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;label_URL.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
+  </data>
+  <data name="panel_Local.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="btnShareLocal.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnShareLocal.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 3</value>
+  </data>
+  <data name="btnShareLocal.Size" type="System.Drawing.Size, System.Drawing">
+    <value>95, 23</value>
+  </data>
+  <data name="btnShareLocal.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnShareLocal.Text" xml:space="preserve">
+    <value>Создать QR</value>
+  </data>
+  <data name="&gt;&gt;btnShareLocal.Name" xml:space="preserve">
+    <value>btnShareLocal</value>
+  </data>
+  <data name="&gt;&gt;btnShareLocal.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnShareLocal.Parent" xml:space="preserve">
+    <value>panel_Local</value>
+  </data>
+  <data name="&gt;&gt;btnShareLocal.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="label_LocalIP.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label_LocalIP.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label_LocalIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>114, 8</value>
+  </data>
+  <data name="label_LocalIP.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 13</value>
+  </data>
+  <data name="label_LocalIP.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="label_LocalIP.Text" xml:space="preserve">
+    <value>IP-адрес:</value>
+  </data>
+  <data name="&gt;&gt;label_LocalIP.Name" xml:space="preserve">
+    <value>label_LocalIP</value>
+  </data>
+  <data name="&gt;&gt;label_LocalIP.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_LocalIP.Parent" xml:space="preserve">
+    <value>panel_Local</value>
+  </data>
+  <data name="&gt;&gt;label_LocalIP.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="comboBox_LocalIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>180, 4</value>
+  </data>
+  <data name="comboBox_LocalIP.Size" type="System.Drawing.Size, System.Drawing">
+    <value>321, 21</value>
+  </data>
+  <data name="comboBox_LocalIP.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;comboBox_LocalIP.Name" xml:space="preserve">
+    <value>comboBox_LocalIP</value>
+  </data>
+  <data name="&gt;&gt;comboBox_LocalIP.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;comboBox_LocalIP.Parent" xml:space="preserve">
+    <value>panel_Local</value>
+  </data>
+  <data name="&gt;&gt;comboBox_LocalIP.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="label_LocalStatus.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label_LocalStatus.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 32</value>
+  </data>
+  <data name="label_LocalStatus.Size" type="System.Drawing.Size, System.Drawing">
+    <value>498, 28</value>
+  </data>
+  <data name="label_LocalStatus.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;label_LocalStatus.Name" xml:space="preserve">
+    <value>label_LocalStatus</value>
+  </data>
+  <data name="&gt;&gt;label_LocalStatus.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_LocalStatus.Parent" xml:space="preserve">
+    <value>panel_Local</value>
+  </data>
+  <data name="&gt;&gt;label_LocalStatus.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="label_LocalInfo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label_LocalInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 62</value>
+  </data>
+  <data name="label_LocalInfo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>498, 56</value>
+  </data>
+  <data name="label_LocalInfo.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="label_LocalInfo.Text" xml:space="preserve">
+    <value>Zepp скачивает циферблат прямо с этого компьютера, файлообменник не нужен. Телефон должен быть в той же сети Wi-Fi, VPN на нём нужно отключить. Если Windows спросит, разрешите редактору доступ к сети. QR-код работает 1 час или пока не закроете редактор. Используйте только в доверенной сети.</value>
+  </data>
+  <data name="&gt;&gt;label_LocalInfo.Name" xml:space="preserve">
+    <value>label_LocalInfo</value>
+  </data>
+  <data name="&gt;&gt;label_LocalInfo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label_LocalInfo.Parent" xml:space="preserve">
+    <value>panel_Local</value>
+  </data>
+  <data name="&gt;&gt;label_LocalInfo.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="panel_Local.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel_Local.Location" type="System.Drawing.Point, System.Drawing">
+    <value>312, 616</value>
+  </data>
+  <data name="panel_Local.Size" type="System.Drawing.Size, System.Drawing">
+    <value>515, 118</value>
+  </data>
+  <data name="panel_Local.TabIndex" type="System.Int32, mscorlib">
+    <value>34</value>
+  </data>
+  <data name="panel_Local.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;panel_Local.Name" xml:space="preserve">
+    <value>panel_Local</value>
+  </data>
+  <data name="&gt;&gt;panel_Local.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel_Local.Parent" xml:space="preserve">
+    <value>panel_Choosing_FileSharing</value>
+  </data>
+  <data name="&gt;&gt;panel_Local.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="panel_GitHub.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -9801,7 +9990,7 @@
     <value>panel_Choosing_FileSharing</value>
   </data>
   <data name="&gt;&gt;panel_GitHub.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="panel_FilePost.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -10119,7 +10308,7 @@
     <value>panel_Choosing_FileSharing</value>
   </data>
   <data name="&gt;&gt;panel_FilePost.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="panel_Litterbox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -10320,7 +10509,7 @@
     <value>panel_Choosing_FileSharing</value>
   </data>
   <data name="&gt;&gt;panel_Litterbox.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="panel_Choosing_FileSharing.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -10347,7 +10536,7 @@
     <value>groupBox_UploadToLitterbox</value>
   </data>
   <data name="&gt;&gt;panel_Choosing_FileSharing.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <data name="groupBox_UploadToLitterbox.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
@@ -10365,7 +10554,7 @@
     <value>0</value>
   </data>
   <data name="groupBox_UploadToLitterbox.Text" xml:space="preserve">
-    <value>Выгрузить на сайт</value>
+    <value>Отправить на часы</value>
   </data>
   <data name="&gt;&gt;groupBox_UploadToLitterbox.Name" xml:space="preserve">
     <value>groupBox_UploadToLitterbox</value>

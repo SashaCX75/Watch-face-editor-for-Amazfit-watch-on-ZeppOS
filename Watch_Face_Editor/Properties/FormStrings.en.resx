@@ -661,4 +661,22 @@ Check your internet connection and try again.</value>
   <data name="Message_ImportSettings_Done" xml:space="preserve">
     <value>The settings are imported.</value>
   </data>
+  <data name="LocalShare_Waiting" xml:space="preserve">
+    <value>Waiting for the phone. Scan the QR code in Zepp: Developer Mode → Scan.</value>
+  </data>
+  <data name="LocalShare_Downloaded" xml:space="preserve">
+    <value>The phone has downloaded the file. Wait for Zepp to finish the installation.</value>
+  </data>
+  <data name="LocalShare_WrongModel" xml:space="preserve">
+    <value>The file was downloaded for {0}, but the watch face was built for another model.</value>
+  </data>
+  <data name="LocalShare_WantsHttps" xml:space="preserve">
+    <value>Zepp requested the file over HTTPS, which is not available locally. Use a file-sharing site.</value>
+  </data>
+  <data name="LocalShare_Expired" xml:space="preserve">
+    <value>The QR code has expired. Create a new one.</value>
+  </data>
+  <data name="LocalShare_NoNetwork" xml:space="preserve">
+    <value>The computer is not connected to a local network.</value>
+  </data>
 </root>

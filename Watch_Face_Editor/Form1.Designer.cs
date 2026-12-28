@@ -328,6 +328,7 @@ namespace Watch_Face_Editor
             this.linkLabel_ZeppOsPlayer = new System.Windows.Forms.LinkLabel();
             this.label22 = new System.Windows.Forms.Label();
             this.groupBox_UploadToLitterbox = new System.Windows.Forms.GroupBox();
+            this.radioButton_Local = new System.Windows.Forms.RadioButton();
             this.radioButton_GitHub = new System.Windows.Forms.RadioButton();
             this.checkBox_AddPreviewQR = new System.Windows.Forms.CheckBox();
             this.panel_FilePost_info = new System.Windows.Forms.Panel();
@@ -341,6 +342,12 @@ namespace Watch_Face_Editor
             this.textBox_FileSharingURL = new System.Windows.Forms.TextBox();
             this.label_URL = new System.Windows.Forms.Label();
             this.panel_Choosing_FileSharing = new System.Windows.Forms.Panel();
+            this.panel_Local = new System.Windows.Forms.Panel();
+            this.btnShareLocal = new System.Windows.Forms.Button();
+            this.label_LocalIP = new System.Windows.Forms.Label();
+            this.comboBox_LocalIP = new System.Windows.Forms.ComboBox();
+            this.label_LocalStatus = new System.Windows.Forms.Label();
+            this.label_LocalInfo = new System.Windows.Forms.Label();
             this.panel_GitHub = new System.Windows.Forms.Panel();
             this.label_GitHub_Instructions = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -581,6 +588,7 @@ namespace Watch_Face_Editor
             this.panel_FilePost_info.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxQRCode)).BeginInit();
             this.panel_Choosing_FileSharing.SuspendLayout();
+            this.panel_Local.SuspendLayout();
             this.panel_GitHub.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_GitHub_help)).BeginInit();
@@ -3560,6 +3568,7 @@ namespace Watch_Face_Editor
             // 
             // groupBox_UploadToLitterbox
             // 
+            this.groupBox_UploadToLitterbox.Controls.Add(this.radioButton_Local);
             this.groupBox_UploadToLitterbox.Controls.Add(this.radioButton_GitHub);
             this.groupBox_UploadToLitterbox.Controls.Add(this.checkBox_AddPreviewQR);
             this.groupBox_UploadToLitterbox.Controls.Add(this.panel_FilePost_info);
@@ -3574,6 +3583,13 @@ namespace Watch_Face_Editor
             this.groupBox_UploadToLitterbox.Name = "groupBox_UploadToLitterbox";
             this.groupBox_UploadToLitterbox.TabStop = false;
             this.groupBox_UploadToLitterbox.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox_Paint);
+            // 
+            // radioButton_Local
+            // 
+            resources.ApplyResources(this.radioButton_Local, "radioButton_Local");
+            this.radioButton_Local.Name = "radioButton_Local";
+            this.radioButton_Local.UseVisualStyleBackColor = true;
+            this.radioButton_Local.CheckedChanged += new System.EventHandler(this.radioButton_FileSharing_CheckedChanged);
             // 
             // radioButton_GitHub
             // 
@@ -3656,11 +3672,52 @@ namespace Watch_Face_Editor
             // 
             // panel_Choosing_FileSharing
             // 
+            this.panel_Choosing_FileSharing.Controls.Add(this.panel_Local);
             this.panel_Choosing_FileSharing.Controls.Add(this.panel_GitHub);
             this.panel_Choosing_FileSharing.Controls.Add(this.panel_FilePost);
             this.panel_Choosing_FileSharing.Controls.Add(this.panel_Litterbox);
             resources.ApplyResources(this.panel_Choosing_FileSharing, "panel_Choosing_FileSharing");
             this.panel_Choosing_FileSharing.Name = "panel_Choosing_FileSharing";
+            // 
+            // panel_Local
+            // 
+            resources.ApplyResources(this.panel_Local, "panel_Local");
+            this.panel_Local.Controls.Add(this.btnShareLocal);
+            this.panel_Local.Controls.Add(this.label_LocalIP);
+            this.panel_Local.Controls.Add(this.comboBox_LocalIP);
+            this.panel_Local.Controls.Add(this.label_LocalStatus);
+            this.panel_Local.Controls.Add(this.label_LocalInfo);
+            this.panel_Local.Name = "panel_Local";
+            // 
+            // btnShareLocal
+            // 
+            resources.ApplyResources(this.btnShareLocal, "btnShareLocal");
+            this.btnShareLocal.Name = "btnShareLocal";
+            this.btnShareLocal.UseVisualStyleBackColor = true;
+            this.btnShareLocal.Click += new System.EventHandler(this.btnShareLocal_Click);
+            // 
+            // label_LocalIP
+            // 
+            resources.ApplyResources(this.label_LocalIP, "label_LocalIP");
+            this.label_LocalIP.Name = "label_LocalIP";
+            // 
+            // comboBox_LocalIP
+            // 
+            this.comboBox_LocalIP.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox_LocalIP.FormattingEnabled = true;
+            resources.ApplyResources(this.comboBox_LocalIP, "comboBox_LocalIP");
+            this.comboBox_LocalIP.Name = "comboBox_LocalIP";
+            this.comboBox_LocalIP.DropDown += new System.EventHandler(this.comboBox_LocalIP_DropDown);
+            // 
+            // label_LocalStatus
+            // 
+            resources.ApplyResources(this.label_LocalStatus, "label_LocalStatus");
+            this.label_LocalStatus.Name = "label_LocalStatus";
+            // 
+            // label_LocalInfo
+            // 
+            resources.ApplyResources(this.label_LocalInfo, "label_LocalInfo");
+            this.label_LocalInfo.Name = "label_LocalInfo";
             // 
             // panel_GitHub
             // 
@@ -4964,6 +5021,8 @@ namespace Watch_Face_Editor
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxQRCode)).EndInit();
             this.panel_Choosing_FileSharing.ResumeLayout(false);
             this.panel_Choosing_FileSharing.PerformLayout();
+            this.panel_Local.ResumeLayout(false);
+            this.panel_Local.PerformLayout();
             this.panel_GitHub.ResumeLayout(false);
             this.panel_GitHub.PerformLayout();
             this.panel2.ResumeLayout(false);
@@ -5405,6 +5464,13 @@ namespace Watch_Face_Editor
         private System.Windows.Forms.Button button_CapturePauseGif;
         private System.Windows.Forms.Button button_DownloadQR;
         private System.Windows.Forms.CheckBox checkBox_AddPreviewQR;
+        private System.Windows.Forms.RadioButton radioButton_Local;
+        private System.Windows.Forms.Panel panel_Local;
+        private System.Windows.Forms.Button btnShareLocal;
+        private System.Windows.Forms.Label label_LocalIP;
+        private System.Windows.Forms.ComboBox comboBox_LocalIP;
+        private System.Windows.Forms.Label label_LocalStatus;
+        private System.Windows.Forms.Label label_LocalInfo;
         private System.Windows.Forms.RadioButton radioButton_GitHub;
         private System.Windows.Forms.Panel panel_GitHub;
         private System.Windows.Forms.Label label_GitHub_Instructions;

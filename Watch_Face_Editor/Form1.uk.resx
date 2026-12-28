@@ -752,7 +752,7 @@
     <value>3 дні</value>
   </data>
   <data name="groupBox_UploadToLitterbox.Text" xml:space="preserve">
-    <value>Завантажити на сайт   litterbox.catbox.moe</value>
+    <value>Надіслати на годинник</value>
   </data>
   <data name="tabPage_Test.Text" xml:space="preserve">
     <value>Тестування</value>
@@ -6873,5 +6873,14 @@ PayPal: sashacx75@gmail.com</value>
   </data>
   <data name="comboBox_Palette_Dither.Items3" xml:space="preserve">
     <value>ARGB (без втрати якості, файли більші)</value>
+  </data>
+  <data name="btnShareLocal.Text" xml:space="preserve">
+    <value>Створити QR</value>
+  </data>
+  <data name="label_LocalIP.Text" xml:space="preserve">
+    <value>IP-адреса:</value>
+  </data>
+  <data name="label_LocalInfo.Text" xml:space="preserve">
+    <value>Zepp завантажує циферблат прямо з цього комп’ютера, файлообмінник не потрібен. Телефон має бути в тій самій мережі Wi-Fi, VPN на ньому потрібно вимкнути. Якщо Windows запитає, дозвольте редактору доступ до мережі. QR-код працює 1 годину або доки не закриєте редактор. Використовуйте лише в довіреній мережі.</value>
   </data>
 </root>

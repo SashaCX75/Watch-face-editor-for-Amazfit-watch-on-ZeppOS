@@ -665,4 +665,22 @@
   <data name="Message_ImportSettings_Done" xml:space="preserve">
     <value>Настройки импортированы.</value>
   </data>
+  <data name="LocalShare_Waiting" xml:space="preserve">
+    <value>Ожидание телефона. Отсканируйте QR-код в Zepp: режим разработчика → «Сканировать».</value>
+  </data>
+  <data name="LocalShare_Downloaded" xml:space="preserve">
+    <value>Телефон скачал файл. Дождитесь окончания установки в Zepp.</value>
+  </data>
+  <data name="LocalShare_WrongModel" xml:space="preserve">
+    <value>Файл скачан для часов {0}, но циферблат собран для другой модели.</value>
+  </data>
+  <data name="LocalShare_WantsHttps" xml:space="preserve">
+    <value>Zepp запросил файл по HTTPS, локально это невозможно. Используйте файлообменник.</value>
+  </data>
+  <data name="LocalShare_Expired" xml:space="preserve">
+    <value>Время действия QR-кода истекло. Создайте новый.</value>
+  </data>
+  <data name="LocalShare_NoNetwork" xml:space="preserve">
+    <value>Компьютер не подключён к локальной сети.</value>
+  </data>
 </root>

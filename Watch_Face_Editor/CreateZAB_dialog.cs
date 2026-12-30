@@ -297,7 +297,7 @@ namespace Watch_Face_Editor
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item);
                             //collection[collection.Count - 1].AnimationDelay = 100;
-                            collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                            collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                             //WidgetDrawIndex++;
                         }
                     }
@@ -322,7 +322,7 @@ namespace Watch_Face_Editor
                         //ExifProfile profile = item.GetExifProfile();
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
-                        collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                        collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                     }
 
                     // Buttons
@@ -344,7 +344,7 @@ namespace Watch_Face_Editor
                         //ExifProfile profile = item.GetExifProfile();
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
-                        collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                        collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                     }
 
 
@@ -368,7 +368,7 @@ namespace Watch_Face_Editor
                         //ExifProfile profile = item.GetExifProfile();
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
-                        collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                        collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
 
 
                         form1.SetPreferences(form1.userCtrl_Set1);
@@ -383,7 +383,7 @@ namespace Watch_Face_Editor
                         //ExifProfile profile = item.GetExifProfile();
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
-                        collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                        collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                     }
 
                     // Переключаемый фон
@@ -411,7 +411,7 @@ namespace Watch_Face_Editor
                                 bitmap = ResizeImage(bitmap);
                                 MagickImage item_bg_edit = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                                 collection.Add(item_bg_edit);
-                                collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                                collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                             }
                             switchBG.select_index = switchBGIndex;
                         }
@@ -434,7 +434,7 @@ namespace Watch_Face_Editor
                                 bitmap = ResizeImage(bitmap);
                                 MagickImage item_bg_edit = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                                 collection.Add(item_bg_edit);
-                                collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                                collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                             }
                             switchBG_Color.select_index = switchBGIndex;
                         }
@@ -466,7 +466,7 @@ namespace Watch_Face_Editor
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
-                            collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                            collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                         }
                         form1.Watch_Face.ScreenNormal.Background.Editable_Background.selected_background = bg_index;
                     }
@@ -496,7 +496,7 @@ namespace Watch_Face_Editor
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
-                            collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                            collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                         }
                         form1.Watch_Face.ElementEditablePointers.selected_pointers = p_index;
                     }
@@ -545,7 +545,7 @@ namespace Watch_Face_Editor
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
-                            collection[collection.Count - 1].AnimationDelay = (int)(100 * form1.numericUpDown_Gif_Speed.Value);
+                            collection[collection.Count - 1].AnimationDelay = (uint)(100 * form1.numericUpDown_Gif_Speed.Value);
                         }
                         for (int index = 0; index < form1.Watch_Face.Editable_Elements.Watchface_edit_group.Count; index++)
                         {

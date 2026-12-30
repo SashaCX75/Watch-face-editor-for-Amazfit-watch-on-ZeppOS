@@ -12918,13 +12918,7 @@ namespace Watch_Face_Editor
 //            File.WriteAllText(tempDir + @"\watchface\index.js", indexText, Encoding.UTF8);
 
 //            // объединяем все в архив
-//            string startPath = tempDir;
-//            using (Ionic.Zip.ZipFile zip = new Ionic.Zip.ZipFile())
-//            {
-//                zip.AddDirectory(startPath);
-//                zip.CompressionLevel = Ionic.Zlib.CompressionLevel.BestCompression;
-//                zip.Save(zipPath);
-//            }
+//            ZipPackage.CreateFromDirectory(tempDir, zipPath);
 //            return zipPath;
 //        }
 
@@ -13192,13 +13186,7 @@ namespace Watch_Face_Editor
             File.WriteAllText(tempDir + @"\watchface\index.js", indexText, Encoding.UTF8);
 
             // объединяем все в архив
-            string startPath = tempDir;
-            using (Ionic.Zip.ZipFile zip = new Ionic.Zip.ZipFile())
-            {
-                zip.AddDirectory(startPath);
-                zip.CompressionLevel = Ionic.Zlib.CompressionLevel.BestCompression;
-                zip.Save(zipPath);
-            }
+            ZipPackage.CreateFromDirectory(tempDir, zipPath);
             return zipPath;
         }
 
@@ -13300,8 +13288,6 @@ namespace Watch_Face_Editor
             string tempDir = Path.Combine(Application.StartupPath, "Temp");
             string tempZip = Path.Combine(tempDir, "device.zip");
             if (zpkFileName == null) zpkFileName = Path.Combine(Path.GetDirectoryName(fullFileName), Path.GetFileNameWithoutExtension(fullFileName) + ".zpk");
-            //ZipArchive zip = System.IO.Compression.ZipFile.OpenRead(fullFileName);
-            //List<ZipArchiveEntry> fileList = zip.Entries.ToList();
             if (!IsWatchFace(fullFileName))
             {
                 MessageBox.Show("Perhaps the file is not a watch face.");
@@ -13314,13 +13300,7 @@ namespace Watch_Face_Editor
             //Directory.CreateDirectory(tempDir);
             string templatesFileDir = Application.StartupPath + @"\File_templates";
             string WatchFaceZpk = templatesFileDir + @"\WatchFace.zpk";
-            using (Ionic.Zip.ZipFile zpk = new Ionic.Zip.ZipFile(WatchFaceZpk))
-            {
-                zpk.AddFile(tempZip, "");
-                //zpk.Save(@"D:\test.zpk");
-                zpk.Save(zpkFileName);
-            }
-            //zip.Dispose();
+            ZipPackage.CreateFromTemplate(WatchFaceZpk, zpkFileName, tempZip);
             return zpkFileName;
         }
 
@@ -13414,15 +13394,8 @@ namespace Watch_Face_Editor
             string WatchFaceZab = templatesFileDir + @"\WatchFace_package.zab";
             if (File.Exists(tempZpk))
             {
-                using (Ionic.Zip.ZipFile zpk = new Ionic.Zip.ZipFile(WatchFaceZab))
-                {
-                    zpk.AddFile(tempZpk, "");
-                    if (zpk["manifest.json"] != null) zpk.RemoveEntry("manifest.json");
-                    zpk.AddFile(tempManifest, "");
-                    zpk.Save(zabFileName);
-                }
+                ZipPackage.CreateFromTemplate(WatchFaceZab, zabFileName, tempManifest, tempZpk);
             }
-            //zip.Dispose();
             return zabFileName;
         }
 
@@ -13446,20 +13419,10 @@ namespace Watch_Face_Editor
         // Проверяем что есть необходимые файлы для циферблата
         private bool IsWatchFace(string fullFileName)
         {
-            bool appJs = false;
-            bool appJson = false;
-            bool assets = false;
-
-            using (Ionic.Zip.ZipFile zip = new Ionic.Zip.ZipFile(fullFileName))
+            using (ZipArchive zip = ZipFile.OpenRead(fullFileName))
             {
-                //ICollection<Ionic.Zip.ZipEntry> entries = zip.Entries;
-                if (zip.ContainsEntry("app.js")) appJs = true;
-                if (zip.ContainsEntry("app.bin")) appJs = true;
-                if (zip.ContainsEntry("app.json")) appJson = true;
-                if (zip.ContainsEntry("assets/")) assets = true;
-                if (appJs && appJson && assets) return true;
+                return ZipPackage.IsWatchFace(zip);
             }
-            return false;
         }
 
         private async void RunImageAutoDetect(FileInfo[] Images, string targetFolder, bool fix_size, int fix_color)
@@ -13685,9 +13648,15 @@ namespace Watch_Face_Editor
                 }
                 projectPath = newFullPath;
             }
-            using (Ionic.Zip.ZipFile zip = Ionic.Zip.ZipFile.Read(fullFileName))
+            try
             {
-                zip.ExtractAll(tempDir);
+                ZipPackage.ExtractToDirectory(fullFileName, tempDir);
+            }
+            catch (Exception ex)
+            {
+                Logger.WriteLine("Unpack_Zip: " + ex);
+                MessageBox.Show(ex.Message, Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
             if (Directory.Exists(tempDir + @"\assets"))
@@ -14357,42 +14326,29 @@ namespace Watch_Face_Editor
 
             string projectName = Path.GetFileNameWithoutExtension(fullFileName);
             projectName = projectName.Replace(" ", "_");
-            using (Ionic.Zip.ZipFile zip = Ionic.Zip.ZipFile.Read(fullFileName))
+            string newFileName = null;
+            try
             {
-                List<Ionic.Zip.ZipEntry> fileList = zip.Entries.ToList();
-                if (IsWatchFace(fileList))
+                using (ZipArchive zip = ZipFile.OpenRead(fullFileName))
                 {
-                    Unpack_Zip(fullFileName);
-                    return;
-                }
-                Ionic.Zip.ZipEntry item = fileList.Find(f => f.FileName == "device.zip");
-                if (item != null)
-                {
-                    item.Extract(tempDir, Ionic.Zip.ExtractExistingFileAction.OverwriteSilently); // распаковываем
-                    string fileName = Path.Combine(tempDir, "device.zip");
-                    string newFileName = Path.Combine(tempDir, projectName + ".zip");
-                    if (File.Exists(fileName)) File.Move(fileName, newFileName);
-                    Unpack_Zip(newFileName, false);
+                    if (!ZipPackage.IsWatchFace(zip))
+                    {
+                        ZipArchiveEntry item = ZipPackage.FindEntry(zip, "device.zip");
+                        if (item == null) return;
+                        newFileName = Path.Combine(tempDir, projectName + ".zip");
+                        item.ExtractToFile(newFileName, true); // распаковываем
+                    }
                 }
             }
-
-        }
-
-        // Проверяем что есть необходимые файлы для циферблата
-        private bool IsWatchFace(List<Ionic.Zip.ZipEntry> fileList)
-        {
-            bool appJs = false;
-            bool appJson = false;
-            bool assets = false;
-            foreach (Ionic.Zip.ZipEntry item in fileList)
+            catch (Exception ex)
             {
-                if (item.FileName == "app.js") appJs = true;
-                if (item.FileName == "app.bin") appJs = true;
-                if (item.FileName == "app.json") appJson = true;
-                if (item.FileName.StartsWith("assets/")) assets = true;
-                if (appJs && appJson && assets) return true;
+                Logger.WriteLine("Unpack_Zpk: " + ex);
+                MessageBox.Show(ex.Message, Properties.FormStrings.Message_Error_Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-            return false;
+
+            if (newFileName == null) Unpack_Zip(fullFileName);
+            else Unpack_Zip(newFileName, false);
         }
 
         private bool SetModelByID (int id)
@@ -28312,7 +28268,7 @@ namespace Watch_Face_Editor
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item);
                             //collection[collection.Count - 1].AnimationDelay = 100;
-                            collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                             GifProgressStep();
                             //WidgetDrawIndex++;
                         }
@@ -28342,7 +28298,7 @@ namespace Watch_Face_Editor
                         //ExifProfile profile = item.GetExifProfile();
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
-                        collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                         GifProgressStep();
                     }
 
@@ -28365,7 +28321,7 @@ namespace Watch_Face_Editor
                         //ExifProfile profile = item.GetExifProfile();
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
-                        collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                         GifProgressStep();
                     }
 
@@ -28394,7 +28350,7 @@ namespace Watch_Face_Editor
                         //ExifProfile profile = item.GetExifProfile();
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
-                        collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                         GifProgressStep();
 
 
@@ -28414,7 +28370,7 @@ namespace Watch_Face_Editor
                         //ExifProfile profile = item.GetExifProfile();
                         collection.Add(item_AOD);
                         //collection[collection.Count - 1].AnimationDelay = 100;
-                        collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                        collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                         GifProgressStep();
                     }
 
@@ -28443,7 +28399,7 @@ namespace Watch_Face_Editor
                                 else if (checkBox_crop.Checked) bitmap = ApplyMask(bitmap, mask);
                                 MagickImage item_bg_edit = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                                 collection.Add(item_bg_edit);
-                                collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                                collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                                 GifProgressStep();
                             }
                             switchBG.select_index = switchBGIndex;
@@ -28467,7 +28423,7 @@ namespace Watch_Face_Editor
                                 else if (checkBox_crop.Checked) bitmap = ApplyMask(bitmap, mask);
                                 MagickImage item_bg_edit = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                                 collection.Add(item_bg_edit);
-                                collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                                collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                                 GifProgressStep();
                             }
                             switchBG_Color.select_index = switchBGIndex;
@@ -28500,7 +28456,7 @@ namespace Watch_Face_Editor
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
-                            collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value); 
+                            collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value); 
                             GifProgressStep();
                         }
                         Watch_Face.ScreenNormal.Background.Editable_Background.selected_background = bg_index;
@@ -28532,7 +28488,7 @@ namespace Watch_Face_Editor
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
-                            collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                             GifProgressStep();
                         }
                         Watch_Face.ElementEditablePointers.selected_pointers = p_index;
@@ -28583,7 +28539,7 @@ namespace Watch_Face_Editor
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item_bg_edit);
                             //collection[collection.Count - 1].AnimationDelay = 100;
-                            collection[collection.Count - 1].AnimationDelay = (int)(100 * numericUpDown_Gif_Speed.Value);
+                            collection[collection.Count - 1].AnimationDelay = (uint)(100 * numericUpDown_Gif_Speed.Value);
                             GifProgressStep();
                         }
                         for (int index = 0; index < Watch_Face.Editable_Elements.Watchface_edit_group.Count; index++)

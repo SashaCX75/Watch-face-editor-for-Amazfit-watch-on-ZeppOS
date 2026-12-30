@@ -683,4 +683,7 @@
   <data name="LocalShare_NoNetwork" xml:space="preserve">
     <value>Компьютер не подключён к локальной сети.</value>
   </data>
+  <data name="Message_Zip_UnsafePath" xml:space="preserve">
+    <value>Архив содержит недопустимый путь к файлу и не будет распакован:</value>
+  </data>
 </root>

@@ -2330,7 +2330,7 @@ namespace Watch_Face_Editor
                                         {
                                             collection.Add(item.Clone());
                                         }
-                                        collection[collection.Count - 1].AnimationDelay = (int)(100 / numericUpDown_CaptureFps.Value);
+                                        collection[collection.Count - 1].AnimationDelay = (uint)(100 / numericUpDown_CaptureFps.Value);
                                         bitmap.Dispose();
                                         //item.Dispose();
 

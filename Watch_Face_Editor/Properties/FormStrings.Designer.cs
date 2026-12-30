@@ -1024,6 +1024,15 @@ namespace Watch_Face_Editor.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Архив содержит недопустимый путь к файлу и не будет распакован:.
+        /// </summary>
+        internal static string Message_Zip_UnsafePath {
+            get {
+                return ResourceManager.GetString("Message_Zip_UnsafePath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на "компьютер не подключён к сети.".
         /// </summary>
         internal static string NetworkError_NoNetwork {

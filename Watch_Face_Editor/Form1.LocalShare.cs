@@ -159,7 +159,7 @@ namespace Watch_Face_Editor
             HashSet<int> devices = new HashSet<int>();
             try
             {
-                byte[] appJson = ReadZipEntry(ReadZipEntry(zpk, "device.zip") ?? zpk, "app.json");
+                byte[] appJson = ZipPackage.ReadEntry(ZipPackage.ReadEntry(zpk, "device.zip") ?? zpk, "app.json");
                 if (appJson == null) return devices;
                 JObject app = JObject.Parse(Encoding.UTF8.GetString(appJson).TrimStart('\uFEFF'));
                 foreach (JToken id in app.SelectTokens("platforms[*].deviceSource")) devices.Add((int)id);
@@ -171,21 +171,6 @@ namespace Watch_Face_Editor
                 devices.Clear();
             }
             return devices;
-        }
-
-        private static byte[] ReadZipEntry(byte[] zip, string name)
-        {
-            using (MemoryStream input = new MemoryStream(zip))
-            using (Ionic.Zip.ZipFile file = Ionic.Zip.ZipFile.Read(input))
-            {
-                Ionic.Zip.ZipEntry entry = file[name];
-                if (entry == null) return null;
-                using (MemoryStream output = new MemoryStream())
-                {
-                    entry.Extract(output);
-                    return output.ToArray();
-                }
-            }
         }
 
         private void comboBox_LocalIP_DropDown(object sender, EventArgs e)

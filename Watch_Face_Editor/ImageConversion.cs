@@ -96,20 +96,24 @@ namespace Watch_Face_Editor
         /// <param name="fromBytes">true — новая картинка читается из PNG (палитра), false — прямо из Bitmap (ARGB)</param>
         private static ImageMagick.MagickImage FixImageWidth16(ImageMagick.MagickImage image, bool fromBytes)
         {
-            int newWidth = image.Width;
+            int newWidth = (int)image.Width;
             while (newWidth % 16 != 0) newWidth++;
             if (newWidth == image.Width) return image;
 
             ImageMagick.MagickImage result;
             using (Bitmap bitmap = image.ToBitmap())
-            using (Bitmap bitmapNew = new Bitmap(newWidth, image.Height))
+            using (Bitmap bitmapNew = new Bitmap(newWidth, (int)image.Height))
             {
                 using (Graphics gfx = Graphics.FromImage(bitmapNew))
                 {
                     gfx.DrawImage(bitmap, 0, 0, bitmap.Width, bitmap.Height);
                 }
-                result = fromBytes ? new ImageMagick.MagickImage(ImgConvert.CopyImageToByteArray(bitmapNew)) :
-                    new ImageMagick.MagickImage(bitmapNew);
+                if (fromBytes) result = new ImageMagick.MagickImage(ImgConvert.CopyImageToByteArray(bitmapNew));
+                else
+                {
+                    result = new ImageMagick.MagickImage();
+                    result.Read(bitmapNew);
+                }
             }
             image.Dispose();
             return result;
@@ -135,7 +139,7 @@ namespace Watch_Face_Editor
                 }
                 try
                 {
-                    int imageWidth = image.Width;
+                    int imageWidth = (int)image.Width;
                     if (fix_size) image = FixImageWidth16(image, false);
 
                     if (!Directory.Exists(targetFolder)) Directory.CreateDirectory(targetFolder);
@@ -161,7 +165,7 @@ namespace Watch_Face_Editor
                     }
                     try
                     {
-                        int imageWidth = image.Width;
+                        int imageWidth = (int)image.Width;
                         if (fix_size) image = FixImageWidth16(image, false);
 
                         if (!Directory.Exists(targetFolder)) Directory.CreateDirectory(targetFolder);
@@ -231,8 +235,7 @@ namespace Watch_Face_Editor
                     image.Format = ImageMagick.MagickFormat.Png32;
                     if (RealWidth > 0 && RealWidth != image.Width)
                     {
-                        int height = image.Height;
-                        image = (ImageMagick.MagickImage)image.Clone(RealWidth, height);
+                        image = (ImageMagick.MagickImage)image.CloneArea((uint)RealWidth, image.Height);
                     }
 
                     //ImageMagick.IMagickImage Blue = image.Separate(ImageMagick.Channels.Blue).First();
@@ -275,33 +278,27 @@ namespace Watch_Face_Editor
                     //fileName = Path.Combine(path, fileName);
                     int RealWidth = -1;
                     bool colored = true;
-                    using (var fileStream = File.OpenRead(fileNameFull))
-                    {
-                        byte[] _streamBuffer;
-                        _streamBuffer = new byte[fileStream.Length];
-                        fileStream.Read(_streamBuffer, 0, (int)fileStream.Length);
+                    byte[] _streamBuffer = File.ReadAllBytes(fileNameFull);
 
-                        Header header = new Header(_streamBuffer, Path.GetFileName(fileNameFull));
-                        if (header.GetColorMapCount() == 0) colored = false;
-                        ImageDescription imageDescription = new ImageDescription(_streamBuffer, header.GetImageIDLength());
-                        RealWidth = imageDescription.GetRealWidth();
-                    }
+                    Header header = new Header(_streamBuffer, Path.GetFileName(fileNameFull));
+                    if (header.GetColorMapCount() == 0) colored = false;
+                    ImageDescription imageDescription = new ImageDescription(_streamBuffer, header.GetImageIDLength());
+                    RealWidth = imageDescription.GetRealWidth();
 
-                    using (var fileStream = File.OpenRead(fileNameFull))
-                    {
-                        image = new ImageMagick.MagickImage(fileStream, ImageMagick.MagickFormat.Tga);
-                    }
+                    // палитра переставляется до чтения картинки: замена цветов палитры у готовой MagickImage не меняет ее пиксели
+                    if (fix_color == 3 && header.GetColorMapCount() == 256) TransposeColorMap(_streamBuffer, header);
+
+                    image = new ImageMagick.MagickImage(_streamBuffer, ImageMagick.MagickFormat.Tga);
 
                     image.Format = ImageMagick.MagickFormat.Png32;
                     if (RealWidth > 0 && RealWidth != image.Width)
                     {
-                        int height = image.Height;
-                        image = (ImageMagick.MagickImage)image.Clone(RealWidth, height);
+                        image = (ImageMagick.MagickImage)image.CloneArea((uint)RealWidth, image.Height);
                     }
 
-                    ImageMagick.IMagickImage Blue = image.Separate(ImageMagick.Channels.Blue).First();
-                    ImageMagick.IMagickImage Red = image.Separate(ImageMagick.Channels.Red).First();
-                    ImageMagick.IMagickImage Alpha = image.Separate(ImageMagick.Channels.Red).First();
+                    ImageMagick.IMagickImage<ushort> Blue = image.Separate(ImageMagick.Channels.Blue).First();
+                    ImageMagick.IMagickImage<ushort> Red = image.Separate(ImageMagick.Channels.Red).First();
+                    ImageMagick.IMagickImage<ushort> Alpha = image.Separate(ImageMagick.Channels.Red).First();
                     if (fix_color == 1)
                     {
                         image.Composite(Red, ImageMagick.CompositeOperator.Replace, ImageMagick.Channels.Blue);
@@ -312,70 +309,13 @@ namespace Watch_Face_Editor
                         }
                         image.Write(targetFile, MagickFormat.Png32);
                     }
-                    if (fix_color == 2)
+                    if (fix_color == 2 || fix_color == 3)
                     {
                         if (!colored)
                         {
                             image.Composite(Alpha, ImageMagick.CompositeOperator.CopyAlpha, ImageMagick.Channels.Alpha);
                         }
                         image.Write(targetFile, MagickFormat.Png32);
-                    }
-                    if (fix_color == 3)
-                    {
-                        if (image.ColormapSize == 256)
-                        {
-                            //IMagickColor<ushort>[,] colorMap = new IMagickColor<ushort>[16, 16];
-                            MagickColor[,] colorMap = new MagickColor[16, 16];
-                            int index = 0;
-                            for (int x = 0; x < 16; x++)
-                            {
-                                for (int y = 0; y < 16; y++)
-                                {
-                                    // TODO :: Kartun, check x2
-                                    colorMap[x, y] = image.GetColormap(index);
-                                    //colorMap[x, y] = image.GetColormapColor(index);
-                                    index++;
-                                }
-                            }
-                            index = 0;
-                            for (int x = 0; x < 16; x++)
-                            {
-                                for (int y = 0; y < 16; y++)
-                                {
-                                    // TODO :: Kartun, check
-                                    image.SetColormap(index, colorMap[y, x]);
-                                    //image.SetColormapColor(index, colorMap[y, x]);
-                                    index++;
-                                }
-                            }
-#if DEBUG
-                            index = 0;
-                            for (int x = 0; x < 16; x++)
-                            {
-                                for (int y = 0; y < 16; y++)
-                                {
-                                    // TODO :: Kartun, check
-                                    colorMap[x, y] = image.GetColormap(index);
-                                    //colorMap[x, y] = image.GetColormapColor(index);
-                                    index++;
-                                }
-                            }
-#endif
-                        }
-                        if (!colored)
-                        {
-                            image.Composite(Alpha, ImageMagick.CompositeOperator.CopyAlpha, ImageMagick.Channels.Alpha);
-                        }
-
-                        image.Format = MagickFormat.Png32;
-                        image.Write(targetFile + "_temp", MagickFormat.Png);
-
-                        using (var fileStream = File.OpenRead(targetFile + "_temp"))
-                        {
-                            image = new ImageMagick.MagickImage(fileStream, ImageMagick.MagickFormat.Png32);
-                            image.Write(targetFile, ImageMagick.MagickFormat.Png32);
-                        }
-                        File.Delete(targetFile + "_temp");
                     }
                 }
                 catch (Exception exp)
@@ -392,14 +332,36 @@ namespace Watch_Face_Editor
             return path;
         }
 
-        /// <summary>Способ дизеринга при переводе в палитру из настроек: Riemersma (по умолчанию, как было раньше), None или FloydSteinberg.
-        /// Riemersma в этой версии ImageMagick на крупных картинках может заливать целые блоки 256×256 и 128×128
-        /// неверным цветом палитры (белое становится серым)</summary>
+        /// <summary>Меняет местами строки и столбцы палитры 16×16 прямо в байтах Tga (для схемы цветов 3)</summary>
+        private static void TransposeColorMap(byte[] tga, Header header)
+        {
+            int entrySize = header.GetColorMapEntrySize() / 8;
+            int offset = 18 + header.GetImageIDLength();
+            byte[] colorMap = new byte[256 * entrySize];
+            Array.Copy(tga, offset, colorMap, 0, colorMap.Length);
+            for (int index = 0; index < 256; index++)
+            {
+                int source = index % 16 * 16 + index / 16;
+                Array.Copy(colorMap, source * entrySize, tga, offset + index * entrySize, entrySize);
+            }
+        }
+
+        /// <summary>Способ дизеринга при переводе в палитру из настроек: Riemersma (по умолчанию), None или FloydSteinberg.
+        /// Для Riemersma ImageMagick подбирает только палитру, сам дизеринг выполняет класс RiemersmaDither</summary>
         private static string PaletteDither()
         {
             string dither = ProgramSettings.Palette_Dither;
             if (dither == "None" || dither == "FloydSteinberg") return dither;
             return "Riemersma";
+        }
+
+        /// <summary>Все пиксели картинки построчно, 4 канала по 16 бит</summary>
+        private static ushort[] GetPixelsRGBA(ImageMagick.MagickImage image)
+        {
+            using (IPixelCollection<ushort> pixels = image.GetPixels())
+            {
+                return pixels.ToShortArray(PixelMapping.RGBA);
+            }
         }
 
         /// <summary>Преобразуем Png в Tga с палитрой (в памяти)</summary>
@@ -420,20 +382,20 @@ namespace Watch_Face_Editor
                 {
                     image = new ImageMagick.MagickImage(fileStream);
                 }
-                imageWidth = image.Width;
+                imageWidth = (int)image.Width;
                 if (fix_size) image = FixImageWidth16(image, true);
 
                 if (fix_color == 3)
                 {
-                    int newWidth = image.Width;
-                    int newHeight = image.Height + 1;
+                    int newWidth = (int)image.Width;
+                    int newHeight = (int)image.Height + 1;
 
                     using (Bitmap bitmap = image.ToBitmap())
                     {
                         Color pixel1 = bitmap.GetPixel(0, 0);
-                        Color pixel2 = bitmap.GetPixel(image.Width - 1, 0);
-                        Color pixel3 = bitmap.GetPixel(0, image.Height - 1);
-                        Color pixel4 = bitmap.GetPixel(image.Width - 1, image.Height - 1);
+                        Color pixel2 = bitmap.GetPixel(bitmap.Width - 1, 0);
+                        Color pixel3 = bitmap.GetPixel(0, bitmap.Height - 1);
+                        Color pixel4 = bitmap.GetPixel(bitmap.Width - 1, bitmap.Height - 1);
                         if (pixel1.A == 255 && pixel2.A == 255 && pixel3.A == 255 && pixel4.A == 255)
                         {
                             using (Bitmap bitmapNew = new Bitmap(newWidth, newHeight))
@@ -448,8 +410,7 @@ namespace Watch_Face_Editor
                         }
                     }
                 }
-                // TODO :: Kartun, check
-                ImageMagick.Pixel pixel = image.GetPixels().GetPixel(0, 0);
+                ImageMagick.IPixel<ushort> pixel = image.GetPixels().GetPixel(0, 0);
 
                 bool transparent = false;
 
@@ -459,6 +420,7 @@ namespace Watch_Face_Editor
                 // пытаеммся преобразовать в формат 32bit но с картой цветов
                 string dither = PaletteDither();
                 image.SetArtifact("dither", dither);
+                ushort[] sourcePixels = dither == "Riemersma" ? GetPixelsRGBA(image) : null;
                 image.ColorType = ImageMagick.ColorType.Palette;
                 if (image.ColorSpace != ImageMagick.ColorSpace.sRGB)
                 {
@@ -478,6 +440,7 @@ namespace Watch_Face_Editor
                     image.GetPixels().SetPixel(0, 0, p);
 
                     image.SetArtifact("dither", dither);
+                    if (sourcePixels != null) sourcePixels = GetPixelsRGBA(image);
                     image.ColorType = ImageMagick.ColorType.Palette;
                     if (image.ColorSpace != ImageMagick.ColorSpace.sRGB)
                     {
@@ -489,7 +452,12 @@ namespace Watch_Face_Editor
 
                 for (int i = 0; i < image.ColormapSize; i++)
                 {
-                    colorMapList.Add(image.GetColormap(i));
+                    colorMapList.Add(image.GetColormapColor(i).ToColor());
+                }
+                byte[] indexes = null;
+                if (sourcePixels != null)
+                {
+                    indexes = RiemersmaDither.GetIndexes(sourcePixels, (int)image.Width, (int)image.Height, colorMapList);
                 }
                 while (fix_color == 3 && colorMapList.Count < 256)
                 {
@@ -500,7 +468,17 @@ namespace Watch_Face_Editor
                     colorMapList[0] = Color.FromArgb(0, colorMapList[0].R, colorMapList[0].G, colorMapList[0].B);
                     colorMapList[1] = Color.FromArgb(0, colorMapList[1].R, colorMapList[1].G, colorMapList[1].B);
                 }
-                return image.ToByteArray(ImageMagick.MagickFormat.Tga);
+                // без этого черно-белая картинка пишется в Tga оттенками серого (тип 3), без карты цветов
+                image.Settings.ColorType = ImageMagick.ColorType.Palette;
+                byte[] tga = image.ToByteArray(ImageMagick.MagickFormat.Tga);
+                if (indexes != null)
+                {
+                    // номера цветов идут сразу после заголовка, описания и карты цветов
+                    Header header = new Header(tga, fileNameFull);
+                    int offset = 18 + header.GetImageIDLength() + header.GetColorMapCount() * header.GetColorMapEntrySize() / 8;
+                    Array.Copy(indexes, 0, tga, offset, indexes.Length);
+                }
+                return tga;
             }
             catch (Exception exp)
             {
@@ -574,10 +552,14 @@ namespace Watch_Face_Editor
         {
             try
             {
+                // у палитрового Png номер цвета считается отдельным каналом: без перевода в обычные цвета
+                // непрозрачная картинка запишется с палитрой, а прозрачная не пройдет проверку на 4 канала
+                if (image.ClassType != ClassType.Direct) image.ClassType = ClassType.Direct;
+
                 if (image.ChannelCount != 4)
                 {
                     image.Format = MagickFormat.Png32;
-                    image.Alpha(AlphaOption.On);
+                    image.Alpha(AlphaAction.On);
                 }
                 if (image.ColorSpace != ImageMagick.ColorSpace.sRGB || image.ChannelCount != 4)
                 {
@@ -590,9 +572,9 @@ namespace Watch_Face_Editor
                 {
                     // цвет умножается на альфу. Все пиксели читаются и записываются одним массивом:
                     // обращение к каждому каналу каждого пикселя отдельно занимало секунды на большой картинке
-                    IPixelCollection pixels = image.GetPixels();
+                    IPixelCollection<ushort> pixels = image.GetPixels();
                     ushort[] values = pixels.GetValues();
-                    int channels = pixels.Channels;
+                    int channels = (int)pixels.Channels;
                     for (int i = 0; i + 3 < values.Length; i += channels)
                     {
                         ushort alpha = values[i + 3];

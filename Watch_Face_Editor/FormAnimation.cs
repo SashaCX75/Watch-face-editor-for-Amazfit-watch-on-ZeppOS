@@ -339,7 +339,7 @@ namespace Watch_Face_Editor
                             MagickImage item = new MagickImage(ImgConvert.CopyImageToByteArray(bitmap));
                             //ExifProfile profile = item.GetExifProfile();
                             collection.Add(item);
-                            collection[collection.Count - 1].AnimationDelay = timer1.Interval / 10;
+                            collection[collection.Count - 1].AnimationDelay = (uint)(timer1.Interval / 10);
 
                             //collection[collection.Count - 1].AnimationDelay = 100;
                             //collection[collection.Count - 1].AnimationDelay = 10;

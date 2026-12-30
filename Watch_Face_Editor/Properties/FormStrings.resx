@@ -686,4 +686,16 @@
   <data name="Message_Zip_UnsafePath" xml:space="preserve">
     <value>Архив содержит недопустимый путь к файлу и не будет распакован:</value>
   </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Тёмная / светлая тема</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Стиль тёмной темы:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Синяя</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Оранжевая</value>
+  </data>
 </root>

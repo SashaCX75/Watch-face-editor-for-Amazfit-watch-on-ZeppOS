@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Globalization;
 using System.Windows.Forms;
 
 namespace Watch_Face_Editor
@@ -62,7 +61,7 @@ namespace Watch_Face_Editor
             PlaceToggle();
             anchor.LocationChanged += (s, e) => PlaceToggle();
 
-            new ToolTip().SetToolTip(button_ThemeToggle, DarkMode_Caption());
+            new ToolTip().SetToolTip(button_ThemeToggle, Properties.FormStrings.DarkTheme_Toggle);
             button_ThemeToggle.Toggled += button_ThemeToggle_Click; // after the slide animation
             anchor.Parent.Controls.Add(button_ThemeToggle);
             button_ThemeToggle.BringToFront();
@@ -83,24 +82,6 @@ namespace Watch_Face_Editor
             ProgramSettings.DarkMode = !ProgramSettings.DarkMode;
             Save_Settings();
             DarkMode_AskRestart();
-        }
-
-        // Text set in code on purpose: no .resx is touched, so the translations stay intact.
-        private static string DarkMode_Caption()
-        {
-            switch (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
-            {
-                case "cs": return "Tmavý / světlý motiv";
-                case "de": return "Dunkles / helles Design";
-                case "es": return "Modo oscuro / claro";
-                case "fr": return "Mode sombre / clair";
-                case "it": return "Modalità scura / chiara";
-                case "pt": return "Modo escuro / claro";
-                case "ru": return "Тёмная / светлая тема";
-                case "uk": return "Темна / світла тема";
-                case "zh": return "深色 / 浅色模式";
-                default: return "Dark / light mode";
-            }
         }
 
         // Same restart prompt used by the language selector (already translated in every language).
@@ -139,7 +120,7 @@ namespace Watch_Face_Editor
             label_DarkTheme.Name = "label_DarkTheme";
             label_DarkTheme.AutoSize = true;
             label_DarkTheme.Font = langLabel.Font;
-            label_DarkTheme.Text = DarkMode_ThemeLabel();
+            label_DarkTheme.Text = Properties.FormStrings.DarkTheme_Style;
             label_DarkTheme.Location = new Point(langLabel.Left, langLabel.Top + step);
             page.Controls.Add(label_DarkTheme);
 
@@ -147,8 +128,8 @@ namespace Watch_Face_Editor
                 ? "orange" : "blue";
             themeOptions = new AccentOption[]
             {
-                new AccentOption("blue", DarkMode_ThemeName("blue"), Color.FromArgb(0x3E, 0x5F, 0x86), Color.FromArgb(0x5A, 0xA0, 0xE6), langLabel.Font, currentDPI),
-                new AccentOption("orange", DarkMode_ThemeName("orange"), Color.FromArgb(0xFF, 0x6C, 0x36), Color.FromArgb(0xF3, 0x59, 0x30), langLabel.Font, currentDPI)
+                new AccentOption("blue", Properties.FormStrings.DarkTheme_Blue, Color.FromArgb(0x3E, 0x5F, 0x86), Color.FromArgb(0x5A, 0xA0, 0xE6), langLabel.Font, currentDPI),
+                new AccentOption("orange", Properties.FormStrings.DarkTheme_Orange, Color.FromArgb(0xFF, 0x6C, 0x36), Color.FromArgb(0xF3, 0x59, 0x30), langLabel.Font, currentDPI)
             };
             // first option lines up with the Language list; the rows are centred on the label
             int x = Math.Max(langCombo.Left, label_DarkTheme.Right + (int)Math.Round(4 * currentDPI));
@@ -203,41 +184,6 @@ namespace Watch_Face_Editor
             ProgramSettings.DarkAccent = picked.AccentName;
             Save_Settings();
             if (ProgramSettings.DarkMode) DarkMode_AskRestart(); // in light mode it is only remembered
-        }
-
-        private static string DarkMode_ThemeLabel()
-        {
-            switch (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
-            {
-                case "cs": return "Styl tmavého motivu:";
-                case "de": return "Stil des dunklen Designs:";
-                case "es": return "Estilo del tema oscuro:";
-                case "fr": return "Style du thème sombre:";
-                case "it": return "Stile del tema scuro:";
-                case "pt": return "Estilo do tema escuro:";
-                case "ru": return "Стиль тёмной темы:";
-                case "uk": return "Стиль темної теми:";
-                case "zh": return "深色主题样式：";
-                default: return "Style for dark theme:";
-            }
-        }
-
-        private static string DarkMode_ThemeName(string id)
-        {
-            bool orange = id == "orange";
-            switch (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
-            {
-                case "cs": return orange ? "Oranžový" : "Modrý";
-                case "de": return orange ? "Orange" : "Blau";
-                case "es": return orange ? "Naranja" : "Azul";
-                case "fr": return orange ? "Orange" : "Bleu";
-                case "it": return orange ? "Arancione" : "Blu";
-                case "pt": return orange ? "Laranja" : "Azul";
-                case "ru": return orange ? "Оранжевая" : "Синяя";
-                case "uk": return orange ? "Помаранчева" : "Синя";
-                case "zh": return orange ? "橙色" : "蓝色";
-                default: return orange ? "Orange" : "Blue";
-            }
         }
 
         /// <summary>Color dot + name; the selected one gets a light ring around the dot.</summary>

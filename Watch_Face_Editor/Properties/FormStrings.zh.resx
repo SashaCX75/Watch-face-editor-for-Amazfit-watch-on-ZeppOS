@@ -342,6 +342,9 @@
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
     <value>是否要保存项目的更改“</value>
   </data>
+  <data name="Message_Save_JSON_Modified_Text2" xml:space="preserve">
+    <value>”？</value>
+  </data>
   <data name="Message_ShortcutsAOD_Text" xml:space="preserve">
     <value>不能向AOD屏幕添加快捷方式。</value>
   </data>
@@ -636,5 +639,62 @@
   </data>
   <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
     <value>启用双向镜像时，背景图像必须覆盖进度条的两半，因此按两倍的进度条长度计算。</value>
+  </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>导出编辑器设置</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>导入编辑器设置</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>编辑器设置 (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>无法保存设置文件。</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>设置中包含访问密钥：FilePost 密钥或 GitHub 令牌。它们会以明文写入文件，任何获得此文件的人都可以使用它们。</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>要将密钥保存到文件中吗？如果选择“否”，设置将不带密钥保存。</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>无法从文件加载设置。</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>设置已导入。</value>
+  </data>
+  <data name="LocalShare_Waiting" xml:space="preserve">
+    <value>正在等待手机。请在 Zepp 中扫描二维码：开发者模式 →“扫描”。</value>
+  </data>
+  <data name="LocalShare_Downloaded" xml:space="preserve">
+    <value>手机已下载文件。请等待 Zepp 完成安装。</value>
+  </data>
+  <data name="LocalShare_WrongModel" xml:space="preserve">
+    <value>文件是为 {0} 手表下载的，但表盘是为其他型号制作的。</value>
+  </data>
+  <data name="LocalShare_WantsHttps" xml:space="preserve">
+    <value>Zepp 通过 HTTPS 请求了文件，本地无法支持。请使用文件分享网站。</value>
+  </data>
+  <data name="LocalShare_Expired" xml:space="preserve">
+    <value>二维码已过期，请创建新的二维码。</value>
+  </data>
+  <data name="LocalShare_NoNetwork" xml:space="preserve">
+    <value>计算机未连接到本地网络。</value>
+  </data>
+  <data name="Message_Zip_UnsafePath" xml:space="preserve">
+    <value>压缩包包含无效的文件路径，不会解压：</value>
+  </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>深色 / 浅色模式</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>深色主题样式：</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>橙色</value>
   </data>
 </root>

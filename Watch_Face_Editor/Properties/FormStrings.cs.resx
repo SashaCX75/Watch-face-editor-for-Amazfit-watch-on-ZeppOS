@@ -476,7 +476,7 @@ Zkontrolujte připojení k internetu a zkuste to znovu.</value>
     <value>Ukládání projektu</value>
   </data>
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
-    <value>Chcete uložit změny v projektu?</value>
+    <value>Chcete uložit změny v projektu "</value>
   </data>
   <data name="Message_SendInfo_Caption" xml:space="preserve">
     <value>Přenos technických informací</value>
@@ -636,5 +636,62 @@ Zkontrolujte připojení k internetu a zkuste to znovu.</value>
   </data>
   <data name="ToastBG" xml:space="preserve">
     <value>Pozadí %s</value>
+  </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>Export nastavení editoru</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>Import nastavení editoru</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>Nastavení editoru (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>Nepodařilo se uložit soubor s nastavením.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>Nastavení obsahuje přístupové klíče: klíč FilePost nebo token GitHub. Do souboru se zapisují jako prostý text a kdokoli, kdo tento soubor získá, je bude moci použít.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>Uložit klíče do souboru? Pokud zvolíte „Ne“, nastavení se uloží bez klíčů.</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>Nepodařilo se načíst nastavení ze souboru.</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>Nastavení bylo importováno.</value>
+  </data>
+  <data name="LocalShare_Waiting" xml:space="preserve">
+    <value>Čeká se na telefon. Naskenujte QR kód v aplikaci Zepp: režim pro vývojáře → „Skenovat“.</value>
+  </data>
+  <data name="LocalShare_Downloaded" xml:space="preserve">
+    <value>Telefon stáhl soubor. Počkejte, až Zepp dokončí instalaci.</value>
+  </data>
+  <data name="LocalShare_WrongModel" xml:space="preserve">
+    <value>Soubor byl stažen pro hodinky {0}, ale ciferník byl vytvořen pro jiný model.</value>
+  </data>
+  <data name="LocalShare_WantsHttps" xml:space="preserve">
+    <value>Zepp si vyžádal soubor přes HTTPS, což lokálně není možné. Použijte web pro sdílení souborů.</value>
+  </data>
+  <data name="LocalShare_Expired" xml:space="preserve">
+    <value>Platnost QR kódu vypršela. Vytvořte nový.</value>
+  </data>
+  <data name="LocalShare_NoNetwork" xml:space="preserve">
+    <value>Počítač není připojen k místní síti.</value>
+  </data>
+  <data name="Message_Zip_UnsafePath" xml:space="preserve">
+    <value>Archiv obsahuje neplatnou cestu k souboru a nebude rozbalen:</value>
+  </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Tmavý / světlý motiv</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Styl tmavého motivu:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Modrý</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Oranžový</value>
   </data>
 </root>

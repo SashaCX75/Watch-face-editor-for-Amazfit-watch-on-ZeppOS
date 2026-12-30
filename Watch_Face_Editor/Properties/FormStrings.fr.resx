@@ -476,7 +476,10 @@ Vérifiez votre connexion Internet et réessayez.</value>
     <value>Enregistrer le projet</value>
   </data>
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
-    <value>Voulez-vous enregistrer les modifications apportées au projet ?</value>
+    <value>Voulez-vous enregistrer les modifications apportées au projet "</value>
+  </data>
+  <data name="Message_Save_JSON_Modified_Text2" xml:space="preserve">
+    <value>" ?</value>
   </data>
   <data name="Message_SendInfo_Caption" xml:space="preserve">
     <value>Transfert d'informations techniques</value>
@@ -636,5 +639,62 @@ Vérifiez votre connexion Internet et réessayez.</value>
   </data>
   <data name="ToastBG" xml:space="preserve">
     <value>Arrière-plan %s</value>
+  </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>Exporter les paramètres de l'éditeur</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>Importer les paramètres de l'éditeur</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>Paramètres de l'éditeur (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>Impossible d'enregistrer le fichier de paramètres.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>Les paramètres contiennent des clés d'accès : la clé FilePost ou le jeton GitHub. Elles sont écrites en clair dans le fichier, et toute personne qui obtient ce fichier pourra les utiliser.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>Enregistrer les clés dans le fichier ? Si vous choisissez « Non », les paramètres seront enregistrés sans les clés.</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>Impossible de charger les paramètres à partir du fichier.</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>Les paramètres ont été importés.</value>
+  </data>
+  <data name="LocalShare_Waiting" xml:space="preserve">
+    <value>En attente du téléphone. Scannez le code QR dans Zepp : mode développeur → « Scanner ».</value>
+  </data>
+  <data name="LocalShare_Downloaded" xml:space="preserve">
+    <value>Le téléphone a téléchargé le fichier. Attendez que Zepp termine l'installation.</value>
+  </data>
+  <data name="LocalShare_WrongModel" xml:space="preserve">
+    <value>Le fichier a été téléchargé pour la montre {0}, mais le cadran a été créé pour un autre modèle.</value>
+  </data>
+  <data name="LocalShare_WantsHttps" xml:space="preserve">
+    <value>Zepp a demandé le fichier via HTTPS, ce qui est impossible en local. Utilisez un site de partage de fichiers.</value>
+  </data>
+  <data name="LocalShare_Expired" xml:space="preserve">
+    <value>Le code QR a expiré. Créez-en un nouveau.</value>
+  </data>
+  <data name="LocalShare_NoNetwork" xml:space="preserve">
+    <value>L'ordinateur n'est pas connecté à un réseau local.</value>
+  </data>
+  <data name="Message_Zip_UnsafePath" xml:space="preserve">
+    <value>L'archive contient un chemin de fichier non valide et ne sera pas décompressée :</value>
+  </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Mode sombre / clair</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Style du thème sombre:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Orange</value>
   </data>
 </root>

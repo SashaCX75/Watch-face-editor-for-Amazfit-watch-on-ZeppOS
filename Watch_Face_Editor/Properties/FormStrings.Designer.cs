@@ -61,6 +61,42 @@ namespace Watch_Face_Editor.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Синяя.
+        /// </summary>
+        internal static string DarkTheme_Blue {
+            get {
+                return ResourceManager.GetString("DarkTheme_Blue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Оранжевая.
+        /// </summary>
+        internal static string DarkTheme_Orange {
+            get {
+                return ResourceManager.GetString("DarkTheme_Orange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Стиль тёмной темы:.
+        /// </summary>
+        internal static string DarkTheme_Style {
+            get {
+                return ResourceManager.GetString("DarkTheme_Style", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Тёмная / светлая тема.
+        /// </summary>
+        internal static string DarkTheme_Toggle {
+            get {
+                return ResourceManager.GetString("DarkTheme_Toggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Файл шрифта (*.ttf) | *.ttf.
         /// </summary>
         internal static string Dialog_FontFilter {

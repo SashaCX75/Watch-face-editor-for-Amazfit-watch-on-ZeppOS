@@ -637,4 +637,61 @@ Bitte überprüfe deine Internetverbindung und versuche es erneut.</value>
   <data name="ToastBG" xml:space="preserve">
     <value>Hintergrund %s</value>
   </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>Editor-Einstellungen exportieren</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>Editor-Einstellungen importieren</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>Editor-Einstellungen (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>Die Einstellungsdatei konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>Die Einstellungen enthalten Zugangsschlüssel: den FilePost-Schlüssel oder das GitHub-Token. Sie werden im Klartext in die Datei geschrieben, und jeder, der diese Datei erhält, kann sie verwenden.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>Schlüssel in der Datei speichern? Bei „Nein“ werden die Einstellungen ohne Schlüssel gespeichert.</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>Die Einstellungen konnten nicht aus der Datei geladen werden.</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>Die Einstellungen wurden importiert.</value>
+  </data>
+  <data name="LocalShare_Waiting" xml:space="preserve">
+    <value>Warten auf das Telefon. Scannen Sie den QR-Code in Zepp: Entwicklermodus → „Scannen“.</value>
+  </data>
+  <data name="LocalShare_Downloaded" xml:space="preserve">
+    <value>Das Telefon hat die Datei heruntergeladen. Warten Sie, bis Zepp die Installation abgeschlossen hat.</value>
+  </data>
+  <data name="LocalShare_WrongModel" xml:space="preserve">
+    <value>Die Datei wurde für die Uhr {0} heruntergeladen, das Zifferblatt wurde aber für ein anderes Modell erstellt.</value>
+  </data>
+  <data name="LocalShare_WantsHttps" xml:space="preserve">
+    <value>Zepp hat die Datei über HTTPS angefordert, das ist lokal nicht möglich. Verwenden Sie einen Filehosting-Dienst.</value>
+  </data>
+  <data name="LocalShare_Expired" xml:space="preserve">
+    <value>Der QR-Code ist abgelaufen. Erstellen Sie einen neuen.</value>
+  </data>
+  <data name="LocalShare_NoNetwork" xml:space="preserve">
+    <value>Der Computer ist nicht mit einem lokalen Netzwerk verbunden.</value>
+  </data>
+  <data name="Message_Zip_UnsafePath" xml:space="preserve">
+    <value>Das Archiv enthält einen ungültigen Dateipfad und wird nicht entpackt:</value>
+  </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Dunkles / helles Design</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Stil des dunklen Designs:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
 </root>

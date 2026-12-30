@@ -682,4 +682,16 @@ Check your internet connection and try again.</value>
   <data name="Message_Zip_UnsafePath" xml:space="preserve">
     <value>The archive contains an invalid file path and will not be unpacked:</value>
   </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Dark / light mode</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Style for dark theme:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
 </root>

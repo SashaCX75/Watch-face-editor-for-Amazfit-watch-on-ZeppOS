@@ -682,4 +682,16 @@
   <data name="Message_Zip_UnsafePath" xml:space="preserve">
     <value>Архів містить неприпустимий шлях до файлу і не буде розпакований:</value>
   </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Темна / світла тема</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Стиль темної теми:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Синя</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Помаранчева</value>
+  </data>
 </root>

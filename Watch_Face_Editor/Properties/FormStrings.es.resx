@@ -476,7 +476,7 @@ Comprueba tu conexión a internet y vuelve a intentarlo.</value>
     <value>Guardar el proyecto</value>
   </data>
   <data name="Message_Save_JSON_Modified_Text1" xml:space="preserve">
-    <value>Quieres guardar los cambios del proyecto"</value>
+    <value>¿Quieres guardar los cambios del proyecto "</value>
   </data>
   <data name="Message_SendInfo_Caption" xml:space="preserve">
     <value>Envío de información técnica</value>
@@ -636,5 +636,62 @@ Comprueba tu conexión a internet y vuelve a intentarlo.</value>
   </data>
   <data name="ToastBG" xml:space="preserve">
     <value>Fondo esfera %s</value>
+  </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>Exportar la configuración del editor</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>Importar la configuración del editor</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>Configuración del editor (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>No se pudo guardar el archivo de configuración.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>La configuración contiene claves de acceso: la clave de FilePost o el token de GitHub. Se escriben en el archivo como texto sin cifrar y cualquiera que obtenga este archivo podrá usarlas.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>¿Guardar las claves en el archivo? Si elige «No», la configuración se guardará sin las claves.</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>No se pudo cargar la configuración desde el archivo.</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>La configuración se ha importado.</value>
+  </data>
+  <data name="LocalShare_Waiting" xml:space="preserve">
+    <value>Esperando al teléfono. Escanee el código QR en Zepp: modo desarrollador → «Escanear».</value>
+  </data>
+  <data name="LocalShare_Downloaded" xml:space="preserve">
+    <value>El teléfono ha descargado el archivo. Espere a que Zepp termine la instalación.</value>
+  </data>
+  <data name="LocalShare_WrongModel" xml:space="preserve">
+    <value>El archivo se descargó para el reloj {0}, pero la esfera se creó para otro modelo.</value>
+  </data>
+  <data name="LocalShare_WantsHttps" xml:space="preserve">
+    <value>Zepp solicitó el archivo por HTTPS, lo que no es posible de forma local. Utilice un sitio para compartir archivos.</value>
+  </data>
+  <data name="LocalShare_Expired" xml:space="preserve">
+    <value>El código QR ha caducado. Cree uno nuevo.</value>
+  </data>
+  <data name="LocalShare_NoNetwork" xml:space="preserve">
+    <value>El equipo no está conectado a una red local.</value>
+  </data>
+  <data name="Message_Zip_UnsafePath" xml:space="preserve">
+    <value>El archivo comprimido contiene una ruta de archivo no válida y no se descomprimirá:</value>
+  </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Modo oscuro / claro</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Estilo del tema oscuro:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Naranja</value>
   </data>
 </root>

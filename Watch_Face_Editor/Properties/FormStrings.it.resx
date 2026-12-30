@@ -639,4 +639,61 @@ Controlla la connessione a Internet e riprova.</value>
   <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
     <value>Con l'avanzamento speculare l'immagine di sfondo deve coprire entrambe le metà della scala, quindi si considera il doppio della lunghezza della scala.</value>
   </data>
+  <data name="Dialog_Title_ExportSettings" xml:space="preserve">
+    <value>Esporta le impostazioni dell'editor</value>
+  </data>
+  <data name="Dialog_Title_ImportSettings" xml:space="preserve">
+    <value>Importa le impostazioni dell'editor</value>
+  </data>
+  <data name="FilterSettings" xml:space="preserve">
+    <value>Impostazioni dell'editor (*.wfes)|*.wfes</value>
+  </data>
+  <data name="Message_ExportSettings_Error" xml:space="preserve">
+    <value>Impossibile salvare il file delle impostazioni.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text1" xml:space="preserve">
+    <value>Le impostazioni contengono chiavi di accesso: la chiave FilePost o il token GitHub. Vengono scritte nel file in chiaro e chiunque ottenga questo file potrà usarle.</value>
+  </data>
+  <data name="Message_ExportSettings_Keys_Text2" xml:space="preserve">
+    <value>Salvare le chiavi nel file? Se scegli «No», le impostazioni verranno salvate senza le chiavi.</value>
+  </data>
+  <data name="Message_ImportSettings_Error" xml:space="preserve">
+    <value>Impossibile caricare le impostazioni dal file.</value>
+  </data>
+  <data name="Message_ImportSettings_Done" xml:space="preserve">
+    <value>Le impostazioni sono state importate.</value>
+  </data>
+  <data name="LocalShare_Waiting" xml:space="preserve">
+    <value>In attesa del telefono. Scansiona il codice QR in Zepp: modalità sviluppatore → «Scansiona».</value>
+  </data>
+  <data name="LocalShare_Downloaded" xml:space="preserve">
+    <value>Il telefono ha scaricato il file. Attendi che Zepp completi l'installazione.</value>
+  </data>
+  <data name="LocalShare_WrongModel" xml:space="preserve">
+    <value>Il file è stato scaricato per l'orologio {0}, ma la watch face è stata creata per un altro modello.</value>
+  </data>
+  <data name="LocalShare_WantsHttps" xml:space="preserve">
+    <value>Zepp ha richiesto il file tramite HTTPS, cosa non possibile in locale. Usa un sito di condivisione file.</value>
+  </data>
+  <data name="LocalShare_Expired" xml:space="preserve">
+    <value>Il codice QR è scaduto. Creane uno nuovo.</value>
+  </data>
+  <data name="LocalShare_NoNetwork" xml:space="preserve">
+    <value>Il computer non è connesso a una rete locale.</value>
+  </data>
+  <data name="Message_Zip_UnsafePath" xml:space="preserve">
+    <value>L'archivio contiene un percorso di file non valido e non verrà estratto:</value>
+  </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Modalità scura / chiara</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Stile del tema scuro:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Blu</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Arancione</value>
+  </data>
 </root>

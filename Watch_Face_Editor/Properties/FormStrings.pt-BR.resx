@@ -637,4 +637,16 @@ Verifique sua conexão com a internet e tente novamente.</value>
   <data name="Message_LinearScaleBackground_Mirror" xml:space="preserve">
     <value>Com o espelhamento, a imagem de fundo precisa cobrir as duas metades da escala; por isso, é considerado o dobro do comprimento da escala.</value>
   </data>
+  <data name="DarkTheme_Toggle" xml:space="preserve">
+    <value>Modo escuro / claro</value>
+  </data>
+  <data name="DarkTheme_Style" xml:space="preserve">
+    <value>Estilo do tema escuro:</value>
+  </data>
+  <data name="DarkTheme_Blue" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="DarkTheme_Orange" xml:space="preserve">
+    <value>Laranja</value>
+  </data>
 </root>

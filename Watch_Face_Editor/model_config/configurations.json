@@ -54,7 +54,7 @@
       10092803,
       10092807
     ],
-    "cpuPlatform": "NXP",
+    "cpuPlatform": "ZPS",
     "screenType": "round",
     "background": {
       "w": 466,
@@ -1248,7 +1248,7 @@
       8716545,
       8716547
     ],
-    "cpuPlatform": "NXP",
+    "cpuPlatform": "ZPS",
     "screenType": "round",
     "background": {
       "w": 480,

@@ -28184,6 +28184,8 @@ namespace Watch_Face_Editor
                                 ElementAltimeter altimeter = GetOrAddAltimeter(elementsList);
                                 hmUI_widget_IMG_LEVEL trend = new hmUI_widget_IMG_LEVEL();
                                 trend.img_First = img.src;
+                                if (parametrs.ContainsKey("// img_first"))
+                                    trend.img_First = Path.GetFileNameWithoutExtension(parametrs["// img_first"].Replace("'", ""));
                                 trend.image_length = 3;
                                 trend.X = img.x;
                                 trend.Y = img.y;
@@ -49118,8 +49120,10 @@ namespace Watch_Face_Editor
             variables += TabInString(4) + "let " + widgetName + " = ''" + Environment.NewLine;
             variables += TabInString(4) + "let " + imagesName + " = [" + images + "];" + Environment.NewLine;
 
-            hmUI_widget_IMG img = new hmUI_widget_IMG { x = trend.X, y = trend.Y, src = trend.img_First, alpha = trend.alpha };
+            // пока тенденция не рассчитана, выводится вторая картинка: давление не меняется
+            hmUI_widget_IMG img = new hmUI_widget_IMG { x = trend.X, y = trend.Y, src = ListImages[imageIndex + 1], alpha = trend.alpha };
             string options = IMG_Options(img, show_level);
+            options += TabInString(7) + "// img_first: '" + trend.img_First + ".png'," + Environment.NewLine; // для чтения JS
             bool imageError = trend.img_error != null && trend.img_error.Length > 0;
             if (imageError) options += TabInString(7) + "// img_error: '" + trend.img_error + ".png'," + Environment.NewLine;
             items += Environment.NewLine + TabInString(6) + widgetName + " = hmUI.createWidget(hmUI.widget.IMG, {" +
@@ -49336,7 +49340,8 @@ namespace Watch_Face_Editor
 
         /// <summary>Добавляем в chart_update функцию heartChartLines, которая считает точки графика пульса.
         /// Ширина графика - полные сутки, данные равномерно распределяются от 0:00 до текущего времени. Там где долго нет замеров
-        /// линия прерывается, интервал замеров на часах может быть до 30 минут, поэтому такие промежутки соединяются</summary>
+        /// линия прерывается, интервал замеров на часах может быть до 30 минут, поэтому такие промежутки соединяются.
+        /// Точек не больше, чем пикселей по ширине, сглаживание уменьшает это число в step раз, точка - среднее всех своих значений</summary>
         private void AddHeartChartLinesJS(ref string chart_function)
         {
             if (chart_function.IndexOf("function heartChartLines(") >= 0) return;
@@ -49344,15 +49349,19 @@ namespace Watch_Face_Editor
             string[] function =
             {
                 "// values: heart rate from 0:00 to [minutes] (current time), chart width is 24 hours",
-                "// every [step] values are replaced by their average, the line is broken where there are no measurements",
+                "// one point per pixel at most, smoothing leaves one point out of [step], each point is the average of its values",
+                "// the line is broken where there are no measurements",
                 "function heartChartLines(values, minutes, step, width, height, lineWidth) {",
+                "\tlet pixels = Math.ceil(width * minutes / (24 * 60)); // width of the chart from 0:00 to the current time",
+                "\tlet count = Math.ceil(Math.min(values.length, pixels) / step);",
                 "\tlet points = [];",
                 "\tlet min = 220;",
                 "\tlet max = 30;",
-                "\tfor (let i = 0; i < values.length; i += step) {",
+                "\tfor (let i = 0; i < count; i++) {",
+                "\t\tlet end = Math.floor((i + 1) * values.length / count);",
                 "\t\tlet sum = 0;",
                 "\t\tlet valid = 0;",
-                "\t\tfor (let j = i; j < i + step && j < values.length; j++) {",
+                "\t\tfor (let j = Math.floor(i * values.length / count); j < end; j++) {",
                 "\t\t\tlet value = values[j];",
                 "\t\t\tif (value >= 30 && value <= 220) {",
                 "\t\t\t\tsum += value;",
@@ -49361,13 +49370,13 @@ namespace Watch_Face_Editor
                 "\t\t\t\tif (value > max) max = value;",
                 "\t\t\t};",
                 "\t\t};",
-                "\t\tif (valid > 0) points.push({index: i / step, value: Math.round(sum / valid)});",
+                "\t\tif (valid > 0) points.push({index: i, value: Math.round(sum / valid)});",
                 "\t};",
                 "",
                 "\tlet span = Math.max(max - min, 10);",
                 "\tlet w = Math.max(width - lineWidth, 0);",
                 "\tlet h = Math.max(height - lineWidth, 0);",
-                "\tlet pointMinutes = minutes / Math.max(Math.ceil(values.length / step) - 1, 1); // time between points",
+                "\tlet pointMinutes = minutes / Math.max(count - 1, 1); // time between points",
                 "\tlet lines = [];",
                 "\tlet line = [];",
                 "\tfor (let i = 0; i < points.length; i++) {",
@@ -49396,7 +49405,7 @@ namespace Watch_Face_Editor
 
             string[] function =
             {
-                "// the last [count] records of the barometer log (one record every 2 minutes), undefined where there is no data",
+                "// the last [count] records of the barometer log (one record every 2 minutes), undefined where there is no data or no record",
                 "// the value is a float at the end of the record",
                 "function baroChartValues(fileName, recordSize, count, min, max) {",
                 "\tlet values = [];",
@@ -49467,6 +49476,9 @@ namespace Watch_Face_Editor
             AddChartFunctionJS(function, ref chart_function);
         }
 
+        /// <summary>Если за час давление изменилось меньше чем на это значение (Па), оно считается неизменным. 100 Па = 1 гПа</summary>
+        private const int PressureTrendLimit = 100;
+
         /// <summary>Добавляем в chart_update функцию baroTrend, которая сравнивает последнее давление в журнале с давлением час назад</summary>
         private void AddBaroTrendFunctionJS(ref string chart_function)
         {
@@ -49477,7 +49489,13 @@ namespace Watch_Face_Editor
                 "// pressure change over the last hour: 0 - falls, 1 - does not change, 2 - rises, undefined if there is no data",
                 "// the log has one record every 2 minutes, a missing record is replaced by the nearest one within 10 minutes",
                 "function baroTrend(values) {",
+                "\tif (!values || values.length == 0) {",
+                "\t\tconsole.log('baroTrend: empty array');",
+                "\t\treturn undefined;",
+                "\t};",
+                "",
                 "\tlet last = values.length - 1;",
+                "\t// skip up to 5 records without data at the end of the log (10 minutes)",
                 "\tfor (let i = 0; i < 5 && values[last] == undefined; i++) last--;",
                 "\tlet pressure = values[last];",
                 "\tlet pressureHourAgo = undefined;",
@@ -49492,7 +49510,7 @@ namespace Watch_Face_Editor
                 "",
                 "\tlet difference = pressure - pressureHourAgo;",
                 "\tconsole.log('baroTrend: pressure: ' + pressure + ', hour ago: ' + pressureHourAgo + ', difference: ' + difference + ' Pa');",
-                "\tif (Math.abs(difference) < 10) return 1; // less than 0.1 hPa",
+                "\tif (Math.abs(difference) < " + PressureTrendLimit.ToString() + ") return 1; // Pa",
                 "\treturn difference < 0 ? 0 : 2;",
                 "};",
             };
@@ -49501,22 +49519,27 @@ namespace Watch_Face_Editor
         }
 
         /// <summary>Добавляем в chart_update функцию baroChartLines для графиков высоты и давления.
-        /// Линия прерывается, если данных нет больше 10 минут</summary>
+        /// Точек не больше, чем пикселей по ширине, сглаживание уменьшает это число в step раз, точка - среднее всех своих записей.
+        /// Если журнал короче периода, начало графика остается пустым. Линия прерывается, если данных нет больше 10 минут</summary>
         private void AddBaroChartLinesFunctionJS(ref string chart_function)
         {
             if (chart_function.IndexOf("function baroChartLines(") >= 0) return;
 
             string[] function =
             {
-                "// every [step] values are replaced by their average, the line is broken where there is no data for more than 10 minutes",
+                "// one point per pixel at most, smoothing leaves one point out of [step], each point is the average of its values",
+                "// the chart always covers the whole period: if the log is shorter, the beginning is empty",
+                "// the line is broken where there is no data for more than 10 minutes",
                 "function baroChartLines(values, step, margin, width, height, lineWidth) {",
+                "\tlet count = Math.ceil(Math.min(values.length, width) / step);",
                 "\tlet points = [];",
                 "\tlet min = Infinity;",
                 "\tlet max = -Infinity;",
-                "\tfor (let i = 0; i < values.length; i += step) {",
+                "\tfor (let i = 0; i < count; i++) {",
+                "\t\tlet end = Math.floor((i + 1) * values.length / count);",
                 "\t\tlet sum = 0;",
                 "\t\tlet valid = 0;",
-                "\t\tfor (let j = i; j < i + step && j < values.length; j++) {",
+                "\t\tfor (let j = Math.floor(i * values.length / count); j < end; j++) {",
                 "\t\t\tlet value = values[j];",
                 "\t\t\tif (value != undefined) {",
                 "\t\t\t\tsum += value;",
@@ -49525,16 +49548,17 @@ namespace Watch_Face_Editor
                 "\t\t\t\tif (value > max) max = value;",
                 "\t\t\t};",
                 "\t\t};",
-                "\t\tif (valid > 0) points.push({index: i / step, value: sum / valid});",
+                "\t\tif (valid > 0) points.push({index: i, value: sum / valid});",
                 "\t};",
                 "",
                 "\tlet w = Math.max(width - lineWidth, 0);",
                 "\tlet h = Math.max(height - lineWidth, 0);",
-                "\tlet lastIndex = Math.max(Math.ceil(values.length / step) - 1, 1);",
+                "\tlet lastIndex = Math.max(count - 1, 1);",
+                "\tlet pointRecords = values.length / count; // log records in one point",
                 "\tlet lines = [];",
                 "\tlet line = [];",
                 "\tfor (let i = 0; i < points.length; i++) {",
-                "\t\tif (i > 0 && (points[i].index - points[i - 1].index - 1) * step > 5) {",
+                "\t\tif (i > 0 && (points[i].index - points[i - 1].index - 1) * pointRecords > 5) {",
                 "\t\t\tif (line.length > 1) lines.push(line);",
                 "\t\t\tline = [];",
                 "\t\t};",

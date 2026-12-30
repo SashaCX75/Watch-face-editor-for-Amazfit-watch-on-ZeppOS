@@ -11021,8 +11021,12 @@ namespace Watch_Face_Editor
                 range += 10;
             }
             else range = Math.Max(range, 10); // чтобы ровный график не растягивался на всю высоту
-            if (extendedView && chart.Curve_style) values = AverageValues(values, chart.Smoothing, elementName == "ElementHeart");
+            // график рисует не прошивка, а JS (chart_update)
+            bool heart = elementName == "ElementHeart";
+            if (extendedView && (chart.Curve_style || heart))
+                values = ChartPoints(values, chart.Width, chart.Curve_style ? Math.Max(chart.Smoothing, 1) : 1, heart);
 
+            Rectangle area = new Rectangle(chart.X, chart.Y, chart.Width, chart.Height);
             float left = chart.X + lineWidth / 2f;
             float top = chart.Y + lineWidth / 2f;
             float width = Math.Max(chart.Width - lineWidth, 0);
@@ -11032,10 +11036,15 @@ namespace Watch_Face_Editor
             for (int i = 0; i < values.Length; i++)
             {
                 float level = (values[i] - min) / range;
-                points[i] = new PointF(left + width * i / (values.Length - 1), top + height * (1 - level));
+                points[i] = new PointF(left + width * i / Math.Max(values.Length - 1, 1), top + height * (1 - level));
             }
 
-            Rectangle area = new Rectangle(chart.X, chart.Y, chart.Width, chart.Height);
+            if (points.Length < 2) // слишком узкий график, линии нет
+            {
+                if (showProgressArea) HighlightArea(gPanel, area);
+                return;
+            }
+
             GraphicsState state = gPanel.Save();
             try
             {
@@ -11089,19 +11098,23 @@ namespace Watch_Face_Editor
             DrawImgWidgetBorder(gPanel, area.X, area.Y, area.Width, area.Height, true);
         }
 
-        /// <summary>Заменяет каждые count значений подряд их средним. При count = 1 данные не меняются</summary>
+        /// <summary>Точки графика, расчет такой же, как в JS: не больше одной на пиксель ширины, при сглаживании их число
+        /// уменьшается в step раз. Каждая точка - среднее всех своих значений</summary>
+        /// <param name="width">Ширина графика в пикселях</param>
+        /// <param name="step">Величина сглаживания, 1 - без сглаживания</param>
         /// <param name="round">Округлять средние до целых</param>
-        private static float[] AverageValues(float[] values, int count, bool round)
+        private static float[] ChartPoints(float[] values, int width, int step, bool round)
         {
-            if (count <= 1 || values.Length <= count) return values;
-
-            float[] result = new float[(values.Length + count - 1) / count];
-            for (int i = 0; i < result.Length; i++)
+            int count = (Math.Min(values.Length, width) + step - 1) / step;
+            float[] points = new float[count];
+            for (int i = 0; i < count; i++)
             {
-                result[i] = values.Skip(i * count).Take(count).Average();
-                if (round) result[i] = RoundAsJS(result[i]);
+                int start = i * values.Length / count;
+                int end = (i + 1) * values.Length / count;
+                points[i] = values.Skip(start).Take(end - start).Average();
+                if (round) points[i] = RoundAsJS(points[i]);
             }
-            return result;
+            return points;
         }
 
         /// <summary>Пример пульса за сутки для предпросмотра, одно значение в минуту. Генератор с зерном от пульса,
@@ -11141,13 +11154,14 @@ namespace Watch_Face_Editor
         {
             Random random = new Random(value); // график не меняется при каждой перерисовке
             float[] values = new float[720];
-            double phase = random.NextDouble() * Math.PI * 2; // от значения зависит, растет или падает график в последний час
+            double change = random.NextDouble() * 1.4 - 0.7; // от значения зависит, растет или падает график в последний час
             double wave = 0; // колебания, соседние значения связаны между собой
             for (int i = 0; i < values.Length; i++)
             {
                 double t = i / (values.Length - 1.0);
                 wave = wave * 0.8 + (random.NextDouble() - 0.5) * 0.05;
-                values[i] = (float)(amplitude * (0.5 * Math.Sin(t * 5.2 - 0.6) + 0.3 * Math.Sin(t * 13 + 1) + 0.2 * Math.Sin(t * 31 + phase) + wave));
+                double lastHour = Math.Max(0, i - (values.Length - 31)) / 30.0; // 30 записей в час
+                values[i] = (float)(amplitude * (0.5 * Math.Sin(t * 5.2 - 0.6) + 0.3 * Math.Sin(t * 13 + 1) + 0.2 * Math.Sin(t * 31) + wave + change * lastHour));
             }
             float offset = value - values[values.Length - 1];
             for (int i = 0; i < values.Length; i++) values[i] += offset;
@@ -12714,9 +12728,9 @@ namespace Watch_Face_Editor
             int imageIndex = ListImages.IndexOf(trend.img_First);
             if (imageIndex < 0) return;
 
-            // расчет такой же, как в JS: 30 записей в час, меньше 0.1 гПа - давление не меняется
+            // расчет такой же, как в JS: 30 записей в час, давление в гПа
             float difference = pressureValues[pressureValues.Length - 1] - pressureValues[pressureValues.Length - 31];
-            if (Math.Abs(difference) < 0.1) imageIndex += 1;
+            if (Math.Abs(difference) < PressureTrendLimit / 100f) imageIndex += 1;
             else if (difference > 0) imageIndex += 2;
             if (imageIndex >= ListImagesFullName.Count) return;
 
